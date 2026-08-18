@@ -22,6 +22,17 @@ class Capability:
     contained: Optional[str] = None  # containment scope name, e.g. "sandbox"
     origin: str = "declared"  # "declared" | "harness"
     note: str = ""
+    # How far the classifier can be trusted for this row: "high" | "low" |
+    # "none". Anything other than "high" means the operation element was
+    # inferred under ambiguity or under the fail-safe policy and should be
+    # confirmed by a human before the identity is relied on.
+    confidence: str = "high"
+    reason: str = ""
+
+    @property
+    def needs_review(self) -> bool:
+        """True when this row's operation element was not confidently derived."""
+        return self.operation is not None and self.confidence != "high"
 
     def __str__(self) -> str:  # pragma: no cover - debug helper
         op = f"{self.operation}+{self.substrate}" if self.substrate else self.operation
@@ -30,5 +41,7 @@ class Capability:
             flags.append("gated")
         if self.contained:
             flags.append(f"in:{self.contained}")
+        if self.needs_review:
+            flags.append(f"confidence:{self.confidence}")
         flag_s = f" [{', '.join(flags)}]" if flags else ""
         return f"{self.tool_name} ({self.agent}): {op}{flag_s} <{self.origin}>"

@@ -96,6 +96,13 @@ full walkthrough.
   * New frameworks plug in by subclassing `Adapter` — see
     [`docs/EXTENDING.md`](docs/EXTENDING.md). Extraction never imports or
     executes the target framework; it reads source.
+  * Operation classification **fails safe**. When a tool name carries
+    evidence for more than one operation (`update_search_index` — write or
+    read?) the more capable element wins; when it carries none
+    (`frobnicate_widget`) the row becomes `W_t`, never `R_t`, and is never
+    silently dropped. Either way it is reported under `NEEDS REVIEW` with
+    its reasoning, because a library built to catch understated capability
+    must not understate any itself. Explicit per-tool `rules` still win.
 * **`asm.render`** — Mermaid and Graphviz DOT graph export.
 
 ## Why extraction, not annotation

@@ -51,7 +51,11 @@ from asm.extraction.ast_utils import (
     literal_value,
 )
 from asm.extraction.capability import Capability
-from asm.extraction.classify import classify_operation, classify_substrate
+from asm.extraction.classify import (
+    classify_operation,
+    classify_substrate,
+    resolve_operation,
+)
 from asm.identity import StructuralIdentity
 
 HARNESS_FS_COUPLINGS = [("R_t", "F_s"), ("W_t", "F_s")]
@@ -185,9 +189,11 @@ class DeepAgentsAdapter(Adapter):
             if not isinstance(tname, str):
                 continue
             info = tool_infos.get(tname)
-            op_cls = classify_operation(tname, info.docstring if info else "")
+            op_cls = resolve_operation(
+                classify_operation(tname, info.docstring if info else "")
+            )
             sub_symbol, sub_reason = classify_substrate(*(info.substrate_hints if info else []))
-            operation = op_cls.operation or "R_t"
+            operation = op_cls.operation
             caps.append(
                 Capability(
                     tool_name=tname,
@@ -197,6 +203,8 @@ class DeepAgentsAdapter(Adapter):
                     gated=tname in gated_tool_names,
                     origin="declared",
                     note=f"{op_cls.reason}; {sub_reason}",
+                    confidence=op_cls.confidence,
+                    reason=op_cls.reason,
                 )
             )
         return caps
