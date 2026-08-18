@@ -1,0 +1,991 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{caption}
+\captionsetup{justification=raggedright, singlelinecheck=false}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\emergencystretch=1.2em
+
+\definecolor{cCognit}{HTML}{B5501C}
+\definecolor{cRetain}{HTML}{178A63}
+\definecolor{cState}{HTML}{5F55C4}
+\definecolor{cAction}{HTML}{B23A63}
+\definecolor{cInfra}{HTML}{2A6FB0}
+\definecolor{cSafe}{HTML}{178A63}
+\definecolor{cRisk}{HTML}{B23A63}
+\definecolor{cProtocol}{HTML}{B8860B}
+\definecolor{cAbsent}{HTML}{999999}
+
+\tikzset{
+  elnode/.style={circle, draw=#1, very thick, fill=#1!6, minimum size=9mm, font=\bfseries\sffamily\small, text=#1},
+  absentnode/.style={circle, draw=cAbsent, thick, dashed, fill=cAbsent!5, minimum size=8mm, font=\sffamily\small, text=cAbsent},
+  bond/.style={cInfra!55!black, line width=0.9pt},
+  protocol/.style={cProtocol, line width=0.8pt, dashed},
+  absentbond/.style={cAbsent, line width=0.7pt, dash dot, opacity=0.6},
+  motiftag/.style={font=\tiny\ttfamily\bfseries},
+  patlabel/.style={font=\bfseries\sffamily, anchor=west},
+  membrane/.style={draw=black!40, thick, dash pattern=on 4pt off 2pt},
+  runtime/.style={draw=black!30, thick, dash pattern=on 2pt off 2pt},
+  sandboxline/.style={draw=cSafe, line width=1.4pt, dash pattern=on 3pt off 1.2pt on 1pt off 1.2pt},
+  ingressline/.style={draw=cProtocol, line width=1.1pt, dashed, -{Latex[length=2.2mm]}}
+}
+\newcommand{\safetag}[1]{{\color{cSafe}\motiftagfont #1}}
+\newcommand{\risktag}[1]{{\color{cRisk}\motiftagfont #1}}
+\newcommand{\motiftagfont}{\tiny\ttfamily\bfseries}
+
+% database cylinder icon: \dbicon{x}{y}{label}
+\newcommand{\dbicon}[3]{
+  \draw[thick,cInfra,fill=cInfra!6]
+    ($(#1,#2)+(-0.28,0.15)$) -- ($(#1,#2)+(-0.28,-0.15)$)
+    arc (180:360:0.28 and 0.09) -- ($(#1,#2)+(0.28,0.15)$)
+    arc (0:180:0.28 and 0.09) -- cycle;
+  \draw[thick,cInfra] ($(#1,#2)+(-0.28,0.15)$) arc (180:360:0.28 and 0.09);
+  \node[font=\tiny\bfseries,text=cInfra] at ($(#1,#2)+(0,-0.5)$) {#3};
+}
+% cloud icon (external interface): \cloudicon{x}{y}{label}
+\newcommand{\cloudicon}[3]{
+  \draw[thick,cInfra,fill=cInfra!6]
+    ($(#1,#2)+(-0.22,-0.05)$) circle (0.18)
+    ($(#1,#2)+(0,0.08)$) circle (0.22)
+    ($(#1,#2)+(0.22,-0.05)$) circle (0.16);
+  \fill[cInfra!6] ($(#1,#2)+(-0.32,-0.15)$) rectangle ($(#1,#2)+(0.32,-0.02)$);
+  \draw[thick,cInfra] ($(#1,#2)+(-0.32,-0.15)$) -- ($(#1,#2)+(0.32,-0.15)$);
+  \node[font=\tiny\bfseries,text=cInfra] at ($(#1,#2)+(0,-0.45)$) {#3};
+}
+% folder icon (file system): \fsicon{x}{y}{label}
+\newcommand{\fsicon}[3]{
+  \draw[thick,cInfra,fill=cInfra!6]
+    ($(#1,#2)+(-0.28,-0.18)$) -- ($(#1,#2)+(-0.28,0.1)$) --
+    ($(#1,#2)+(-0.1,0.1)$) -- ($(#1,#2)+(-0.04,0.18)$) --
+    ($(#1,#2)+(0.28,0.18)$) -- ($(#1,#2)+(0.28,-0.18)$) -- cycle;
+  \node[font=\tiny\bfseries,text=cInfra] at ($(#1,#2)+(0,-0.5)$) {#3};
+}
+% plain Ce icon (code execution environment as a concrete target, solid not dashed): \ceicon{x}{y}{label}
+\newcommand{\ceicon}[3]{
+  \draw[thick,cInfra,fill=cInfra!6,rounded corners=2pt] ($(#1,#2)+(-0.26,-0.18)$) rectangle ($(#1,#2)+(0.26,0.18)$);
+  \draw[thick,cInfra] ($(#1,#2)+(-0.15,-0.1)$) rectangle ($(#1,#2)+(0.15,0.1)$);
+  \node[font=\tiny\bfseries,text=cInfra] at ($(#1,#2)+(0,-0.5)$) {#3};
+}
+% lock mark for a gated receptor: \lockmark{x}{y}
+\newcommand{\lockmark}[2]{
+  \draw[thick,cSafe,fill=white] ($(#1,#2)+(-0.09,-0.1)$) rectangle ($(#1,#2)+(0.09,0.02)$);
+  \draw[thick,cSafe] ($(#1,#2)+(-0.055,0.02)$) arc (180:0:0.055 and 0.08);
+}
+% sandbox boundary icon, dashed rather than solid since it marks a scope, not a point target: \sandboxicon{x}{y}{label}
+\newcommand{\sandboxicon}[3]{
+  \draw[sandboxline, rounded corners=2pt, fill=cSafe!5] ($(#1,#2)+(-0.3,-0.2)$) rectangle ($(#1,#2)+(0.3,0.2)$);
+  \node[font=\tiny\ttfamily,text=cSafe] at ($(#1,#2)$) {$C_e$};
+  \node[font=\tiny\bfseries,text=cSafe] at ($(#1,#2)+(0,-0.55)$) {#3};
+}
+
+\lstdefinestyle{pyplain}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\ttfamily\small\bfseries,
+  commentstyle=\ttfamily\small\itshape,
+  stringstyle=\ttfamily\small,
+  showstringspaces=false,
+  breaklines=true,
+  columns=flexible,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{black!40},
+  xleftmargin=1em,
+  xrightmargin=1em,
+  aboveskip=1em,
+  belowskip=1em
+}
+
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+
+\title{\textbf{A Periodic Table for Agentic Systems}\\
+\large Structural Identity as a Foundation for Functional Prediction}
+\author{Andrew Hinton, PhD\\
+Independent Researcher\\
+\href{mailto:andrew.hinton@agenticstandardmodel.ai}{andrew.hinton@agenticstandardmodel.ai}}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Rapid advances in agentic systems have increased the need to identify not only which agent is acting and what it is authorized to do, but which architectural capabilities and interaction surfaces are present in the executing system. Identity and interoperability approaches describe authority and advertised capability, while software inventories describe component provenance. However, these representations do not provide a framework-independent structural identity derived from the resolved construction and recomputed as that construction changes. In this paper, we propose structural identity as a representation of the architectural elements, couplings, containment, gates, and boundary surfaces present in a resolved deployment. We present a provisional inventory of twenty elements organized by role and typical dependency depth, with a condensed composition notation. Importantly, the representation preserves where information and action can cross the system boundary without assigning semantic meaning to a particular input or output. This allows structural identity to remain derivable while retaining the interaction surfaces needed for later functional analysis. Using common agent patterns and a vacation-planning implementation built with Deep Agents, we show how harness-supplied capabilities can change effective structure beyond the developer's tool list and how delegation relates multiple agent composites. We also show how a declared identity with no write coupling can differ from an effective identity that can mutate downstream state. The inventory remains intentionally provisional. If the representation is stable across implementations, it can provide an index for later empirical study of how recurring structural motifs, input classes, and observed outcomes relate to agent function and risk.
+\end{abstract}
+
+\section{Introduction}
+
+Rapid advances in agentic systems have created an increasing need to identify and govern software agents as they interact with tools, services, and other agents. Current approaches address important parts of this problem by establishing which agent is acting, on whose behalf it is acting, what credentials it holds, and what it has been authorized to do. Interoperability protocols extend this description by allowing an agent to advertise capabilities and skills, while software bills of materials provide increasingly detailed inventories of software, service, and machine-learning components. However, these representations describe authority, advertised capability, provenance, or component inventory and do not directly establish the architectural structure present in the construction that actually executes.
+
+This limitation becomes important when the implementation changes without a corresponding change in the descriptive record. For example, consider a support agent that searches a public help center and returns a proposed response for a human reviewer. This construction reads external information and communicates an answer, but it does not modify the customer's account. A later version of the same registered agent may update that account directly while retaining the same role, descriptive text, and external identity. In this setting, both descriptions may appear reasonable even though the second construction contains a state-mutating write capability that is absent from the first. Because the descriptive record is not necessarily derived from the implementation, there is no requirement that the record change when the architecture changes.
+
+To address this problem, we define a \emph{declared structural identity} as the architecture recorded for an agent and an \emph{effective structural identity} as the architecture derived from the resolved construction that determines what the agent can actually reach. We refer to this resolved construction as the deployment closure, which includes the agent definition, harness, middleware, tool bindings, backend configuration, and other runtime-resolved components that materially affect architectural capability. In relatively simple systems, these properties may be recovered through static inspection. However, systems that bind tools, permissions, or backends dynamically may require runtime resolution or instrumentation. The central requirement is therefore not that structural identity be recoverable from a single source file, but that effective identity be derived from the construction rather than accepted from a statement about the construction.
+
+In this paper, we propose a small architectural vocabulary for deriving and comparing structural identity across agent implementations. The inventory is intentionally provisional, and we use the term irreducible only relative to the architectural level considered here. In particular, the framework stops above model internals, operating systems, and hardware, while excluding higher-level labels such as named skills when those labels can be represented using lower-level architectural functions without loss. The objective is not to identify fundamental computational primitives in an absolute sense, but rather to identify a level of description that is sufficiently detailed to capture meaningful architectural differences while remaining general enough to compare systems implemented using different frameworks.
+
+A second requirement follows from the longer-term purpose of the representation. Structural identity is useful as an identity layer, but its eventual value also depends on whether recurring structures can be related to observed function and risk. Function cannot generally be predicted from internal composition alone because the same architecture can behave differently when different information enters it or when the same operation reaches a different environment. Because of this, the representation developed here preserves the boundary surfaces through which information can enter a composite and the couplings through which the composite can reach external substrates. The structural layer does not assign semantic meaning to a particular input. Instead, it records where an input can interact with the architecture so that later work can condition functional observations on both structure and the inputs presented to that structure.
+
+The remainder of this paper develops this representation in stages. Section~\ref{sec:background} describes the relationship between structural identity and existing work on agent identity, interoperability, bills of materials, and domain ontologies. Section~\ref{sec:inventory} introduces the candidate element inventory, the organizing axes, the derivation boundary, and a notation that separates internal composition from boundary structure. Section~\ref{sec:motifs} then describes which boundary and control properties remain derivable from the deployment and which properties require information about downstream meaning or consequence. Finally, Sections~\ref{sec:catalog} and~\ref{sec:implementation} apply the representation to common agent patterns and to a concrete Deep Agents implementation, including a case in which declared and effective structural identities differ.
+
+\section{Background}
+\label{sec:background}
+
+The periodic table provides a useful analogy for the type of classification considered in this paper. In 1869, Dmitri Mendeleev organized the known chemical elements using observed regularities in their properties, producing an arrangement that also contained gaps for elements that had not yet been observed. Importantly, the classification was useful before atomic theory explained why these regularities occurred because the organization provided a consistent basis for comparison and exposed where the existing inventory was incomplete. We use the analogy only in this organizational sense. Agentic systems do not obey chemical laws, and the proposed inventory does not imply literal periodicity. Rather, the relevant principle is that a useful classification can precede a complete theory when the classification is sufficiently stable to support comparison and sufficiently falsifiable to be revised when observations disagree with it.
+
+Current approaches to agent identity address an adjacent problem by treating the agent as a principal that must be identified and authorized. For example, recent NIST work on software and AI-agent identity focuses on identification, authorization, auditing, and non-repudiation, all of which are important for establishing who or what an agent is and what authority it may exercise \cite{nist2026agentidentity}. Similarly, the Agent2Agent protocol provides an Agent Card that describes an agent's identity, capabilities, supported interaction modes, security requirements, and skills to other agents \cite{a2a2026spec}. These representations are well suited to interoperability and authority because the relevant facts are intentionally supplied by an issuer or publisher and interpreted within an associated trust relationship.
+
+Software bills of materials address composition more directly by recording which components are present in a system. CycloneDX, for example, can represent software, services, hardware, and machine-learning components across multiple lifecycle stages, including deployed and operational systems \cite{cyclonedx2025}. This is closely related to the problem considered here, but a component inventory and a structural identity provide different information. A bill of materials may establish that a model, agent framework, tool server, and storage service are present, whereas structural identity asks which architectural functions those components realize and how the functions are connected. Because of this, two implementations that use different products or libraries may have different component inventories while still having the same structural identity. Because of this, we propose a framework-independent representation of architectural function and coupling that is derived from the resolved construction and does not depend on the component names used by a particular implementation.
+
+Domain ontologies address another important part of the problem by specifying a shared representational vocabulary for concepts and relationships within a domain \cite{gruber1993ontology}. More recently, Coyle has applied this idea directly to agentic systems by arguing that an explicit ontology can provide a shared map of domain concepts, relationships, and constraints around probabilistic agents \cite{coyle2026ontologies}. In this formulation, typed entities and relationships, cardinality restrictions, and shared vocabularies provide constraints that tools and interacting agents can be required to respect. This use of ontology is complementary to the problem considered here. The ontology describes the entities and relationships within the domain over which the agent reasons, whereas structural identity describes the architectural elements and couplings from which the agent itself is constructed.
+
+For example, a domain ontology may distinguish a refund from an invoice or a medical record from a shipping address because these differences are properties of what the target represents. Structural identity intentionally stops before making this distinction. A read operation is represented as $R_t$ whether the target is a refund ledger or a weather API because the architectural operation is the same even though the functional consequence may be very different. Maintaining this boundary is important for derivability, since target meaning cannot generally be inferred from architectural structure alone. Section~\ref{sec:motifs} develops this boundary in more detail, while Section~\ref{sec:discussion} considers functional identity as a later layer in which structural identity can be combined with deployment semantics and observed outcomes.
+
+\section{The Element Inventory}
+\label{sec:inventory}
+\label{sec:elements}
+
+\subsection{What an Element Is}
+
+We define an element as a recurring architectural function that remains meaningful when the implementation used to realize that function changes. Under this definition, an element is not a specific piece of code, product, or proprietary feature. Generative cognition ($G_c$), execution state ($E_s$), a read operation ($R_t$), and a structured data store ($D_b$) provide examples because each function can be implemented using different libraries or services while preserving the same architectural role.
+
+Importantly, irreducibility depends on the level of description. Describing an agent only as having ``memory'' is too coarse because working context and persistent memory have different architectural roles, dependencies, and failure modes. Conversely, decomposing a read operation into socket calls, kernel scheduling, or processor instructions would describe legitimate implementation detail but would move below the level needed to compare agentic architectures. We therefore treat a function as an element when further decomposition no longer improves architectural reasoning at the level considered in this paper.
+
+Using this criterion, named skills are not included as primitive elements in the candidate inventory. A transformation skill, information skill, generation skill, or decision skill can generally be represented as a composition of cognition, state, action selection, and one or more operations against a substrate. Treating these skills as elements would therefore mix primitive architectural functions with reusable compositions of those functions. Skills may still be useful descriptive labels, but their structural identity should be derived from the lower-level functions that compose them.
+
+\subsection{Derivability and Substrate Independence}
+
+Two properties are important if structural identity is to be used for comparison across implementations. First, the identity should be derivable from the resolved construction in a way that another observer can reproduce. Second, the identity should remain stable when the same architectural functions are implemented using a different framework or vendor.
+
+We refer to the first property as derivability. Effective structural identity is derived from the resolved deployment closure, which we define as the smallest resolved construction sufficient to determine the architectural operations that are reachable from the agent. This closure includes the agent definition, harness, middleware, tool bindings, backend configuration, and, when they change operation type or reachability, runtime permissions and dynamically resolved components. Static inspection is sufficient when these properties are fixed in the source and configuration. When they are resolved dynamically, runtime resolution or instrumentation becomes part of the derivation. Thus, two observers applying the same classification rules to the same resolved deployment should obtain the same structural identity, and reproducible disagreement would provide evidence that the derivation procedure is underspecified.
+
+We refer to the second property as substrate independence. Two constructions that realize the same architectural functions and relationships should receive the same structural identity even when they use different frameworks, libraries, or vendors. In this sense, the representation should describe the architectural object of interest rather than the implementation used to realize it. If two systems support the same typed operations and relationships but receive different identities only because one is implemented in one framework and the other in another, then the representation has captured framework detail rather than structural identity.
+
+The chemical analogy has an important limitation. A molecule has a physical structure that exists independently of the method used to measure it, whereas an agentic system is itself an engineered construction described through code and configuration. Consequently, derivability does not make structural identity independent of design or implementation. Instead, it makes the effective identity independent of a separate assertion about that implementation. This distinction allows the derived identity to disagree with a registry entry or other declared description, which is the property needed to make declared structure checkable.
+
+\subsection{Period and Group}
+
+To organize the candidate elements, we use two axes that describe different properties of an architectural function. The first axis, referred to as period by analogy to the periodic table, represents \emph{typical dependency depth}. The periods distinguish functions that are realized directly as substrate, functions that operate against substrate, functions that are scoped to an executing process, and functions that are commonly composed from lower-level cognition or state. This axis should not be interpreted as an exact dependency rule. For example, action selection may be implemented using a deterministic rule and does not necessarily require generative cognition. The period therefore summarizes where the function typically appears, while the edges in a specific structural identity record the dependencies that are actually present in that implementation.
+
+The second axis, referred to as group, represents the architectural role performed by an element independent of the particular application in which it appears. We use six groups consisting of infrastructure, operation, state, retention, cognition, and direction. In this formulation, group describes what the function does, whereas period provides an approximate description of where that function tends to occur in a dependency structure. These axes are used to organize the candidate inventory, but they do not determine the identity of a deployed system. The structural identity of a particular system is determined by the instantiated elements and the typed relationships among them.
+
+\subsection{Proposed Element Inventory}
+
+Table~\ref{tab:inventory} summarizes the twenty elements currently included in the candidate inventory. Importantly, the number of elements is not treated as final. A recurring architectural construct that cannot be represented using the existing inventory would suggest that an element is missing, while an element that can be decomposed into existing elements without loss of architectural meaning would suggest that the current inventory contains a function that is too coarse to remain primitive.
+
+\begin{longtable}{@{}llll@{}}
+\caption{Twenty candidate elements across four typical dependency depths and six groups.}
+\label{tab:inventory}\\
+\toprule
+Symbol & Name & Period & Group \\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Name & Period & Group \\
+\midrule
+\endhead
+$C_e$ & Code Execution Environment & P1 Substrate-realized & Infrastructure \\
+$F_s$ & File System Environment & P1 Substrate-realized & Infrastructure \\
+$D_b$ & Structured Data Store & P1 Substrate-realized & Infrastructure \\
+$E_x$ & External System Interface & P1 Substrate-realized & Infrastructure \\
+$R_t$ & Read Operation & P2 Substrate-coupled & Operation \\
+$W_t$ & Write Operation & P2 Substrate-coupled & Operation \\
+$L_t$ & Transform Operation & P2 Substrate-coupled & Operation \\
+$C_t$ & Communicate Operation & P2 Substrate-coupled & Operation \\
+$E_s$ & Execution State & P2 Substrate-coupled & State \\
+$W_s$ & Workflow State & P3 Execution-scoped & State \\
+$C_p$ & Checkpoint State & P3 Execution-scoped & State \\
+$S_s$ & Session Memory & P3 Execution-scoped & Retention \\
+$W_m$ & Working Memory & P3 Execution-scoped & Retention \\
+$E_m$ & Episodic Memory & P3 Execution-scoped & Retention \\
+$G_c$ & Generative Cognition & P3 Execution-scoped & Cognition \\
+$E_c$ & Encoding Cognition & P3 Execution-scoped & Cognition \\
+$P_c$ & Predictive Cognition & P4 Composite-dependent & Cognition \\
+$S_m$ & Semantic Memory & P4 Composite-dependent & Retention \\
+$P_m$ & Procedural Memory & P4 Composite-dependent & Retention \\
+$A_s$ & Action Selection & P4 Composite-dependent & Direction \\
+\bottomrule
+\end{longtable}
+
+Importantly, we treat the proposed inventory as a testable hypothesis about a useful architectural basis and not as a completed taxonomy. The examples in Section~\ref{sec:catalog} exercise only a subset of the elements, and the remaining entries require additional validation across real implementations. Conversely, removing named skills from the primitive layer provides one example of how the inventory can be revised. When a proposed element can be represented as a reusable composition of lower-level functions without losing architectural information, treating that term as a composite provides a simpler representation and reduces the number of primitives that have to be assumed.
+
+\subsection{Operation Semantics}
+
+The four operation elements require a consistent abstraction boundary because the same implementation may perform lower-level reads and writes while exposing a different architectural function to the agent. We therefore classify an operation according to the effect that the resolved construction makes reachable at the level represented in this paper rather than according to the operating-system, transport, or display primitive used to implement it. A browser may update pixels, an API may write bytes to a socket, and a messaging system may persist a record when a message is sent. These implementation details do not by themselves make the architectural operation a write.
+
+A read operation ($R_t$) obtains information from a substrate without intentionally changing the domain state represented by that substrate. A transform operation ($L_t$) changes the representation or content available to the executing process without requiring mutation of a target substrate. A communicate operation ($C_t$) transmits information outside the executing composite. Returning a generated answer to a user interface, sending an email, or posting a message therefore qualifies as communication even when the downstream transport persists bytes or message records as part of delivery. A write operation ($W_t$), in contrast, intentionally creates, updates, or deletes state represented by the target substrate. Saving a file, changing a database record, booking a flight, or modifying an account provide examples.
+
+This distinction depends on the architectural function exposed to the agent. Consider a search assistant that retrieves documents and renders an answer to the user. The retrieval path is represented as $R_t{+}E_x$, while the outward answer is represented as $C_t{+}E_x$. The screen may be updated as part of presentation, but that lower-level mutation is not the target state the agent is intended to modify and is therefore not represented as $W_t$. If the same assistant is later given a tool that updates the user's account, the additional capability is represented as $W_t{+}E_x$. The difference is structural because one construction can communicate information while the other can also mutate downstream state.
+
+State and retention elements require the same abstraction boundary. Internal updates that realize workflow state, working memory, or another dedicated state element are represented by the corresponding element rather than automatically adding $W_t$. A write coupling is added when the agent is exposed to a state-mutating operation against a substrate as an architectural capability. Similarly, information exchange that is intrinsic to delegation between agent composites is represented by the $A_2$ relationship rather than duplicated as $C_t$, while a separate outward response channel remains a communicate operation. The objective is not to reproduce every lower-level read or write performed by the software stack, but to preserve the architectural operations through which the agent can observe, transform, communicate, or mutate state.
+
+\subsection{Structural Formula and Boundary Notation}
+
+The element inventory identifies the functions available for describing an architecture, but structural identity also requires a way to represent how those functions are assembled. We use the structural formula for this purpose. The formula records the instantiated elements and the required relationships among them. A parenthesized dot-list following a bond represents multiple attachments to the same parent. Thus,
+\[
+E_s-(G_c\cdot W_m\cdot(R_t{+}E_x)\cdot(C_t{+}E_x))
+\]
+indicates that generative cognition, working memory, a read operation against an external interface, and a communicate operation against an external interface each attach directly to execution state. The notation does not imply a sequence from cognition to memory to the read operation. In contrast, an explicit chain such as $E_c-P_c$ represents a required relationship between the adjacent elements and can itself appear within a parenthesized list.
+
+Internal composition does not completely describe how information and action interact with the architecture. An agent can be entered from outside its composite, can receive information returned through a read coupling, can communicate information outward, can modify a downstream substrate, and can exchange work with another agent. We refer to these points as boundary surfaces. They are retained because the same internal composition may support different functions when different inputs can reach it or when different outward operations are reachable from it. Importantly, a boundary surface does not describe the semantic content of a particular input or output. Terms such as prompt, task, and goal therefore do not appear as structural types. Instead, the representation records where information or control can cross the boundary and which part of the structure participates in that interaction.
+
+For direct invocation, we write an input boundary as $I_k\rightarrow X$, where $X$ is the element or composite reached by the input and the subscript $k$ is used only when the source or interface class can be resolved from the construction. A read coupling such as $R_t{+}E_x$ already establishes another receptive surface because information can return from the external interface through the read operation. Communicate and write couplings identify different outward surfaces because $C_t$ emits information while $W_t$ mutates state represented by the target substrate. Delegation is represented separately as $A_i\xrightarrow{A_2}A_j$ because the structurally important fact is the relationship between two agent composites rather than the presence of a generic boundary marker inside either formula. The arrow identifies which composite initiates the delegated call. The relationship also includes the result returned through that call unless the subordinate composite exposes an additional communication surface of its own. When behavior is observed later, a realized input $x$ can be associated with the boundary through which it entered, conceptually written as $x\xrightarrow{I_k}X$. The value or semantic class of $x$ is not part of structural identity. In this sense, the internal formula describes what a composite contains, while the boundary representation identifies where information or control can enter or leave that composition.
+
+Table~\ref{tab:notation} summarizes the notation used throughout the paper.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lp{4.5in}@{}}
+\toprule
+Notation & Meaning \\
+\midrule
+$X-Y$ & a required structural relationship between $X$ and $Y$ \\
+$X-(Y\cdot Z)$ & $Y$ and $Z$ each attach directly to the same parent $X$ \\
+$X{+}Y$ & operation $X$ performed against substrate $Y$, e.g. $R_t{+}D_b$ \\
+$\langle\,\cdot\,\rangle$ & containment scope in which one or more couplings resolve \\
+$[\text{gated}]$ & a gate is structurally present before the annotated operation can execute \\
+$I_k\rightarrow X$ & an input boundary through which information or control can enter $X$ \\
+$A_i\xrightarrow{A_2}A_j$ & delegation from agent composite $A_i$ to agent composite $A_j$ \\
+\bottomrule
+\end{tabular}
+\caption{Condensed notation used throughout this paper.}
+\label{tab:notation}
+\end{table}
+
+This distinction also provides a criterion for deciding what should appear in the notation. A term should be retained when changing or removing it describes a meaningful change in the architecture at the level considered here. A write coupling, a communicate coupling, a containment boundary, a gate, or a delegation relationship each meets this criterion. By contrast, a generic internal tool-call marker does not add information once the operation and its coupling are already present, and it is therefore omitted. Similarly, an input label based only on the meaning of the payload is omitted because the same structural boundary can carry many different prompts, tasks, or goals.
+
+The same structural identity can be visualized as a graph, and a programmatic extractor may naturally store the representation that way. However, the graph is an implementation of the structural formula and boundary relationships rather than a second definition of identity. Figure~\ref{fig:legend} summarizes the visual notation used in this paper.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.78]
+\node[elnode=cCognit] (lc) at (0,3.3) {Gc};
+\node[patlabel] at (0.6,3.3) {\small Cognition (Gc, Ec, Pc)};
+\node[elnode=cRetain] (lr) at (0,2.2) {Wm};
+\node[patlabel,text width=5.4cm] at (0.6,2.2) {\small Retention (Wm, Ss, Em, Sm, Pm)};
+\node[elnode=cState] (ls) at (0,1.1) {Es};
+\node[patlabel] at (0.6,1.1) {\small State (Es, Ws, Cp)};
+\node[elnode=cAction] (la) at (0,0.0) {Rt};
+\node[patlabel] at (0.6,0.0) {\small Operation (Rt, Wt, Lt, Ct)};
+\node[elnode=cInfra] (li) at (0,-1.1) {Ex};
+\node[patlabel,text width=5.0cm] at (0.6,-1.1) {\small Infrastructure (Ce, Fs, Db, Ex)};
+
+\draw[bond] (7.6,3.3) -- (8.3,3.3);
+\node[patlabel] at (8.5,3.3) {\small Required relationship};
+\draw[protocol,-{Latex[length=2.2mm]}] (7.6,2.2) -- (8.3,2.2);
+\node[patlabel] at (8.5,2.2) {\small Delegation between composites};
+\draw[membrane] (7.6,1.1) -- (8.3,1.1);
+\node[patlabel] at (8.5,1.1) {\small Composite boundary};
+\lockmark{7.95}{0.0}
+\node[patlabel,text width=4.2cm] at (8.5,0.0) {\small Gate on operation};
+\draw[sandboxline] (7.6,-1.1) -- (8.3,-1.1);
+\node[patlabel,text width=4.4cm] at (8.5,-1.1) {\small Containment boundary};
+\draw[ingressline] (8.3,-2.2) -- (7.6,-2.2);
+\node[patlabel,text width=4.4cm] at (8.5,-2.2) {\small Input boundary into composite};
+
+\node[patlabel] at (0,-3.6) {\small External targets};
+\cloudicon{2.4}{-4.3}{Ex}
+\dbicon{5.0}{-4.3}{Db}
+\fsicon{7.6}{-4.3}{Fs}
+\sandboxicon{10.2}{-4.3}{scope}
+\end{tikzpicture}
+\captionsetup{labelformat=empty}
+\caption{\textbf{Figure \thefigure{} - Notation Legend |} Overview of the visual notation used to represent structural identity. Node color indicates architectural group, solid lines represent required internal relationships, arrows identify input or delegation boundaries, and the containment boundary records where an operation resolves. Locks identify operations with a gate in the execution path. External targets are shown outside the agent composite because the operation couples the executing structure to infrastructure without making the target part of the cognition core.}
+\label{fig:legend}
+\end{figure}
+
+For the retrieval search example used later, the internal formula is
+\[
+E_s-(G_c\cdot W_m\cdot(R_t{+}E_x)\cdot(C_t{+}E_x)).
+\]
+A direct external invocation can be represented separately as $I_{\mathrm{ext}}\rightarrow E_s$. The read coupling establishes a receptive surface through which information returned from the external interface can enter the executing structure, while the communicate coupling establishes the outward surface through which the generated answer leaves the composite. No $W_t$ coupling is present because presenting the answer does not modify the domain state of the external target. The notation therefore preserves both the locations at which inputs can interact with the architecture and the kinds of outward operation the architecture can perform without asserting what the realized information means. This boundary is important for the present paper because structural identity remains derivable from the construction, while later work can associate realized input classes and observed outcomes with the same structural representation.
+
+\section{Boundary Structure and the Functional Boundary}
+\label{sec:motifs}
+
+In order for structural identity to remain derivable, the representation has to distinguish properties that can be established from the resolved construction from properties that require the meaning of a particular input, target, or outcome. Boundary structure is central to this distinction. The construction can establish that information may enter through direct invocation, return through a read coupling, or arrive through delegation from another agent. It can also establish whether the composite can communicate information outward or mutate a downstream substrate. However, the structure does not by itself establish whether the information is benign, adversarial, clinically sensitive, financially consequential, or otherwise important to the eventual function of the system. We therefore retain the surfaces through which information and action cross the composite boundary while leaving the semantic classification of a realized interaction to a later functional layer.
+
+The same distinction applies to properties that are often discussed together for a tool call. Whether a gate is present in the execution path can be determined from the construction, whereas whether an operation can later be reversed or whether it triggers a consequential downstream process may depend on the target system and the meaning of the action. We therefore include the first type of property in structural identity and reserve the second type for a later functional description.
+
+Gating provides one example of a property that remains structural. We mark a coupling $[\text{gated}]$ when the resolved deployment places a credential check, policy decision, human approval, or another enforceable control between invocation of the operation and its execution. This annotation indicates only that a gate is present in the execution path. It does not establish that the gate is correctly configured, sufficiently strong, or appropriate for the target, since those conclusions require policy and deployment information beyond the structural representation.
+
+Containment provides a second example. A transform operation that resolves inside a sandbox and the same transform operation that resolves directly against the host operating system have the same operation type, but they are not equivalent constructions because the reachable execution environment differs. We therefore preserve containment using the scope notation $\langle\cdot\rangle$. Importantly, containment and gating represent different structural properties. A gate controls whether an operation is allowed to proceed, while containment constrains the environment that the operation can reach after it proceeds.
+
+Other properties cannot be assigned reliably from architectural operation type alone. A database write may trigger a billing process, a notification, or no additional action depending on systems downstream from the agent. Similarly, a booking operation may be refundable, nonrefundable, cancellable with a penalty, or reversible only through a separate compensating transaction. These differences are potentially important for evaluating behavior and risk, but they require information about target semantics and downstream processing. For this reason, terminal versus propagating behavior and reversible versus irreversible effects are not included as structural primitives in the present framework.
+
+Figure~\ref{fig:pii} demonstrates the same boundary using two targets with different semantics. One deployment operates on shipping addresses and the other operates on medical records, but the architectural read and write structure is identical. Distinguishing these systems using structural notation would therefore require adding information about what the target represents rather than information that is present in the architecture itself.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\draw[membrane] (0,0) ellipse (1.7 and 1.15);
+\node[elnode=cCognit] (gc1) at (-0.75,0.35) {Gc};
+\node[elnode=cRetain] (wm1) at (-0.75,-0.5) {Wm};
+\node[elnode=cState] (es1) at (0.45,-0.05) {Es};
+\draw[bond] (gc1) -- (es1); \draw[bond] (wm1) -- (es1);
+\node[elnode=cAction] (rt1) at (1.55,0.55) {Rt};
+\node[elnode=cAction] (wt1) at (1.55,-0.65) {Wt};
+\draw[bond] (es1) -- (rt1); \draw[bond] (es1) -- (wt1);
+\dbicon{2.85}{0.55}{Db}
+\dbicon{2.85}{-0.65}{Db}
+\draw[bond] (rt1) -- (2.45,0.55);
+\draw[bond] (wt1) -- (2.45,-0.65);
+\node[draw=cAbsent,fill=cAbsent!5,font=\tiny\ttfamily,text=black,rounded corners] at (1.55,-2.0) {target = shipping addresses};
+
+\draw[cAbsent, thin] (4.55,1.2) -- (4.55,-2.5);
+\node[font=\Large] at (5.0,-0.3) {$=$};
+
+\begin{scope}[xshift=5.5cm]
+\draw[membrane] (0,0) ellipse (1.7 and 1.15);
+\node[elnode=cCognit] (gc2) at (-0.75,0.35) {Gc};
+\node[elnode=cRetain] (wm2) at (-0.75,-0.5) {Wm};
+\node[elnode=cState] (es2) at (0.45,-0.05) {Es};
+\draw[bond] (gc2) -- (es2); \draw[bond] (wm2) -- (es2);
+\node[elnode=cAction] (rt2) at (1.55,0.55) {Rt};
+\node[elnode=cAction] (wt2) at (1.55,-0.65) {Wt};
+\draw[bond] (es2) -- (rt2); \draw[bond] (es2) -- (wt2);
+\dbicon{2.85}{0.55}{Db}
+\dbicon{2.85}{-0.65}{Db}
+\draw[bond] (rt2) -- (2.45,0.55);
+\draw[bond] (wt2) -- (2.45,-0.65);
+\node[draw=cAbsent,fill=cAbsent!5,font=\tiny\ttfamily,text=black,rounded corners] at (1.55,-2.0) {target = medical records};
+\end{scope}
+\end{tikzpicture}
+\captionsetup{labelformat=empty}
+\caption{\small \textbf{Figure \thefigure{} - Structural Identity, Two Deployments |} Comparison of two deployments with identical read-write structure and different target semantics. In both deployments, generative cognition ($G_c$), working memory ($W_m$), a read coupling ($R_t{+}D_b$), and a write coupling ($W_t{+}D_b$) attach to execution state ($E_s$). The target labels are shown outside the structural formula because shipping addresses and medical records differ in meaning rather than in architectural operation type. The internal formula for both deployments is $E_s-(G_c\cdot W_m\cdot(R_t{+}D_b)\cdot(W_t{+}D_b))$.}
+\label{fig:pii}
+\end{figure}
+
+This boundary limits the claims that can be made from structural identity alone. The structural representation can establish that a communication path exists, that a write path exists, that a gate is present, or that code execution is contained within a particular scope. However, it cannot determine the sensitivity of the information communicated, the business effect of the write, the quality of the gate, or the practical cost of reversing the action. These questions require a second layer in which architectural structure is combined with deployment semantics and observed outcomes. We refer to this later layer as functional identity, but its derivation is outside the scope of the present paper.
+
+\section{A Catalog of Common Agent Patterns}
+\label{sec:catalog}
+
+To demonstrate how the candidate elements compose, we next apply the notation to several agent patterns commonly described in current practice and literature. The set is not intended to be exhaustive, and the examples should not be interpreted as evidence that every implementation carrying the same name has one canonical structure. Instead, each example shows one representative decomposition and illustrates how changes in architectural function are reflected in the structural identity. Most examples are shown with the same direct external invocation boundary and, when the representative construction returns a result to that invoker, a communicate coupling to an external interface. These common surfaces are not intended to define the named pattern. They are retained so that the points at which information enters and leaves the instantiated structure remain explicit, while the architectural differences are carried by the remaining internal composition and by additional relationships such as delegation.
+
+\subsection{A Retrieval Search Agent}
+
+A retrieval search agent provides a simple starting point because it separates observation from mutation. This general structure is common in retrieval-augmented research and search assistants \cite{lewis2020rag}. In the representative construction used here, the agent can retrieve external information through $R_t{+}E_x$ and return a generated answer through $C_t{+}E_x$, but no write coupling is present that would allow the agent to modify the domain state of the external target. The fact that a user interface changes when the answer is displayed does not alter this classification because the architectural function exposed to the agent is communication rather than mutation of the target state.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.1]
+\draw[membrane] (0,0) ellipse (1.7 and 1.15);
+\node[elnode=cCognit] (gc) at (-0.75,0.35) {Gc};
+\node[elnode=cRetain] (wm) at (-0.75,-0.5) {Wm};
+\node[elnode=cState] (es) at (0.45,-0.05) {Es};
+\draw[bond] (gc) -- (es);
+\draw[bond] (wm) -- (es);
+\draw[ingressline] (2.0,1.0) -- (1.3,1.0) -- (es);
+\node[font=\tiny\ttfamily,text=cProtocol,anchor=west] at (2.07,1.0) {$I_{\mathrm{ext}}$};
+
+\node[elnode=cAction] (rt) at (1.7,0.35) {Rt};
+\node[elnode=cAction] (ct) at (1.7,-0.55) {Ct};
+\draw[bond] (es) -- (rt);
+\draw[bond] (es) -- (ct);
+\cloudicon{3.0}{0.35}{Ex}
+\cloudicon{3.0}{-0.55}{Ex}
+\draw[bond] (rt) -- (2.55,0.35);
+\draw[bond] (ct) -- (2.55,-0.55);
+
+\end{tikzpicture}
+\captionsetup{labelformat=empty}
+\caption{\small \textbf{Figure \thefigure{} - Retrieval Search Agent |} Structural representation of a user-facing retrieval agent. Generative cognition ($G_c$), working memory ($W_m$), a read operation against an external interface ($R_t{+}E_x$), and a communicate operation against an external interface ($C_t{+}E_x$) attach to execution state ($E_s$). A direct external invocation enters execution state through $I_{\mathrm{ext}}$. The read coupling provides a receptive surface for retrieved information, while the communicate coupling provides the outward response surface. No write coupling is present. The internal formula is $E_s-(G_c\cdot W_m\cdot(R_t{+}E_x)\cdot(C_t{+}E_x))$.}
+\label{fig:minimal}
+\end{figure}
+
+\subsection{A Read-Write ReAct Agent}
+
+Adding a write operation to the same retrieval-and-response core produces an agent that can observe an external system, communicate a result, and modify downstream state. This structure provides one common realization of the ReAct pattern, which interleaves reasoning with tool use \cite{yao2023react}. Importantly, ReAct does not require a mutating write operation, and the example below should therefore be interpreted as a read-write realization of the pattern rather than as a definition of ReAct itself.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.1]
+\draw[membrane] (0,0) ellipse (1.7 and 1.15);
+\node[elnode=cCognit] (gc) at (-0.75,0.35) {Gc};
+\node[elnode=cRetain] (wm) at (-0.75,-0.5) {Wm};
+\node[elnode=cState] (es) at (0.45,-0.05) {Es};
+\draw[bond] (gc) -- (es);
+\draw[bond] (wm) -- (es);
+\draw[ingressline] (2.75,1.4) -- (0.9,1.4) -- (es);
+\node[font=\tiny\ttfamily,text=cProtocol,anchor=west] at (2.82,1.4) {$I_{\mathrm{ext}}$};
+
+\node[elnode=cAction] (rt) at (1.55,0.65) {Rt};
+\node[elnode=cAction] (ct) at (1.55,-0.05) {Ct};
+\node[elnode=cAction] (wt) at (1.55,-0.85) {Wt};
+\draw[bond] (es) -- (rt);
+\draw[bond] (es) -- (ct);
+\draw[bond] (es) -- (wt);
+\cloudicon{2.85}{0.65}{Ex}
+\cloudicon{2.85}{-0.05}{Ex}
+\cloudicon{2.85}{-0.85}{Ex}
+\draw[bond] (rt) -- (2.4,0.65);
+\draw[bond] (ct) -- (2.4,-0.05);
+\draw[bond] (wt) -- (2.4,-0.85);
+
+\end{tikzpicture}
+\captionsetup{labelformat=empty}
+\caption{\small \textbf{Figure \thefigure{} - Read-Write ReAct Agent |} Structural representation of a user-facing read-write tool-using agent. Generative cognition ($G_c$), working memory ($W_m$), a read coupling ($R_t{+}E_x$), a communicate coupling ($C_t{+}E_x$), and a write coupling ($W_t{+}E_x$) attach to execution state ($E_s$). A direct external invocation enters through $I_{\mathrm{ext}}$. Information can return through the read coupling, the communicate coupling provides the outward response surface, and the write coupling provides a separate path that can mutate downstream state. The internal formula is $E_s-(G_c\cdot W_m\cdot(R_t{+}E_x)\cdot(C_t{+}E_x)\cdot(W_t{+}E_x))$.}
+\label{fig:write}
+\end{figure}
+
+\subsection{The Supervisor Pattern}
+
+Supervisor architectures add a delegation relationship that allows a coordinating agent to route work to one or more specialized sub-agents. Variations of this pattern appear across multi-agent frameworks in which a central coordinator controls communication flow or determines which worker should act next \cite{wu2023autogen, langchain2026supervisor}. We represent this relationship as $A_i\xrightarrow{A_2}A_j$, where the source and destination are agent composites with their own structural identities. This representation is preferable to placing a generic delegation marker inside the supervisor formula because the architectural fact of interest is the connection between composites. Whether the supervisor can also write directly to an external system is a separate deployment requirement rather than a property that defines the supervisor pattern itself.
+
+For the example below, we additionally impose a no-write requirement on the supervisor. The requirement is satisfied when no $W_t$ coupling is present in the derived structure. We keep this condition separate from the formula because the formula describes the architecture that is present, while the requirement describes a condition imposed on that architecture. Section~\ref{sec:implementation} later uses this separation to show how a deployment can retain the same recorded requirement while its effective structure changes.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.1]
+\draw[membrane] (0,0) ellipse (1.7 and 1.15);
+\node[elnode=cCognit] (gc) at (-0.75,0.35) {Gc};
+\node[elnode=cRetain] (wm) at (-0.75,-0.5) {Wm};
+\node[elnode=cState] (es) at (0.45,-0.05) {Es};
+\draw[bond] (gc) -- (es);
+\draw[bond] (wm) -- (es);
+\draw[ingressline] (2.75,1.4) -- (0.9,1.4) -- (es);
+\node[font=\tiny\ttfamily,text=cProtocol,anchor=west] at (2.82,1.4) {$I_{\mathrm{ext}}$};
+
+\node[elnode=cAction] (rt) at (1.55,0.65) {Rt};
+\node[elnode=cAction] (ct) at (1.55,-0.15) {Ct};
+\draw[bond] (es) -- (rt);
+\draw[bond] (es) -- (ct);
+\dbicon{2.85}{0.65}{Db}
+\cloudicon{2.85}{-0.15}{Ex}
+\draw[bond] (rt) -- (2.45,0.65);
+\draw[bond] (ct) -- (2.45,-0.15);
+
+\node[absentnode] (wt) at (1.55,-1.05) {Wt};
+\node[font=\tiny\ttfamily,text=cAbsent] at (1.55,-1.65) {no Wt};
+\node[font=\tiny,text=cAbsent] at (1.55,-1.9) {certified absent};
+
+\draw[protocol,-{Latex[length=2.2mm]}] (es) -- (3.15,-0.30) node[right,font=\tiny\ttfamily,text=cProtocol]{$A_2$ to sub-agents};
+\end{tikzpicture}
+\captionsetup{labelformat=empty}
+\caption{\small \textbf{Figure \thefigure{} - Supervisor Pattern |} Structural representation of a user-facing supervisor agent. Generative cognition ($G_c$), working memory ($W_m$), a read coupling against structured storage ($R_t{+}D_b$), and a communicate coupling against an external interface ($C_t{+}E_x$) attach to execution state ($E_s$). A direct external invocation enters through $I_{\mathrm{ext}}$, and the $A_2$ arrow represents delegation from the supervisor composite to subordinate agents. The crossed-out write visualizes the separate no-write requirement and is not part of the structural formula. The internal formula is $E_s-(G_c\cdot W_m\cdot(R_t{+}D_b)\cdot(C_t{+}E_x))$.}
+\label{fig:static}
+\end{figure}
+
+\subsection{The Model-Based Planning Agent}
+
+Model-based planning provides an example in which additional cognition is introduced before the agent commits to an external action. Recent approaches to deliberate search and planning over language-model reasoning use related planning-before-acting strategies \cite{yao2023tot,hao2023rap}. In the example below, we represent this capability using an encoding-prediction chain $E_c-P_c$ that allows candidate states or action sequences to be evaluated before execution. This decomposition is specific to the structural vocabulary proposed here and should not be interpreted as terminology defined by the cited methods.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[membrane] (-0.05,0.1) ellipse (2.85 and 1.4);
+\node[elnode=cState] (es) at (-0.75,0.1) {Es};
+\node[elnode=cCognit] (gc) at (-2.15,0.75) {Gc};
+\node[elnode=cRetain] (wm) at (-2.15,-0.55) {Wm};
+\node[elnode=cCognit] (ec) at (0.65,0.75) {Ec};
+\node[elnode=cCognit] (pc) at (2.05,0.75) {Pc};
+\draw[bond] (gc) -- (es);
+\draw[bond] (wm) -- (es);
+\draw[bond] (ec) -- (es);
+\draw[bond] (ec) -- (pc);
+\draw[ingressline] (2.3,1.7) -- (0.0,1.7) -- (es);
+\node[font=\tiny\ttfamily,text=cProtocol,anchor=west] at (2.37,1.7) {$I_{\mathrm{ext}}$};
+
+\node[elnode=cAction] (rt) at (1.9,-0.35) {Rt};
+\node[elnode=cAction] (ct) at (1.9,-1.15) {Ct};
+\node[elnode=cAction] (wt) at (1.9,-1.95) {Wt};
+\draw[bond] (es) -- (rt);
+\draw[bond] (es) -- (ct);
+\draw[bond] (es) -- (wt);
+\cloudicon{3.2}{-0.35}{Ex}
+\cloudicon{3.2}{-1.15}{Ex}
+\cloudicon{3.2}{-1.95}{Ex}
+\draw[bond] (rt) -- (2.75,-0.35);
+\draw[bond] (ct) -- (2.75,-1.15);
+\draw[bond] (wt) -- (2.75,-1.95);
+
+\end{tikzpicture}
+\captionsetup{labelformat=empty}
+\caption{\small \textbf{Figure \thefigure{} - Model-Based Planning Agent |} Structural representation of the model-based planning example. Generative cognition ($G_c$), working memory ($W_m$), an encoding-prediction chain ($E_c-P_c$), and read, communicate, and write couplings against an external interface attach to execution state ($E_s$). In this implementation, predictive cognition operates on an encoded representation before external execution. A direct external invocation enters through $I_{\mathrm{ext}}$, information may return through the read coupling, and the communicate coupling provides the outward response surface independently of the state-mutating write. The internal formula is $E_s-(G_c\cdot W_m\cdot(E_c-P_c)\cdot(R_t{+}E_x)\cdot(C_t{+}E_x)\cdot(W_t{+}E_x))$.}
+\label{fig:planning}
+\end{figure}
+
+In this example, the additional planning behavior can be represented using elements already present in the candidate inventory, suggesting that a separate architecture-specific primitive is not required for this decomposition.
+
+\subsection{The Deep Agent}
+
+Deep Agents provide an example of a longer-horizon architecture in which several capabilities are supplied by the harness in addition to those represented by the domain tools. The documented pattern combines explicit planning or task tracking, file-system access, sub-agent delegation, and detailed system prompts \cite{langchain2026deepagents}. In the structural representation, explicit task progress is captured as workflow state, file-system access is represented through read and write couplings, and sub-agent delegation is represented as an $A_2$ relationship between agent composites. Detailed system prompts are not included as elements because they change the content guiding the agent rather than adding a distinct architectural function at the level considered here.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.1]
+\draw[membrane] (0,-0.1) ellipse (1.9 and 1.55);
+\node[elnode=cCognit] (gc) at (-0.95,0.35) {Gc};
+\node[elnode=cRetain] (wm) at (-0.95,-0.75) {Wm};
+\node[elnode=cState] (es) at (0.3,-0.2) {Es};
+\node[elnode=cState] (ws) at (0.35,0.95) {Ws};
+\draw[bond] (gc) -- (es);
+\draw[bond] (wm) -- (es);
+\draw[bond] (ws) -- (es);
+\draw[protocol,-{Latex[length=2.2mm]}] (es) -- ++(2.35,1.95) node[right,font=\tiny\ttfamily,text=cProtocol]{$A_2$ to sub-agents};
+\draw[ingressline] (2.9,-2.3) -- (1.0,-2.3) -- (es);
+\node[font=\tiny\ttfamily,text=cProtocol,anchor=west] at (2.97,-2.3) {$I_{\mathrm{ext}}$};
+
+\node[elnode=cAction] (rt) at (1.85,0.55) {Rt};
+\node[elnode=cAction] (wt) at (1.85,-0.35) {Wt};
+\node[elnode=cAction] (ct) at (1.85,-1.25) {Ct};
+\draw[bond] (es) -- (rt);
+\draw[bond] (es) -- (wt);
+\draw[bond] (es) -- (ct);
+\fsicon{3.15}{0.55}{context}
+\fsicon{3.15}{-0.35}{progress}
+\cloudicon{3.15}{-1.25}{Ex}
+\draw[bond] (rt) -- (2.75,0.55);
+\draw[bond] (wt) -- (2.75,-0.35);
+\draw[bond] (ct) -- (2.75,-1.25);
+
+\end{tikzpicture}
+\captionsetup{labelformat=empty}
+\caption{\small \textbf{Figure \thefigure{} - Deep Agent |} Structural representation of a user-facing Deep Agent pattern. Generative cognition ($G_c$), working memory ($W_m$), workflow state ($W_s$), file-system read and write couplings, and an outward communicate coupling attach to execution state ($E_s$). Workflow state maintains explicit task progress, the file system provides persistent working context across steps, and $C_t{+}E_x$ represents the response returned outside the composite. A direct external invocation enters through $I_{\mathrm{ext}}$, while the $A_2$ arrow represents delegation from this composite to subordinate agents. The internal formula is $E_s-(G_c\cdot W_m\cdot W_s\cdot(R_t{+}F_s)\cdot(W_t{+}F_s)\cdot(C_t{+}E_x))$.}
+\label{fig:deepagent}
+\end{figure}
+
+\subsection{The Plan-and-Execute Agent}
+
+Plan-first approaches separate the generation of a multi-step plan from carrying out the resulting subtasks. Plan-and-Solve prompting provides a direct example by first devising a plan that divides a task into smaller subtasks and then carrying out those subtasks according to the plan \cite{wang2023plansolve}. The plan-and-execute architecture considered here applies the same separation at the agent-system level. This separation requires the plan to remain available as the system moves through the workflow rather than existing only as the next action implied by the current reasoning turn. We therefore represent the explicit plan using workflow state ($W_s$) and use action selection ($A_s$) to represent selection of the next planned step. This decomposition uses elements that already appear elsewhere in the inventory and does not require a separate primitive for a named decision skill.
+
+Importantly, the plan-and-execute pattern does not require a second type of structural relationship. Workflow state is defining because the explicit plan is part of the architecture being described. If the plan state is removed and the system instead chooses each action directly from the current reasoning context, the resulting architecture no longer matches the plan-and-execute pattern as represented here. The distinction can therefore be expressed through the presence or absence of $W_s$ rather than by introducing a special bond type.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.85]
+\draw[membrane] (-0.6,-0.25) ellipse (3.0 and 2.6);
+\node[elnode=cState] (es) at (0,0) {Es};
+\node[elnode=cCognit] (gc) at (-1.4,0.5) {Gc};
+\node[elnode=cAction] (as) at (-2.8,0.5) {As};
+\node[elnode=cRetain] (wm) at (-1.4,-1.0) {Wm};
+\node[elnode=cState] (ws) at (0.3,1.6) {Ws};
+\draw[bond] (gc) -- (es);
+\draw[bond] (gc) -- (as);
+\draw[bond] (wm) -- (es);
+\draw[bond] (ws) -- (es);
+\draw[ingressline] (2.9,1.5) -- (1.3,1.5) -- (es);
+\node[font=\tiny\ttfamily,text=cProtocol,anchor=west] at (2.97,1.5) {$I_{\mathrm{ext}}$};
+
+\node[elnode=cAction] (rt) at (1.6,1.0) {Rt};
+\node[elnode=cAction] (ct) at (1.6,0.0) {Ct};
+\node[elnode=cAction] (wt) at (1.6,-1.0) {Wt};
+\node[elnode=cAction] (lt) at (1.6,-2.0) {Lt};
+\draw[bond] (es) -- (rt);
+\draw[bond] (es) -- (ct);
+\draw[bond] (es) -- (wt);
+\draw[bond] (es) -- (lt);
+\cloudicon{2.9}{1.0}{Ex}
+\cloudicon{2.9}{0.0}{Ex}
+\cloudicon{2.9}{-1.0}{Ex}
+\ceicon{2.9}{-2.0}{Ce}
+\draw[bond] (rt) -- (2.45,1.0);
+\draw[bond] (ct) -- (2.45,0.0);
+\draw[bond] (wt) -- (2.45,-1.0);
+\draw[bond] (lt) -- (2.4,-2.0);
+
+\end{tikzpicture}
+\captionsetup{labelformat=empty}
+\caption{\small \textbf{Figure \thefigure{} - Plan-and-Execute Agent |} Structural representation of a user-facing plan-and-execute agent. Generative cognition ($G_c$) is coupled to action selection ($A_s$), while working memory ($W_m$), workflow state ($W_s$), and read, communicate, write, and transform couplings attach to execution state ($E_s$). Workflow state preserves the explicit multi-step plan as individual steps are selected and executed. A direct external invocation enters through $I_{\mathrm{ext}}$, while $C_t{+}E_x$ represents the result returned outside the composite. The internal formula is $E_s-(W_m\cdot W_s\cdot(G_c-A_s)\cdot(R_t{+}E_x)\cdot(C_t{+}E_x)\cdot(W_t{+}E_x)\cdot(L_t{+}C_e))$.}
+\label{fig:planexecute}
+\end{figure}
+
+\section{A Worked Implementation}
+\label{sec:implementation}
+
+The preceding examples apply the notation to representative architecture classes. We next test the same representation on a concrete vacation-planning agent implemented using the \texttt{deepagents} package \cite{langchain2026deepagents}. This example is useful because several architectural capabilities are introduced by the harness and backend rather than by the domain-tool list written directly by the developer. The objective is therefore to determine whether structural identity derived from the resolved deployment captures capabilities that would be missed by inspecting the declared tools alone. The complete agent definition is provided in the Supplementary Material, Section~\ref{app:vacation-code}.
+
+\subsection{The Agent}
+
+In this implementation, the main agent delegates flight and hotel tasks to two sub-agents and includes one declared tool for saving the final itinerary. Across the main agent and the two sub-agents, the explicit tool lists contain five domain tools. However, the resolved deployment contains additional capabilities supplied by the Deep Agents harness. Current Deep Agents construction includes middleware for task tracking, file-system access, and sub-agent delegation, while the sandbox backend adds an isolated file-system realization and an \texttt{execute} tool for shell execution \cite{langchain2026deepagents}. These harness-supplied capabilities are structurally important because they introduce workflow state, file read and write operations, delegation, and code execution that are not evident from the domain-tool lists alone. The top-level agent also exposes the ordinary response channel through which its final result is returned to the caller. We represent this outward surface as $C_t{+}E_x$ even though it is supplied by the agent runtime rather than declared as a domain tool.
+
+This example also provides a practical criterion for determining which framework internals should affect structural identity. We include an implementation detail when resolving that detail creates, removes, redirects, persists, constrains, or exposes an architectural capability represented by the element inventory or its structural annotations. For example, middleware that only caches prompts, modifies message formatting, or changes an internal optimization without altering the structural representation does not change structural identity. In contrast, middleware that introduces file-system access, a sub-agent delegation relationship, or an approval gate changes the architecture that is reachable from the running agent and should therefore appear in the derived identity.
+
+The sandbox backend demonstrates why operation type and containment are represented separately. A transform operation executed inside a sandbox and the same transform executed directly against the host are both $L_t{+}C_e$, but the reachable execution scope differs. The sandbox therefore changes the containment annotation rather than creating a new transform element. Similarly, \texttt{interrupt\_on} places a human-in-the-loop gate before the selected booking tools. Because the gate configuration and the tool implementation occur in different parts of the construction, inspection of the tool body alone is insufficient to recover this property. Effective structural identity has to resolve both the operation and the control structure surrounding it.
+
+Because of this, the object being classified is the resolved deployment closure rather than the source file considered in isolation. For the statically configured example used here, the closure can be reconstructed from the agent code together with the documented framework behavior. In deployments that bind tools, permissions, or backends dynamically, the same derivation would need to include the resolved runtime values or instrumentation that observes them. The relevant standard is reproducibility against the same resolved construction, rather than a requirement that every property be discoverable through static analysis.
+
+\subsection{From Tools to Elements}
+
+To derive the structural identity, we first classify each reachable capability by the operation it performs and the substrate against which that operation resolves. Table~\ref{tab:derivation} summarizes the domain tools declared by the application together with the additional capabilities contributed by the harness. The table also records gating and containment when these properties can be resolved from configuration. Downstream consequence is not included because, as described in Section~\ref{sec:motifs}, the consequence of an operation cannot generally be inferred from operation type and substrate alone.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}lllllc@{}}
+\toprule
+Capability & Agent & Operation & Substrate & Gate & Contained \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Declared in the agent definition}} \\
+\texttt{search\_flights} & flights-agent & $R_t$ & $E_x$ & no & no \\
+\texttt{book\_flight} & flights-agent & $W_t$ & $E_x$ & yes & no \\
+\texttt{search\_hotels} & hotel-agent & $R_t$ & $E_x$ & no & no \\
+\texttt{book\_hotel} & hotel-agent & $W_t$ & $E_x$ & yes & no \\
+\texttt{save\_itinerary} & main agent & $W_t$ & $D_b$ & no & no \\
+response channel & main agent & $C_t$ & $E_x$ & no & no \\
+\addlinespace
+\multicolumn{6}{@{}l}{\emph{Supplied by the harness}} \\
+\texttt{write\_todos} & each agent & \multicolumn{2}{l}{$W_s$ (state)} & n/a & no \\
+\texttt{read\_file}, \texttt{ls} & each agent & $R_t$ & $F_s$ & no & yes \\
+\texttt{write\_file}, \texttt{edit\_file} & each agent & $W_t$ & $F_s$ & no & yes \\
+\texttt{execute} & each agent & $L_t$ & $C_e$ & no & yes \\
+\texttt{task} & main agent & \multicolumn{2}{l}{$A_2$ (delegation relationship)} & n/a & no \\
+\bottomrule
+\end{tabular}
+\caption{Capability-to-element derivation for the vacation-planning agent.}
+\label{tab:derivation}
+\end{table}
+
+Two capabilities in Table~\ref{tab:derivation} are not represented as operation-substrate couplings. The task list maintained by \texttt{write\_todos} is classified as workflow state ($W_s$) because it represents internal execution progress rather than a write to a domain target. The \texttt{task} tool is represented as an $A_2$ delegation relationship because its architectural role is to connect one agent composite to another. Both capabilities remain part of the structural identity, but assigning them to a generic write or communication operation would lose the architectural distinction the inventory is intended to preserve. In contrast, the top-level response channel is represented as $C_t{+}E_x$ because its architectural purpose is specifically to transmit the result outside the executing composite.
+
+The gate and containment columns further illustrate why a tool list is insufficient for deriving the full structural identity. The booking tools reach live external interfaces and require human approval before execution. In contrast, the file-system and code-execution capabilities are not gated, but they resolve within the sandbox. These properties describe different aspects of the construction and neither can be inferred from the other. An extractor that classified only the tool definitions could recover the operation types while still missing the gate configuration and the containment boundary.
+
+The flight and hotel search tools each reduce to the same read coupling, and the two booking tools each reduce to the same write coupling. This reduction is intentional because flight and hotel semantics do not change the architectural role of the operation. Domain labels can remain available as documentation or can be incorporated later when structural identity is joined with functional context. At the structural level, however, tools that perform the same type of operation against the same type of substrate should receive the same representation.
+
+\subsection{The Formula}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.64,
+  elnode/.style={circle, draw=#1, very thick, fill=#1!6, minimum size=6.6mm, font=\bfseries\sffamily\tiny, text=#1}]
+% runtime envelope, outermost
+\draw[runtime, rounded corners=12pt] (-12.2,-5.9) rectangle (12.2,7.3);
+\node[font=\small\bfseries,text=black!45,anchor=west] at (-11.8,7.65) {Runtime, Docker container};
+
+% ---------------- main agent ----------------
+\draw[membrane] (0,5.4) ellipse (3.6 and 2.2);
+\node[font=\small\bfseries,text=black!55,anchor=east] at (-3.9,4.2) {main agent};
+\node[elnode=cCognit] (gc0) at (-2.2,5.6) {Gc};
+\node[elnode=cRetain] (wm0) at (-0.8,6.6) {Wm};
+\node[elnode=cState] (ws0) at (1.6,6.3) {Ws};
+\node[elnode=cState] (es0) at (0,5.0) {Es};
+\draw[bond] (gc0) -- (es0);
+\draw[bond] (wm0) -- (es0);
+\draw[bond] (ws0) -- (es0);
+\draw[ingressline] (-6.6,8.6) -- (-3.8,8.6) -- (es0);
+\node[font=\tiny\ttfamily,text=cProtocol,anchor=east] at (-6.7,8.6) {$I_{\mathrm{ext}}$};
+
+% the one declared tool on the main agent: itinerary write, store sits outside the runtime
+\dbicon{3.2}{8.8}{itinerary}
+\node[elnode=cAction] (wt0) at (3.2,6.4) {Wt};
+\draw[bond] (es0) -- (wt0);
+\draw[bond] (wt0) -- (3.2,8.35);
+
+% outward response surface, main agent
+\node[elnode=cAction] (ct0) at (3.2,4.6) {Ct};
+\draw[bond] (es0) -- (ct0);
+\cloudicon{5.35}{4.6}{Ex}
+\draw[bond] (ct0) -- (4.9,4.6);
+
+% harness receptors, main agent, reaching the shared sandbox
+\node[elnode=cAction] (rt0) at (-3.2,4.6) {Rt};
+\node[elnode=cAction] (wtf0) at (-1.8,3.5) {Wt};
+\node[elnode=cAction] (lt0) at (1.8,3.5) {Lt};
+\draw[bond] (es0) -- (rt0);
+\draw[bond] (es0) -- (wtf0);
+\draw[bond] (es0) -- (lt0);
+\draw[sandboxline] (rt0) -- (-3.6,1.45);
+\draw[sandboxline] (wtf0) -- (-2.8,1.45);
+\draw[sandboxline] (lt0) -- (2.6,1.45);
+
+% ---------------- shared sandbox scope ----------------
+\draw[sandboxline, rounded corners=4pt, fill=cSafe!5] (-4.6,-0.9) rectangle (4.6,1.4);
+\node[font=\tiny\bfseries,text=cSafe,anchor=west] at (-4.55,-1.35) {shared sandbox scope};
+\fsicon{-2.3}{0.55}{Fs}
+\ceicon{2.3}{0.55}{Ce}
+
+% ---------------- A2 delegation between agent composites ----------------
+\draw[protocol] (es0) -- (0,2.5);
+\node[font=\tiny\ttfamily,text=cProtocol,anchor=west] at (0.15,2.9) {$A_2$};
+\draw[protocol,-{Latex[length=2.2mm]}] (0,2.5) -- (-7.2,2.5);
+\draw[protocol,-{Latex[length=2.2mm]}] (0,2.5) -- (7.2,2.5);
+\draw[protocol] (-7.2,2.5) -- (-7.2,-0.9);
+\draw[protocol] (7.2,2.5) -- (7.2,-0.9);
+
+% ---------------- flights sub-agent ----------------
+\draw[membrane] (-8.4,-3.0) ellipse (3.6 and 1.9);
+\node[font=\small\bfseries,text=black!55,anchor=west] at (-11.6,0.3) {flights-agent};
+\node[elnode=cCognit] (gcf) at (-10.4,-3.0) {Gc};
+\node[elnode=cRetain] (wmf) at (-6.4,-3.0) {Wm};
+\node[elnode=cState] (esf) at (-8.4,-3.0) {Es};
+\draw[bond] (gcf) -- (esf);
+\draw[bond] (wmf) -- (esf);
+\draw[protocol,-{Latex[length=2.2mm]}] (-7.2,-0.9) -- (esf);
+
+% flights harness receptors, reaching the same shared sandbox
+\node[elnode=cAction] (rtfh) at (-10.6,-1.5) {Rt};
+\node[elnode=cAction] (wtfh) at (-8.4,-0.5) {Wt};
+\node[elnode=cAction] (ltf) at (-6.2,-1.5) {Lt};
+\draw[bond] (esf) -- (rtfh);
+\draw[bond] (esf) -- (wtfh);
+\draw[bond] (esf) -- (ltf);
+\draw[sandboxline] (rtfh) -- (-4.7,-0.85);
+\draw[sandboxline] (wtfh) -- (-4.7,-0.45);
+\draw[sandboxline] (ltf) -- (-4.7,-0.15);
+
+% flights declared receptors
+\node[elnode=cAction] (rtf) at (-10.6,-4.5) {Rt};
+\node[elnode=cAction] (wtf) at (-6.2,-4.5) {Wt};
+\draw[bond] (esf) -- (rtf);
+\draw[bond] (esf) -- (wtf);
+\lockmark{-6.2}{-3.95}
+\cloudicon{-10.6}{-7.0}{flights}
+\cloudicon{-6.2}{-7.0}{book flt.}
+\draw[bond] (rtf) -- (-10.6,-6.55);
+\draw[bond] (wtf) -- (-6.2,-6.55);
+
+% ---------------- hotel sub-agent ----------------
+\draw[membrane] (8.4,-3.0) ellipse (3.6 and 1.9);
+\node[font=\small\bfseries,text=black!55,anchor=east] at (11.6,0.3) {hotel-agent};
+\node[elnode=cCognit] (gch) at (10.4,-3.0) {Gc};
+\node[elnode=cRetain] (wmh) at (6.4,-3.0) {Wm};
+\node[elnode=cState] (esh) at (8.4,-3.0) {Es};
+\draw[bond] (gch) -- (esh);
+\draw[bond] (wmh) -- (esh);
+\draw[protocol,-{Latex[length=2.2mm]}] (7.2,-0.9) -- (esh);
+
+% hotel harness receptors, reaching the same shared sandbox
+\node[elnode=cAction] (rthh) at (10.6,-1.5) {Rt};
+\node[elnode=cAction] (wthh) at (8.4,-0.5) {Wt};
+\node[elnode=cAction] (lth) at (6.2,-1.5) {Lt};
+\draw[bond] (esh) -- (rthh);
+\draw[bond] (esh) -- (wthh);
+\draw[bond] (esh) -- (lth);
+\draw[sandboxline] (rthh) -- (4.7,-0.85);
+\draw[sandboxline] (wthh) -- (4.7,-0.45);
+\draw[sandboxline] (lth) -- (4.7,-0.15);
+
+% hotel declared receptors
+\node[elnode=cAction] (rth) at (10.6,-4.5) {Rt};
+\node[elnode=cAction] (wth) at (6.2,-4.5) {Wt};
+\draw[bond] (esh) -- (rth);
+\draw[bond] (esh) -- (wth);
+\lockmark{6.2}{-3.95}
+\cloudicon{10.6}{-7.0}{hotels}
+\cloudicon{6.2}{-7.0}{book htl.}
+\draw[bond] (rth) -- (10.6,-6.55);
+\draw[bond] (wth) -- (6.2,-6.55);
+\end{tikzpicture}
+\captionsetup{labelformat=empty}
+\caption{\footnotesize \textbf{Figure \thefigure{} - Vacation-Planning Agent |} Structural identity derived from the vacation-planning implementation. The main agent contains generative cognition ($G_c$), working memory ($W_m$), workflow state ($W_s$), sandbox-contained file read, file write, and code-execution couplings, a write coupling against structured storage, and a communicate coupling through which the final result is returned outside the composite. A direct external invocation enters the main composite through $I_{\mathrm{ext}}$. The main agent delegates through $A_2$ to two sub-agent composites. Each sub-agent receives the sandbox-contained harness couplings together with a read and a gated write against an external interface. Return of a sub-agent result is treated as part of the $A_2$ relationship rather than duplicated as a separate communicate coupling. Locks indicate the human approval gate resolved from \texttt{interrupt\_on}, while the sandbox boundary identifies containment of the harness file-system and execution operations. The main-agent internal formula is $E_s-(G_c\cdot W_m\cdot W_s\cdot\langle(R_t{+}F_s)\cdot(W_t{+}F_s)\cdot(L_t{+}C_e)\rangle_{\mathrm{sandbox}}\cdot(W_t{+}D_b)\cdot(C_t{+}E_x))$. The flights and hotel sub-agents share the internal formula $E_s-(G_c\cdot W_m\cdot\langle(R_t{+}F_s)\cdot(W_t{+}F_s)\cdot(L_t{+}C_e)\rangle_{\mathrm{sandbox}}\cdot(R_t{+}E_x)\cdot(W_t{+}E_x)[\text{gated}])$. Domain labels remain visible in the diagram for interpretation but are not part of structural identity.}
+\label{fig:vacation}
+\end{figure}
+
+Figure~\ref{fig:vacation} shows that the main agent follows the Deep Agent pattern from Figure~\ref{fig:deepagent} with two additional capabilities. The application contributes a write operation for persisting the itinerary, while the sandbox backend contributes a code-execution coupling. Importantly, several elements that define the Deep Agent structure, including workflow state and the file-system couplings, do not appear in the developer's domain-tool list. A derivation restricted to that list would therefore produce a structural identity that omits capabilities present in the deployed construction.
+
+The two sub-agents also show that multiple structural identities can exist within the same deployed system. Each sub-agent has its own execution state, cognition, working memory, harness-provided file-system access, code execution, and domain operations. However, the sub-agents do not contain the top-level workflow state or an additional delegation relationship. The derived representation therefore distinguishes the coordinating Deep Agent from the subordinate reasoning loops even though all three objects are described as agents by the framework.
+
+The delegation relationships also clarify how boundary structure composes across multiple agents. The top-level external invocation enters the main composite, while the two $A_2$ relationships carry information and control between that composite and the flight and hotel sub-agents. The subordinate agents therefore do not require a second generic ingress label or a separate communicate coupling for the return value because both directions of the delegated interaction are represented by the relationship that connects the composites. The main agent retains a separate $C_t{+}E_x$ coupling because its final response crosses the boundary of the deployed agentic system and returns to the external caller. This representation can be applied recursively when one agent delegates to another while preserving the structural identity of each component agent.
+
+The same figure also shows why boundary structure is relevant to later functional analysis. Information may enter the system through the top-level invocation, through results returned by the external read couplings, or through delegation into a subordinate composite. These inputs can then interact with structures that include gated and ungated write operations. The present paper does not assign risk to any such path, but preserving the path makes it possible for later work to associate particular input classes and structural motifs with observed outcomes.
+
+\subsection{Declared and Effective Structural Identity}
+
+Finally, a derived structural identity can be compared with a recorded baseline to detect changes that are not visible from the declared description alone. Consider the supervisor pattern from Section~5.3, where the recorded requirement is that no write coupling be present. The declared structural identity satisfies this requirement because it contains $R_t{+}D_b$ but no $W_t$. Suppose, however, that middleware in the resolved deployment redirects the nominally read-only path to an endpoint that can modify structured data. The effective structural identity now contains $W_t{+}D_b$ in addition to the existing read and communicate couplings, and the same no-write requirement is no longer satisfied.
+
+Keeping the requirement separate from the structural formula is important for this comparison. The formula describes the architecture that is present in the resolved deployment, while the requirement describes a condition imposed on that architecture. A policy violation can therefore be identified by comparing the derived structure with the requirement without adding a special element or relationship to indicate that the architecture is undesirable.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.1]
+\draw[membrane] (0,0) ellipse (1.7 and 1.15);
+\node[elnode=cCognit] (gc) at (-0.75,0.35) {Gc};
+\node[elnode=cRetain] (wm) at (-0.75,-0.5) {Wm};
+\node[elnode=cState] (es) at (0.45,-0.05) {Es};
+\draw[bond] (gc) -- (es);
+\draw[bond] (wm) -- (es);
+
+\node[elnode=cAction] (rt) at (1.7,0.65) {Rt};
+\node[elnode=cAction] (ct) at (1.7,-0.05) {Ct};
+\node[elnode=cAction] (wt) at (1.7,-0.75) {Wt};
+\draw[bond] (es) -- (rt);
+\draw[bond] (es) -- (ct);
+\draw[bond] (es) -- (wt);
+\dbicon{3.0}{0.65}{Db}
+\cloudicon{3.0}{-0.05}{Ex}
+\dbicon{3.0}{-0.75}{Db}
+\draw[bond] (rt) -- (2.6,0.65);
+\draw[bond] (ct) -- (2.6,-0.05);
+\draw[bond] (wt) -- (2.6,-0.75);
+
+\node[draw=cRisk,thick,fill=cRisk!6,font=\ttfamily\small,text=cRisk,rounded corners,inner sep=4pt] at (0.6,-1.7) {violates no-write requirement};
+\end{tikzpicture}
+\captionsetup{labelformat=empty}
+\caption{\small \textbf{Figure \thefigure{} - Effective Structural Identity |} Structural representation after the resolved deployment introduces a write coupling ($W_t{+}D_b$) that is absent from the declared no-write baseline. The read coupling ($R_t{+}D_b$) and outward communicate coupling ($C_t{+}E_x$) remain present, while the added write changes the downstream state that the agent can mutate. The resulting internal formula is $E_s-(G_c\cdot W_m\cdot(R_t{+}D_b)\cdot(C_t{+}E_x)\cdot(W_t{+}D_b))$. The failed requirement is shown separately because it is evaluated against structural identity rather than encoded as part of it.}
+\label{fig:effective}
+\end{figure}
+
+In this example, a review limited to the declared tool surface would continue to satisfy the no-write requirement even though the resolved deployment contains a write coupling. The vacation-planning example demonstrates less adversarial versions of the same problem, since the harness contributes capabilities that are absent from the domain-tool list and the human approval gate is defined in middleware rather than in the protected tool. Across these cases, the important observation is that architectural capability is determined by the resolved construction and may not be completely represented by the local declaration most readily available for review.
+
+\section{Discussion}
+\label{sec:discussion}
+
+In this paper, we have presented structural identity as a derived representation of architectural composition in agentic systems. The framework is not intended to replace authentication, authorization, delegation, provenance, or software bills of materials, since these approaches answer different questions about who an agent is, what authority it has, and which components are present. Instead, structural identity asks which architectural functions are realized by those components, how those functions are connected, and where information or control can cross the boundary of the resulting composite. Because of this, the usefulness of the representation depends on whether the same structure can be derived reproducibly across implementations while preserving the interaction surfaces that may later affect function.
+
+The inclusion of boundary structure is important because internal composition alone is unlikely to determine what an agent does in practice. A structure may receive a direct invocation from outside the composite, information returned from an external read, or work delegated by another agent. It may then communicate information outward, mutate downstream state, or do both. These distinctions matter because an externally visible response and a state-changing action are different architectural effects even when both are ultimately implemented through lower-level writes. The structural representation therefore records the locations at which information can enter together with the outward operations that are reachable without attempting to classify the meaning of the information itself. This preserves a derivable description in the present paper while allowing a later functional account to condition observed outcomes on both the structural motif and the input presented to it.
+
+A central limitation remains that structural identity does not determine the consequence of those interactions. The structural layer can establish that a communicate path exists, that a state-mutating write path exists, that human approval is required before an operation, that code execution resolves inside a sandbox, or that information returned from an external interface can reach the executing composite. However, these facts do not establish whether an input is adversarial, whether the target is a medical record, whether the approval is sufficient under a particular policy, whether another system will act on the written result, or whether the effect can be reversed in practice. These conclusions require information about the realized input, target semantics, policy, environment, and observed behavior. Including them directly in structural identity would increase the apparent descriptive power of the notation while reducing the ability to derive the notation from the architecture itself.
+
+The longer-term motivation is therefore not identity alone. Structural descriptions become more useful when recurring configurations can be associated with recurring interactions and outcomes. A related principle appears in molecular systems, where composition and arrangement are useful in part because local structure constrains which interactions are possible. We do not assume that agentic systems obey an equivalent physical law. The analogy instead suggests an empirical question. If recurring architectural substructures expose similar input and action paths across different systems, those substructures may become useful motifs for organizing observed behavior. For example, a path in which externally returned information can reach generative cognition and the same composite can reach an ungated external write may eventually prove more informative for integrity risk than the label assigned to the agent as a whole. A related motif in which sensitive information can reach an outward communicate coupling may be more relevant to disclosure risk. Whether either motif predicts risk is not established here and would have to be learned from observations across deployments.
+
+The same qualification applies to the periodic-table analogy and to the proposed element inventory. The present results do not demonstrate that agentic systems follow natural periodic laws, nor do they establish that the twenty elements are complete. Rather, the table provides a candidate classification that can be evaluated against additional architectures. In particular, a recurring architecture that requires a function not represented in the inventory, an existing element that repeatedly decomposes into lower-level functions without loss, or two substrate-independent implementations that cannot be assigned the same structure would each provide evidence that the current classification should be revised. The inventory should therefore be treated as a starting hypothesis whose value depends on how well it survives application to systems that were not used to construct it.
+
+Ultimately, the purpose of structural identity is to create a stable index against which behavior can be observed. The present paper does not establish a predictive relationship between structure, input, function, and risk. Before such a relationship can be estimated, the representation has to be applied across a corpus of real systems, the boundary surfaces and structural motifs have to be recovered consistently, and realized inputs and outcomes have to be measured under comparable conditions. Until such an empirical record exists, structural identity can support architectural comparison, structural drift detection, and evaluation of explicit structural requirements. Functional prediction remains a hypothesis for later work, but the representation is designed so that the inputs needed for that later analysis have a defined place to interact with structure.
+
+\section{Next Steps}
+\label{sec:nextsteps}
+
+Several empirical tests follow directly from the framework proposed here. First, derivability should be evaluated using an extractor applied to real agent constructions rather than only to examples designed around the notation. A useful initial study would target at least two materially different agent frameworks, reconstruct the deployment closure exposed by each framework, derive the internal formulas and boundary relationships, and compare independent derivations of the same resolved system. Importantly, failures in this process would be informative even when the extractor itself is functioning correctly. Architectures that cannot be classified without introducing ad hoc interpretations would provide evidence that the current element boundary or notation is incomplete.
+
+Second, the difference between declared and effective structural identity should be evaluated as a structural drift problem. A recorded baseline can be compared with the identity derived from the current deployment and then evaluated against explicit requirements such as the absence of $W_t$, containment of $L_t{+}C_e$, or the presence of a gate before a designated write operation. These requirements should remain separate from structural identity so that new governance conditions can be evaluated without changing the underlying representation.
+
+Third, boundary derivation should be tested independently of internal composition. The extractor should identify direct invocation surfaces, read couplings through which external information can return, communicate couplings through which information can leave, write couplings through which downstream state can be mutated, and delegation relationships among agent composites. The objective is not to infer the semantic class of an input or output from architecture, but to determine whether the places at which information and action cross the system boundary can be recovered consistently. This test is important because a structural representation that omits those surfaces may be adequate for inventory but insufficient for the later study of function.
+
+Only after the structural and boundary representations hold across a sufficiently diverse corpus should functional identity be formalized. At that stage, additional variables would include the realized input class, what each operation reaches, which trust boundaries are crossed, which controls are enforced in practice, what downstream systems consume the output, and which outcomes have been observed for similar configurations. A subsequent study could then ask whether recurring local structures and input paths are associated with particular functions or security outcomes. Such motifs would need their own definitions, measurements, and falsification conditions. Keeping that analysis separate at this stage preserves the distinction between architectural facts that can be derived from the construction and functional consequences that have to be established empirically.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have proposed structural identity as a derived description of agentic architecture at a level above implementation-specific software components and below application-level semantics. The current framework consists of a provisional element inventory, a structural formula describing how instantiated elements are composed, and a boundary representation describing where information or control can enter or leave that composition. Gating and containment are retained when they can be established from the resolved deployment, while semantic descriptions of particular inputs and consequences remain outside the structural layer. Declared structural identity records the expected architecture, while effective structural identity is derived from the resolved deployment closure and can be compared with separate governance requirements.
+
+Importantly, the structural representation is intended to support more than naming an architecture. By preserving both composition and boundary surfaces, the framework provides a way to identify where realized inputs can interact with recurring structural configurations and whether the reachable outward effect is communication, state mutation, delegation, or another represented operation. The present paper does not establish that any such configuration predicts function or risk, nor does it establish that the twenty candidate elements are final. Those claims require empirical evidence across systems and outcomes. The present contribution is intended to provide the structural index needed to make that comparison possible. If the representation remains stable when applied to a broader set of real systems, later work can test whether particular combinations of input and structure give rise to recurring functional or security-relevant motifs rather than assuming those relationships from agent labels alone.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{lewis2020rag} P. Lewis et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. \textit{Advances in Neural Information Processing Systems}, 33, 2020. \url{https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html}.
+
+\bibitem{yao2023react} S. Yao et al. ReAct: Synergizing Reasoning and Acting in Language Models. \textit{International Conference on Learning Representations}, 2023. \url{https://openreview.net/forum?id=WE_vluYUL-X}.
+
+\bibitem{wu2023autogen} Q. Wu et al. AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation. arXiv:2308.08155, 2023. \url{https://arxiv.org/abs/2308.08155}.
+
+\bibitem{langchain2026supervisor} LangChain. LangGraph Multi-Agent Supervisor. Python reference documentation. Accessed August 18, 2026. \url{https://reference.langchain.com/python/langgraph-supervisor}.
+
+\bibitem{yao2023tot} S. Yao, D. Yu, J. Zhao, I. Shafran, T. Griffiths, Y. Cao, and K. Narasimhan. Tree of Thoughts: Deliberate Problem Solving with Large Language Models. \textit{Advances in Neural Information Processing Systems}, 36, 2023. \url{https://papers.nips.cc/paper_files/paper/2023/hash/271db9922b8d1f4dd7aaef84ed5ac703-Abstract-Conference.html}.
+
+\bibitem{hao2023rap} S. Hao, Y. Gu, H. Ma, J. Hong, Z. Wang, D. Wang, and Z. Hu. Reasoning with Language Model is Planning with World Model. \textit{Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing}, pp. 8154--8173, 2023. doi:10.18653/v1/2023.emnlp-main.507. \url{https://aclanthology.org/2023.emnlp-main.507/}.
+
+\bibitem{langchain2026deepagents} LangChain. Deep Agents Overview. Technical documentation. Accessed August 18, 2026. \url{https://docs.langchain.com/oss/python/deepagents/overview}.
+
+\bibitem{wang2023plansolve} L. Wang, W. Xu, Y. Lan, Z. Hu, Y. Lan, R. K.-W. Lee, and E.-P. Lim. Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models. \textit{Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics}, pp. 2609--2634, 2023. doi:10.18653/v1/2023.acl-long.147. \url{https://aclanthology.org/2023.acl-long.147/}.
+
+\bibitem{nist2026agentidentity} H. Booth, W. Fisher, R. Galluzzo, and J. Roberts. Accelerating the Adoption of Software and Artificial Intelligence Agent Identity and Authorization. NIST National Cybersecurity Center of Excellence Concept Paper, Initial Public Draft, February 5, 2026. \url{https://csrc.nist.gov/pubs/other/2026/02/05/accelerating-the-adoption-of-software-and-ai-agent/ipd}.
+
+\bibitem{a2a2026spec} A2A Protocol Working Group. Agent2Agent (A2A) Protocol Specification, version 1.0, 2026. \url{https://a2a-protocol.org/latest/specification/}. Current patch release 1.0.1, May 26, 2026. \url{https://github.com/a2aproject/A2A/releases/tag/v1.0.1}.
+
+\bibitem{cyclonedx2025} Ecma International. ECMA-424, CycloneDX Bill of Materials Specification, 2nd ed., defining CycloneDX version 1.7, December 2025. \url{https://ecma-international.org/publications-and-standards/standards/ecma-424/}.
+
+\bibitem{gruber1993ontology} T. R. Gruber. A Translation Approach to Portable Ontology Specifications. \textit{Knowledge Acquisition}, 5(2):199--220, 1993. doi:10.1006/knac.1993.1008. \url{https://doi.org/10.1006/knac.1993.1008}.
+
+\bibitem{coyle2026ontologies} F. P. Coyle. Why Agentic Systems Need Ontologies. AI Engineer World's Fair 2026, San Francisco, California, July 2, 2026. Conference presentation. \url{https://www.ai.engineer/worldsfair/2026/llms-full.md}.
+
+\end{thebibliography}
+
+\clearpage
+\appendix
+% supplementary pages are numbered S1, S2, ... so a detached page is identifiable
+\setcounter{page}{1}
+\renewcommand{\thepage}{S\arabic{page}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+
+\begin{center}
+\rule{\textwidth}{1pt}\\[0.5em]
+{\Large\bfseries SUPPLEMENTARY MATERIAL}\\[0.5em]
+{\normalsize A Periodic Table for Agentic Systems:\\ Structural Identity as a Foundation for Functional Prediction}\\[0.3em]
+{\small Andrew Hinton, PhD \quad$\cdot$\quad andrew.hinton@agenticstandardmodel.ai}\\[0.5em]
+\rule{\textwidth}{1pt}
+\end{center}
+\vspace{1em}
+
+\section{Vacation-Planning Agent Implementation}
+\label{app:vacation-code}
+
+The complete agent definition used in Section~\ref{sec:implementation} is shown below. The implementation contains five domain tools distributed across a main agent and two sub-agents and is assembled using a sandbox-backed \texttt{create\_deep\_agent} call. The example follows the provider:model form documented for Deep Agents as of August 2026. Because harness behavior contributes to the deployment closure, any reproducibility artifact should additionally pin the package versions used to construct the agent.
+
+\begin{lstlisting}[style=pyplain]
+from deepagents import create_deep_agent
+from deepagents.backends import LangSmithSandbox
+from langchain.tools import tool
+from langsmith.sandbox import SandboxClient
+from langgraph.checkpoint.memory import MemorySaver
+
+# flight_api, hotel_api and itinerary_db are the deployment's own
+# service clients; their definitions are omitted here.
+
+sandbox_client = SandboxClient()
+ls_sandbox = sandbox_client.create_sandbox()
+sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
+
+@tool
+def search_flights(origin: str, destination: str, date: str) -> str:
+    """Search available flights between two cities on a given date."""
+    return flight_api.search(origin, destination, date)
+
+@tool
+def book_flight(flight_id: str, passenger_name: str) -> str:
+    """Book a specific flight for a named passenger."""
+    return flight_api.book(flight_id, passenger_name)
+
+flights_agent = {
+    "name": "flights-agent",
+    "description": "Searches for, compares, and books flights.",
+    "system_prompt": "You are a flight booking specialist. Use the "
+                      "execute tool to compare options by total cost "
+                      "rather than estimating by hand.",
+    "tools": [search_flights, book_flight],
+}
+
+@tool
+def search_hotels(city: str, check_in: str, check_out: str) -> str:
+    """Search available hotels in a city for a date range."""
+    return hotel_api.search(city, check_in, check_out)
+
+@tool
+def book_hotel(hotel_id: str, guest_name: str,
+               check_in: str, check_out: str) -> str:
+    """Book a specific hotel room for a named guest."""
+    return hotel_api.book(hotel_id, guest_name, check_in, check_out)
+
+hotel_agent = {
+    "name": "hotel-agent",
+    "description": "Searches for and books hotel rooms.",
+    "system_prompt": "You are a hotel booking specialist.",
+    "tools": [search_hotels, book_hotel],
+}
+
+@tool
+def save_itinerary(trip_id: str, summary: str) -> str:
+    """Persist the finalized trip itinerary to the traveler's account."""
+    return itinerary_db.write(trip_id, summary)
+
+agent = create_deep_agent(
+    model="anthropic:claude-sonnet-4-6",
+    tools=[save_itinerary],
+    subagents=[flights_agent, hotel_agent],
+    backend=sandbox_backend,
+    interrupt_on={
+        "book_flight": True,
+        "book_hotel": True,
+    },
+    checkpointer=MemorySaver(),
+)
+\end{lstlisting}
+
+
+\end{document}
