@@ -1,0 +1,20 @@
+{
+  "workspaces": [
+    {
+      "apiKeyEnv": "OPENWIKI_LANGSMITH_API_KEY",
+      "projects": [
+        {
+          "name": "asm_project"
+        }
+      ]
+    },
+    {
+      "apiKeyEnv": "OPENWIKI_LANGSMITH_API_KEY_2",
+      "projects": [
+        {
+          "name": "Workspace 1"
+        }
+      ]
+    }
+  ]
+}

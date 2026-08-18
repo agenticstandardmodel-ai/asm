@@ -1,0 +1,7 @@
+# Files
+
+- [Fail-Safe Operation and Substrate Classification (asm.extraction.classify)](classification.md) - The keyword-tier heuristic that classifies a tool name into an operation/substrate element pair, the cross-tier most-capable-wins resolution rule, and the fail-safe contract that keeps unrecognized tools from becoming reads or vanishing.
+- [DeepAgents Adapter (asm.extraction.adapters.deepagents)](deepagents-adapter.md) - How DeepAgentsAdapter recognizes create_deep_agent(...) and derives harness-supplied workflow state, file-system couplings, sandbox containment, interrupt_on gates, and sub-agent delegation.
+- [Adding a New Framework Adapter](extending-adapters.md) - The complete evidence-backed extension surface for teaching asm a new agent framework - subclassing Adapter, honoring the fail-safe classification and declared-vs-effective contracts, and registering or passing the adapter.
+- [Generic LangChain Adapter (asm.extraction.adapters.langchain_generic)](langchain-adapter.md) - The framework-independent fallback adapter for @tool-decorated functions passed to any recognized LangChain-family agent/executor constructor.
+- [Extraction Pipeline Overview (asm.extraction)](overview.md) - How extract()/extract_declared() select an Adapter, the AST helpers adapters share, the Capability intermediate representation, and how build_composite assembles a Composite from classified capabilities.
