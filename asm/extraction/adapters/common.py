@@ -41,21 +41,40 @@ def build_composite(
     if loose_harness_couplings:
         for op, sub in loose_harness_couplings:
             children.append(Coupling(op, sub))
+    review: list[dict] = []
     for cap in capabilities or []:
         if cap.operation is None:
-            continue  # pure-state / relationship capabilities are handled by the adapter directly
+            # Pure-state / relationship rows (workflow state, delegation) carry
+            # no operation element by design and are assembled by the adapter
+            # directly. An *unclassified* tool must never reach here — adapters
+            # route classifications through classify.resolve_operation(), which
+            # applies the fail-safe operation — because dropping it silently
+            # would understate the capability the deployment makes reachable.
+            continue
         node: object = Coupling(cap.operation, cap.substrate or "E_x")
         if cap.gated:
             node = Gated(node)
         children.append(node)
+        if cap.needs_review:
+            review.append(
+                {
+                    "tool": cap.tool_name,
+                    "element": f"{cap.operation}+{cap.substrate or 'E_x'}",
+                    "confidence": cap.confidence,
+                    "reason": cap.reason,
+                }
+            )
     if response_channel:
         children.append(Coupling("C_t", "E_x"))
 
     root = Bond(Leaf("E_s"), tuple(children))
     formula = Formula(root)
+    meta = dict(metadata or {})
+    if review:
+        meta["review"] = review
     return Composite(
         name=name,
         formula=formula,
         input_boundaries=[InputBoundary()] if input_boundary else [],
-        metadata=metadata or {},
+        metadata=meta,
     )

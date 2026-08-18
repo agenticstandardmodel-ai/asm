@@ -21,6 +21,29 @@ from asm.graph import StructuralGraph
 from asm import requirements as req
 
 
+def _print_review(identity) -> bool:
+    """Print any capability whose operation element was not confidently
+    derived. These rows are still *in* the formula — the classifier fails
+    safe toward the more capable operation — but a structural identity is
+    only as trustworthy as its weakest classification, so the CLI never
+    reports one without also reporting what it had to guess at."""
+    rows = [
+        (c.name, r)
+        for c in identity.composites.values()
+        for r in c.metadata.get("review", [])
+    ]
+    if not rows:
+        return False
+    print("\nNEEDS REVIEW — operation elements inferred under ambiguity:", file=sys.stderr)
+    for composite_name, r in rows:
+        print(
+            f"  {composite_name}: {r['tool']} -> {r['element']} "
+            f"(confidence: {r['confidence']})\n      {r['reason']}",
+            file=sys.stderr,
+        )
+    return True
+
+
 def _cmd_extract(args: argparse.Namespace) -> int:
     fn = extract_declared if args.declared else extract
     try:
@@ -31,6 +54,7 @@ def _cmd_extract(args: argparse.Namespace) -> int:
 
     if args.format == "text":
         print(identity.summary())
+        _print_review(identity)
     elif args.format == "json":
         print(json.dumps(identity.to_dict(), indent=2))
     elif args.format in ("mermaid", "dot"):
@@ -51,6 +75,7 @@ def _cmd_diff(args: argparse.Namespace) -> int:
     for r in reports:
         print(r)
         any_drift = any_drift or r.drifted
+    _print_review(effective)
     return 2 if any_drift and args.fail_on_drift else 0
 
 

@@ -24,12 +24,52 @@ class MyFrameworkAdapter(Adapter):
     def extract(self, tree, symtab, source_name=None, declared_only=False) -> StructuralIdentity:
         # 1. find the declared tool/capability list(s) via asm.extraction.ast_utils
         # 2. classify each with asm.extraction.classify.classify_operation /
-        #    classify_substrate (or your own domain-specific rules)
+        #    classify_substrate (or your own domain-specific rules), then pass
+        #    the result through classify.resolve_operation — see below
         # 3. add any capabilities YOUR harness implicitly supplies, when
         #    declared_only is False (see DeepAgentsAdapter for the pattern)
         # 4. assemble Composite objects with asm.extraction.adapters.common.build_composite
         ...
 ```
+
+### Classifying operations: the fail-safe contract
+
+`classify_operation()` returns `operation=None` when it recognizes nothing.
+Adapters **must not** substitute a default themselves — route the result
+through `classify.resolve_operation()`:
+
+```python
+from asm.extraction.classify import (
+    classify_operation, classify_substrate, resolve_operation,
+)
+
+op = resolve_operation(classify_operation(tool_name, docstring))
+substrate, why = classify_substrate(*substrate_hints)
+
+Capability(
+    tool_name=tool_name, agent=label,
+    operation=op.operation, substrate=substrate,
+    confidence=op.confidence, reason=op.reason,   # carry these through
+)
+```
+
+Two invariants this preserves, both in the same direction — `asm` exists to
+catch *understated* capability, so it must never understate any itself:
+
+* **An unrecognized tool never becomes a read.** `resolve_operation()`
+  applies `FAIL_SAFE_OPERATION` (`W_t`, the most capable operation) and
+  marks the row `confidence="none"`. Defaulting to `R_t` instead would let
+  an unknown tool masquerade as the least-privileged element.
+* **An unrecognized tool never disappears.** `build_composite()` skips rows
+  with `operation=None`, which is correct only for genuine pure-state and
+  delegation rows. An unclassified *tool* reaching that branch is silently
+  dropped from the formula — resolve it first.
+
+Always propagate `confidence` and `reason` onto the `Capability`.
+`build_composite()` collects every non-`high` row into
+`composite.metadata["review"]`, which is what `asm extract` and `asm diff`
+print as their `NEEDS REVIEW` section. An adapter that drops these fields
+produces an identity that looks more certain than it is.
 
 ## 2. Register it
 
