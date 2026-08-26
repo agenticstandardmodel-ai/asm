@@ -6,7 +6,6 @@ code. It implements the representation proposed in:
 
 > Andrew Hinton, PhD. *A Periodic Table for Agentic Systems: Structural
 > Identity as a Foundation for Functional Prediction.* August 2026.
-> (Reproduced in [`docs/paper/asm_structural_identity.tex`](docs/paper/asm_structural_identity.tex).)
 
 Structural identity is not authority, not provenance, and not a bill of
 materials. It's the architectural elements, couplings, containment, gates,
