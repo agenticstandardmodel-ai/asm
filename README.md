@@ -32,7 +32,13 @@ Figure 12 of the paper exactly.
 pip install -e .
 ```
 
-Python ≥3.10; the only runtime dependency is `networkx`.
+Python ≥3.10; the only runtime dependency is `networkx`. This installs the
+`asm` package and the `asm` CLI command regardless of how the project is
+distributed — once published, the PyPI distribution name is
+`agentic-structural-model` (`pip install agentic-structural-model`),
+chosen because `asm` itself is already taken on PyPI by an unrelated
+project; the import path (`import asm`) and CLI command (`asm ...`) are
+unaffected by that name.
 
 ## Quickstart
 

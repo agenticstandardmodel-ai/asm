@@ -3,7 +3,7 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "asm"
+name = "agentic-structural-model"
 version = "0.1.0"
 description = "Agentic Structural Model — extracts structural identity (formula + graph) from agent implementations, per 'A Periodic Table for Agentic Systems: Structural Identity as a Foundation for Functional Prediction' (Hinton, 2026)."
 readme = "README.md"
@@ -16,6 +16,11 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/andrew84830813/asm"
+Repository = "https://github.com/andrew84830813/asm"
+Issues = "https://github.com/andrew84830813/asm/issues"
 
 [project.scripts]
 asm = "asm.cli:main"
