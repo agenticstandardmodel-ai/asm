@@ -150,7 +150,14 @@ supervisor, model-based planning, plan-and-execute), the full
 vacation-planning worked example asserted against Figure 12 exactly
 (including the declared-vs-effective drift it demonstrates), a
 sandbox-less Deep Agents variant, a generic-LangChain fixture, graph
-construction/export, and the requirements/diff engine.
+construction/export, the requirements/diff engine, the classifier's
+fail-safe contract (an ambiguous or unrecognized tool name must never
+be classified as a read, nor silently dropped from the formula), and
+the `asm` CLI itself (every output format, the `--fail-on-drift`
+exit-code contract, and the `NEEDS REVIEW` reporting path).
+
+CI (`.github/workflows/ci.yml`) runs the suite on every push to `master`
+and every pull request, across Python 3.10–3.13.
 
 ## License
 
