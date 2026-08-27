@@ -10,7 +10,9 @@ This is intentionally the least framework-specific adapter — it has no
 knowledge of a particular harness's implicitly-supplied capabilities, so
 its declared and effective identities coincide unless the tool list itself
 contains framework-recognizable delegation (e.g. a tool that wraps another
-compiled agent/graph, detected heuristically by name).
+compiled agent/graph, detected heuristically by name), or the constructor
+call carries a ``middleware=[...]`` argument that gates specific tools —
+see ``GATING_MIDDLEWARE_NAMES`` below.
 
 It exists so that "any LangChain-specific agent implementation" has a
 baseline extractor even before a dedicated adapter (like
@@ -59,6 +61,23 @@ AGENT_CONSTRUCTOR_NAMES = {
     "create_supervisor",
 }
 
+# LangChain 1.x middleware classes that gate specific tools behind human
+# approval — langchain.agents.middleware.HumanInTheLoopMiddleware is the
+# native mechanism, and its interrupt_on={tool_name: bool | InterruptOnConfig}
+# convention is *the same name and shape* asm.extraction.adapters.deepagents
+# already resolves for DeepAgents' own interrupt_on gating. A create_agent()
+# call carrying this middleware gates a tool exactly the way a DeepAgents
+# harness does — this adapter used to have no idea, so an agent built with
+# create_agent(tools=[send_wire_transfer], middleware=[HumanInTheLoopMiddleware(
+# interrupt_on={"send_wire_transfer": True})]) extracted identical declared
+# and effective identity: the gate was completely invisible. Only
+# HumanInTheLoopMiddleware is recognized today; other LangChain 1.x
+# middleware that grants capability rather than gating it (e.g.
+# ShellToolMiddleware effectively adds C_e, FilesystemFileSearchMiddleware
+# effectively adds F_s) is a known, separate follow-up — see
+# docs/EXTENDING.md.
+GATING_MIDDLEWARE_NAMES = {"HumanInTheLoopMiddleware"}
+
 
 class LangChainToolAgentAdapter(Adapter):
     name = "langchain-generic"
@@ -81,6 +100,10 @@ class LangChainToolAgentAdapter(Adapter):
 
         tool_infos = find_tool_functions(tree)
         tool_names = self._resolve_tools(call, symtab)
+        # Gating is harness/middleware-supplied, exactly like DeepAgents'
+        # interrupt_on — it must not appear in the declared identity, or
+        # there would be nothing for requirements.diff() to catch.
+        gated_tool_names = set() if declared_only else self._resolve_gated_tools(call, symtab)
 
         caps: list[Capability] = []
         for tname in tool_names:
@@ -98,7 +121,7 @@ class LangChainToolAgentAdapter(Adapter):
                     agent="agent",
                     operation=operation,
                     substrate=sub_symbol,
-                    gated=False,
+                    gated=tname in gated_tool_names,
                     origin="declared",
                     note=f"{op_cls.reason}; {sub_reason}",
                     confidence=op_cls.confidence,
@@ -144,3 +167,41 @@ class LangChainToolAgentAdapter(Adapter):
         if node is None:
             return []
         return literal_value(node, symtab) or []
+
+    @staticmethod
+    def _resolve_gated_tools(call: ast.Call, symtab: SymbolTable) -> set:
+        """Tool names gated by a ``HumanInTheLoopMiddleware(interrupt_on=...)``
+        entry in this constructor's ``middleware=[...]`` list.
+
+        Mirrors ``DeepAgentsAdapter``'s own interrupt_on resolution exactly
+        (``literal_value(...) or {}``, then keep keys whose value resolved
+        truthy) for the same reason: ``True`` and a populated
+        ``InterruptOnConfig``-shaped dict both resolve truthy, ``False``
+        does not. A dynamically built ``interrupt_on`` dict (e.g. computed
+        by a function call rather than written as a literal) resolves each
+        value to ``None`` and is therefore *not* marked gated — this can
+        understate protection that's actually there, the same known,
+        accepted tradeoff ``DeepAgentsAdapter`` already makes for the
+        identical pattern. Static analysis over dynamically constructed
+        config is a hard problem in general; this adapter's job is to
+        never claim a gate exists that a human can't also see directly in
+        the literal source, not to fully evaluate arbitrary Python.
+        """
+        kwargs = call_kwargs(call)
+        middleware_node = kwargs.get("middleware")
+        if not isinstance(middleware_node, (ast.List, ast.Tuple)):
+            return set()
+
+        gated: set = set()
+        for item in middleware_node.elts:
+            if not (isinstance(item, ast.Call) and call_name(item) in GATING_MIDDLEWARE_NAMES):
+                continue
+            item_kwargs = call_kwargs(item)
+            interrupt_on_node = item_kwargs.get("interrupt_on")
+            if interrupt_on_node is None and item.args:
+                interrupt_on_node = item.args[0]
+            if interrupt_on_node is None:
+                continue
+            interrupt_on = literal_value(interrupt_on_node, symtab) or {}
+            gated |= {k for k, v in interrupt_on.items() if v}
+        return gated
