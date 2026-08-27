@@ -59,8 +59,7 @@ shipped adapter (both only wrap a bare `Coupling` in `Gated`, never a
 `Containment`), so no existing test exercises it — but a new adapter that
 gates an entire containment scope rather than an individual coupling would
 hit this gap. The [graph-based `Contained` requirement](#containedoperation-scopenone)
-<!-- openwiki: broken internal link [../core-model/graph.md#_walk-formula-tree-graph-nodesedges] heading anchor "_walk-formula-tree-graph-nodesedges" does not exist in "../core-model/graph.md". Fix the href or restore the target, then delete this comment. -->
-below does not have this problem, since [`StructuralGraph._walk`](../core-model/graph.md#_walk-formula-tree-graph-nodesedges)
+below does not have this problem, since [`StructuralGraph._walk`](../core-model/graph.md#_walk-formula-tree--graph-nodesedges)
 sets `gated=True` on the containment's returned node id regardless of
 nesting.
 

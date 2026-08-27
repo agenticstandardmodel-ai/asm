@@ -40,8 +40,7 @@ Produces a `flowchart LR` (left-to-right) Mermaid diagram:
 * Edges map `kind` to arrow style: `bond` → `---` (plain line), `delegates`
   → `-.A2.->` (dotted, labeled), `input` → `-.->` (dotted), anything else →
   `-->` (solid arrow, not currently reachable since only these three edge
-<!-- openwiki: broken internal link [../core-model/graph.md#_walk-formula-tree-graph-nodesedges] heading anchor "_walk-formula-tree-graph-nodesedges" does not exist in "../core-model/graph.md". Fix the href or restore the target, then delete this comment. -->
-  kinds exist — see [Graph Representation](../core-model/graph.md#_walk-formula-tree-graph-nodesedges)).
+  kinds exist — see [Graph Representation](../core-model/graph.md#_walk-formula-tree--graph-nodesedges)).
 
 ## `asm.render.dot.render_dot`
 
