@@ -105,40 +105,37 @@ These are what [governance requirements](../governance/requirements-and-drift.md
 (`Contained`) and the extraction test suite check against, rather than
 walking the formula tree by hand.
 
-## Known quirk: only the first `Containment` member gets a `bond` edge
+## `_walk_all`: ensuring every `Containment` member gets a bond edge
 
-`_walk`'s `Containment` branch returns **only `member_ids[0]`** (the first
-child's node id) to its caller:
+The `_walk` method handles most formula nodes, but `Containment` requires
+special care: a containment doesn't introduce its own node; its members are
+separate graph nodes. When a `Bond` parent has a `Containment` child, the
+parent must get an edge to **every** member, not just the first one.
 
 ```python
-if isinstance(node, Containment):
-    member_ids = [self._walk(c, composite, node_id) for c in node.children]
-    for mid in member_ids:
-        self.g.nodes[mid]["contained_in"] = node.scope
-    return member_ids[0] if member_ids else node_id("scope")
+def _walk_all(self, node: Node, composite: str, node_id) -> list[str]:
+    """Returns every id a parent should bond to — one id for most node types,
+    but every member's id for a Containment."""
+    if isinstance(node, Containment):
+        ids: list[str] = []
+        for child in node.children:
+            for mid in self._walk_all(child, composite, node_id):
+                self.g.nodes[mid]["contained_in"] = node.scope
+                ids.append(mid)
+        return ids
+    return [self._walk(node, composite, node_id)]
 ```
 
-When a `Bond`'s child is a `Containment`, the `Bond` branch adds exactly one
-`bond` edge from the parent to whatever `_walk` returned for that child —
-i.e. only to the *first* contained member. The remaining contained members
-are still created as graph nodes and still get `contained_in` set correctly,
-but they receive **no edge at all** connecting them to the rest of the
-graph. Verified directly: for a composite with `Containment((Coupling("R_t",
-"F_s"), Coupling("W_t", "F_s"), Coupling("L_t", "C_e")), scope="sandbox")`
-under `E_s`, `sg.g.edges(data=True)` contains a `bond` edge from `E_s` to
-`R_t+F_s` only — `W_t+F_s` and `L_t+C_e` are edgeless nodes.
+`_walk` is used for single-id lookup (its one-node-in, one-id-out contract);
+`_walk_all` is called by `Bond` to get every id to attach to. For a
+`Containment((Coupling("R_t", "F_s"), Coupling("W_t", "F_s"), Coupling("L_t",
+"C_e")), scope="sandbox")` under `E_s`, every member — `R_t+F_s`, `W_t+F_s`,
+and `L_t+C_e` — now gets its own bond edge from `E_s`.
 
-Practical consequence: attribute-based queries (`contained_nodes()`,
-`nodes_by_kind()`, and everything [`Contained.evaluate`](../governance/requirements-and-drift.md#containedoperation-scopenone)
-checks) still find every contained member correctly, since they scan *all*
-graph nodes regardless of connectivity. But anything that walks the graph
-by traversal (e.g. `networkx.descendants(g, root_id)`, or a hypothetical
-future renderer that only follows edges from the root) would miss every
-contained member after the first. `tests/test_graph.py::test_gated_and_contained_flags`
-only exercises a single-member `Containment`, so this multi-member edge gap
-isn't currently pinned by a test — treat any change to `_walk`'s
-`Containment` handling as needing new edge-count coverage for a
-multi-coupling containment scope, not just a node-attribute check.
+**Regression test:** `tests/test_graph.py::test_multi_member_containment_all_get_edges_from_parent`
+pins the invariant that every contained member is reachable by bond from
+the parent; the vacation fixture (`tests/fixtures/vacation_agent.py`) has a
+3-member sandbox and would silently lose 2 of 3 edges without this fix.
 
 ## Export entry points
 

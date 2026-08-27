@@ -13,8 +13,7 @@ tags: [quickstart, overview, navigation, structural-identity]
 describing an AI agent's architecture — from its Python implementation
 source. It implements the representation proposed in *A Periodic Table for
 Agentic Systems: Structural Identity as a Foundation for Functional
-Prediction* (Hinton, 2026; reproduced in
-[`docs/paper/asm_structural_identity.tex`](/docs/paper/asm_structural_identity.tex)).
+Prediction* (Hinton, 2026).
 
 The central distinction the whole library is built around: a **declared**
 identity is what a developer's tool list says an agent can do; an
@@ -93,21 +92,32 @@ flowchart TB
   suite and fixtures map to each module above, and the minimal `pytest`
   command for a given change.
 
-## The maintained end-to-end example
+## The maintained end-to-end examples
 
-[`examples/extract_vacation.py`](/examples/extract_vacation.py) is the
-repository's runnable walkthrough of the whole pipeline: it extracts both
+**[`examples/asm_end_to_end_demo.ipynb`](/examples/asm_end_to_end_demo.ipynb)** — a runnable Jupyter notebook that:
+
+1. Builds a real agent with `langchain.agents.create_agent` (LangChain 1.x)
+2. Renders its LangGraph execution-graph picture
+3. Runs the agent for real with a scripted model (no API key needed)
+4. Points `asm` at the same source file to extract structural identity
+5. Renders `asm`'s graph picture (different from LangGraph's)
+6. Compares declared vs. effective identity
+7. Reproduces the paper's vacation-planning example where declared and effective identity *do* disagree
+
+Run after `pip install -e ".[demo]"` (includes `langchain`, `langgraph`, `jupyter`, `graphviz`).
+
+**[`examples/extract_vacation.py`](/examples/extract_vacation.py)** — a Python script that extracts both
 the effective and declared identity for the paper's vacation-planning Deep
 Agents fixture (`tests/fixtures/vacation_agent.py`), prints
 `requirements.diff()` between them, and prints a Mermaid graph for the
-effective identity. Run it directly after installing the package:
+effective identity. Run directly after installing the package:
 
 ```bash
 pip install -e .
 python examples/extract_vacation.py
 ```
 
-The same fixture is the subject of the most complete test suite in the
+The vacation fixture is the subject of the most complete test suite in the
 repository (`tests/test_vacation_extraction.py`) and of the
 [DeepAgents adapter deep dive](extraction/deepagents-adapter.md#worked-example-vacation-planning-fixture).
 
@@ -125,7 +135,7 @@ repository (`tests/test_vacation_extraction.py`) and of the
 | Change the generic LangChain fallback adapter | [extraction/langchain-adapter.md](extraction/langchain-adapter.md) | `asm/extraction/adapters/langchain_generic.py::LangChainToolAgentAdapter` | `tests/test_generic_langchain_extraction.py` | `pytest -q tests/test_generic_langchain_extraction.py` |
 | Add support for a brand-new agent framework | [extraction/extending-adapters.md](extraction/extending-adapters.md) | `asm/extraction/adapters/base.py::Adapter`, `asm/extraction/resolver.py::ADAPTERS` | new `tests/test_<framework>_extraction.py` + `tests/fixtures/<name>.py` | `pytest -q tests/test_<your_new_fixture>_extraction.py` |
 | Change Mermaid/DOT graph export appearance | [render/graph-export.md](render/graph-export.md) | `asm/render/mermaid.py`, `asm/render/dot.py` | `tests/test_graph.py::test_export_formats_are_nonempty` | `pytest -q tests/test_graph.py -k export_formats` |
-| Change CLI commands, flags, or output format | [cli.md](cli.md) | `asm/cli.py::build_parser/_cmd_extract/_cmd_diff` | (no dedicated file; manual against a fixture) | `asm extract tests/fixtures/vacation_agent.py`; `asm diff tests/fixtures/vacation_agent.py` |
+| Change CLI commands, flags, or output format | [cli.md](cli.md) | `asm/cli.py::build_parser/_cmd_extract/_cmd_diff` | `tests/test_cli.py` (comprehensive coverage) | `pytest -q tests/test_cli.py` |
 | Understand what structural identity deliberately excludes | [core-model/formula.md § Scope boundary](core-model/formula.md#scope-boundary-structural-vs-functional-identity) | — | — | — |
 
 ## Key invariants to know before changing anything

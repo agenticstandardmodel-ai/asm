@@ -26,8 +26,7 @@ def _cmd_extract(args: argparse.Namespace) -> int:
 * Calls [`extract()` or `extract_declared()`](extraction/overview.md#entry-points)
   depending on `--declared`.
 * `--format text` (default) prints `identity.summary()` (see
-<!-- openwiki: broken internal link [core-model/boundary-and-identity.md#summary-__str__] heading anchor "summary-__str__" does not exist in "core-model/boundary-and-identity.md". Fix the href or restore the target, then delete this comment. -->
-  [`StructuralIdentity.summary()`](core-model/boundary-and-identity.md#summary-__str__)),
+  [`StructuralIdentity.summary()`](core-model/boundary-and-identity.md#summary--__str__)),
   then `_print_review(identity)`.
 * `--format json` prints `json.dumps(identity.to_dict(), indent=2)`.
 * `--format mermaid`/`--format dot` build a
@@ -90,6 +89,26 @@ flowchart TB
     Review --> Done
 ```
 
+## Focused tests
+
+`tests/test_cli.py` provides comprehensive coverage:
+
+* Output formats: `text` (default), `json`, `mermaid`, `dot`.
+* Subcommands: `extract` and `diff`.
+* Exit-code contracts: `extract` and `diff` return `0` on success; `diff
+  --fail-on-drift` returns exit code `2` if any drift is detected and `0`
+  otherwise.
+* `NEEDS REVIEW` reporting: low-confidence classifications are printed to
+  stderr (see `_print_review`), not stdout.
+* Error handling: unrecognized source files print `"error: <message>"` to
+  stderr and return exit code `1`.
+
+Validation:
+
+```bash
+pytest -q tests/test_cli.py
+```
+
 ## Usage reference
 
 ```bash
@@ -100,21 +119,6 @@ asm extract my_agent.py --format mermaid > graph.mmd
 asm extract my_agent.py --format dot > graph.dot
 asm diff my_agent.py                       # declared-vs-effective drift report
 asm diff my_agent.py --fail-on-drift        # exit 2 if any composite drifted
-```
-
-## Focused tests
-
-The CLI itself has no dedicated unit test file — its behavior is a thin
-pass-through over `extract`/`extract_declared`/`requirements.diff`/
-`StructuralGraph`, each covered directly by the test suites linked above
-([extraction pipeline](extraction/overview.md#focused-tests),
-[requirements/drift](governance/requirements-and-drift.md#focused-tests),
-[graph export](render/graph-export.md#focused-tests)). Validate CLI wiring
-manually against a real fixture:
-
-```bash
-asm extract tests/fixtures/vacation_agent.py
-asm diff tests/fixtures/vacation_agent.py
 ```
 
 ## Related pages
