@@ -100,20 +100,46 @@ class StructuralGraph:
             return inner_id
 
         if isinstance(node, Containment):
-            member_ids = [self._walk(c, composite, node_id) for c in node.children]
-            for mid in member_ids:
-                self.g.nodes[mid]["contained_in"] = node.scope
-            # containment doesn't introduce its own node; it annotates members
+            # A Containment doesn't introduce its own graph node; each of
+            # its members becomes a node in its own right, annotated
+            # contained_in. It has no single id of its own to hand back —
+            # callers that need every member (Bond, below) must use
+            # _walk_all instead; this branch only exists so _walk's normal
+            # one-node-in, one-id-out contract still holds for a Containment
+            # reached outside that path (e.g. nested in a Gated).
+            member_ids = self._walk_all(node, composite, node_id)
             return member_ids[0] if member_ids else node_id("scope")
 
         if isinstance(node, Bond):
             parent_id = self._walk(node.parent, composite, node_id, is_root=is_root)
             for child in node.children:
-                child_id = self._walk(child, composite, node_id)
-                self.g.add_edge(parent_id, child_id, kind="bond")
+                for child_id in self._walk_all(child, composite, node_id):
+                    self.g.add_edge(parent_id, child_id, kind="bond")
             return parent_id
 
         raise TypeError(f"Unknown formula node type: {type(node)!r}")  # pragma: no cover
+
+    def _walk_all(self, node: Node, composite: str, node_id) -> list[str]:
+        """Like ``_walk``, but returns every id a parent should bond to —
+        one id for most node types, but every member's id for a
+        Containment, since its members are separate graph nodes rather
+        than one node the parent attaches to.
+
+        Without this, a Bond with a Containment child could only ever draw
+        one edge to it (whatever ``_walk`` happened to return), leaving
+        every other member of a multi-coupling sandbox — e.g.
+        ``⟨(R_t+F_s)·(W_t+F_s)·(L_t+C_e)⟩_sandbox`` — as a node with no
+        edge from E_s at all: present in the export, but visually and
+        structurally disconnected from the identity it belongs to.
+        """
+        if isinstance(node, Containment):
+            ids: list[str] = []
+            for child in node.children:
+                for mid in self._walk_all(child, composite, node_id):
+                    self.g.nodes[mid]["contained_in"] = node.scope
+                    ids.append(mid)
+            return ids
+        return [self._walk(node, composite, node_id)]
 
     # ---------------------------------------------------------------- queries
     def nodes_by_kind(self, kind: str):
