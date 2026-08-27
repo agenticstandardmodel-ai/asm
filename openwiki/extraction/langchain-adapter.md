@@ -22,6 +22,9 @@ one (see [Adding a New Framework Adapter](extending-adapters.md)).
 
 ```python
 AGENT_CONSTRUCTOR_NAMES = {
+    # LangChain 1.x — current, non-deprecated constructor
+    "create_agent",
+    # Older constructors (still supported, but `create_agent` is preferred)
     "AgentExecutor", "create_react_agent", "create_tool_calling_agent",
     "create_openai_tools_agent", "create_structured_chat_agent",
     "initialize_agent", "create_supervisor",
@@ -32,6 +35,13 @@ AGENT_CONSTRUCTOR_NAMES = {
 (`find_tool_functions(tree)`) **and** a call to one of these constructors
 (`_find_constructor_call`) — a plain function with a `@tool` decorator but
 no recognized agent constructor call does not match, and vice versa.
+
+**Note on LangChain 1.x:** As of LangChain 1.x and LangGraph 1.0,
+`langchain.agents.create_agent` is the current, recommended constructor
+(moved from `langgraph.prebuilt.create_react_agent`). The older
+`create_react_agent` is formally deprecated in favor of `create_agent` but
+remains recognized and supported here for real-world code that hasn't yet
+migrated.
 
 ## `_resolve_tools`: finding the tool list
 
@@ -80,7 +90,7 @@ response channel this adapter always adds).
 
 ## Focused tests
 
-`tests/test_generic_langchain_extraction.py`:
+`tests/test_generic_langchain_extraction.py` (older `create_react_agent` path):
 
 * `test_generic_adapter_classifies_read_and_write_tools` — confirms both
   `(R_t+E_x)` and `(W_t+D_b)` couplings appear, and the formula's fixed
@@ -88,6 +98,17 @@ response channel this adapter always adds).
 * `test_generic_adapter_has_input_boundary` — `I_ext→E_s` present.
 * `test_generic_adapter_metadata_records_constructor` —
   `metadata["constructor"] == "create_react_agent"`.
+
+`tests/test_create_agent_extraction.py` (current LangChain 1.x path):
+
+* `test_create_agent_is_recognized_and_classifies_read_and_write_tools` —
+  confirms extraction works with `langchain.agents.create_agent`, producing
+  the same structure as `create_react_agent`.
+* `test_create_agent_has_input_boundary` — `I_ext→E_s` present.
+* `test_create_agent_metadata_records_constructor` — `metadata["constructor"]
+  == "create_agent"`.
+* `test_create_agent_and_create_react_agent_extract_identically` — both
+  constructors produce identical structural identity for the same tool set.
 
 The [mutating-tools fail-safe fixture](classification.md#focused-tests)
 (`tests/fixtures/mutating_tools_agent.py`) also runs through this adapter
@@ -100,6 +121,7 @@ not just the unit-classification level.
 
 ```bash
 pytest -q tests/test_generic_langchain_extraction.py
+pytest -q tests/test_create_agent_extraction.py
 pytest -q tests/test_classifier_failsafe.py -k mutating_fixture
 ```
 
