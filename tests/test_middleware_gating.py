@@ -122,5 +122,114 @@ agent = create_agent(model="anthropic:claude-sonnet-5", tools=[send_wire_transfe
 
 
 def test_non_literal_middleware_argument_does_not_crash():
+    """MY_MIDDLEWARE = build_middleware_stack() (a function call, not a
+    list) genuinely can't be resolved statically -- distinct from the
+    variable-indirection tests below, where the variable *does* resolve
+    to a literal and must be followed."""
     identity = extract_from_source(NON_LITERAL_MIDDLEWARE_SOURCE)
+    assert "[gated]" not in identity["agent"].notation()
+
+
+# --- one level of variable indirection: as common a style as tools=MY_TOOLS,
+# which the adapter already resolves for the tool list itself. These three
+# sources are identical except for *where* the indirection sits, so any one
+# of them failing pins exactly which resolution step regressed.
+
+MIDDLEWARE_LIST_VIA_VARIABLE_SOURCE = '''
+from langchain.agents import create_agent
+from langchain.agents.middleware import HumanInTheLoopMiddleware
+from langchain_core.tools import tool
+
+
+@tool
+def send_wire_transfer(account: str, amount: float) -> str:
+    """Send a wire transfer to an external account."""
+    return wire_api.send(account, amount)
+
+
+MIDDLEWARE = [
+    HumanInTheLoopMiddleware(interrupt_on={"send_wire_transfer": True}),
+]
+
+agent = create_agent(model="anthropic:claude-sonnet-5", tools=[send_wire_transfer], middleware=MIDDLEWARE)
+'''
+
+
+def test_middleware_argument_via_module_level_variable_is_resolved():
+    identity = extract_from_source(MIDDLEWARE_LIST_VIA_VARIABLE_SOURCE)
+    assert "(W_t+E_x)[gated]" in identity["agent"].notation()
+
+
+MIDDLEWARE_ITEM_VIA_VARIABLE_SOURCE = '''
+from langchain.agents import create_agent
+from langchain.agents.middleware import HumanInTheLoopMiddleware
+from langchain_core.tools import tool
+
+
+@tool
+def send_wire_transfer(account: str, amount: float) -> str:
+    """Send a wire transfer to an external account."""
+    return wire_api.send(account, amount)
+
+
+APPROVAL_GATE = HumanInTheLoopMiddleware(interrupt_on={"send_wire_transfer": True})
+
+agent = create_agent(model="anthropic:claude-sonnet-5", tools=[send_wire_transfer], middleware=[APPROVAL_GATE])
+'''
+
+
+def test_middleware_list_element_via_module_level_variable_is_resolved():
+    identity = extract_from_source(MIDDLEWARE_ITEM_VIA_VARIABLE_SOURCE)
+    assert "(W_t+E_x)[gated]" in identity["agent"].notation()
+
+
+INTERRUPT_ON_VIA_VARIABLE_SOURCE = '''
+from langchain.agents import create_agent
+from langchain.agents.middleware import HumanInTheLoopMiddleware
+from langchain_core.tools import tool
+
+
+@tool
+def send_wire_transfer(account: str, amount: float) -> str:
+    """Send a wire transfer to an external account."""
+    return wire_api.send(account, amount)
+
+
+GATES = {"send_wire_transfer": True}
+
+agent = create_agent(
+    model="anthropic:claude-sonnet-5",
+    tools=[send_wire_transfer],
+    middleware=[HumanInTheLoopMiddleware(interrupt_on=GATES)],
+)
+'''
+
+
+def test_interrupt_on_via_module_level_variable_is_resolved():
+    """This one already worked before the variable-indirection fix --
+    literal_value() resolves a top-level Name through symtab on its own --
+    but wasn't pinned by a test. Pin it now alongside its siblings above so
+    all three indirection points are covered together."""
+    identity = extract_from_source(INTERRUPT_ON_VIA_VARIABLE_SOURCE)
+    assert "(W_t+E_x)[gated]" in identity["agent"].notation()
+
+
+def test_undefined_middleware_name_does_not_crash():
+    """middleware=SOMETHING_NOT_DEFINED_LOCALLY (e.g. imported from
+    another module) -- symtab.get() returns None, must not crash."""
+    source = '''
+from langchain.agents import create_agent
+from langchain_core.tools import tool
+from some_shared_module import SHARED_MIDDLEWARE
+
+
+@tool
+def send_wire_transfer(account: str, amount: float) -> str:
+    """Send a wire transfer to an external account."""
+    return wire_api.send(account, amount)
+
+
+agent = create_agent(model="anthropic:claude-sonnet-5", tools=[send_wire_transfer], middleware=SHARED_MIDDLEWARE)
+'''
+    identity = extract_from_source(source)
     assert "[gated]" not in identity["agent"].notation()

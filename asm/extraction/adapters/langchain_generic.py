@@ -189,11 +189,24 @@ class LangChainToolAgentAdapter(Adapter):
         """
         kwargs = call_kwargs(call)
         middleware_node = kwargs.get("middleware")
+        # middleware=MY_MIDDLEWARE (a module-level list, not written inline)
+        # is exactly as common a style as tools=MY_TOOLS, which
+        # _resolve_tools already handles via literal_value's symtab lookup
+        # -- this needs the same one-level indirection, resolved by hand
+        # here since we need the actual Call nodes back, not literal_value's
+        # flattened values.
+        if isinstance(middleware_node, ast.Name):
+            middleware_node = symtab.get(middleware_node.id)
         if not isinstance(middleware_node, (ast.List, ast.Tuple)):
             return set()
 
         gated: set = set()
         for item in middleware_node.elts:
+            # Same indirection, one level down: middleware=[APPROVAL_GATE]
+            # where APPROVAL_GATE = HumanInTheLoopMiddleware(...) was
+            # assigned separately.
+            if isinstance(item, ast.Name):
+                item = symtab.get(item.id)
             if not (isinstance(item, ast.Call) and call_name(item) in GATING_MIDDLEWARE_NAMES):
                 continue
             item_kwargs = call_kwargs(item)
