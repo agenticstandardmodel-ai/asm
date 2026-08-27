@@ -1,8 +1,10 @@
 """
 Framework-independent fallback adapter for the common LangChain pattern:
 functions decorated with ``@tool`` passed to *some* agent/executor
-constructor (``AgentExecutor``, ``create_react_agent``,
-``create_tool_calling_agent``, a LangGraph supervisor helper, ...).
+constructor (``langchain.agents.create_agent`` — the current, non-deprecated
+constructor as of LangChain 1.x — plus the older ``AgentExecutor``,
+``create_react_agent``, ``create_tool_calling_agent``, a LangGraph
+supervisor helper, ...).
 
 This is intentionally the least framework-specific adapter — it has no
 knowledge of a particular harness's implicitly-supplied capabilities, so
@@ -41,6 +43,13 @@ from asm.extraction.classify import (
 from asm.identity import StructuralIdentity
 
 AGENT_CONSTRUCTOR_NAMES = {
+    # langchain.agents.create_agent — current as of LangChain 1.x. langgraph's
+    # own create_react_agent is formally @deprecated in favor of this (its
+    # deprecation message says so directly: "create_react_agent has been
+    # moved to `langchain.agents`. Please update your import to `from
+    # langchain.agents import create_agent`"). Both are recognized: plenty
+    # of real code still uses the deprecated-but-functional older one.
+    "create_agent",
     "AgentExecutor",
     "create_react_agent",
     "create_tool_calling_agent",
