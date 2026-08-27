@@ -97,10 +97,17 @@ implicitly-granted gates or containment. This is what makes
 uses in Section 6.4 to show that a review "limited to the declared tool
 surface" can miss capabilities the resolved deployment actually has.
 
-If your framework has no meaningful harness-supplied capabilities (a bare
-LangChain agent, say), `declared_only=True` and `declared_only=False` can
-simply produce the same identity — see
-`LangChainToolAgentAdapter` for the minimal case.
+If your framework has no meaningful harness-supplied capabilities,
+`declared_only=True` and `declared_only=False` can simply produce the
+same identity. But check before assuming this is your case:
+`LangChainToolAgentAdapter` looked like the minimal, harness-free example
+until it turned out `create_agent`'s `middleware=[...]` argument *is* a
+harness surface — `HumanInTheLoopMiddleware(interrupt_on={...})` gates a
+tool exactly the way `DeepAgentsAdapter`'s `interrupt_on` does, and until
+that was resolved, a gated tool extracted identically to an ungated one.
+Any constructor argument beyond the tool list is worth asking "does this
+change what's actually reachable?" before deciding declared and effective
+coincide.
 
 ## 4. Test against a real construction
 

@@ -99,7 +99,14 @@ full walkthrough.
     an agent/executor constructor: `langchain.agents.create_agent` (current
     as of LangChain 1.x), plus the older `AgentExecutor`,
     `create_react_agent` (now formally deprecated in `create_agent`'s
-    favor, but still recognized), a LangGraph supervisor, ...
+    favor, but still recognized), a LangGraph supervisor, ... It also
+    resolves `create_agent`'s `middleware=[HumanInTheLoopMiddleware(
+    interrupt_on={...})]` into `[gated]` couplings — LangChain 1.x's own
+    native human-approval-gate mechanism, using the identical
+    `interrupt_on` convention `DeepAgentsAdapter` already resolves for
+    DeepAgents. (Middleware that *grants* capability rather than gating
+    it — e.g. `ShellToolMiddleware` effectively adding `C_e` — isn't
+    resolved yet; a known, separate follow-up.)
   * New frameworks plug in by subclassing `Adapter` — see
     [`docs/EXTENDING.md`](docs/EXTENDING.md). Extraction never imports or
     executes the target framework; it reads source.
