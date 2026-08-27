@@ -46,6 +46,42 @@ def test_gated_and_contained_flags():
     assert sg.g.nodes[contained[0]]["symbol"] == "R_t"
 
 
+def test_multi_member_containment_all_get_edges_from_parent():
+    """Regression: a Containment with more than one member used to return
+    only its first member's id, so Bond's loop drew exactly one edge to
+    the containment regardless of how many members it actually had —
+    every other member became a node with no edge from E_s at all. The
+    paper's own vacation-planning fixture has a 3-member sandbox
+    (R_t+F_s, W_t+F_s, L_t+C_e) and silently lost 2 of the 3 edges."""
+    f = Formula(
+        Bond(
+            Leaf("E_s"),
+            (
+                Leaf("G_c"),
+                Containment(
+                    (Coupling("R_t", "F_s"), Coupling("W_t", "F_s"), Coupling("L_t", "C_e")),
+                    scope="sandbox",
+                ),
+            ),
+        )
+    )
+    si = StructuralIdentity()
+    si.add(Composite("agent", f))
+    sg = StructuralGraph.from_identity(si)
+
+    contained = sg.contained_nodes("sandbox")
+    assert len(contained) == 3
+
+    es = [n for n, d in sg.g.nodes(data=True) if d.get("symbol") == "E_s"][0]
+    bond_targets = {
+        v for u, v, d in sg.g.edges(data=True) if u == es and d.get("kind") == "bond"
+    }
+    # every sandboxed member must be directly reachable from E_s, not just
+    # the first one Containment happened to walk
+    assert set(contained) <= bond_targets
+    assert bond_targets == {n for n, d in sg.g.nodes(data=True) if d.get("symbol") in ("G_c", "R_t", "W_t", "L_t")}
+
+
 def test_multiple_composites_and_delegation():
     si = StructuralIdentity()
     si.add(_retrieval_composite("main"))
