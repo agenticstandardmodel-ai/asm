@@ -96,8 +96,10 @@ full walkthrough.
     worked through in Section 6 of the paper.
   * `LangChainToolAgentAdapter` — a framework-independent fallback for any
     construction that decorates functions with `@tool` and passes them to
-    an agent/executor constructor (`AgentExecutor`, `create_react_agent`,
-    a LangGraph supervisor, ...).
+    an agent/executor constructor: `langchain.agents.create_agent` (current
+    as of LangChain 1.x), plus the older `AgentExecutor`,
+    `create_react_agent` (now formally deprecated in `create_agent`'s
+    favor, but still recognized), a LangGraph supervisor, ...
   * New frameworks plug in by subclassing `Adapter` — see
     [`docs/EXTENDING.md`](docs/EXTENDING.md). Extraction never imports or
     executes the target framework; it reads source.
