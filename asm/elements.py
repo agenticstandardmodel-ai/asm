@@ -3,9 +3,11 @@ The candidate element inventory (Section 3 / Table 1 of the paper).
 
 Twenty recurring architectural functions, organized by two axes:
 
-* **period** — typical dependency depth (P1 substrate-realized ... P4
-  composite-dependent). Descriptive, not a hard dependency rule.
-* **group** — architectural role (infrastructure, operation, state,
+* **period** — what has to already exist for this element to function at
+  all (P1 substrate-realized ... P4 cognition-dependent). A map of
+  dependency, not a ranking of sophistication.
+* **group** — what an element fundamentally does, independent of what any
+  particular system uses it for (infrastructure, operation, state,
   retention, cognition, direction).
 
 An :class:`Element` is a recurring architectural function that remains
@@ -21,9 +23,9 @@ from enum import Enum
 
 class Period(str, Enum):
     P1 = "P1 Substrate-realized"
-    P2 = "P2 Substrate-coupled"
-    P3 = "P3 Execution-scoped"
-    P4 = "P4 Composite-dependent"
+    P2 = "P2 Infrastructure-dependent"
+    P3 = "P3 Execution-dependent"
+    P4 = "P4 Cognition-dependent"
 
 
 class Group(str, Enum):
@@ -54,7 +56,7 @@ F_s = Element("F_s", "File System Environment", Period.P1, Group.INFRASTRUCTURE)
 D_b = Element("D_b", "Structured Data Store", Period.P1, Group.INFRASTRUCTURE)
 E_x = Element("E_x", "External System Interface", Period.P1, Group.INFRASTRUCTURE)
 
-# --- Operation (P2, substrate-coupled) --------------------------------------
+# --- Operation (P2, infrastructure-dependent) -------------------------------
 R_t = Element("R_t", "Read Operation", Period.P2, Group.OPERATION)
 W_t = Element("W_t", "Write Operation", Period.P2, Group.OPERATION)
 L_t = Element("L_t", "Transform Operation", Period.P2, Group.OPERATION)
@@ -79,7 +81,6 @@ P_c = Element("P_c", "Predictive Cognition", Period.P4, Group.COGNITION)
 
 # --- Direction -----------------------------------------------------------------
 A_s = Element("A_s", "Action Selection", Period.P4, Group.DIRECTION)
-
 
 ELEMENTS: dict[str, Element] = {
     e.symbol: e

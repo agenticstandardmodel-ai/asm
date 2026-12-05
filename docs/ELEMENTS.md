@@ -1,10 +1,11 @@
 # The Element Inventory
 
 Reproduced from Table 1 of *A Periodic Table for Agentic Systems: Structural
-Identity as a Foundation for Functional Prediction* (Hinton, 2026). Twenty
-candidate elements, organized by **period** (typical dependency depth) and
-**group** (architectural role). See `asm.elements` for the machine-readable
-form.
+Identity as a Foundation for Functional Prediction* (Hinton, 2026).
+Twenty candidate elements, organized by **period** (what has to already
+exist for the element to function at all) and **group** (what the element
+fundamentally does, independent of what any particular system uses it for).
+See `asm.elements` for the machine-readable form.
 
 | Symbol | Name | Period | Group |
 |---|---|---|---|
@@ -12,24 +13,30 @@ form.
 | `F_s` | File System Environment | P1 Substrate-realized | Infrastructure |
 | `D_b` | Structured Data Store | P1 Substrate-realized | Infrastructure |
 | `E_x` | External System Interface | P1 Substrate-realized | Infrastructure |
-| `R_t` | Read Operation | P2 Substrate-coupled | Operation |
-| `W_t` | Write Operation | P2 Substrate-coupled | Operation |
-| `L_t` | Transform Operation | P2 Substrate-coupled | Operation |
-| `C_t` | Communicate Operation | P2 Substrate-coupled | Operation |
-| `E_s` | Execution State | P2 Substrate-coupled | State |
-| `W_s` | Workflow State | P3 Execution-scoped | State |
-| `C_p` | Checkpoint State | P3 Execution-scoped | State |
-| `S_s` | Session Memory | P3 Execution-scoped | Retention |
-| `W_m` | Working Memory | P3 Execution-scoped | Retention |
-| `E_m` | Episodic Memory | P3 Execution-scoped | Retention |
-| `G_c` | Generative Cognition | P3 Execution-scoped | Cognition |
-| `E_c` | Encoding Cognition | P3 Execution-scoped | Cognition |
-| `P_c` | Predictive Cognition | P4 Composite-dependent | Cognition |
-| `S_m` | Semantic Memory | P4 Composite-dependent | Retention |
-| `P_m` | Procedural Memory | P4 Composite-dependent | Retention |
-| `A_s` | Action Selection | P4 Composite-dependent | Direction |
+| `R_t` | Read Operation | P2 Infrastructure-dependent | Operation |
+| `W_t` | Write Operation | P2 Infrastructure-dependent | Operation |
+| `L_t` | Transform Operation | P2 Infrastructure-dependent | Operation |
+| `C_t` | Communicate Operation | P2 Infrastructure-dependent | Operation |
+| `E_s` | Execution State | P2 Infrastructure-dependent | State |
+| `W_s` | Workflow State | P3 Execution-dependent | State |
+| `C_p` | Checkpoint State | P3 Execution-dependent | State |
+| `S_s` | Session Memory | P3 Execution-dependent | Retention |
+| `W_m` | Working Memory | P3 Execution-dependent | Retention |
+| `E_m` | Episodic Memory | P3 Execution-dependent | Retention |
+| `G_c` | Generative Cognition | P3 Execution-dependent | Cognition |
+| `E_c` | Encoding Cognition | P3 Execution-dependent | Cognition |
+| `P_c` | Predictive Cognition | P4 Cognition-dependent | Cognition |
+| `S_m` | Semantic Memory | P4 Cognition-dependent | Retention |
+| `P_m` | Procedural Memory | P4 Cognition-dependent | Retention |
+| `A_s` | Action Selection | P4 Cognition-dependent | Direction |
 
-## Operation semantics (Section 3.5)
+The paper proposes twenty elements. A documented agent pattern that cannot be
+built from these elements reveals either a missing element or a flaw in an
+existing one, and the notation is built to surface that correction rather
+than hide it. Empirical use may also show that an existing element should be
+split, merged, or reclassified.
+
+## Operation semantics (Section 3.4)
 
 Operations are classified by the *architectural effect the resolved
 construction makes reachable* — not by the OS/transport/display primitive
@@ -46,12 +53,8 @@ used to implement it:
   composite (e.g. a response channel), even when the downstream transport
   persists bytes as part of delivery.
 
-## Why "named skills" aren't elements
+## Representing skills
 
-A transformation skill, information skill, generation skill, or decision
-skill can generally be represented as a composition of cognition, state,
-action selection, and one or more operations against a substrate. Treating
-skills as elements would mix primitive architectural functions with
-reusable compositions of those functions — so `asm` does not model skills
-as a first-class type; extractors decompose them into the twenty elements
-above.
+Describe a reusable skill through the elements that realize it. In the
+Plan-and-Execute Agent (Section 5.6), action selection (`A_s`) connects to
+generative cognition (`G_c`) to route execution between planned steps.

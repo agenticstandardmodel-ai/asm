@@ -1,8 +1,18 @@
 from asm.elements import ELEMENTS, get, Group, Period
 
 
-def test_twenty_elements():
-    assert len(ELEMENTS) == 20
+def test_table_one_inventory():
+    # Table 1, grouped by dependency period in the published inventory.
+    expected = {
+        "P1 Substrate-realized": {"C_e", "F_s", "D_b", "E_x"},
+        "P2 Infrastructure-dependent": {"R_t", "W_t", "L_t", "C_t", "E_s"},
+        "P3 Execution-dependent": {"W_s", "C_p", "S_s", "W_m", "E_m", "G_c", "E_c"},
+        "P4 Cognition-dependent": {"P_c", "S_m", "P_m", "A_s"},
+    }
+    assert {
+        period.value: {symbol for symbol, item in ELEMENTS.items() if item.period == period}
+        for period in Period
+    } == expected
 
 
 def test_lookup():
