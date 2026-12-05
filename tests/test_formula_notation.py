@@ -69,7 +69,9 @@ def test_deep_agent_pattern():
 
 
 def test_plan_and_execute_agent():
-    # Figure 9: E_s-(W_m·W_s·(G_c-A_s)·(R_t+E_x)·(C_t+E_x)·(W_t+E_x)·(L_t+C_e))
+    # Figure 9 bonds action selection to generative cognition. This test
+    # checks element composition. The load-bearing bond on W_s and the
+    # protocol surfaces are additional annotations in the paper.
     f = Formula(
         Bond(
             L("E_s"),
@@ -78,13 +80,12 @@ def test_plan_and_execute_agent():
                 L("W_s"),
                 Bond(L("G_c"), (L("A_s"),)),
                 Coupling("R_t", "E_x"),
-                Coupling("C_t", "E_x"),
                 Coupling("W_t", "E_x"),
                 Coupling("L_t", "C_e"),
             ),
         )
     )
-    assert f.notation() == "E_s-(W_m·W_s·(G_c-A_s)·(R_t+E_x)·(C_t+E_x)·(W_t+E_x)·(L_t+C_e))"
+    assert f.notation() == "E_s-(W_m·W_s·(G_c-A_s)·(R_t+E_x)·(W_t+E_x)·(L_t+C_e))"
 
 
 def test_pii_deployment_equivalence():
