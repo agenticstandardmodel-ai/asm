@@ -1,6 +1,4 @@
-"""Extract structural identity from the paper's own worked example
-(Section 6 / Supplementary Material) and assert it matches the formulas
-derived by hand in the paper's Figure 12, exactly."""
+"""Regression checks for the compact formulas extracted from the Section 6 vacation planner."""
 
 import os
 

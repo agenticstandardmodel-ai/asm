@@ -8,7 +8,7 @@ below.
 ## Development setup
 
 ```bash
-git clone https://github.com/andrew84830813/asm.git
+git clone https://github.com/agenticstandardmodel-ai/asm.git
 cd asm
 python3.10+ -m venv .venv   # any interpreter >=3.10
 source .venv/bin/activate
@@ -61,9 +61,9 @@ be asked to fix that before anything else.
 ## Tests
 
 - `tests/fixtures/vacation_agent.py` is the paper's own Deep Agents
-  worked example (Figure 12) — `tests/test_vacation_extraction.py`
-  asserts the extracted formulas match it exactly, including the
-  declared-vs-effective drift it demonstrates. This must keep passing
+  worked example from Section 6. The regression tests in
+  `tests/test_vacation_extraction.py` check the library’s compact formulas
+  and declared-versus-effective drift. This must keep passing
   byte-for-byte; if a change legitimately alters that output, say so
   explicitly in the PR and explain why.
 - New adapters should ship a fixture under `tests/fixtures/` plus a test

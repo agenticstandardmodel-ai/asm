@@ -1,6 +1,6 @@
 # Structural Formula Notation
 
-Reproduced from Table 2 of the paper.
+The library implements the following notation from Table 2 of the paper.
 
 | Notation | Meaning | `asm` type |
 |---|---|---|
@@ -14,7 +14,7 @@ Reproduced from Table 2 of the paper.
 
 ## Worked example
 
-The vacation-planning main agent's structural formula (Section 6, Figure 12):
+The library derives this compact formula for the vacation-planning main agent in Section 6:
 
 ```
 E_s-(G_c·W_m·W_s·⟨(R_t+F_s)·(W_t+F_s)·(L_t+C_e)⟩_sandbox·(W_t+D_b)·(C_t+E_x))

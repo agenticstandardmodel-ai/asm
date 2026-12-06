@@ -5,7 +5,7 @@ and graph describing an agent's architecture — from agent implementation
 code. It implements the representation proposed in:
 
 > Andrew Hinton, PhD. *A Periodic Table for Agentic Systems: Structural
-> Identity as a Foundation for Functional Prediction.* August 2026.
+> Identity as a Foundation for Functional Prediction.* August 2026. [Read the paper](https://agenticstandardmodel.ai/paper/).
 
 Structural identity is not authority, not provenance, and not a bill of
 materials. It's the architectural elements, couplings, containment, gates,
@@ -22,23 +22,22 @@ main-agent:    E_s-(G_c·W_m·W_s·⟨(R_t+F_s)·(W_t+F_s)·(L_t+C_e)⟩_sandbox
 flights-agent: E_s-(G_c·W_m·⟨(R_t+F_s)·(W_t+F_s)·(L_t+C_e)⟩_sandbox·(R_t+E_x)·(W_t+E_x)[gated])
 ```
 
-— extracted, not hand-derived, from the paper's own Deep Agents
-vacation-planning example (`tests/fixtures/vacation_agent.py`), matching
-Figure 12 of the paper exactly.
+These are the library’s compact formulas for the Deep Agents vacation planner
+in Section 6 of the paper. The extractor reports input and delegation
+separately. The paper also annotates motifs beyond the current extractor.
 
 ## Install
 
+Install the v0.1.0 wheel from the [GitHub release](https://github.com/agenticstandardmodel-ai/asm/releases/tag/v0.1.0).
+
 ```bash
-pip install -e .
+python -m pip install "https://github.com/agenticstandardmodel-ai/asm/releases/download/v0.1.0/agentic_structural_model-0.1.0-py3-none-any.whl"
+asm --help
 ```
 
-Python ≥3.10; the only runtime dependency is `networkx`. This installs the
-`asm` package and the `asm` CLI command regardless of how the project is
-distributed — once published, the PyPI distribution name is
-`agentic-structural-model` (`pip install agentic-structural-model`),
-chosen because `asm` itself is already taken on PyPI by an unrelated
-project; the import path (`import asm`) and CLI command (`asm ...`) are
-unaffected by that name.
+The distribution is `agentic-structural-model`. It provides the `asm` Python
+package and command. It requires Python 3.10 or later and NetworkX. The
+release also includes a source distribution with the examples and test fixtures.
 
 ## Quickstart
 
@@ -78,8 +77,8 @@ full walkthrough.
   retention (`S_s`, `W_m`, `E_m`, `S_m`, `P_m`), cognition (`G_c`, `E_c`,
   `P_c`), direction (`A_s`).
 * **`asm.formula`** — the structural-formula AST (`Bond`, `Coupling`,
-  `Containment`, `Gated`) with a notation renderer that reproduces the
-  paper's condensed notation exactly (`docs/NOTATION.md`).
+  `Containment`, `Gated`) with a renderer for the library's
+  compact structural notation (`docs/NOTATION.md`).
 * **`asm.boundary`** — input boundaries (`I_k→X`) and inter-agent
   delegation (`A_i --A_2--> A_j`).
 * **`asm.graph`** — the same structural identity as a `networkx` graph,
@@ -88,12 +87,12 @@ full walkthrough.
 * **`asm.requirements`** — governance requirements (`NoCoupling`, `Gate`,
   `Contained`) evaluated against a derived identity, plus
   `requirements.diff()` for declared-vs-effective structural drift
-  (Section 5.6).
+  (Section 6.4).
 * **`asm.extraction`** — static, AST-based extractors:
   * `DeepAgentsAdapter` — recognizes `create_deep_agent(...)` and derives
     the harness-supplied workflow state, file-system couplings, sandbox
-    containment, `interrupt_on` gates, and sub-agent delegation exactly as
-    worked through in Section 6 of the paper.
+    containment, `interrupt_on` gates, and sub-agent delegation in the
+    Section 6 worked example.
   * `LangChainToolAgentAdapter` — a framework-independent fallback for any
     construction that decorates functions with `@tool` and passes them to
     an agent/executor constructor: `langchain.agents.create_agent` (current
@@ -162,8 +161,8 @@ pytest -q
 The test suite (`tests/`) includes: notation round-trips for every
 catalog pattern in Section 5 of the paper (retrieval search, ReAct,
 supervisor, model-based planning, plan-and-execute), the full
-vacation-planning worked example asserted against Figure 12 exactly
-(including the declared-vs-effective drift it demonstrates), a
+vacation-planning example with regression checks for the extracted formulas
+and declared-versus-effective drift, a
 sandbox-less Deep Agents variant, a generic-LangChain fixture, graph
 construction/export, the requirements/diff engine, the classifier's
 fail-safe contract (an ambiguous or unrecognized tool name must never
