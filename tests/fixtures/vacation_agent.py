@@ -5,7 +5,7 @@
 #   Identity as a Foundation for Functional Prediction." August 2026.
 #
 # Used here as a fixture: asm's DeepAgentsAdapter should derive the same
-# structural identity the paper derives by hand in Section 6 (Figure 12).
+# structural identity the paper derives by hand in Section 6 (Figure 10).
 
 from deepagents import create_deep_agent
 from deepagents.backends import LangSmithSandbox

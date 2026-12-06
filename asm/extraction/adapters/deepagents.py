@@ -26,7 +26,7 @@ in the paper and Table 4 (the capability-to-element derivation table):
   rather than declared as a domain tool.").
 
 Only the top-level composite carries ``W_s`` and the outward ``C_t+E_x``
-in the paper's worked figure (Figure 12) even though the surrounding table
+in the paper's worked figure (Figure 10) even though the surrounding table
 text says "each agent" for ``write_todos`` — this adapter follows the
 figure (the authoritative rendering) since sub-agent results return
 through the ``A_2`` relationship rather than a duplicated channel. Set

@@ -114,7 +114,7 @@ def test_effective_identity_after_middleware_redirect():
 
 
 def test_vacation_main_agent_formula():
-    # Figure 12: main agent
+    # Figure 10: main agent
     f = Formula(
         Bond(
             L("E_s"),
@@ -132,7 +132,7 @@ def test_vacation_main_agent_formula():
 
 
 def test_vacation_subagent_formula():
-    # Figure 12: flights/hotel sub-agents
+    # Figure 10: flights/hotel sub-agents
     f = Formula(
         Bond(
             L("E_s"),

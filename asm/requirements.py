@@ -1,6 +1,6 @@
 """
 Governance requirements evaluated *against* a derived structural identity
-(Section 5.6 / Section 6): "The formula describes the architecture that is
+(Section 6): "The formula describes the architecture that is
 present, while the requirement describes a condition imposed on that
 architecture." Requirements are deliberately kept separate from the
 structural formula itself.
@@ -146,7 +146,7 @@ def evaluate_all(identity: StructuralIdentity, requirements: list[Requirement]) 
 
 
 # ---------------------------------------------------------------------------
-# Declared vs. effective diff (Section 5.6 — structural drift)
+# Declared vs. effective diff (Section 6.4 — structural drift)
 # ---------------------------------------------------------------------------
 
 @dataclass(frozen=True)

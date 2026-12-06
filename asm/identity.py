@@ -46,7 +46,7 @@ class StructuralIdentity:
     ``kind`` distinguishes a *declared* structural identity (the
     architecture recorded for an agent) from an *effective* structural
     identity (the architecture derived from the resolved construction —
-    see Section 1 and Section 5.6 of the paper).
+    see Section 1 and Section 6.4 of the paper).
     """
 
     composites: dict[str, Composite] = field(default_factory=dict)

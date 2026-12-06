@@ -35,5 +35,5 @@ class Adapter:
         using *only* the explicitly declared tool/capability lists —
         omitting any capability it would otherwise infer from harness or
         framework documentation. This is what lets callers compare a
-        declared identity against the effective one (Section 5.6)."""
+        declared identity against the effective one (Section 6.4)."""
         raise NotImplementedError

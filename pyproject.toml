@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,8 +8,9 @@ version = "0.1.0"
 description = "Agentic Structural Model — extracts structural identity (formula + graph) from agent implementations, per 'A Periodic Table for Agentic Systems: Structural Identity as a Foundation for Functional Prediction' (Hinton, 2026)."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
-authors = [{ name = "Andrew" }]
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Andrew Hinton" }]
 dependencies = [
     "networkx>=3.0",
 ]
@@ -31,9 +32,9 @@ demo = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/andrew84830813/asm"
-Repository = "https://github.com/andrew84830813/asm"
-Issues = "https://github.com/andrew84830813/asm/issues"
+Homepage = "https://agenticstandardmodel.ai/"
+Repository = "https://github.com/agenticstandardmodel-ai/asm"
+Issues = "https://github.com/agenticstandardmodel-ai/asm/issues"
 
 [project.scripts]
 asm = "asm.cli:main"

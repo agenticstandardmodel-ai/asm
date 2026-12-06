@@ -69,5 +69,5 @@ def extract_declared(path_or_code: str, adapters: Optional[list[Adapter]] = None
     explicit tool/capability lists a developer wrote, omitting anything
     the harness implicitly supplies. Compare against :func:`extract` with
     :func:`asm.requirements.diff` to reproduce the paper's declared-vs-
-    effective drift check (Section 5.6)."""
+    effective drift check (Section 6.4)."""
     return extract_from_source(path_or_code, declared_only=True, adapters=adapters)
