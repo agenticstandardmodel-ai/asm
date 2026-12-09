@@ -10,16 +10,22 @@ below.
 ```bash
 git clone https://github.com/agenticstandardmodel-ai/asm.git
 cd asm
-python3.10+ -m venv .venv   # any interpreter >=3.10
+python3 --version         # choose an installed Python >=3.10
+python3 -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
-pytest -q
+python -m pip install -e ".[dev]"
+python -m pytest -q
 ```
 
+On Windows, use `py -3.13 -m venv .venv` (or another installed Python >=3.10)
+and `.venv\Scripts\Activate.ps1` in PowerShell. The core tests do not need
+LangChain, Deep Agents, model keys, or Graphviz.
+
 CI (`.github/workflows/ci.yml`) runs the same suite on every push to
-`master` and every pull request, across Python 3.10–3.13. A PR that
-doesn't pass locally won't pass there either — run `pytest -q` before
-opening one.
+`master` and every pull request, across Python 3.10–3.13. Run
+`python -m pytest -q` before opening a PR. CI also builds the wheel
+and source archive, checks their metadata, and runs tests against the installed
+wheel. Local success on one Python version does not replace the CI matrix.
 
 ## Where contributions are most valuable
 
@@ -78,6 +84,45 @@ Open a GitHub issue or PR. For anything beyond a small fix, opening an
 issue first to agree on the approach saves rework — especially for new
 adapters, since the `Adapter` interface itself may need to grow to fit a
 framework we haven't seen yet.
+
+## Documentation and examples
+
+Start with [Getting started](docs/GETTING_STARTED.md), the [CLI reference](docs/CLI.md),
+and the [Python API guide](docs/PYTHON_API.md). Keep supported patterns and
+[limitations](docs/LIMITATIONS.md) aligned with the source and fixtures.
+When changing an example, run the exact documented commands in a clean environment.
+Distinguish source-only agent fixtures from scripts users should execute; extraction
+must not need target-framework imports or model credentials.
+
+From a checkout with ASM installed:
+
+```bash
+python examples/inspect_agent.py
+python examples/inspect_agent.py tests/fixtures/vacation_agent.py
+python examples/extract_vacation.py
+```
+
+Use the published `agentic-structural-model==0.1.0` in a separate environment to
+check guidance aimed at released-package users. If new behavior only exists on
+`master`, label it accordingly instead of promising it in a PyPI quickstart.
+
+## Counterexamples and PRs
+
+Include the ASM version, Python version, relevant target-framework version,
+a minimal sanitized construction, expected structure with your reasoning, and
+actual extraction/diff output with review diagnostics. Explain whether the issue
+concerns extraction coverage, classification, a relationship, or the model itself.
+For middleware work, test capabilities it grants as well as gates it imposes.
+
+Keep PRs focused. Describe the trigger, changed behavior, and validation. Add a
+fixture/regression test for extraction or classification changes; show executed
+examples for documentation changes. Avoid credentials and proprietary source.
+Do not hand-edit generated `openwiki/` pages; update source documentation instead.
+
+Package publication is separate from documentation work. A README merge changes
+GitHub, while PyPI's embedded README needs an explicitly authorized new version.
+See [documentation and release maintenance](docs/PYPI_RELEASE.md). Do not bump a
+version or dispatch publication as part of an ordinary documentation PR.
 
 ## Code of Conduct
 

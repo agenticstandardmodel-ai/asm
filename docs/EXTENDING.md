@@ -7,6 +7,11 @@ frameworks (a raw LangGraph `StateGraph`, CrewAI, AutoGen, OpenAI's Agents
 SDK, a hand-rolled harness, ...) get support by adding an adapter — no
 changes to the core model are needed.
 
+For the existing adapters' exact supported patterns and known gaps, including
+capability-granting middleware, see [coverage and limitations](LIMITATIONS.md).
+For end-user integration rather than adapter implementation, start with the
+[Python API guide](PYTHON_API.md).
+
 ## 1. Subclass `Adapter`
 
 ```python
@@ -53,8 +58,9 @@ Capability(
 )
 ```
 
-Two invariants this preserves, both in the same direction — `asm` exists to
-catch *understated* capability, so it must never understate any itself:
+Two invariants apply to the tools an adapter resolves. They reduce the risk of
+understating a tool's operation; they do not guarantee complete extraction of
+tools, middleware, or deployment capabilities:
 
 * **An unrecognized tool never becomes a read.** `resolve_operation()`
   applies `FAIL_SAFE_OPERATION` (`W_t`, the most capable operation) and
