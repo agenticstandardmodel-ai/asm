@@ -1,8 +1,8 @@
 # Documentation and PyPI release maintenance
 
-## Current publication status
+## Initial publication record
 
-Verified on **December 9, 2026**: [agentic-structural-model 0.1.0](https://pypi.org/project/agentic-structural-model/0.1.0/) is available on production PyPI. The [publication run](https://github.com/agenticstandardmodel-ai/asm/actions/runs/48296226922) succeeded. Both uploaded distributions are not yanked and match the SHA-256 values pinned in `.github/workflows/pypi.yml`:
+Verified on **December 9, 2026**: [agentic-structural-model 0.1.0](https://pypi.org/project/agentic-structural-model/0.1.0/) is available on production PyPI. The [publication run](https://github.com/agenticstandardmodel-ai/asm/actions/runs/48296226922) succeeded. Both uploaded distributions are not yanked and match the SHA-256 values pinned in the initial 0.1.0 publishing workflow:
 
 | Artifact | SHA-256 |
 | --- | --- |
@@ -35,12 +35,46 @@ A documentation PR is not authorization to publish. Do not dispatch a publishing
 
 The existing 0.1.0 artifacts contain their original README. Editing GitHub cannot rewrite that embedded content. Do not rebuild and try to replace the published 0.1.0 files. Keep README links absolute so a future uploaded description can link to GitHub documentation from PyPI.
 
-## Existing CI and publishing behavior
+## Current CI and publishing behavior
 
-`.github/workflows/ci.yml` runs on pull requests and pushes to `master`. It tests Python 3.10–3.13; on 3.13 it builds distributions, runs `twine check --strict`, installs the wheel in a separate environment, and tests it using source-archive fixtures. It has no PyPI upload step. Local or CI validation builds are not release uploads.
+`.github/workflows/ci.yml` runs on pull requests and pushes to `master`. It tests
+Python 3.10–3.13, builds distributions, checks metadata, and tests an installed
+wheel. Ordinary pushes and PRs do not upload to PyPI.
 
-`.github/workflows/pypi.yml` is a **one-time initial 0.1.0 publication workflow**, not a general next-release pipeline. It runs only by manual dispatch on `master`, defaults `publish` to false, downloads the existing release artifacts, verifies fixed digests and the fixed tag commit, and publishes through the `pypi` environment using Trusted Publishing when explicitly enabled.
+`.github/workflows/pypi.yml` now supports subsequent, explicitly authorized
+releases to the existing ASM project. It retains the registered workflow name,
+`pypi` environment, and Trusted Publishing identity. No permanent token is needed.
+It runs only by manual dispatch from `master` and defaults publication to false.
 
-Its first registry check deliberately stops if the project already exists. Now that publication succeeded, **rerunning even its validation-only mode stops at that check**. It will not refresh the PyPI description or release a later version. Do not remove that guard just to repeat the old upload.
+For an authorized release:
 
-For a future authorized release, maintainers must review a distinct version/tag/artifact plan and update the workflow for the existing project's ownership and release validation. Build from the reviewed commit, validate metadata and clean wheel/source installs, approve publication, then verify production PyPI. This documentation update leaves the package version, tags, publishing workflow, and external settings unchanged.
+1. Update `pyproject.toml`, `asm.__version__`, `CHANGELOG.md`, and developer docs
+   in a reviewed PR. Keep the installation guidance and examples valid for the
+   release. Verify metadata and the embedded README with a local build.
+2. Merge after CI passes, then create a new immutable `vX.Y.Z` tag at the reviewed
+   commit on `master`. Never move a released tag or overwrite existing artifacts.
+3. Run the PyPI workflow from `master` with `release_tag`, the full `expected_sha`,
+   and `publish=false` for validation. It verifies tag/commit/ancestry, matching
+   package and import versions, the existing project's repository link, and that
+   the version does not already exist. It builds and checks distributions, clean
+   wheel/source installations, the regression suite, and documented walkthroughs.
+4. With explicit release authorization, run with `publish=true`. The same checks
+   run before the separate publishing job verifies artifact checksums and uploads
+   through the existing `pypi` environment. Any configured environment approval
+   still applies. Do not bypass it or substitute an unreviewed artifact.
+5. Verify the new version, files, description, and clean installation on production
+   PyPI. Download the run's `asm-release-distributions` artifact and attach those
+   exact files and `SHA256SUMS` to the corresponding GitHub release.
+6. Keep the website's general install command unpinned and its latest-release
+   display sourced from PyPI. Link detailed guidance to the maintained library
+   docs, and review release-specific examples/coverage with each release. Recorded
+   experiments can retain their original pins. Deploy reviewed site content through
+   its existing private-repository process.
+
+The corrected README becomes visible on the main PyPI project page and the newly
+published version's page. The explicit `/0.1.0/` page retains its historical
+README. Use the unversioned project URL when linking to current installation docs.
+
+The original workflow was only for first publication: it required an unregistered
+project and reused fixed 0.1.0 artifacts. That workflow remains in Git history;
+the current workflow does not attempt to republish those files.

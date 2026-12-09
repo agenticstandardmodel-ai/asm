@@ -1,6 +1,6 @@
 # Python API guide
 
-The API below is available in `agentic-structural-model==0.1.0`. Install the package and save `my_agent.py` from [Getting started](GETTING_STARTED.md). The scripts here run with ASM alone and never import that agent file.
+The API below is available in `agentic-structural-model==0.1.1`. Install the package and save `my_agent.py` from [Getting started](GETTING_STARTED.md). The scripts here run with ASM alone and never import that agent file.
 
 ## Extract, inspect, and export
 
