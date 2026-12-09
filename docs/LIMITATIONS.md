@@ -1,6 +1,6 @@
 # Framework coverage and limitations
 
-This guide describes the shipped v0.1.0 implementation. ASM is a research prototype using Python AST inspection and heuristics. It is not a sound or complete static analyzer, a runtime monitor, a permission engine, or a security certification.
+This guide describes the shipped v0.1.1 implementation. ASM is a research prototype using Python AST inspection and heuristics. It is not a sound or complete static analyzer, a runtime monitor, a permission engine, or a security certification.
 
 ## Recognized patterns
 

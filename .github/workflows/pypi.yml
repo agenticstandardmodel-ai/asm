@@ -1,57 +1,85 @@
-name: PyPI release (v0.1.0)
+name: PyPI release
 on:
   workflow_dispatch:
     inputs:
+      release_tag:
+        description: Existing release tag (for example v0.1.1)
+        type: string
+        required: true
+      expected_sha:
+        description: Full reviewed commit SHA that the tag must resolve to
+        type: string
+        required: true
       publish:
-        description: Publish the verified v0.1.0 artifacts to PyPI
+        description: Publish the validated new version to production PyPI
         type: boolean
         required: true
         default: false
 permissions:
   contents: read
 concurrency:
-  group: pypi-v0.1.0
+  group: pypi-release
   cancel-in-progress: false
 jobs:
   validate:
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ inputs.release_tag }}
+      EXPECTED_SHA: ${{ inputs.expected_sha }}
     steps:
+      - name: Validate release inputs
+        shell: bash
+        run: |
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ inputs.release_tag }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify reviewed tag and master ancestry
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" = "$EXPECTED_SHA"
+          git merge-base --is-ancestor HEAD origin/master
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.13'
-      - name: Check PyPI name
+      - name: Check package version and existing PyPI project
         run: |
           python - <<'PY'
-          import urllib.error, urllib.request
-          try:
-              with urllib.request.urlopen('https://pypi.org/pypi/agentic-structural-model/json', timeout=30) as response:
-                  raise SystemExit('Project already exists; review ownership before continuing.')
-          except urllib.error.HTTPError as exc:
-              if exc.code != 404:
-                  raise
-          print('No public project found; name is not reserved.')
+          import ast, json, os, pathlib, tomllib, urllib.request
+          project = tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']
+          version = os.environ['RELEASE_TAG'].removeprefix('v')
+          assert project['name'] == 'agentic-structural-model'
+          assert project['version'] == version
+          tree = ast.parse(pathlib.Path('asm/__init__.py').read_text())
+          versions = [ast.literal_eval(node.value) for node in tree.body
+                      if isinstance(node, ast.Assign)
+                      and any(isinstance(t, ast.Name) and t.id == '__version__' for t in node.targets)]
+          assert versions == [version]
+          with urllib.request.urlopen('https://pypi.org/pypi/agentic-structural-model/json', timeout=30) as response:
+              live = json.load(response)
+          assert live['info']['project_urls']['Repository'] == 'https://github.com/' + os.environ['GITHUB_REPOSITORY']
+          if version in live['releases']:
+              raise SystemExit(f'{version} already exists on PyPI; do not replace a published release.')
+          print(f'Validated new version {version} for the existing ASM project.')
           PY
-      - name: Download and verify existing release
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Build and validate distributions
         run: |
-          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/v0.1.0" --jq '.sha')" = '915628235799ce73acc1a6c69a52942c80033f96'
-          gh release download v0.1.0 --repo "$GITHUB_REPOSITORY" --dir dist --pattern 'agentic_structural_model-0.1.0-py3-none-any.whl' --pattern 'agentic_structural_model-0.1.0.tar.gz'
-          (cd dist && sha256sum --check <<'SUMS'
-          1f3a3ce4d95d131e96e7d4867b5354bebe2614f49c471d388444814cef241e80  agentic_structural_model-0.1.0-py3-none-any.whl
-          f55e5efcff44f9beecc18511479afd4413cb264b128e5494a994bb63eb958f98  agentic_structural_model-0.1.0.tar.gz
-          SUMS
-          )
-      - name: Validate metadata and installed wheel
-        run: |
-          python -m pip install twine
+          python -m pip install build twine
+          python -m build
           python -m twine check --strict dist/*
+          test "$(find dist -mindepth 1 -maxdepth 1 | wc -l)" -eq 2
+          (cd dist && sha256sum *.whl *.tar.gz > SHA256SUMS)
+      - name: Validate installed wheel and documented walkthroughs
+        run: |
           python -m venv "$RUNNER_TEMP/asm-consumer"
           consumer="$RUNNER_TEMP/asm-consumer/bin"
           "$consumer/python" -m pip install dist/*.whl pytest
           "$consumer/python" -m pip check
-          "$consumer/python" -I -c 'import asm; from importlib.metadata import version; assert asm.__version__ == version("agentic-structural-model") == "0.1.0"'
+          "$consumer/python" -I -c 'import asm, os; from importlib.metadata import version; assert asm.__version__ == version("agentic-structural-model") == os.environ["RELEASE_TAG"][1:]'
           "$consumer/asm" --help
           mkdir "$RUNNER_TEMP/asm-source"
           tar -xzf dist/*.tar.gz -C "$RUNNER_TEMP/asm-source"
@@ -59,6 +87,8 @@ jobs:
             cd "$RUNNER_TEMP/asm-source"/*
             "$consumer/asm" extract tests/fixtures/vacation_agent.py --format json > /dev/null
             "$consumer/asm" diff tests/fixtures/vacation_agent.py
+            "$consumer/python" -I examples/inspect_agent.py
+            "$consumer/python" -I examples/extract_vacation.py
             "$consumer/python" -I -m pytest --import-mode=importlib -q tests
           )
       - name: Validate source installation
@@ -67,16 +97,14 @@ jobs:
           consumer="$RUNNER_TEMP/asm-sdist-consumer/bin"
           "$consumer/python" -m pip install dist/*.tar.gz
           "$consumer/python" -m pip check
-          "$consumer/python" -I -c 'import asm; from importlib.metadata import version; assert asm.__version__ == version("agentic-structural-model") == "0.1.0"'
+          "$consumer/python" -I -c 'import asm, os; from importlib.metadata import version; assert asm.__version__ == version("agentic-structural-model") == os.environ["RELEASE_TAG"][1:]'
           "$consumer/asm" --help
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: asm-v0.1.0-distributions
-          path: |
-            dist/agentic_structural_model-0.1.0-py3-none-any.whl
-            dist/agentic_structural_model-0.1.0.tar.gz
+          name: asm-release-distributions
+          path: dist/*
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 30
   publish:
     if: inputs.publish && github.ref == 'refs/heads/master'
     needs: validate
@@ -89,14 +117,11 @@ jobs:
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: asm-v0.1.0-distributions
+          name: asm-release-distributions
           path: dist
       - name: Verify digests before publication
         run: |
-          (cd dist && sha256sum --check <<'SUMS'
-          1f3a3ce4d95d131e96e7d4867b5354bebe2614f49c471d388444814cef241e80  agentic_structural_model-0.1.0-py3-none-any.whl
-          f55e5efcff44f9beecc18511479afd4413cb264b128e5494a994bb63eb958f98  agentic_structural_model-0.1.0.tar.gz
-          SUMS
-          )
-          test "$(find dist -mindepth 1 -maxdepth 1 | wc -l)" -eq 2
+          test "$(find dist -mindepth 1 -maxdepth 1 | wc -l)" -eq 3
+          (cd dist && sha256sum --check SHA256SUMS)
+          rm dist/SHA256SUMS
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086

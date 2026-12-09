@@ -19,9 +19,9 @@ python -m pip install agentic-structural-model
 asm --help
 ```
 
-[Version 0.1.0 is available on PyPI](https://pypi.org/project/agentic-structural-model/0.1.0/). The distribution name is `agentic-structural-model`; the import and command are `asm`. Do not use `pip install asm`, which names a different project. The core runtime dependency is NetworkX; LangChain, Deep Agents, Graphviz, and notebook tools are not required for static extraction.
+[Get the latest release on PyPI](https://pypi.org/project/agentic-structural-model/). The distribution name is `agentic-structural-model`; the import and command are `asm`. Do not use `pip install asm`, which names a different project. The core runtime dependency is NetworkX; LangChain, Deep Agents, Graphviz, and notebook tools are not required for static extraction.
 
-For a reproducible installation, use `python -m pip install "agentic-structural-model==0.1.0"`. See [environment setup and troubleshooting](https://github.com/agenticstandardmodel-ai/asm/blob/master/docs/GETTING_STARTED.md#install-in-a-clean-environment).
+For a reproducible installation, use `python -m pip install "agentic-structural-model==0.1.1"`. See [environment setup and troubleshooting](https://github.com/agenticstandardmodel-ai/asm/blob/master/docs/GETTING_STARTED.md#install-in-a-clean-environment).
 
 ## Your first analysis
 
@@ -118,7 +118,7 @@ The [Python API guide](https://github.com/agenticstandardmodel-ai/asm/blob/maste
 
 `extract_declared()` derives a same-source baseline from explicitly listed tools. `extract()` adds the capabilities and relationships recognized by the selected adapter. Neither function retrieves a registry entry or reads an agent's prose description as a declaration. To check a separate declaration, construct a `StructuralIdentity` independently and pass it to `requirements.diff()`.
 
-In v0.1.0, `diff()` compares composite names, element sets, and rendered formula strings. It does **not** compare delegation edges, input boundaries, or metadata. Inspect those separately. Structural drift includes newly represented protection, such as an approval gate; it is not necessarily a policy violation.
+In v0.1.1, `diff()` compares composite names, element sets, and rendered formula strings. It does **not** compare delegation edges, input boundaries, or metadata. Inspect those separately. Structural drift includes newly represented protection, such as an approval gate; it is not necessarily a policy violation.
 
 ## Coverage and limitations
 

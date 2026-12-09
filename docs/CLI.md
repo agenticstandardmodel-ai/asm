@@ -1,6 +1,6 @@
 # CLI reference
 
-The `asm` command is installed by `python -m pip install agentic-structural-model`. These commands describe v0.1.0. `python -m asm.cli` is an alternative using the active Python interpreter.
+The `asm` command is installed by `python -m pip install agentic-structural-model`. These commands describe v0.1.1. `python -m asm.cli` is an alternative using the active Python interpreter.
 
 ```text
 asm [-h] {extract,diff} ...
@@ -74,7 +74,7 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.13'
-      - run: python -m pip install "agentic-structural-model==0.1.0"
+      - run: python -m pip install "agentic-structural-model==0.1.1"
       - run: test -f my_agent.py && asm diff my_agent.py --fail-on-drift
 ```
 

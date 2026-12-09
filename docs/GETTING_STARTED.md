@@ -1,6 +1,6 @@
 # Getting started with ASM
 
-These examples work with the published `agentic-structural-model==0.1.0` and the current `master` API. ASM analyzes Python source without importing or executing it. You need neither model credentials nor the target framework for these commands.
+These examples work with the published `agentic-structural-model==0.1.1` and the current `master` API. ASM analyzes Python source without importing or executing it. You need neither model credentials nor the target framework for these commands.
 
 ## Install in a clean environment
 
@@ -28,7 +28,7 @@ python -c "import asm; from importlib.metadata import version; print(asm.__versi
 asm --help
 ```
 
-For release 0.1.0 the version command prints `0.1.0 0.1.0`. Pin with `python -m pip install "agentic-structural-model==0.1.0"` when reproducing a result. If `asm` is not on PATH, activate the environment or use `python -m asm.cli --help`. If pip reports no matching distribution, first check the interpreter version and selected package index. The install name is not `asm`.
+For release 0.1.1 the version command prints `0.1.1 0.1.1`. Pin with `python -m pip install "agentic-structural-model==0.1.1"` when reproducing a result. If `asm` is not on PATH, activate the environment or use `python -m asm.cli --help`. If pip reports no matching distribution, first check the interpreter version and selected package index. The install name is not `asm`.
 
 ## Analyze a minimal LangChain construction
 
