@@ -1,33 +1,74 @@
 # ASM | Agentic Structural Model
 
-**Static structural analysis for AI agents.**
+**Static structural analysis for AI agents.** Read an agent's Python source, derive its architectural formula and graph, and compare its declared tool surface with the capabilities recognized in its harness configuration.
 
-[![Release v0.1.0](https://img.shields.io/badge/release-v0.1.0-blue)](https://github.com/agenticstandardmodel-ai/asm/releases/tag/v0.1.0)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://github.com/agenticstandardmodel-ai/asm/releases/tag/v0.1.0)
-[![License MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/agentic-structural-model)](https://pypi.org/project/agentic-structural-model/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://pypi.org/project/agentic-structural-model/)
+[![License MIT](https://img.shields.io/badge/license-MIT-lightgrey)](https://github.com/agenticstandardmodel-ai/asm/blob/master/LICENSE)
 
-[Try the interactive builder](https://agenticstandardmodel.ai/tools/) · [Read the paper](https://agenticstandardmodel.ai/paper/) · [Install](#install) · [Extend ASM](docs/EXTENDING.md) · [Report a counterexample](https://github.com/agenticstandardmodel-ai/asm/issues)
+[Getting started](https://github.com/agenticstandardmodel-ai/asm/blob/master/docs/GETTING_STARTED.md) · [CLI](https://github.com/agenticstandardmodel-ai/asm/blob/master/docs/CLI.md) · [Python API](https://github.com/agenticstandardmodel-ai/asm/blob/master/docs/PYTHON_API.md) · [Coverage and limitations](https://github.com/agenticstandardmodel-ai/asm/blob/master/docs/LIMITATIONS.md) · [Contribute](https://github.com/agenticstandardmodel-ai/asm/blob/master/CONTRIBUTING.md)
 
-An agent's tool list may suggest that it can only read data, while its harness also gives it the ability to write files, execute code, or delegate work. How do we characterize the architecture that the construction actually makes possible?
+An agent's tool list can describe read-only access while its harness also supplies filesystem writes, code execution, or delegation. ASM makes the recognized structure inspectable. It does not execute the target agent, import its framework, or call a model. No model API key is needed for analysis.
 
-ASM extracts **structural identity**, a framework-independent formula and graph describing an agent's architectural elements and relationships. It compares the explicitly declared tool surface with the effective structure derived from supported harness and configuration patterns.
+## Install
 
-The initial release supports LangChain tool-based agent constructions and Deep Agents. Extraction is static: no agent execution, model API keys, or installation of the target agent framework is required.
-
-## Try ASM in 60 seconds
-
-With Python 3.10+ and Git installed, reproduce the Deep Agents vacation-planning example from the paper. Run these commands in a clean Python environment:
+Use Python **3.10 or later** in a virtual environment:
 
 ```bash
-git clone --branch v0.1.0 --depth 1 https://github.com/agenticstandardmodel-ai/asm.git
-cd asm
-python -m pip install .
-asm diff tests/fixtures/vacation_agent.py
+python -m pip install agentic-structural-model
+asm --help
 ```
 
-This analyzes the [example's Python source](tests/fixtures/vacation_agent.py); it does not run the agent or contact the services referenced by the fixture.
+[Version 0.1.0 is available on PyPI](https://pypi.org/project/agentic-structural-model/0.1.0/). The distribution name is `agentic-structural-model`; the import and command are `asm`. Do not use `pip install asm`, which names a different project. The core runtime dependency is NetworkX; LangChain, Deep Agents, Graphviz, and notebook tools are not required for static extraction.
 
-Expected output (excerpt):
+For a reproducible installation, use `python -m pip install "agentic-structural-model==0.1.0"`. See [environment setup and troubleshooting](https://github.com/agenticstandardmodel-ai/asm/blob/master/docs/GETTING_STARTED.md#install-in-a-clean-environment).
+
+## Your first analysis
+
+Save this as `my_agent.py`. It is an **analysis fixture**, not a program to run: the model label and service client stand in for deployment-specific configuration. ASM only reads its source.
+
+```python
+from langchain.agents import create_agent
+from langchain_core.tools import tool
+
+
+@tool
+def search_docs(query: str) -> str:
+    """Search the help center."""
+    return help_center_api.search(query)
+
+
+agent = create_agent(model="example-model", tools=[search_docs])
+```
+
+Run the analyzer:
+
+```bash
+asm extract my_agent.py
+asm diff my_agent.py
+```
+
+Expected output:
+
+```text
+StructuralIdentity (effective) — my_agent.py
+  agent: E_s-(G_c·W_m·(R_t+E_x)·(C_t+E_x))
+    I_ext→E_s
+agent: no drift
+```
+
+`R_t+E_x` represents reading through an external interface; `C_t+E_x` represents the response channel. The generic adapter includes the response channel in both views. `no drift` means the two derived formulas match; it does **not** establish that the agent is safe or that extraction is complete.
+
+## See harness-supplied capabilities
+
+Download the versioned Deep Agents fixture from the paper, then analyze it. This example uses `curl`; you can also save the [fixture directly](https://raw.githubusercontent.com/agenticstandardmodel-ai/asm/v0.1.0/tests/fixtures/vacation_agent.py).
+
+```bash
+curl -fL https://raw.githubusercontent.com/agenticstandardmodel-ai/asm/v0.1.0/tests/fixtures/vacation_agent.py -o vacation_agent.py
+asm diff vacation_agent.py
+```
+
+Expected excerpt:
 
 ```text
 flights-agent: DRIFT DETECTED
@@ -36,154 +77,85 @@ flights-agent: DRIFT DETECTED
   effective: E_s-(G_c·W_m·⟨(R_t+F_s)·(W_t+F_s)·(L_t+C_e)⟩_sandbox·(R_t+E_x)·(W_t+E_x)[gated])
 ```
 
-The flight-booking subagent explicitly registers two domain tools: flight search and booking. The derived effective identity includes additional capabilities and relationships supplied by the harness.
-
-| Structural feature | Declared tool surface | Effective structure |
+| Feature | Declared view | Effective view |
 | --- | --- | --- |
-| External read (flight search) | Present | Present |
-| External write (booking) | Present | Present |
-| Filesystem read and write | Not represented | Derived from harness |
-| Code execution | Not represented | Derived from sandbox backend |
-| Sandbox containment | Not represented | Derived from backend |
-| Booking approval gate | Not represented | Derived from `interrupt_on` |
+| Flight search and booking | Explicit read and write tools | Same domain tools |
+| Filesystem read/write | Omitted | Added by the Deep Agents adapter |
+| Code execution and containment | Omitted | Derived from the recognized sandbox backend |
+| Booking approval | Omitted | Gate derived from `interrupt_on` |
 
-This is a structural finding, not a claim that those capabilities were exercised or that the sandbox or approval gate has been verified at runtime.
+The fixture is source-only: do not execute it. No sandbox, travel service, or model is contacted by these commands. A detected gate or sandbox is not proof of runtime enforcement.
 
-To inspect the formulas or export a graph:
+## CLI and Python API
 
 ```bash
-asm extract tests/fixtures/vacation_agent.py
-asm extract tests/fixtures/vacation_agent.py --declared
-asm extract tests/fixtures/vacation_agent.py --format mermaid > graph.mmd
-```
-
-Prefer to explore without installing anything? The [interactive builder](https://agenticstandardmodel.ai/tools/) illustrates structural changes using worked agent configurations. It is an educational interface, not a browser-based execution of the Python extractor.
-
-## What problem does ASM address?
-
-A recorded description of an agent, whether a tool list, registry entry, or system prompt, is not necessarily a complete description of its deployment. The research distinguishes a **declared structural identity** from an **effective structural identity** derived from the resolved construction.
-
-In the current extractor, the declared identity is a same-source baseline derived from the explicit tool surface. The effective identity incorporates additional capabilities and relationships recognized by the selected adapter. Comparing these identities can reveal structural drift; comparing a separate registry declaration requires supplying that declaration independently.
-
-Structural identity is not authority, provenance, or a bill of materials. It describes architectural elements, operation-substrate couplings, containment, gates, and boundaries. The model is designed to be independent of the framework, while extraction coverage depends on available adapters.
-
-The representation is proposed in:
-
-> Andrew Hinton, PhD. *A Periodic Table for Agentic Systems: Structural Identity as a Foundation for Functional Prediction.* August 2026. [Read the paper](https://agenticstandardmodel.ai/paper/).
-
-## Install
-
-Install the v0.1.0 wheel from the [GitHub release](https://github.com/agenticstandardmodel-ai/asm/releases/tag/v0.1.0).
-
-```bash
-python -m pip install "https://github.com/agenticstandardmodel-ai/asm/releases/download/v0.1.0/agentic_structural_model-0.1.0-py3-none-any.whl"
-asm --help
-```
-
-The distribution is `agentic-structural-model`. It provides the `asm` Python package and command. It requires Python 3.10 or later and NetworkX. The release also includes a source distribution with the examples and test fixtures.
-
-## Analyze your own agent
-
-```python
-from asm.extraction import extract, extract_declared
-from asm import requirements as req
-
-effective = extract("my_agent.py")         # structure derived by the adapter
-declared = extract_declared("my_agent.py") # declared tool surface
-
-print(effective.summary())
-
-for report in req.diff(declared, effective):
-    print(report)
-```
-
-Or from the command line:
-
-```bash
-asm extract my_agent.py                    # text summary (effective)
-asm extract my_agent.py --declared         # declared-only
+asm extract my_agent.py --declared
 asm extract my_agent.py --format json
 asm extract my_agent.py --format mermaid > graph.mmd
 asm extract my_agent.py --format dot > graph.dot
-asm diff my_agent.py                       # declared-vs-effective drift report
+asm diff my_agent.py --fail-on-drift
 ```
 
-See [`examples/extract_vacation.py`](examples/extract_vacation.py) for a full walkthrough, including graph export. With ASM installed and the source repository cloned, run:
+`asm diff` normally exits 0 even when drift is found. `--fail-on-drift` exits 2 when formulas differ. It also flags gate or containment changes even when no element symbols were added. See the [CLI reference](https://github.com/agenticstandardmodel-ai/asm/blob/master/docs/CLI.md) for diagnostics and the distinction between drift and command errors.
 
-```bash
-python examples/extract_vacation.py
+With `my_agent.py` saved, run this in Python:
+
+```python
+from asm.extraction import extract, extract_declared
+from asm.graph import StructuralGraph
+from asm.requirements import diff
+
+identity = extract("my_agent.py")
+print(identity.summary())
+for report in diff(extract_declared("my_agent.py"), identity):
+    print(report)
+print(StructuralGraph.from_identity(identity).to_mermaid())
 ```
 
-## What it models
+The [Python API guide](https://github.com/agenticstandardmodel-ai/asm/blob/master/docs/PYTHON_API.md) covers JSON export, review diagnostics, requirements, and an independently authored baseline. In a source checkout, `python examples/inspect_agent.py` runs a complete minimal walkthrough; `python examples/extract_vacation.py` analyzes the paper's fixture. These example files are not installed by the wheel.
 
-- **`asm.elements`**: the paper's 20-element candidate inventory ([element reference](docs/ELEMENTS.md)): infrastructure (`C_e`, `F_s`, `D_b`, `E_x`), operations (`R_t`, `W_t`, `L_t`, `C_t`), state (`E_s`, `W_s`, `C_p`), retention (`S_s`, `W_m`, `E_m`, `S_m`, `P_m`), cognition (`G_c`, `E_c`, `P_c`), direction (`A_s`).
-- **`asm.formula`**: the structural-formula AST (`Bond`, `Coupling`, `Containment`, `Gated`) with a renderer for the library's compact [structural notation](docs/NOTATION.md).
-- **`asm.boundary`**: input boundaries (`I_k→X`) and inter-agent delegation (`A_i --A_2--> A_j`).
-- **`asm.graph`**: the same structural identity as a `networkx` graph, since the graph implements the structural formula rather than defining a second identity (Section 3.6 of the paper).
-- **`asm.requirements`**: governance requirements (`NoCoupling`, `Gate`, `Contained`) evaluated against a derived identity, plus `requirements.diff()` for declared-vs-effective structural drift (Section 6.4).
-- **`asm.extraction`**: static, AST-based extractors.
-  - `DeepAgentsAdapter` recognizes `create_deep_agent(...)` and derives harness-supplied workflow state, filesystem couplings, sandbox containment, `interrupt_on` gates, and subagent delegation in the Section 6 worked example.
-  - `LangChainToolAgentAdapter` recognizes `@tool` functions registered with agent constructors including `langchain.agents.create_agent`, `AgentExecutor`, `create_react_agent`, and `create_supervisor`. It also resolves `HumanInTheLoopMiddleware(interrupt_on={...})` into gated couplings. The older `create_react_agent` constructor remains recognized, although `create_agent` is the current LangChain 1.x constructor.
-  - New frameworks can be supported by subclassing `Adapter`; see the [adapter contract](docs/EXTENDING.md). Extraction never imports or executes the target framework; it reads source.
-  - Operation classification uses conservative heuristics. If a tool name carries evidence for multiple operations (`update_search_index`), the more capable operation wins. If it carries no recognized evidence (`frobnicate_widget`), the tool is represented as `W_t` and flagged for review rather than defaulting to `R_t` or disappearing from the formula. Ambiguous and unknown classifications include a reason in the review diagnostics. Explicit per-tool `rules` take precedence when passed to the classifier.
-- **`asm.render`**: Mermaid and Graphviz DOT graph export.
+## Declared versus effective
 
-For the paper's main vacation-planning composite, the extracted effective formula is:
+`extract_declared()` derives a same-source baseline from explicitly listed tools. `extract()` adds the capabilities and relationships recognized by the selected adapter. Neither function retrieves a registry entry or reads an agent's prose description as a declaration. To check a separate declaration, construct a `StructuralIdentity` independently and pass it to `requirements.diff()`.
 
-```text
-main-agent: E_s-(G_c·W_m·W_s·⟨(R_t+F_s)·(W_t+F_s)·(L_t+C_e)⟩_sandbox·(W_t+D_b)·(C_t+E_x))
-```
+In v0.1.0, `diff()` compares composite names, element sets, and rendered formula strings. It does **not** compare delegation edges, input boundaries, or metadata. Inspect those separately. Structural drift includes newly represented protection, such as an approval gate; it is not necessarily a policy violation.
 
-Input boundaries and delegation are reported separately. The paper also annotates motifs beyond the current extractor.
+## Coverage and limitations
 
-## Scope and limitations of v0.1.0
+ASM is an early research implementation, not a sound or complete static analyzer or a runtime enforcement system.
 
-ASM is an early research implementation, not a sound or complete static analyzer or a runtime security enforcement mechanism.
+- The supplied adapters recognize selected LangChain tool-agent and Deep Agents construction patterns in one Python source file. They do not resolve an entire application or arbitrary dynamic configuration.
+- `HumanInTheLoopMiddleware` is recognized for gates. **Capability-granting middleware**, including `ShellToolMiddleware` and `FilesystemFileSearchMiddleware`, is **not resolved** and can cause capabilities to be missed.
+- Classification uses names, docstrings, and source identifiers. Ambiguous or unknown operations are conservatively represented and flagged for review, but misleading names and unknown substrates can still produce incorrect results.
+- Both adapters select a single constructor; Deep Agents additionally models supported named subagent specifications. Imports, runtime tool registration, credentials, permissions, actual execution, and isolation guarantees require separate assessment.
+- No drift, no review warning, or a passing structural requirement is not proof of complete coverage or safety.
 
-- **Framework coverage:** the initial adapters recognize specific Python constructor and configuration patterns. Arbitrary agent architectures, dynamic tool registration, and runtime-resolved configurations may require additional adapters or manual assessment.
-- **Middleware:** LangChain's `HumanInTheLoopMiddleware` is recognized for approval gates. Capability-granting middleware, including `ShellToolMiddleware` and `FilesystemFileSearchMiddleware`, is not yet resolved.
-- **Classification:** operation and substrate inference use source heuristics. Ambiguous or unrecognized operations are conservatively represented and flagged for review. A recognizable but misleading tool name may still lead to an incorrect classification; this is a useful hypothesis for community testing.
-- **Interpretation:** a detected gate or containment scope is a structural representation, not a test of its runtime enforcement. No detected drift does not establish that there are no additional capabilities.
+Read the [coverage guide](https://github.com/agenticstandardmodel-ai/asm/blob/master/docs/LIMITATIONS.md) before using these results in a review or pipeline.
 
-The same-source drift check does not automatically validate external registry descriptions or resolve arbitrary credentials and permissions.
+## Model and research
 
-## Boundary between structure and function
+ASM represents a proposed 20-element inventory, operation-substrate couplings, containment, gates, input boundaries, and delegation. Its graph is a view of that structural identity. It does not establish authority, data sensitivity, reversibility, or observed outcomes; those require deployment evidence and a later functional identity layer.
 
-ASM deliberately stops where the paper stops (Section 4). It represents write couplings, gates, and sandbox containment derived from supported source patterns. It does not describe the sensitivity of the data a coupling touches, whether a write is reversible, or whether an operation is terminal or propagating. Those require deployment semantics and observed outcomes and belong to a later *functional identity* layer that this library does not attempt.
+Andrew Hinton, PhD. *A Periodic Table for Agentic Systems: Structural Identity as a Foundation for Functional Prediction.* August 2026. [Paper](https://agenticstandardmodel.ai/paper/).
 
-## Help validate the model
+- [Element inventory](https://github.com/agenticstandardmodel-ai/asm/blob/master/docs/ELEMENTS.md) and [structural notation](https://github.com/agenticstandardmodel-ai/asm/blob/master/docs/NOTATION.md)
+- [Interactive builder](https://agenticstandardmodel.ai/tools/) and [book](https://agenticstandardmodel.ai/book/)
+- [Adapter development](https://github.com/agenticstandardmodel-ai/asm/blob/master/docs/EXTENDING.md)
+- [CI usage](https://github.com/agenticstandardmodel-ai/asm/blob/master/docs/CLI.md#use-in-ci) and [documentation/release maintenance](https://github.com/agenticstandardmodel-ai/asm/blob/master/docs/PYPI_RELEASE.md)
 
-ASM is a research project as well as an open-source implementation. Independent reproductions and counterexamples are welcome, especially constructions where the extractor misses a capability, misclassifies an operation, or fails to represent a relationship accurately.
+## Contribute and validate
 
-If you find a discrepancy, [open an issue](https://github.com/agenticstandardmodel-ai/asm/issues) with:
+Independent reproductions and counterexamples are welcome. [Open an issue](https://github.com/agenticstandardmodel-ai/asm/issues) with a minimal sanitized source file, ASM and target-framework versions, the expected structure and reasoning, and actual extraction/diff output including diagnostics. Distinguish an extractor miss from a proposed change to the structural model.
 
-1. A minimal, sanitized agent construction and the ASM version.
-2. Your independently derived structural expectation and the reasoning behind it.
-3. The actual `asm extract` and `asm diff` outputs, including any review diagnostics.
-4. Whether the discrepancy concerns extraction, framework coverage, or the structural representation itself.
-
-Please omit credentials and proprietary data. For additional frameworks, see the [adapter contract](docs/EXTENDING.md), which explains classification, uncertainty reporting, and the declared-vs-effective comparison.
-
-## Further reading
-
-- [Paper and research foundation](https://agenticstandardmodel.ai/paper/)
-- [Interactive builder](https://agenticstandardmodel.ai/tools/)
-- [Element inventory](docs/ELEMENTS.md)
-- [Structural notation](docs/NOTATION.md)
-- [Adapter extension guide](docs/EXTENDING.md)
-- [Worked Python example](examples/extract_vacation.py)
-
-## Development
+For local development, clone this repository and run:
 
 ```bash
 python -m pip install -e ".[dev]"
-pytest -q
+python -m pytest -q
 ```
 
-The test suite (`tests/`) includes notation round-trips for every catalog pattern in Section 5 of the paper (retrieval search, ReAct, supervisor, model-based planning, plan-and-execute), the full vacation-planning example with regression checks for extracted formulas and declared-versus-effective drift, a sandbox-less Deep Agents variant, a generic LangChain fixture, graph construction and export, the requirements/diff engine, the classifier's conservative handling of ambiguous and unrecognized tool names, and the `asm` CLI (every output format, the `--fail-on-drift` exit-code contract, and `NEEDS REVIEW` reporting).
-
-CI (`.github/workflows/ci.yml`) runs the suite on every push to `master` and every pull request, across Python 3.10–3.13.
+[CONTRIBUTING.md](https://github.com/agenticstandardmodel-ai/asm/blob/master/CONTRIBUTING.md) explains environment setup, adapter fixtures, classification requirements, and PR validation. CI tests Python 3.10–3.13 and validates both package distributions and the installed wheel. Ordinary pushes and PRs do not publish to PyPI.
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE).
+MIT. See [LICENSE](https://github.com/agenticstandardmodel-ai/asm/blob/master/LICENSE).
