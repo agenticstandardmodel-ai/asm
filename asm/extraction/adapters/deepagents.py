@@ -49,7 +49,7 @@ from asm.extraction.ast_utils import (
     find_calls,
     literal_value,
 )
-from asm.extraction.references import ReferenceResolver, ResolvedTool, SourceModule
+from asm.extraction.references import ReferenceResolver, ResolvedTool, SourceModule, unmodeled
 from asm.extraction.capability import Capability
 from asm.extraction.classify import (
     classify_operation,
@@ -104,6 +104,16 @@ class DeepAgentsAdapter(Adapter):
                 identity.note(d)
 
         sandboxed = self._detect_sandbox(kwargs.get("backend"), symtab)
+
+        # Extra middleware on a deep agent can add capability or gates the
+        # harness model here does not cover.
+        if not declared_only and "middleware" in kwargs:
+            mw = kwargs["middleware"]
+            items = mw.elts if isinstance(mw, (ast.List, ast.Tuple)) else [mw]
+            for item in items:
+                identity.note(
+                    unmodeled(main_name, "middleware", item, module, "middleware effect is not modeled; it may add capability or gates")
+                )
 
         main_tools, diags = resolver.tool_list(kwargs.get("tools"), main_name)
         for d in diags:

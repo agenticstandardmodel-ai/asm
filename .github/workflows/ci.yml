@@ -40,4 +40,7 @@ jobs:
           tar -xzf dist/*.tar.gz -C "$RUNNER_TEMP/asm-source"
           cd "$RUNNER_TEMP/asm-source"/*
           "$RUNNER_TEMP/asm-consumer/bin/asm" extract tests/fixtures/vacation_agent.py --format json > /dev/null
+          # multi-file resolution from the installed wheel, with no LangChain installed
+          "$RUNNER_TEMP/asm-consumer/bin/asm" diff tests/fixtures/multifile/mixed.py --fail-on-drift --fail-on-incomplete
+          "$RUNNER_TEMP/asm-consumer/bin/asm" extract tests/fixtures/copilotkit_starter/main.py --format json > /dev/null
           "$RUNNER_TEMP/asm-consumer/bin/python" -I -m pytest --import-mode=importlib -q tests

@@ -41,6 +41,19 @@
   function, definition location, and reference location.
 - Imported `interrupt_on` mappings resolve the same way as tools.
 
+### Resolve literal lists
+
+- Imported lists and tuples are followed, and literal `*LIST` unpacking and
+  `LIST_A + LIST_B` concatenation expand in source order. Dynamic expressions,
+  factories and registries stay unresolved with explicit diagnostics.
+- Middleware other than `HumanInTheLoopMiddleware` (on `create_agent` and
+  `create_deep_agent`) and a supervisor's agents are reported as unmodeled in the
+  effective view, so the declared inventory can be complete while runtime coverage is not.
+- Each resolved tool records its call site in the constructor's list alongside its
+  reference and definition.
+- Add a self-contained regression fixture shaped like the CopilotKit LangGraph Python
+  starter, and check multi-file extraction from the installed wheel in CI.
+
 ## 0.1.1 — December 9, 2026
 
 Documentation and package metadata release. Extraction behavior and the CLI/API
