@@ -4,8 +4,8 @@ The `asm` command is installed by `python -m pip install agentic-structural-mode
 
 ```text
 asm [-h] {extract,diff} ...
-asm extract [-h] [--declared] [--format {text,json,mermaid,dot}] source
-asm diff [-h] [--fail-on-drift] source
+asm extract [-h] [--declared] [--format {text,json,mermaid,dot}] [--fail-on-incomplete] source
+asm diff [-h] [--fail-on-drift] [--fail-on-incomplete] [--format {text,json}] source
 ```
 
 `source` should name an existing Python file, such as `my_agent.py` from [Getting started](GETTING_STARTED.md). Paths are relative to the current working directory; quote paths containing spaces. The CLI does not scan directories, consume stdin, or compare two files.
@@ -52,10 +52,18 @@ This command derives both views from the same source file. It does not retrieve 
 | `diff` without `--fail-on-drift`, with or without drift | `0` |
 | `diff --fail-on-drift`, no drift | `0` |
 | `diff --fail-on-drift`, drift found | `2` |
+| `--fail-on-incomplete`, analysis incomplete and no failing drift | `3` |
+| `diff --fail-on-drift --fail-on-incomplete`, drift found and analysis incomplete | `2` (both facts are in `--format json` output) |
 | No adapter recognizes the construction (`ValueError`) | `1`, with `error: ...` on stderr |
 | Invalid command or option (argument parsing) | `2`, with usage/error text |
 
 Exit 2 is not an unambiguous drift signal: argument errors use the same code. Check the command's report and stderr. Invalid Python, unreadable files, and some malformed or missing paths can produce an uncaught exception and a nonzero exit; the CLI does not normalize every failure into a structured diagnostic. In particular, the underlying resolver treats a nonexistent path as source text. Confirm the file exists before calling it in automation.
+
+## Incomplete analysis
+
+When an adapter recognizes a constructor but cannot resolve part of its configuration, such as a tool reference it cannot trace to a definition, a `**` keyword spread, or a non-literal approval policy, it keeps the tools it did resolve and records each gap with a reason and `file:line`. Text output prints these under `INCOMPLETE ANALYSIS` on stderr. JSON output from `extract` carries them under `coverage`, and `diff --format json` carries them per report alongside `drifted` and `complete`.
+
+An incomplete result never prints a bare `no drift`. It prints `no drift found in the analyzed portion` with the number of gaps, because a tool ASM could not see cannot show up as drift. Use `--fail-on-incomplete` in CI to fail on these results (exit 3).
 
 A `NEEDS REVIEW` message means an operation classification was ambiguous or unknown. It is separate from drift. JSON users should check `metadata.review`; no warning is not proof of comprehensive extraction. See [limitations](LIMITATIONS.md).
 

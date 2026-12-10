@@ -6,6 +6,7 @@ fallback) and runs it over the parsed source.
 
 from __future__ import annotations
 
+import inspect
 import os
 from typing import Optional
 
@@ -13,6 +14,7 @@ from asm.extraction.adapters.base import Adapter
 from asm.extraction.adapters.deepagents import DeepAgentsAdapter
 from asm.extraction.adapters.langchain_generic import LangChainToolAgentAdapter
 from asm.extraction.ast_utils import build_symtable, parse
+from asm.extraction.references import SourceModule
 from asm.identity import StructuralIdentity
 
 # Order matters: more specific / harness-aware adapters first.
@@ -47,14 +49,27 @@ def extract_from_source(
     tree = parse(source)
     symtab = build_symtable(tree)
 
+    context = SourceModule.from_tree(tree, display=source_name, path=source_name)
+
     for adapter in adapters or ADAPTERS:
         if adapter.applies(tree, symtab):
-            return adapter.extract(tree, symtab, source_name=source_name, declared_only=declared_only)
+            kwargs = {"source_name": source_name, "declared_only": declared_only}
+            if _accepts_context(adapter):
+                kwargs["context"] = context
+            return adapter.extract(tree, symtab, **kwargs)
 
     raise ValueError(
         "no registered adapter recognized an agent construction in this source. "
         "Known adapters: " + ", ".join(a.name for a in (adapters or ADAPTERS))
     )
+
+
+def _accepts_context(adapter: Adapter) -> bool:
+    try:
+        params = inspect.signature(adapter.extract).parameters
+    except (TypeError, ValueError):  # pragma: no cover - builtins/callables
+        return False
+    return "context" in params or any(p.kind is p.VAR_KEYWORD for p in params.values())
 
 
 def extract(path_or_code: str, adapters: Optional[list[Adapter]] = None) -> StructuralIdentity:

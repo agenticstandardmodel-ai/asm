@@ -11,6 +11,7 @@ from typing import Optional
 
 from asm.formula import Formula
 from asm.boundary import InputBoundary, Delegation
+from asm.coverage import Diagnostic
 
 
 @dataclass
@@ -53,6 +54,10 @@ class StructuralIdentity:
     delegations: list[Delegation] = field(default_factory=list)
     kind: str = "effective"  # "declared" | "effective"
     source: Optional[str] = None  # e.g. a file path, for provenance
+    # What the adapter recognized but could not resolve or does not model.
+    # Kept apart from the formula: the formula is the observed structure,
+    # diagnostics say how much of the construction that structure covers.
+    diagnostics: list[Diagnostic] = field(default_factory=list)
 
     def add(self, composite: Composite) -> "StructuralIdentity":
         self.composites[composite.name] = composite
@@ -61,6 +66,20 @@ class StructuralIdentity:
     def delegate(self, source: str, target: str) -> "StructuralIdentity":
         self.delegations.append(Delegation(source, target))
         return self
+
+    def note(self, diagnostic: Diagnostic) -> "StructuralIdentity":
+        if diagnostic not in self.diagnostics:
+            self.diagnostics.append(diagnostic)
+        return self
+
+    @property
+    def complete(self) -> bool:
+        """True when the adapter resolved every reference it recognized.
+        An incomplete identity's formula covers the analyzed portion only."""
+        return not self.diagnostics
+
+    def diagnostics_for(self, composite: str) -> list[Diagnostic]:
+        return [d for d in self.diagnostics if d.composite == composite]
 
     def __getitem__(self, name: str) -> Composite:
         return self.composites[name]
@@ -83,6 +102,10 @@ class StructuralIdentity:
             "source": self.source,
             "composites": {n: c.to_dict() for n, c in self.composites.items()},
             "delegations": [d.notation() for d in self.delegations],
+            "coverage": {
+                "complete": self.complete,
+                "diagnostics": [d.to_dict() for d in self.diagnostics],
+            },
         }
 
     def summary(self) -> str:

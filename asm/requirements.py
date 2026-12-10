@@ -8,9 +8,10 @@ structural formula itself.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Optional
 
+from asm.coverage import Diagnostic
 from asm.identity import StructuralIdentity, Composite
 
 
@@ -20,10 +21,15 @@ class RequirementResult:
     composite: str
     satisfied: bool
     detail: str = ""
+    # True when the composite's identity has unresolved or unmodeled
+    # structure: a PASS then holds for the analyzed portion only, since a
+    # missing tool or middleware cannot fail a check it is absent from.
+    incomplete: bool = False
 
     def __str__(self) -> str:
         status = "PASS" if self.satisfied else "FAIL"
-        return f"[{status}] {self.composite}: {self.requirement} — {self.detail}"
+        suffix = " (analysis incomplete; result covers the analyzed portion only)" if self.incomplete else ""
+        return f"[{status}] {self.composite}: {self.requirement} — {self.detail}{suffix}"
 
 
 class Requirement:
@@ -138,10 +144,14 @@ class Gate(Requirement):
 
 
 def evaluate_all(identity: StructuralIdentity, requirements: list[Requirement]) -> list[RequirementResult]:
+    from dataclasses import replace
+
     results = []
     for composite in identity:
+        incomplete = bool(identity.diagnostics_for(composite.name))
         for req in requirements:
-            results.append(req.evaluate(composite))
+            r = req.evaluate(composite)
+            results.append(replace(r, incomplete=True) if incomplete else r)
     return results
 
 
@@ -156,6 +166,10 @@ class DriftReport:
     removed_elements: list[str]
     declared_formula: str
     effective_formula: str
+    # Unresolved or unmodeled structure behind either formula. Kept apart
+    # from the observed change: a report can carry real drift and
+    # incomplete coverage at the same time.
+    diagnostics: list[Diagnostic] = field(default_factory=list)
 
     @property
     def drifted(self) -> bool:
@@ -163,9 +177,29 @@ class DriftReport:
             self.declared_formula != self.effective_formula
         )
 
+    @property
+    def complete(self) -> bool:
+        return not self.diagnostics
+
+    def to_dict(self) -> dict:
+        return {
+            "composite": self.composite,
+            "drifted": self.drifted,
+            "complete": self.complete,
+            "added_elements": list(self.added_elements),
+            "removed_elements": list(self.removed_elements),
+            "declared_formula": self.declared_formula,
+            "effective_formula": self.effective_formula,
+            "diagnostics": [d.to_dict() for d in self.diagnostics],
+        }
+
     def __str__(self) -> str:
+        n = len(self.diagnostics)
+        coverage = f"analysis incomplete, {n} unresolved or unmodeled reference{'s' if n != 1 else ''}"
         if not self.drifted:
-            return f"{self.composite}: no drift"
+            if self.complete:
+                return f"{self.composite}: no drift"
+            return f"{self.composite}: no drift found in the analyzed portion ({coverage})"
         parts = [f"{self.composite}: DRIFT DETECTED"]
         if self.added_elements:
             parts.append(f"  + added:   {', '.join(self.added_elements)}")
@@ -173,6 +207,8 @@ class DriftReport:
             parts.append(f"  - removed: {', '.join(self.removed_elements)}")
         parts.append(f"  declared:  {self.declared_formula}")
         parts.append(f"  effective: {self.effective_formula}")
+        if not self.complete:
+            parts.append(f"  coverage:  {coverage}")
         return "\n".join(parts)
 
 
@@ -194,6 +230,24 @@ def diff(declared: StructuralIdentity, effective: StructuralIdentity) -> list[Dr
                 removed_elements=sorted(d_symbols - e_symbols),
                 declared_formula=d.notation() if d else "(absent)",
                 effective_formula=e.notation() if e else "(absent)",
+                diagnostics=_merge(declared.diagnostics_for(name), effective.diagnostics_for(name)),
             )
         )
     return reports
+
+
+def _merge(a: list[Diagnostic], b: list[Diagnostic]) -> list[Diagnostic]:
+    """Union of two diagnostic lists, keeping first-seen order. The same
+    unresolved reference usually appears in both views."""
+    out: list[Diagnostic] = []
+    for d in a + b:
+        if d not in out:
+            out.append(d)
+    return out
+
+
+def coverage_gaps(declared: StructuralIdentity, effective: StructuralIdentity) -> list[Diagnostic]:
+    """Diagnostics from either identity that belong to no composite in the
+    comparison (for example an adapter-level gap)."""
+    names = set(declared.composites) | set(effective.composites)
+    return [d for d in _merge(declared.diagnostics, effective.diagnostics) if d.composite not in names]

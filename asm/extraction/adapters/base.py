@@ -28,6 +28,7 @@ class Adapter:
         symtab: SymbolTable,
         source_name: Optional[str] = None,
         declared_only: bool = False,
+        context=None,
     ) -> StructuralIdentity:
         """Derive a :class:`~asm.identity.StructuralIdentity` from ``tree``.
 
@@ -35,5 +36,13 @@ class Adapter:
         using *only* the explicitly declared tool/capability lists —
         omitting any capability it would otherwise infer from harness or
         framework documentation. This is what lets callers compare a
-        declared identity against the effective one (Section 6.4)."""
+        declared identity against the effective one (Section 6.4).
+
+        ``context`` is an optional
+        :class:`~asm.extraction.references.SourceModule` for the entry
+        file, carrying import bindings and the file's location. Adapters
+        that resolve references should use it and record anything they
+        recognize but cannot resolve as a diagnostic on the returned
+        identity. Adapters written before it existed may omit the
+        parameter; the resolver only passes it to adapters that accept it."""
         raise NotImplementedError

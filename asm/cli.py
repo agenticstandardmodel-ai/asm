@@ -8,6 +8,13 @@
     asm extract agent.py --format mermaid > graph.mmd
     asm extract agent.py --format dot > graph.dot
     asm diff agent.py                        # declared vs. effective drift report
+    asm diff agent.py --format json          # drift and coverage as JSON
+    asm diff agent.py --fail-on-drift --fail-on-incomplete
+
+Exit codes: 0 success, 1 extraction failure, 2 drift with --fail-on-drift
+(also argparse usage errors), 3 incomplete analysis with
+--fail-on-incomplete. When both flags apply, observed drift (2) takes
+precedence; structured output carries both facts.
 """
 
 from __future__ import annotations
@@ -44,6 +51,25 @@ def _print_review(identity) -> bool:
     return True
 
 
+EXIT_DRIFT = 2
+EXIT_INCOMPLETE = 3
+
+
+def _print_coverage(diagnostics) -> bool:
+    """Print unresolved and unmodeled references. A formula derived with
+    any of these covers the analyzed portion of the construction only."""
+    if not diagnostics:
+        return False
+    print(
+        "\nINCOMPLETE ANALYSIS. These references were recognized but not resolved or not modeled, "
+        "so results cover the analyzed portion only.",
+        file=sys.stderr,
+    )
+    for d in diagnostics:
+        print(f"  {d.composite}: {d.kind} {d.subject} {d.expression} at {d.location}\n      {d.reason}", file=sys.stderr)
+    return True
+
+
 def _cmd_extract(args: argparse.Namespace) -> int:
     fn = extract_declared if args.declared else extract
     try:
@@ -55,11 +81,15 @@ def _cmd_extract(args: argparse.Namespace) -> int:
     if args.format == "text":
         print(identity.summary())
         _print_review(identity)
+        _print_coverage(identity.diagnostics)
     elif args.format == "json":
         print(json.dumps(identity.to_dict(), indent=2))
     elif args.format in ("mermaid", "dot"):
         sg = StructuralGraph.from_identity(identity)
         print(sg.to_mermaid() if args.format == "mermaid" else sg.to_dot())
+        _print_coverage(identity.diagnostics)
+    if args.fail_on_incomplete and not identity.complete:
+        return EXIT_INCOMPLETE
     return 0
 
 
@@ -71,12 +101,29 @@ def _cmd_diff(args: argparse.Namespace) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     reports = req.diff(declared, effective)
-    any_drift = False
-    for r in reports:
-        print(r)
-        any_drift = any_drift or r.drifted
-    _print_review(effective)
-    return 2 if any_drift and args.fail_on_drift else 0
+    gaps = req.coverage_gaps(declared, effective)
+    any_drift = any(r.drifted for r in reports)
+    complete = all(r.complete for r in reports) and not gaps
+    if args.format == "json":
+        payload = {
+            "source": effective.source,
+            "drifted": any_drift,
+            "complete": complete,
+            "reports": [r.to_dict() for r in reports],
+            "diagnostics": [d.to_dict() for d in gaps],
+        }
+        print(json.dumps(payload, indent=2))
+    else:
+        for r in reports:
+            print(r)
+        _print_review(effective)
+        diags = [d for r in reports for d in r.diagnostics] + gaps
+        _print_coverage(diags)
+    if any_drift and args.fail_on_drift:
+        return EXIT_DRIFT
+    if not complete and args.fail_on_incomplete:
+        return EXIT_INCOMPLETE
+    return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -87,11 +134,18 @@ def build_parser() -> argparse.ArgumentParser:
     pe.add_argument("source", help="path to a Python source file")
     pe.add_argument("--declared", action="store_true", help="derive from declared tool lists only (omit harness-supplied capabilities)")
     pe.add_argument("--format", choices=["text", "json", "mermaid", "dot"], default="text")
+    pe.add_argument("--fail-on-incomplete", action="store_true", help="exit 3 if any reference was unresolved or unmodeled")
     pe.set_defaults(func=_cmd_extract)
 
     pd = sub.add_parser("diff", help="compare declared vs. effective structural identity (drift check)")
     pd.add_argument("source", help="path to a Python source file")
     pd.add_argument("--fail-on-drift", action="store_true", help="exit 2 if any composite drifted")
+    pd.add_argument(
+        "--fail-on-incomplete",
+        action="store_true",
+        help="exit 3 if the analysis is incomplete (drift exit 2 takes precedence when both apply)",
+    )
+    pd.add_argument("--format", choices=["text", "json"], default="text")
     pd.set_defaults(func=_cmd_diff)
 
     return p

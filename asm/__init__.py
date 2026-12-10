@@ -56,6 +56,7 @@ from asm.formula import (
 )
 from asm.boundary import InputBoundary, Delegation
 from asm.identity import Composite, StructuralIdentity
+from asm.coverage import Diagnostic
 from asm.graph import StructuralGraph
 
 __all__ = [
@@ -73,6 +74,7 @@ __all__ = [
     "Delegation",
     "Composite",
     "StructuralIdentity",
+    "Diagnostic",
     "StructuralGraph",
 ]
 
