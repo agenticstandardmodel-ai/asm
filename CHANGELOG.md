@@ -23,6 +23,24 @@
   the function. Tool names from `@tool("name")` are used for classification and for
   matching approval keys.
 
+### Resolve bounded local imports
+
+- Tool references bound by local imports are followed into other files under the
+  project source root: absolute and relative `from ... import`, aliases, `import pkg`
+  with `pkg.tool`, and re-exports through `__init__.py`. Resolution reads and parses
+  source only. It never imports or executes target code, installs dependencies, or
+  calls `importlib`/`find_spec`.
+- The project root defaults to the entry file's directory, or the directory above its
+  outermost enclosing regular package; `--root` (CLI) and `root=` (API) set it
+  explicitly. Missing modules, import cycles, ambiguous module locations, references
+  outside the root (including through symlinks), and the depth and file limits are
+  reported as unresolved. Raw source text without a path stays in single-file mode.
+- The Python binding, the definition, and the public tool name are kept apart, so an
+  alias or a file move leaves the formula and approval gates unchanged. Each
+  composite's `metadata.tools` records every resolved tool's public name, binding,
+  function, definition location, and reference location.
+- Imported `interrupt_on` mappings resolve the same way as tools.
+
 ## 0.1.1 — December 9, 2026
 
 Documentation and package metadata release. Extraction behavior and the CLI/API
