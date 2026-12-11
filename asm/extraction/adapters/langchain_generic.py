@@ -33,9 +33,8 @@ from asm.extraction.ast_utils import (
     SymbolTable,
     call_kwargs,
     call_name,
-    find_tool_functions,
-    literal_value,
 )
+from asm.extraction.references import ReferenceResolver, SourceModule
 from asm.extraction.capability import Capability
 from asm.extraction.classify import (
     classify_operation,
@@ -79,12 +78,28 @@ AGENT_CONSTRUCTOR_NAMES = {
 GATING_MIDDLEWARE_NAMES = {"HumanInTheLoopMiddleware"}
 
 
+# Where each constructor takes its tool list positionally, when it is not
+# passed as ``tools=``. Constructors absent from this map take tools by
+# keyword only (``AgentExecutor`` is a pydantic model; ``create_supervisor``
+# takes its sub-agents, not tools, as the first positional argument).
+TOOLS_POSITION = {
+    "create_agent": 1,
+    "create_react_agent": 1,
+    "create_tool_calling_agent": 1,
+    "create_openai_tools_agent": 1,
+    "create_structured_chat_agent": 1,
+    "initialize_agent": 0,
+}
+
+
 class LangChainToolAgentAdapter(Adapter):
     name = "langchain-generic"
 
     def applies(self, tree: ast.Module, symtab: SymbolTable) -> bool:
-        if not find_tool_functions(tree):
-            return False
+        # Recognizing the constructor is separate from resolving its tools:
+        # a constructor whose tools live in another file is still a
+        # LangChain agent, and an unresolved tool is reported rather than
+        # making the whole construction unrecognizable.
         return bool(self._find_constructor_call(tree))
 
     def extract(
@@ -93,35 +108,55 @@ class LangChainToolAgentAdapter(Adapter):
         symtab: SymbolTable,
         source_name: Optional[str] = None,
         declared_only: bool = False,
+        context: Optional[SourceModule] = None,
     ) -> StructuralIdentity:
         call = self._find_constructor_call(tree)
         if call is None:
             raise ValueError("no recognized LangChain agent constructor call found")
 
-        tool_infos = find_tool_functions(tree)
-        tool_names = self._resolve_tools(call, symtab)
+        composite_name = "agent"
+        module = context or SourceModule.from_tree(tree, display=source_name, path=source_name)
+        resolver = ReferenceResolver(module)
+        identity = StructuralIdentity(
+            kind="declared" if declared_only else "effective", source=source_name
+        )
+
+        tools_node, spread = self._tools_argument(call)
+        tools, diags = resolver.tool_list(tools_node, composite_name)
+        if tools_node is None and spread is not None:
+            diags.append(
+                ReferenceResolver._diag(
+                    composite_name,
+                    "tools",
+                    spread,
+                    module,
+                    "tools may be supplied through a ** keyword spread",
+                )
+            )
+        for d in diags:
+            identity.note(d)
+
         # Gating is harness/middleware-supplied, exactly like DeepAgents'
-        # interrupt_on — it must not appear in the declared identity, or
+        # interrupt_on. It must not appear in the declared identity, or
         # there would be nothing for requirements.diff() to catch.
-        gated_tool_names = set() if declared_only else self._resolve_gated_tools(call, symtab)
+        gated_tool_names: set = set()
+        if not declared_only:
+            gated_tool_names = self._resolve_gated_tools(call, symtab, resolver, identity, composite_name)
 
         caps: list[Capability] = []
-        for tname in tool_names:
-            if not isinstance(tname, str):
-                continue
-            info = tool_infos.get(tname)
-            op_cls = resolve_operation(
-                classify_operation(tname, info.docstring if info else "")
-            )
-            sub_symbol, sub_reason = classify_substrate(*(info.substrate_hints if info else []))
-            operation = op_cls.operation
+        for t in tools:
+            info = t.info
+            op_cls = resolve_operation(classify_operation(t.public_name, info.docstring))
+            sub_symbol, sub_reason = classify_substrate(*info.substrate_hints)
             caps.append(
                 Capability(
-                    tool_name=tname,
-                    agent="agent",
-                    operation=operation,
+                    tool_name=t.public_name,
+                    agent=composite_name,
+                    operation=op_cls.operation,
                     substrate=sub_symbol,
-                    gated=tname in gated_tool_names,
+                    # Approval keys match the public tool name, never the
+                    # Python binding, so an alias cannot drop a gate.
+                    gated=t.public_name in gated_tool_names,
                     origin="declared",
                     note=f"{op_cls.reason}; {sub_reason}",
                     confidence=op_cls.confidence,
@@ -130,14 +165,15 @@ class LangChainToolAgentAdapter(Adapter):
             )
 
         composite = build_composite(
-            "agent",
+            composite_name,
             capabilities=caps,
             response_channel=True,
             input_boundary=True,
-            metadata={"framework": "langchain", "constructor": call_name(call)},
-        )
-        identity = StructuralIdentity(
-            kind="declared" if declared_only else "effective", source=source_name
+            metadata={
+                "framework": "langchain",
+                "constructor": call_name(call),
+                "tools": [t.to_dict() for t in tools],
+            },
         )
         identity.add(composite)
         return identity
@@ -151,48 +187,44 @@ class LangChainToolAgentAdapter(Adapter):
         return None
 
     @staticmethod
-    def _resolve_tools(call: ast.Call, symtab: SymbolTable) -> list:
+    def _tools_argument(call: ast.Call) -> tuple[Optional[ast.AST], Optional[ast.AST]]:
+        """The tool-list argument node (or None when absent) and the first
+        ``**`` keyword spread, if any."""
+        spread = next((kw.value for kw in call.keywords if kw.arg is None), None)
         kwargs = call_kwargs(call)
-        node = kwargs.get("tools")
-        if node is None and call.args:
-            # some constructors take (model, tools) or (tools,) positionally;
-            # prefer an explicit list/tuple literal over a bare Name so we
-            # don't mistake a positional `model` argument for the tool list.
-            list_args = [a for a in call.args if isinstance(a, (ast.List, ast.Tuple))]
-            if list_args:
-                node = list_args[0]
-            else:
-                name_args = [a for a in call.args if isinstance(a, ast.Name)]
-                node = name_args[-1] if name_args else None
-        if node is None:
-            return []
-        return literal_value(node, symtab) or []
+        if "tools" in kwargs:
+            return kwargs["tools"], spread
+        pos = TOOLS_POSITION.get(call_name(call) or "")
+        if pos is not None and len(call.args) > pos and not any(
+            isinstance(a, ast.Starred) for a in call.args[: pos + 1]
+        ):
+            return call.args[pos], spread
+        return None, spread
 
     @staticmethod
-    def _resolve_gated_tools(call: ast.Call, symtab: SymbolTable) -> set:
+    def _resolve_gated_tools(
+        call: ast.Call,
+        symtab: SymbolTable,
+        resolver: ReferenceResolver,
+        identity: StructuralIdentity,
+        composite_name: str,
+    ) -> set:
         """Tool names gated by a ``HumanInTheLoopMiddleware(interrupt_on=...)``
         entry in this constructor's ``middleware=[...]`` list.
 
-        Mirrors ``DeepAgentsAdapter``'s own interrupt_on resolution exactly
-        (``literal_value(...) or {}``, then keep keys whose value resolved
-        truthy) for the same reason: ``True`` and a populated
-        ``InterruptOnConfig``-shaped dict both resolve truthy, ``False``
-        does not. A dynamically built ``interrupt_on`` dict (e.g. computed
-        by a function call rather than written as a literal) resolves each
-        value to ``None`` and is therefore *not* marked gated — this can
-        understate protection that's actually there, the same known,
-        accepted tradeoff ``DeepAgentsAdapter`` already makes for the
-        identical pattern. Static analysis over dynamically constructed
-        config is a hard problem in general; this adapter's job is to
-        never claim a gate exists that a human can't also see directly in
-        the literal source, not to fully evaluate arbitrary Python.
+        Uses :meth:`ReferenceResolver.approval_policy`, shared with
+        ``DeepAgentsAdapter``: ``True`` and a populated
+        ``InterruptOnConfig``-shaped literal dict gate, ``False`` does not.
+        A dynamically built or conditional policy is not marked gated, and
+        it is recorded as an unresolved diagnostic so the identity reports
+        itself incomplete. This adapter never claims a gate a human cannot
+        also see in the literal source, and never hides that it could not
+        tell.
         """
         kwargs = call_kwargs(call)
         middleware_node = kwargs.get("middleware")
         # middleware=MY_MIDDLEWARE (a module-level list, not written inline)
-        # is exactly as common a style as tools=MY_TOOLS, which
-        # _resolve_tools already handles via literal_value's symtab lookup
-        # -- this needs the same one-level indirection, resolved by hand
+        # is exactly as common a style as tools=MY_TOOLS -- this needs the same one-level indirection, resolved by hand
         # here since we need the actual Call nodes back, not literal_value's
         # flattened values.
         if isinstance(middleware_node, ast.Name):
@@ -215,6 +247,8 @@ class LangChainToolAgentAdapter(Adapter):
                 interrupt_on_node = item.args[0]
             if interrupt_on_node is None:
                 continue
-            interrupt_on = literal_value(interrupt_on_node, symtab) or {}
-            gated |= {k for k, v in interrupt_on.items() if v}
+            names, diags = resolver.approval_policy(interrupt_on_node, composite_name)
+            for d in diags:
+                identity.note(d)
+            gated |= names
         return gated

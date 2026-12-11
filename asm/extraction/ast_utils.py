@@ -130,10 +130,21 @@ def attribute_call_bases(node: ast.AST) -> list[str]:
 
 @dataclass
 class ToolFunctionInfo:
+    """A tool definition. ``name`` is the Python function name (the
+    binding); ``public_name`` is the tool name the model and approval
+    policies see, which differs when the decorator names it explicitly,
+    as in ``@tool("save_note")`` on ``def persist_note``."""
+
     name: str
     docstring: str = ""
     substrate_hints: list[str] = field(default_factory=list)
     node: ast.AST | None = None
+    public_name: str = ""
+    line: int | None = None
+
+    def __post_init__(self):
+        if not self.public_name:
+            self.public_name = self.name
 
 
 def _decorator_is_tool(dec: ast.AST) -> bool:
@@ -145,22 +156,52 @@ def _decorator_is_tool(dec: ast.AST) -> bool:
     return False
 
 
+def _decorator_public_name(dec: ast.AST) -> str | None:
+    """The explicit tool name in ``@tool("name")`` or
+    ``@tool(name_or_callable="name")``, if written as a string literal."""
+    if not isinstance(dec, ast.Call):
+        return None
+    if dec.args and isinstance(dec.args[0], ast.Constant) and isinstance(dec.args[0].value, str):
+        return dec.args[0].value
+    for kw in dec.keywords:
+        if kw.arg == "name_or_callable" and isinstance(kw.value, ast.Constant) and isinstance(kw.value.value, str):
+            return kw.value.value
+    return None
+
+
+def tool_function_info(node: ast.FunctionDef | ast.AsyncFunctionDef) -> ToolFunctionInfo:
+    """Describe a function used as a tool. Works for ``@tool``-decorated
+    functions and for plain functions passed directly in a tool list
+    (LangChain names those after the function)."""
+    public = None
+    for dec in node.decorator_list:
+        if _decorator_is_tool(dec):
+            public = _decorator_public_name(dec)
+            break
+    return ToolFunctionInfo(
+        name=node.name,
+        docstring=ast.get_docstring(node) or "",
+        substrate_hints=attribute_call_bases(node),
+        node=node,
+        public_name=public or node.name,
+        line=node.lineno,
+    )
+
+
+def is_tool_decorated(node: ast.AST) -> bool:
+    return isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and any(
+        _decorator_is_tool(d) for d in node.decorator_list
+    )
+
+
 def find_tool_functions(tree: ast.Module) -> dict[str, ToolFunctionInfo]:
     """Every function decorated with ``@tool`` (bare or called, plain or
     ``module.tool``), which is the standard LangChain tool-definition
-    pattern."""
+    pattern. Keyed by Python function name; see
+    :attr:`ToolFunctionInfo.public_name` for the tool name."""
 
     out: dict[str, ToolFunctionInfo] = {}
     for node in ast.walk(tree):
-        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-            continue
-        if not any(_decorator_is_tool(d) for d in node.decorator_list):
-            continue
-        doc = ast.get_docstring(node) or ""
-        out[node.name] = ToolFunctionInfo(
-            name=node.name,
-            docstring=doc,
-            substrate_hints=attribute_call_bases(node),
-            node=node,
-        )
+        if is_tool_decorated(node):
+            out[node.name] = tool_function_info(node)
     return out

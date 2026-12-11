@@ -47,9 +47,9 @@ from asm.extraction.ast_utils import (
     call_kwargs,
     call_name,
     find_calls,
-    find_tool_functions,
     literal_value,
 )
+from asm.extraction.references import ReferenceResolver, ResolvedTool, SourceModule
 from asm.extraction.capability import Capability
 from asm.extraction.classify import (
     classify_operation,
@@ -78,13 +78,20 @@ class DeepAgentsAdapter(Adapter):
         symtab: SymbolTable,
         source_name: Optional[str] = None,
         declared_only: bool = False,
+        context: Optional[SourceModule] = None,
     ) -> StructuralIdentity:
         calls = find_calls(tree, "create_deep_agent")
         if not calls:
             raise ValueError("no create_deep_agent(...) call found")
         call = calls[0]
         kwargs = call_kwargs(call)
-        tool_infos = find_tool_functions(tree)
+        module = context or SourceModule.from_tree(tree, display=source_name, path=source_name)
+        resolver = ReferenceResolver(module)
+        main_name = "main-agent"
+
+        identity = StructuralIdentity(
+            kind="declared" if declared_only else "effective", source=source_name
+        )
 
         # interrupt_on is middleware/harness configuration, not part of the
         # explicit tool declaration — a declared-only derivation must not
@@ -92,30 +99,22 @@ class DeepAgentsAdapter(Adapter):
         # derivation "restricted to that list").
         gated_tool_names: set[str] = set()
         if not declared_only and "interrupt_on" in kwargs:
-            interrupt_on = literal_value(kwargs["interrupt_on"], symtab) or {}
-            gated_tool_names = {k for k, v in interrupt_on.items() if v}
+            gated_tool_names, diags = resolver.approval_policy(kwargs["interrupt_on"], main_name)
+            for d in diags:
+                identity.note(d)
 
         sandboxed = self._detect_sandbox(kwargs.get("backend"), symtab)
 
-        main_tool_names = []
-        if "tools" in kwargs:
-            main_tool_names = literal_value(kwargs["tools"], symtab) or []
+        main_tools, diags = resolver.tool_list(kwargs.get("tools"), main_name)
+        for d in diags:
+            identity.note(d)
 
-        subagent_specs: list[dict] = []
+        subagent_specs: list[tuple[dict, Optional[ast.AST]]] = []
         if "subagents" in kwargs:
-            refs = literal_value(kwargs["subagents"], symtab) or []
-            for ref in refs:
-                node = symtab.get(ref) if isinstance(ref, str) else None
-                spec = literal_value(node, symtab) if node is not None else None
-                if isinstance(spec, dict):
-                    subagent_specs.append(spec)
+            for spec, tools_node in self._subagent_specs(kwargs["subagents"], module, main_name, identity):
+                subagent_specs.append((spec, tools_node))
 
-        identity = StructuralIdentity(
-            kind="declared" if declared_only else "effective", source=source_name
-        )
-
-        main_name = "main-agent"
-        main_caps = self._classify_tools(main_tool_names, main_name, tool_infos, gated_tool_names)
+        main_caps = self._classify_tools(main_tools, main_name, gated_tool_names)
         main = build_composite(
             main_name,
             workflow_state=(not declared_only),
@@ -124,14 +123,16 @@ class DeepAgentsAdapter(Adapter):
             capabilities=main_caps,
             response_channel=not declared_only,
             input_boundary=True,
-            metadata={"framework": "deepagents", "role": "main"},
+            metadata={"framework": "deepagents", "role": "main", "tools": [t.to_dict() for t in main_tools]},
         )
         identity.add(main)
 
-        for spec in subagent_specs:
+        for spec, tools_node in subagent_specs:
             sub_name = spec.get("name") or f"subagent-{len(identity)}"
-            sub_tool_names = spec.get("tools") or []
-            sub_caps = self._classify_tools(sub_tool_names, sub_name, tool_infos, gated_tool_names)
+            sub_tools, diags = resolver.tool_list(tools_node, sub_name)
+            for d in diags:
+                identity.note(d)
+            sub_caps = self._classify_tools(sub_tools, sub_name, gated_tool_names)
             sub = build_composite(
                 sub_name,
                 workflow_state=(self.workflow_state_on_subagents and not declared_only),
@@ -140,13 +141,45 @@ class DeepAgentsAdapter(Adapter):
                 capabilities=sub_caps,
                 response_channel=False,
                 input_boundary=False,
-                metadata={"framework": "deepagents", "role": "subagent"},
+                metadata={"framework": "deepagents", "role": "subagent", "tools": [t.to_dict() for t in sub_tools]},
             )
             identity.add(sub)
             if not declared_only:
                 identity.delegate(main_name, sub_name)
 
         return identity
+
+    @staticmethod
+    def _subagent_specs(node: ast.AST, module: SourceModule, main_name: str, identity: StructuralIdentity):
+        """Yield ``(spec_dict, tools_node)`` for each resolvable sub-agent
+        dictionary spec. Anything else in ``subagents=`` is reported as an
+        unresolved sub-agent instead of being dropped silently."""
+        if isinstance(node, ast.Name) and isinstance(module.symtab.get(node.id), (ast.List, ast.Tuple)):
+            node = module.symtab[node.id]
+        if not isinstance(node, (ast.List, ast.Tuple)):
+            identity.note(ReferenceResolver._diag(main_name, "subagent", node, module, "sub-agent list is not a literal list"))
+            return
+        for elt in node.elts:
+            spec_node = elt
+            if isinstance(elt, ast.Name):
+                spec_node = module.symtab.get(elt.id)
+            if isinstance(spec_node, ast.Dict):
+                spec = literal_value(spec_node, module.symtab)
+                tools_node = None
+                for k, v in zip(spec_node.keys, spec_node.values):
+                    if isinstance(k, ast.Constant) and k.value == "tools":
+                        tools_node = v
+                yield (spec if isinstance(spec, dict) else {}), tools_node
+                continue
+            identity.note(
+                ReferenceResolver._diag(
+                    main_name,
+                    "subagent",
+                    elt,
+                    module,
+                    "sub-agent is not a resolvable dictionary spec",
+                )
+            )
 
     # ------------------------------------------------------------------ helpers
     @staticmethod
@@ -183,24 +216,19 @@ class DeepAgentsAdapter(Adapter):
         )
 
     @staticmethod
-    def _classify_tools(tool_names, agent_label, tool_infos, gated_tool_names) -> list[Capability]:
+    def _classify_tools(tools: list[ResolvedTool], agent_label, gated_tool_names) -> list[Capability]:
         caps = []
-        for tname in tool_names:
-            if not isinstance(tname, str):
-                continue
-            info = tool_infos.get(tname)
-            op_cls = resolve_operation(
-                classify_operation(tname, info.docstring if info else "")
-            )
-            sub_symbol, sub_reason = classify_substrate(*(info.substrate_hints if info else []))
-            operation = op_cls.operation
+        for t in tools:
+            info = t.info
+            op_cls = resolve_operation(classify_operation(t.public_name, info.docstring))
+            sub_symbol, sub_reason = classify_substrate(*info.substrate_hints)
             caps.append(
                 Capability(
-                    tool_name=tname,
+                    tool_name=t.public_name,
                     agent=agent_label,
-                    operation=operation,
+                    operation=op_cls.operation,
                     substrate=sub_symbol,
-                    gated=tname in gated_tool_names,
+                    gated=t.public_name in gated_tool_names,
                     origin="declared",
                     note=f"{op_cls.reason}; {sub_reason}",
                     confidence=op_cls.confidence,
