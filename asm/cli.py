@@ -51,6 +51,11 @@ def _print_review(identity) -> bool:
     return True
 
 
+ROOT_HELP = (
+    "project source root for resolving local imports (default: the source file's directory, "
+    "or the directory above its outermost enclosing package)"
+)
+
 EXIT_DRIFT = 2
 EXIT_INCOMPLETE = 3
 
@@ -73,7 +78,7 @@ def _print_coverage(diagnostics) -> bool:
 def _cmd_extract(args: argparse.Namespace) -> int:
     fn = extract_declared if args.declared else extract
     try:
-        identity = fn(args.source)
+        identity = fn(args.source, root=args.root)
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
@@ -95,8 +100,8 @@ def _cmd_extract(args: argparse.Namespace) -> int:
 
 def _cmd_diff(args: argparse.Namespace) -> int:
     try:
-        declared = extract_declared(args.source)
-        effective = extract(args.source)
+        declared = extract_declared(args.source, root=args.root)
+        effective = extract(args.source, root=args.root)
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
@@ -134,6 +139,7 @@ def build_parser() -> argparse.ArgumentParser:
     pe.add_argument("source", help="path to a Python source file")
     pe.add_argument("--declared", action="store_true", help="derive from declared tool lists only (omit harness-supplied capabilities)")
     pe.add_argument("--format", choices=["text", "json", "mermaid", "dot"], default="text")
+    pe.add_argument("--root", help=ROOT_HELP)
     pe.add_argument("--fail-on-incomplete", action="store_true", help="exit 3 if any reference was unresolved or unmodeled")
     pe.set_defaults(func=_cmd_extract)
 
@@ -146,6 +152,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="exit 3 if the analysis is incomplete (drift exit 2 takes precedence when both apply)",
     )
     pd.add_argument("--format", choices=["text", "json"], default="text")
+    pd.add_argument("--root", help=ROOT_HELP)
     pd.set_defaults(func=_cmd_diff)
 
     return p
