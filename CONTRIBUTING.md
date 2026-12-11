@@ -102,7 +102,7 @@ python examples/inspect_agent.py tests/fixtures/vacation_agent.py
 python examples/extract_vacation.py
 ```
 
-Use the published `agentic-structural-model==0.1.1` in a separate environment to
+Use the published `agentic-structural-model==0.2.0` in a separate environment to
 check guidance aimed at released-package users. If new behavior only exists on
 `master`, label it accordingly instead of promising it in a PyPI quickstart.
 

@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (December 11, 2026)
+
+Multi-file LangChain support with explicit coverage reporting. Formulas for
+complete single-file inputs are unchanged from 0.1.1; JSON output gains a
+`coverage` object and per-composite `metadata.tools`.
 
 ### Report incomplete analysis
 

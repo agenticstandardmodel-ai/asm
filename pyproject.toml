@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentic-structural-model"
-version = "0.1.1"
+version = "0.2.0"
 description = "Static structural analysis for AI agents: extract architectures and compare declared tools with recognized harness capabilities."
 readme = "README.md"
 keywords = ["ai-agents", "static-analysis", "agent-architecture", "langchain", "deepagents", "structural-drift"]

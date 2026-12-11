@@ -1,6 +1,6 @@
 # Framework coverage and limitations
 
-This guide describes the current `master` implementation. Multi-file resolution and coverage diagnostics are unreleased and are listed under Unreleased in the [changelog](../CHANGELOG.md); v0.1.1 analyzes one file and does not report coverage. ASM is a research prototype using Python AST inspection and heuristics. It is not a sound or complete static analyzer, a runtime monitor, a permission engine, or a security certification.
+This guide describes the v0.2.0 implementation. Multi-file resolution and coverage diagnostics were added in 0.2.0 (see the [changelog](../CHANGELOG.md)); v0.1.1 analyzes one file and does not report coverage. ASM is a research prototype using Python AST inspection and heuristics. It is not a sound or complete static analyzer, a runtime monitor, a permission engine, or a security certification.
 
 ## Recognized patterns
 
