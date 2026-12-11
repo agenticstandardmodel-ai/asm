@@ -26,7 +26,12 @@ class MyFrameworkAdapter(Adapter):
         # agent object? (e.g. a call to a known factory function)
         ...
 
-    def extract(self, tree, symtab, source_name=None, declared_only=False) -> StructuralIdentity:
+    def extract(self, tree, symtab, source_name=None, declared_only=False, context=None) -> StructuralIdentity:
+        # 0. context is the entry SourceModule; ReferenceResolver(context)
+        #    resolves tool lists across local imports and returns
+        #    diagnostics. Record them with identity.note(...) so callers
+        #    see what was not resolved. (context is optional; adapters
+        #    without the parameter keep working in single-file mode.)
         # 1. find the declared tool/capability list(s) via asm.extraction.ast_utils
         # 2. classify each with asm.extraction.classify.classify_operation /
         #    classify_substrate (or your own domain-specific rules), then pass

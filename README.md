@@ -57,7 +57,7 @@ StructuralIdentity (effective) — my_agent.py
 agent: no drift
 ```
 
-`R_t+E_x` represents reading through an external interface; `C_t+E_x` represents the response channel. The generic adapter includes the response channel in both views. `no drift` means the two derived formulas match; it does **not** establish that the agent is safe or that extraction is complete.
+`R_t+E_x` represents reading through an external interface; `C_t+E_x` represents the response channel. The generic adapter includes the response channel in both views. `no drift` means the two derived formulas match; it does **not** establish that the agent is safe. When ASM recognizes a constructor but cannot resolve part of it, such as a tool built by a factory or an unmodeled middleware entry, the result is marked incomplete and `diff` reports `no drift found in the analyzed portion` with each gap and its `file:line`.
 
 ## See harness-supplied capabilities
 
@@ -124,11 +124,11 @@ In v0.1.1, `diff()` compares composite names, element sets, and rendered formula
 
 ASM is an early research implementation, not a sound or complete static analyzer or a runtime enforcement system.
 
-- The supplied adapters recognize selected LangChain tool-agent and Deep Agents construction patterns in one Python source file. They do not resolve an entire application or arbitrary dynamic configuration.
-- `HumanInTheLoopMiddleware` is recognized for gates. **Capability-granting middleware**, including `ShellToolMiddleware` and `FilesystemFileSearchMiddleware`, is **not resolved** and can cause capabilities to be missed.
+- The supplied adapters recognize selected LangChain tool-agent and Deep Agents construction patterns. Starting from one entry file, they follow local imports and literal tool lists (including `*` unpacking) under a project root by reading their source without importing it. They do not resolve arbitrary dynamic configuration such as tool registries, factories, or `**kwargs` assembly; those are reported as incomplete analysis.
+- `HumanInTheLoopMiddleware` is recognized for gates. Other middleware, including **capability-granting middleware** such as `ShellToolMiddleware` and `FilesystemFileSearchMiddleware`, is **not modeled**. It is reported as unmodeled in the effective view because it can add capabilities the formula does not show.
 - Classification uses names, docstrings, and source identifiers. Ambiguous or unknown operations are conservatively represented and flagged for review, but misleading names and unknown substrates can still produce incorrect results.
-- Both adapters select a single constructor; Deep Agents additionally models supported named subagent specifications. Imports, runtime tool registration, credentials, permissions, actual execution, and isolation guarantees require separate assessment.
-- No drift, no review warning, or a passing structural requirement is not proof of complete coverage or safety.
+- Both adapters select a single constructor; Deep Agents additionally models supported named subagent specifications. Runtime tool registration, nested workflows, credentials, permissions, actual execution, and isolation guarantees require separate assessment.
+- No drift, no review warning, or a passing structural requirement is not proof of safety. Check `coverage.complete` in JSON output, or use `--fail-on-incomplete`, before treating a result as covering the whole construction.
 
 Read the [coverage guide](https://github.com/agenticstandardmodel-ai/asm/blob/master/docs/LIMITATIONS.md) before using these results in a review or pipeline.
 

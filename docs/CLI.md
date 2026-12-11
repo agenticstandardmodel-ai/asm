@@ -1,6 +1,6 @@
 # CLI reference
 
-The `asm` command is installed by `python -m pip install agentic-structural-model`. These commands describe v0.1.1. `python -m asm.cli` is an alternative using the active Python interpreter.
+The `asm` command is installed by `python -m pip install agentic-structural-model`. These commands describe the current `master` branch. `--root`, `--fail-on-incomplete`, and `diff --format json` are unreleased and are not in v0.1.1. `python -m asm.cli` is an alternative using the active Python interpreter.
 
 ```text
 asm [-h] {extract,diff} ...

@@ -64,9 +64,26 @@ print(identity.summary())
 
 This identity has no file provenance in `.source`. Do not use `exec()` or import the target agent to prepare input. Custom adapters can be passed as a nonempty list; the first matching adapter wins. See [the adapter contract](EXTENDING.md).
 
+## Check coverage
+
+`extract()` and `extract_declared()` accept `root=` to set the project source root used for local imports. Every `StructuralIdentity` has `.diagnostics`, a list of `Diagnostic` values (`kind`, `composite`, `subject`, `expression`, `reason`, `file`, `line`), and a Boolean `.complete` property.
+
+```python
+from asm.extraction import extract
+
+identity = extract("my_agent.py")
+if not identity.complete:
+    for d in identity.diagnostics:
+        print(d.kind, d.subject, d.expression, d.location, d.reason)
+for tool in identity["agent"].metadata.get("tools", []):
+    print(tool["name"], tool["definition"], tool["call_site"])
+```
+
+`kind` is `unresolved` for a reference that should contribute structure but could not be traced, and `unmodeled` for a recognized entry whose effect ASM does not model, such as custom middleware. The formula covers the analyzed portion only while either kind is present.
+
 ## Interpret drift reports
 
-A `DriftReport` has `composite`, `added_elements`, `removed_elements`, `declared_formula`, `effective_formula`, and a Boolean `.drifted` property. Missing composites use `"(absent)"` for that view's formula. The report is drifted if either symbol list is nonempty **or** the rendered formulas differ.
+A `DriftReport` has `composite`, `added_elements`, `removed_elements`, `declared_formula`, `effective_formula`, `diagnostics`, a Boolean `.drifted` property, and a Boolean `.complete` property. Drift and coverage are independent, so one report can show an observed change and an incomplete analysis at the same time. `to_dict()` returns both. Missing composites use `"(absent)"` for that view's formula. The report is drifted if either symbol list is nonempty **or** the rendered formulas differ.
 
 The comparison is not semantic equivalence: reordering formula terms can count as drift. It omits input boundaries, delegation, metadata, service identity, and credentials. `extract_declared()` also uses adapter conventions (for example, the generic LangChain response channel); it is not a literal transcription of a tool list.
 
@@ -135,6 +152,6 @@ needs_review = any(c.metadata.get("review") for c in identity)
 raise SystemExit(1 if needs_review or any(not r.satisfied for r in results) else 0)
 ```
 
-`evaluate_all()` evaluates every requirement against every composite and returns `RequirementResult` values (`requirement`, `composite`, `satisfied`, `detail`). You can check one composite with `Gate("W_t", "E_x").evaluate(identity["agent"])`.
+`evaluate_all()` evaluates every requirement against every composite and returns `RequirementResult` values (`requirement`, `composite`, `satisfied`, `detail`, `incomplete`). `incomplete` is true when the composite has diagnostics, since a tool ASM could not resolve cannot fail a check. You can check one composite with `Gate("W_t", "E_x").evaluate(identity["agent"])`.
 
 The minimal fixture passes all three checks. `Gate` and `Contained` also pass when **no matching operation exists**; they do not require that a write or transform be present. For the vacation fixture, a no-write rule fails because filesystem and domain writes are represented. Requirements evaluate recognized structure, not permissions, actual effects, or whether approval/isolation works at runtime. Unresolved capabilities can therefore lead to misleading passes. Read [limitations](LIMITATIONS.md).

@@ -13,7 +13,7 @@ import os
 from dataclasses import dataclass, field
 from typing import Optional, Union
 
-from asm.coverage import UNRESOLVED, Diagnostic, expr_text
+from asm.coverage import UNMODELED, UNRESOLVED, Diagnostic, expr_text
 from asm.extraction.ast_utils import (
     SymbolTable,
     ToolFunctionInfo,
@@ -240,6 +240,11 @@ class ResolvedTool:
     reference_file: Optional[str]
     reference_line: Optional[int]
     definition_file: Optional[str]
+    # The entry in the constructor's own tool list that led here. Differs
+    # from the reference when the tool arrives through an unpacked or
+    # imported list.
+    call_site_file: Optional[str] = None
+    call_site_line: Optional[int] = None
 
     @property
     def public_name(self) -> str:
@@ -252,6 +257,7 @@ class ResolvedTool:
             "function": self.info.name,
             "definition": _loc(self.definition_file, self.info.line),
             "reference": _loc(self.reference_file, self.reference_line),
+            "call_site": _loc(self.call_site_file or self.reference_file, self.call_site_line or self.reference_line),
         }
 
 
@@ -269,9 +275,6 @@ class ReferenceResolver:
     resolver stays in single-file mode and reports imported names as
     unresolved.
     """
-
-    # Set by subclasses or later releases to follow imported lists.
-    follow_imported_lists = False
 
     def __init__(self, entry: SourceModule):
         self.entry = entry
@@ -363,32 +366,41 @@ class ReferenceResolver:
             self._list(node, self.entry, composite, tools, diags, 0)
         return tools, diags
 
-    def _list(self, node, mod: SourceModule, composite, tools, diags, depth) -> None:
+    def _list(self, node, mod: SourceModule, composite, tools, diags, depth, report_node=None, site=None) -> None:
+        # report_node: the node diagnostics point at, e.g. the whole
+        # ``*EXTRA`` entry rather than its inner ``EXTRA`` name.
+        rn = report_node if report_node is not None else node
         if depth > MAX_DEPTH:
-            diags.append(self._diag(composite, "tools", node, mod, "reference chain is too deep"))
+            diags.append(self._diag(composite, "tools", rn, mod, "reference chain is too deep"))
             return
         if isinstance(node, (ast.List, ast.Tuple)):
             for elt in node.elts:
-                self._entry(elt, mod, composite, tools, diags, depth + 1)
+                self._entry(elt, mod, composite, tools, diags, depth + 1, site=site or (mod.display, getattr(elt, 'lineno', None)))
+            return
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+            # LIST_A + LIST_B: concatenation of literal lists, in order
+            self._list(node.left, mod, composite, tools, diags, depth + 1, site=site)
+            self._list(node.right, mod, composite, tools, diags, depth + 1, site=site)
             return
         if isinstance(node, (ast.Name, ast.Attribute)):
             found = self.lookup(node.id, mod) if isinstance(node, ast.Name) else self._attribute(node, mod)
             if found.reason:
-                diags.append(self._diag(composite, "tools", node, mod, found.reason))
+                diags.append(self._diag(composite, "tools", rn, mod, found.reason))
                 return
-            if isinstance(found.node, (ast.List, ast.Tuple)):
-                if found.via_import and not self.follow_imported_lists:
-                    diags.append(self._diag(composite, "tools", node, mod, "imported tool lists are not followed"))
-                    return
-                self._list(found.node, found.module, composite, tools, diags, depth + 1)
+            if isinstance(found.node, (ast.List, ast.Tuple, ast.BinOp)):
+                # Elements resolve in the module that defines the list,
+                # since their names are bound there.
+                self._list(found.node, found.module, composite, tools, diags, depth + 1, site=site or (mod.display, getattr(node, 'lineno', None)))
                 return
-            diags.append(self._diag(composite, "tools", node, mod, "bound to an expression that is not a literal list"))
+            diags.append(self._diag(composite, "tools", rn, mod, "bound to an expression that is not a literal list"))
             return
-        diags.append(self._diag(composite, "tools", node, mod, "tool list is not a literal list or tuple"))
+        diags.append(self._diag(composite, "tools", rn, mod, "tool list is not a literal list or tuple"))
 
-    def _entry(self, elt, mod: SourceModule, composite, tools, diags, depth) -> None:
+    def _entry(self, elt, mod: SourceModule, composite, tools, diags, depth, site=None) -> None:
         if isinstance(elt, ast.Starred):
-            diags.append(self._diag(composite, "tool", elt, mod, "unpacked expression is not expanded"))
+            # *LIST expands in place, preserving order. Anything that does
+            # not resolve to a literal list is reported by _list.
+            self._list(elt.value, mod, composite, tools, diags, depth + 1, report_node=elt, site=site)
             return
         if isinstance(elt, (ast.Name, ast.Attribute)):
             found = self.lookup(elt.id, mod) if isinstance(elt, ast.Name) else self._attribute(elt, mod)
@@ -404,6 +416,8 @@ class ReferenceResolver:
                         reference_file=mod.display,
                         reference_line=getattr(elt, "lineno", None),
                         definition_file=found.module.display if found.module else mod.display,
+                        call_site_file=site[0] if site else None,
+                        call_site_line=site[1] if site else None,
                     )
                 )
                 return
@@ -496,3 +510,16 @@ class ReferenceResolver:
             file=mod.display,
             line=getattr(node, "lineno", None),
         )
+
+
+def unmodeled(composite: str, subject: str, node: ast.AST, mod: SourceModule, reason: str) -> Diagnostic:
+    """A recognized entry whose structural effect ASM does not model."""
+    return Diagnostic(
+        kind=UNMODELED,
+        composite=composite,
+        subject=subject,
+        expression=expr_text(node),
+        reason=reason,
+        file=mod.display,
+        line=getattr(node, "lineno", None),
+    )

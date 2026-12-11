@@ -1,23 +1,39 @@
 # Framework coverage and limitations
 
-This guide describes the shipped v0.1.1 implementation. ASM is a research prototype using Python AST inspection and heuristics. It is not a sound or complete static analyzer, a runtime monitor, a permission engine, or a security certification.
+This guide describes the current `master` implementation. Multi-file resolution and coverage diagnostics are unreleased and are listed under Unreleased in the [changelog](../CHANGELOG.md); v0.1.1 analyzes one file and does not report coverage. ASM is a research prototype using Python AST inspection and heuristics. It is not a sound or complete static analyzer, a runtime monitor, a permission engine, or a security certification.
 
 ## Recognized patterns
 
 | Adapter | Recognized source | Effective additions/conventions |
 | --- | --- | --- |
-| `LangChainToolAgentAdapter` | A source file with a `@tool` function and a recognized constructor: `create_agent`, `AgentExecutor`, `create_react_agent`, `create_tool_calling_agent`, `create_openai_tools_agent`, `create_structured_chat_agent`, `initialize_agent`, or `create_supervisor` | Explicit tools, a response channel in both views, and supported `HumanInTheLoopMiddleware(interrupt_on=...)` gates in the effective view |
+| `LangChainToolAgentAdapter` | A source file with a recognized constructor: `create_agent`, `AgentExecutor`, `create_react_agent`, `create_tool_calling_agent`, `create_openai_tools_agent`, `create_structured_chat_agent`, `initialize_agent`, or `create_supervisor`. Its tools may be defined in the same file or in local modules | Explicit tools, a response channel in both views, and supported `HumanInTheLoopMiddleware(interrupt_on=...)` gates in the effective view. Other middleware and a supervisor's agents are reported as unmodeled |
 | `DeepAgentsAdapter` | `create_deep_agent(...)`, resolvable tool lists, and named subagent dictionary specifications | Main-agent workflow state and response channel; filesystem read/write on each modeled composite; execution and containment for a recognized sandbox backend; `interrupt_on` gates; explicit subagent delegation |
 
 Recognition is based on syntax and names, not importing the framework or validating its installed version. These are supported patterns, not a guarantee of complete coverage for any framework release. Deep Agents is tried first, then the generic adapter. Only the first applicable adapter runs, and each supplied adapter selects a single constructor. The generic adapter does not resolve a supervisor's entire subordinate graph just because it recognizes `create_supervisor`.
 
-The regression fixtures in `tests/fixtures/` show the supported shapes. A raw LangGraph `StateGraph`, arbitrary framework, or mixed multi-agent module needs additional adapter work or independent modeling. Source extraction does not traverse imports or resolve an entire repository. Literal lists and some name indirection are supported; runtime mutations, factories, aliases, environment-derived settings, and arbitrary Python evaluation are not generally resolved. Unsupported shapes can be missed without a comprehensive warning.
+The regression fixtures in `tests/fixtures/` show the supported shapes. A raw LangGraph `StateGraph`, arbitrary framework, or mixed multi-agent module needs additional adapter work or independent modeling.
+
+## Multi-file projects and incomplete analysis
+
+Starting from the entry file, tool references are resolved through these forms.
+
+- `@tool` functions (including `@tool("public_name")`) and plain functions in the same file
+- direct absolute and relative imports, aliases (`import x as y`, `from m import f as g`), `import pkg` followed by `pkg.tool`, and re-exports through `__init__.py`
+- literal lists and tuples, in the entry file or imported, including `*LIST` unpacking and `LIST_A + LIST_B`, in source order
+
+Resolution reads and parses files under the project source root. It never imports or executes them, installs their dependencies, or calls `importlib` or `find_spec`. The root defaults to the entry file's directory, or, when that directory is a regular package, the directory above the outermost enclosing package. Set it with `--root` or `root=`. Paths are compared after resolving symlinks, so a link that points outside the root is treated as outside it. Traversal is bounded by depth (32 steps) and file count (64 files).
+
+Each tool keeps three identities apart, namely the Python binding at the call site, the function definition, and the public tool name the model sees. The formula and approval keys use the public name, so moving a tool to another file or importing it under an alias changes only the locations recorded in `metadata.tools` (`definition`, `reference`, and `call_site`).
+
+When a reference cannot be resolved, the tools ASM did resolve stay in the formula and the gap is recorded as a diagnostic with a reason and `file:line`. Unresolved cases include a missing module, a third-party import, an import cycle, an ambiguous module location, an out-of-root path, a factory or class-instance call, a dynamic `*` expression, a `**kwargs` spread, a non-literal approval policy, and a sub-agent spec that is not a literal dictionary. Unmodeled cases include middleware other than `HumanInTheLoopMiddleware` and a supervisor's agents. Raw source text with no file path stays in single-file mode and reports imported names as unresolved.
+
+Any diagnostic makes the identity incomplete. `diff` then prints `no drift found in the analyzed portion`, requirement results are marked as covering the analyzed portion only, and `--fail-on-incomplete` exits 3. Dynamic registries, environment-dependent tool inventories, nested workflow reachability, and runtime approval enforcement are out of scope for this release.
 
 ## Middleware can grant capabilities that ASM misses
 
-The generic adapter recognizes **`HumanInTheLoopMiddleware` approval gates only**. It does not expand capability-granting middleware such as **`ShellToolMiddleware`** or **`FilesystemFileSearchMiddleware`**, nor arbitrary custom middleware. A derived formula can omit shell execution or filesystem access supplied this way even if it successfully recognizes the agent and prints `no drift`.
+The generic adapter recognizes **`HumanInTheLoopMiddleware` approval gates only**. It does not expand capability-granting middleware such as **`ShellToolMiddleware`** or **`FilesystemFileSearchMiddleware`**, nor arbitrary custom middleware. A derived formula can omit shell execution or filesystem access supplied this way. Each such middleware entry is reported as an unmodeled diagnostic in the effective view, so the result is marked incomplete and `diff` does not print a bare `no drift`.
 
-The gate resolver handles supported literal `interrupt_on` mappings and simple variable references. Truthy resolved values are treated as gated. Dynamically computed configuration can be unresolved. Recognizing a gate does not verify checkpointing, approval handling, or runtime enforcement.
+The gate resolver handles literal `interrupt_on` mappings, simple variable references, and mappings imported from local modules. `True` and non-empty literal configuration dictionaries are treated as gated. A dynamic or conditional value is reported as unresolved and is never shown as a gate. Recognizing a gate does not verify checkpointing, approval handling, or runtime enforcement.
 
 This distinction matters when using a read-only or no-execution requirement: a passing result only covers capabilities represented by the adapter. Review the harness and middleware separately, or add an adapter and regression fixture before relying on the check.
 

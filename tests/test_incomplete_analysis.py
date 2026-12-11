@@ -18,7 +18,10 @@ from asm import requirements as req
 FIXTURES = os.path.join(os.path.dirname(__file__), "fixtures")
 MULTI = os.path.join(FIXTURES, "multifile")
 IMPORTED_ONLY = os.path.join(MULTI, "imported_only.py")
-MIXED = os.path.join(MULTI, "mixed.py")
+# The unpacked entry is a factory call, so it stays unresolved even with
+# cross-file resolution. (mixed.py itself resolves fully; see
+# test_literal_lists.py.)
+MIXED = os.path.join(MULTI, "dynamic_extra.py")
 GENERIC = os.path.join(FIXTURES, "react_search_agent.py")
 GATED = os.path.join(FIXTURES, "gated_middleware_agent.py")
 
@@ -77,8 +80,8 @@ def test_mixed_list_keeps_known_tool_and_reports_unpacked_entry():
     assert not identity.complete
     (d,) = identity.diagnostics
     assert d.kind == "unresolved"
-    assert d.expression == "*EXTRA"
-    assert d.file.endswith("mixed.py") and d.line == 10
+    assert d.expression == "*load_tools('notes')"
+    assert d.file.endswith("dynamic_extra.py") and d.line == 12
     assert d.reason
 
 
@@ -202,7 +205,7 @@ def test_diff_qualifies_no_drift_when_incomplete(capsys):
     captured = capsys.readouterr()
     assert "agent: no drift\n" not in captured.out
     assert "analyzed portion" in captured.out
-    assert "*EXTRA" in captured.err
+    assert "*load_tools" in captured.err
 
 
 def test_diff_complete_result_output_is_unchanged(capsys):
@@ -257,7 +260,7 @@ def test_extract_json_exposes_coverage(capsys):
     main(["extract", MIXED, "--format", "json"])
     payload = json.loads(capsys.readouterr().out)
     assert payload["coverage"]["complete"] is False
-    assert payload["coverage"]["diagnostics"][0]["line"] == 10
+    assert payload["coverage"]["diagnostics"][0]["line"] == 12
     main(["extract", GENERIC, "--format", "json"])
     assert json.loads(capsys.readouterr().out)["coverage"] == {"complete": True, "diagnostics": []}
 

@@ -34,7 +34,7 @@ from asm.extraction.ast_utils import (
     call_kwargs,
     call_name,
 )
-from asm.extraction.references import ReferenceResolver, SourceModule
+from asm.extraction.references import ReferenceResolver, SourceModule, unmodeled
 from asm.extraction.capability import Capability
 from asm.extraction.classify import (
     classify_operation,
@@ -142,6 +142,28 @@ class LangChainToolAgentAdapter(Adapter):
         gated_tool_names: set = set()
         if not declared_only:
             gated_tool_names = self._resolve_gated_tools(call, symtab, resolver, identity, composite_name)
+            if spread is not None and "middleware" not in call_kwargs(call):
+                identity.note(
+                    unmodeled(
+                        composite_name,
+                        "middleware",
+                        spread,
+                        module,
+                        "middleware may be supplied through a ** keyword spread",
+                    )
+                )
+            if call_name(call) == "create_supervisor":
+                agents = call_kwargs(call).get("agents") or (call.args[0] if call.args else None)
+                if agents is not None:
+                    identity.note(
+                        unmodeled(
+                            composite_name,
+                            "subagent",
+                            agents,
+                            module,
+                            "supervised agents are not modeled by the generic adapter",
+                        )
+                    )
 
         caps: list[Capability] = []
         for t in tools:
@@ -227,19 +249,39 @@ class LangChainToolAgentAdapter(Adapter):
         # is exactly as common a style as tools=MY_TOOLS -- this needs the same one-level indirection, resolved by hand
         # here since we need the actual Call nodes back, not literal_value's
         # flattened values.
+        module = resolver.entry
+        if middleware_node is None:
+            return set()
+        original = middleware_node
         if isinstance(middleware_node, ast.Name):
             middleware_node = symtab.get(middleware_node.id)
         if not isinstance(middleware_node, (ast.List, ast.Tuple)):
+            identity.note(
+                unmodeled(composite_name, "middleware", original, module, "middleware list is not a literal list")
+            )
             return set()
 
         gated: set = set()
         for item in middleware_node.elts:
+            original_item = item
             # Same indirection, one level down: middleware=[APPROVAL_GATE]
             # where APPROVAL_GATE = HumanInTheLoopMiddleware(...) was
             # assigned separately.
             if isinstance(item, ast.Name):
                 item = symtab.get(item.id)
             if not (isinstance(item, ast.Call) and call_name(item) in GATING_MIDDLEWARE_NAMES):
+                # Middleware can add tools, gates, or state that ASM does
+                # not model. Say so in the effective view instead of
+                # implying the formula covers it.
+                identity.note(
+                    unmodeled(
+                        composite_name,
+                        "middleware",
+                        original_item,
+                        module,
+                        "middleware effect is not modeled; it may add capability or gates",
+                    )
+                )
                 continue
             item_kwargs = call_kwargs(item)
             interrupt_on_node = item_kwargs.get("interrupt_on")
