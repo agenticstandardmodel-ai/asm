@@ -1,0 +1,20 @@
+{
+  "id": "open-swe",
+  "repository": "langchain-ai/open-swe",
+  "revision": "4205507f27ad29e1f48ce4a4b89e84054b3d7bef",
+  "scopes": [
+    {
+      "declared_standard_constructor_sites": [],
+      "explicit_child_spec_sites": 2,
+      "id": "managed-agent",
+      "interpretation": "Managed define_deep_agent root and two child spec sites need an actual managed SDK contract; not equivalent to standard create_deep_agent.",
+      "manual_agent_count": null,
+      "source": "agent.py",
+      "source_sha256": "c64e1c1959b96ba40d929eeaebb972d0ac05bf4a9b4f4a3873ee8d40ed663e15",
+      "unsupported_managed_root_sites": [
+        402
+      ]
+    }
+  ],
+  "source_root": "mda"
+}

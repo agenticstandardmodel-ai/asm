@@ -10,48 +10,49 @@
 
 An agent's tool list can describe read-only access while its harness also supplies filesystem writes, code execution, or delegation. ASM makes the recognized structure inspectable. It does not execute the target agent, import its framework, or call a model. No model API key is needed for analysis.
 
-## Next release: application structural tests
+## Next release: formulas for the underlying agents
 
-This branch prepares **0.3.0rc3**. Its new `asm snapshot` and `asm compare`
-commands analyze explicitly configured applications across **LangChain,
-LangGraph, and Deep Agents**. They compare a versioned graph of tools, approval
-rules, delegation, routing, backends, and named state targets. The formula remains
-the readable summary; graph relationships can change even when it does not.
-
-The application graph fingerprint is distinct from ASM's theoretical structural
-identity. Snapshot drawings reuse the original 20 elements, formulas and boundary
-notation through `asm snapshot --format mermaid` or `--format dot`; their coverage
-diagnostics identify the parts that remain unresolved.
-
-Source facts, deployment inventory, and controlled-test observations remain
-separate. Required missing or mismatched evidence produces **UNKNOWN**, while a
-supported contradiction produces **FAIL**. A passing gate configuration cannot
-stand in for a functioning host or a successful record write.
-
-Current application coverage is limited. The expanded public-repository test
-recovers part of Open Deep Research, while the selected current Open SWE,
-DeerFlow, and GPT Researcher entrypoints remain unresolved. Rc3 also fixes a
-routing-completeness error found by that review. Read the
-[public-application results and next coverage work](docs/POPULAR_PROJECT_EVALUATION.md)
-before treating framework recognition as application support.
-
-Try the candidate from this checkout with no framework or model key:
+This branch prepares **0.3.0rc4**. Its primary new command, `asm agents`, finds
+supported agent definitions in a Python file and derives a formula for each.
+It recognizes qualified LangChain `create_agent`, LangGraph `create_react_agent`
+and standard Deep Agents `create_deep_agent` construction, including definitions
+inside parameterized factories and methods. Conditional alternatives stay
+separate, and literal children retain their own formulas and `A_2` delegation.
 
 ```bash
 python -m pip install .
-python examples/snapshot_demo.py
+asm agents examples/agent_definitions.py
+asm agents examples/agent_definitions.py --select build_writer --format mermaid
 ```
 
-The demo keeps the tool and gate, removes one record write, and shows the three
-independent findings. The candidate is not published to PyPI by ordinary PRs or
-pushes. The published 0.2 commands below retain their behavior.
+ASM reads the source without executing the agent or calling a model. It preserves
+a supported cognitive core when tool bindings or middleware remain unresolved.
+The output distinguishes generic core formulas, additional agent-specific
+structure and coverage completeness. A nonempty formula alone is not a claim
+that ASM has recovered all of an agent's capabilities.
 
-[Application snapshot guide](docs/APPLICATION_SNAPSHOTS.md) ·
+The original 20 elements, formula AST, boundaries and drawing model remain the
+representation. Missing application host evidence is not a prerequisite for an
+agent formula. Native custom LangGraph cognition, Managed Deep Agents contracts,
+dynamic tool factories and model-selected harness profiles still require more
+coverage. Read the [agent-level measurements](docs/AGENT_FORMULA_EVALUATION.md)
+alongside the [command and API guide](docs/AGENT_DEFINITIONS.md).
+
+The separate `asm snapshot` and `asm compare` commands retain application-level
+relationship and evidence checks. Their earlier all-unknown application-entry
+results do not mean that no underlying agent formula was possible. Snapshot
+fingerprints are distinct from theoretical ASM identity, and configured approval
+is distinct from runtime enforcement. The [application report](docs/POPULAR_PROJECT_EVALUATION.md)
+preserves those measurements and the routing correction made in rc3.
+
+The candidate is not published to PyPI by ordinary PRs or pushes. The published
+0.2 commands below retain their behavior.
+
+[Agent definitions](docs/AGENT_DEFINITIONS.md) ·
+[Agent formula results](docs/AGENT_FORMULA_EVALUATION.md) ·
+[Application snapshots](docs/APPLICATION_SNAPSHOTS.md) ·
 [Engineering decisions](docs/RELEASE_0_3_PLAN.md) ·
-[Tested framework versions](docs/framework-compatibility.md) ·
-[Original-project retest and theory](docs/ORIGINAL_PROJECT_EVALUATION.md) ·
-[Expanded public-repository evaluation](docs/POPULAR_PROJECT_EVALUATION.md) ·
-[Held-out evaluation](docs/heldout-evaluation.md)
+[Tested framework versions](docs/framework-compatibility.md)
 
 ## Install
 

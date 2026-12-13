@@ -1,0 +1,65 @@
+{
+  "scope": "independent_agent_definition_regressions",
+  "target_python_executed": false,
+  "agents_py_sha256": "93ce15b8f04b36318dd49c642cc9447755c138ff52a9edc2a15d8a97aab41478",
+  "script_sha256": "4e1b791df66faa1a387831c60400ac07c22240689148004c2d44b89d9fd95f67",
+  "cases": {
+    "global_constructor_rebound_later": {
+      "source_sha256": "125681d914824b74a85082340567c59dee0c1104a6faa401f7b2e3b7275dc0dc",
+      "expected": "No import-verified framework constructor after its global name is rebound.",
+      "passed": true,
+      "definition_count": 0,
+      "formulas": []
+    },
+    "global_tool_receiver_rebound_later": {
+      "source_sha256": "5f182868e23ebf19867ee844bc1fe4c9a3890f834ce0f895a0d95982967ddabe",
+      "expected": "No source-proven filesystem coupling from a receiver rebound to a non-Path object.",
+      "passed": true,
+      "definition_count": 1,
+      "formulas": [
+        {
+          "definition": "global_tool_receiver_rebound_later.py:<module>#1",
+          "composite": "global_tool_receiver_rebound_later.py:<module>#1",
+          "formula": "E_s-(G_c\u00b7W_m\u00b7(W_t+E_x)\u00b7(C_t+E_x))"
+        }
+      ]
+    },
+    "closure_tool_receiver_rebound_later": {
+      "source_sha256": "92253f4421422a9dca3822c6b079afc5abdc6fadbfc3f9b49c92ff08bc8b70c8",
+      "expected": "No source-proven filesystem coupling from a receiver rebound to a non-Path object.",
+      "passed": true,
+      "definition_count": 1,
+      "formulas": [
+        {
+          "definition": "closure_tool_receiver_rebound_later.py:make#1",
+          "composite": "closure_tool_receiver_rebound_later.py:make#1",
+          "formula": "E_s-(G_c\u00b7W_m\u00b7(W_t+E_x)\u00b7(C_t+E_x))"
+        }
+      ]
+    },
+    "compiled_child_response": {
+      "source_sha256": "87644a0d73311f969389b6b0314db3dba4b4e2f81cfc638a09159acf61ce7f12",
+      "expected": "An embedded runnable child returns through A_2 without a separate external response.",
+      "passed": true,
+      "definition_count": 2,
+      "formulas": [
+        {
+          "definition": "compiled_child_response.py:<module>#1",
+          "composite": "compiled_child_response.py:<module>#1",
+          "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))"
+        },
+        {
+          "definition": "compiled_child_response.py:<module>#2",
+          "composite": "compiled_child_response.py:<module>#2",
+          "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))"
+        },
+        {
+          "definition": "compiled_child_response.py:<module>#2",
+          "composite": "compiled_child_response.py:<module>#2:worker",
+          "formula": "E_s-(G_c\u00b7W_m)"
+        }
+      ]
+    }
+  },
+  "passed": true
+}

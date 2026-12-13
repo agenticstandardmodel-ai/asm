@@ -1,0 +1,85 @@
+{
+  "schema_version": "1",
+  "scope": "agent_definitions",
+  "source": "global_constructor_rebound_later.py",
+  "definitions": [
+    {
+      "id": "global_constructor_rebound_later.py:make#1",
+      "path": "global_constructor_rebound_later.py",
+      "line": 3,
+      "qualname": "make",
+      "constructor": "langchain.agents.create_agent",
+      "framework": "langchain",
+      "conditional": false,
+      "context": [],
+      "runtime_reachability": "not_assessed",
+      "formula_status": "core_only",
+      "complete": true,
+      "identity": {
+        "kind": "effective",
+        "source": "global_constructor_rebound_later.py:3 (agent definition; runtime reachability not assessed)",
+        "composites": {
+          "global_constructor_rebound_later.py:make#1": {
+            "name": "global_constructor_rebound_later.py:make#1",
+            "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+            "elements": [
+              "C_t",
+              "E_s",
+              "E_x",
+              "G_c",
+              "W_m"
+            ],
+            "input_boundaries": [
+              "I_ext\u2192E_s"
+            ],
+            "metadata": {
+              "basis": "source_constructor_definition",
+              "framework": "langchain",
+              "constructor": "create_agent",
+              "tools": [],
+              "runtime_reachability": "not_assessed",
+              "input_boundary_basis": "agent_definition_interface; not a running host"
+            }
+          }
+        },
+        "delegations": [],
+        "coverage": {
+          "complete": true,
+          "diagnostics": []
+        }
+      },
+      "evidence": [
+        {
+          "id": "src-389591bdc4ab5cdbb28b",
+          "type": "source",
+          "locator": "global_constructor_rebound_later.py:3",
+          "sha256": "125681d914824b74a85082340567c59dee0c1104a6faa401f7b2e3b7275dc0dc"
+        }
+      ],
+      "coverage": [
+        {
+          "subject": "global_constructor_rebound_later.py:make#1",
+          "area": "tools",
+          "status": "complete",
+          "reason": "LITERAL_TOOL_INVENTORY",
+          "evidence_ids": [
+            "src-389591bdc4ab5cdbb28b"
+          ]
+        },
+        {
+          "subject": "global_constructor_rebound_later.py:make#1",
+          "area": "approval",
+          "status": "complete",
+          "reason": "LITERAL_APPROVAL_CONFIGURATION",
+          "evidence_ids": [
+            "src-389591bdc4ab5cdbb28b"
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "complete": true,
+    "diagnostics": []
+  }
+}

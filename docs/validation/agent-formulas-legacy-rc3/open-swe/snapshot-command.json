@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/tmp/asm-rc3-consumer/bin/python",
+    "-I",
+    "-m",
+    "asm.cli",
+    "snapshot",
+    "--root",
+    "/tmp/asm-popular-open-swe/mda",
+    "--config",
+    "/tmp/asm-agent-level-baseline/open-swe/snapshot-config.json",
+    "--revision",
+    "4205507f27ad29e1f48ce4a4b89e84054b3d7bef",
+    "--format",
+    "json",
+    "--fail-on-incomplete"
+  ],
+  "exit_code": 3,
+  "config_sha256": "6ec532759720297d3a6da933d5067e7be9f3694aec9bb536ff5d58b635115b51",
+  "stdout": "direct-definition-snapshot.stdout.json",
+  "stderr": "direct-definition-snapshot.stderr.txt"
+}

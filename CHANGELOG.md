@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.3.0rc4 (release candidate, December 13, 2026)
+
+Make formulas for the underlying agents the primary analysis unit. Preserve the
+earlier application-entry measurements as a separate scope of evidence.
+
+- Add `analyze_agents()` and `asm agents` to enumerate qualified framework
+  constructor definitions, including parameterized factories and methods.
+- Keep source alternatives, lexical bindings and unresolved structural fields
+  separate. A known agent core survives unresolved neighboring capabilities.
+- Represent supported literal Deep Agents children with their own original ASM
+  composites and `A_2` delegation, including the child-relative return boundary.
+- Reuse the original 20 elements, formula AST and drawing model; expose JSON,
+  text, Mermaid and DOT without requiring an application configuration.
+- Add source-scope negative controls and a pinned agent-level public evaluation
+  with preserved legacy output. Count definitions and formulas separately from
+  completeness and resolved capability content.
+
+Legacy extraction and application snapshot contracts retain their behavior.
+Native custom LangGraph cognition, Managed Deep Agents construction, dynamic
+closure/tool assembly and profile-dependent harness capabilities remain explicit
+coverage work. See [agent definitions](docs/AGENT_DEFINITIONS.md) and the
+[agent-level measurements](docs/AGENT_FORMULA_EVALUATION.md).
+
 ## 0.3.0rc3 (release candidate, December 13, 2026)
 
 Expand the public-application evaluation and fix a routing-coverage defect it

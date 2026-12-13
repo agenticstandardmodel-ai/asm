@@ -1,0 +1,113 @@
+[
+  {
+    "name": "deep_agents_agent-effective",
+    "source": "deep_agents/agent.py",
+    "source_sha256": "323c88c80d609a910bdd3599a6922558fe73a27c976a364fb50f12afe3a3302b",
+    "root": "/tmp/asm-popular-gpt-researcher",
+    "argv": [
+      "/tmp/asm-rc3-consumer/bin/python",
+      "-I",
+      "-m",
+      "asm.cli",
+      "extract",
+      "/tmp/asm-popular-gpt-researcher/deep_agents/agent.py",
+      "--root",
+      "/tmp/asm-popular-gpt-researcher",
+      "--format",
+      "json",
+      "--fail-on-incomplete"
+    ],
+    "exit_code": 3,
+    "stdout": "deep_agents_agent-effective.stdout.json",
+    "stderr": "deep_agents_agent-effective.stderr.txt"
+  },
+  {
+    "name": "deep_agents_agent-declared",
+    "source": "deep_agents/agent.py",
+    "source_sha256": "323c88c80d609a910bdd3599a6922558fe73a27c976a364fb50f12afe3a3302b",
+    "root": "/tmp/asm-popular-gpt-researcher",
+    "argv": [
+      "/tmp/asm-rc3-consumer/bin/python",
+      "-I",
+      "-m",
+      "asm.cli",
+      "extract",
+      "/tmp/asm-popular-gpt-researcher/deep_agents/agent.py",
+      "--root",
+      "/tmp/asm-popular-gpt-researcher",
+      "--format",
+      "json",
+      "--fail-on-incomplete",
+      "--declared"
+    ],
+    "exit_code": 3,
+    "stdout": "deep_agents_agent-declared.stdout.json",
+    "stderr": "deep_agents_agent-declared.stderr.txt"
+  },
+  {
+    "name": "multi_agents_agents_orchestrator-effective",
+    "source": "multi_agents/agents/orchestrator.py",
+    "source_sha256": "cda492d11159aae0858545d36905e8d4d91a9964bcbc45c33ccef3a0e090eef1",
+    "root": "/tmp/asm-popular-gpt-researcher",
+    "argv": [
+      "/tmp/asm-rc3-consumer/bin/python",
+      "-I",
+      "-m",
+      "asm.cli",
+      "extract",
+      "/tmp/asm-popular-gpt-researcher/multi_agents/agents/orchestrator.py",
+      "--root",
+      "/tmp/asm-popular-gpt-researcher",
+      "--format",
+      "json",
+      "--fail-on-incomplete"
+    ],
+    "exit_code": 1,
+    "stdout": "multi_agents_agents_orchestrator-effective.stdout.json",
+    "stderr": "multi_agents_agents_orchestrator-effective.stderr.txt"
+  },
+  {
+    "name": "multi_agents_agents_editor-effective",
+    "source": "multi_agents/agents/editor.py",
+    "source_sha256": "ecf5148927bafb5751a95860c07bab36254cda14669e331e5022b638eb5aa903",
+    "root": "/tmp/asm-popular-gpt-researcher",
+    "argv": [
+      "/tmp/asm-rc3-consumer/bin/python",
+      "-I",
+      "-m",
+      "asm.cli",
+      "extract",
+      "/tmp/asm-popular-gpt-researcher/multi_agents/agents/editor.py",
+      "--root",
+      "/tmp/asm-popular-gpt-researcher",
+      "--format",
+      "json",
+      "--fail-on-incomplete"
+    ],
+    "exit_code": 1,
+    "stdout": "multi_agents_agents_editor-effective.stdout.json",
+    "stderr": "multi_agents_agents_editor-effective.stderr.txt"
+  },
+  {
+    "name": "gpt_researcher_agent-effective",
+    "source": "gpt_researcher/agent.py",
+    "source_sha256": "a34bfbe391c1d1c3503a6786d3951edc316b286ee15bf0af90131b12b88ec7e5",
+    "root": "/tmp/asm-popular-gpt-researcher",
+    "argv": [
+      "/tmp/asm-rc3-consumer/bin/python",
+      "-I",
+      "-m",
+      "asm.cli",
+      "extract",
+      "/tmp/asm-popular-gpt-researcher/gpt_researcher/agent.py",
+      "--root",
+      "/tmp/asm-popular-gpt-researcher",
+      "--format",
+      "json",
+      "--fail-on-incomplete"
+    ],
+    "exit_code": 1,
+    "stdout": "gpt_researcher_agent-effective.stdout.json",
+    "stderr": "gpt_researcher_agent-effective.stderr.txt"
+  }
+]

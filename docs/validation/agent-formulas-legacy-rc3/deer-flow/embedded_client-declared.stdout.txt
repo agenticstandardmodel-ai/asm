@@ -1,0 +1,40 @@
+{
+  "kind": "declared",
+  "source": "/tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/client.py",
+  "composites": {
+    "agent": {
+      "name": "agent",
+      "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+      "elements": [
+        "C_t",
+        "E_s",
+        "E_x",
+        "G_c",
+        "W_m"
+      ],
+      "input_boundaries": [
+        "I_ext\u2192E_s"
+      ],
+      "metadata": {
+        "framework": "langchain",
+        "constructor": "create_agent",
+        "tools": []
+      }
+    }
+  },
+  "delegations": [],
+  "coverage": {
+    "complete": false,
+    "diagnostics": [
+      {
+        "kind": "unresolved",
+        "composite": "agent",
+        "subject": "tools",
+        "expression": "kwargs",
+        "reason": "tools may be supplied through a ** keyword spread",
+        "file": "/tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/client.py",
+        "line": 613
+      }
+    ]
+  }
+}

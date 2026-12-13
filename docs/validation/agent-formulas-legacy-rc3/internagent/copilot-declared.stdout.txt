@@ -1,0 +1,58 @@
+{
+  "kind": "declared",
+  "source": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py",
+  "composites": {
+    "agent": {
+      "name": "agent",
+      "formula": "E_s-(G_c\u00b7W_m\u00b7(W_t+E_x)\u00b7(C_t+E_x))",
+      "elements": [
+        "C_t",
+        "E_s",
+        "E_x",
+        "G_c",
+        "W_m",
+        "W_t"
+      ],
+      "input_boundaries": [
+        "I_ext\u2192E_s"
+      ],
+      "metadata": {
+        "framework": "langchain",
+        "constructor": "create_agent",
+        "tools": [
+          {
+            "name": "track_application",
+            "binding": "track_application",
+            "function": "track_application",
+            "definition": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py:55",
+            "reference": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py:84",
+            "call_site": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py:84"
+          }
+        ],
+        "review": [
+          {
+            "tool": "track_application",
+            "element": "W_t+E_x",
+            "confidence": "low",
+            "reason": "docstring starts with write verb 'save'"
+          }
+        ]
+      }
+    }
+  },
+  "delegations": [],
+  "coverage": {
+    "complete": false,
+    "diagnostics": [
+      {
+        "kind": "unresolved",
+        "composite": "agent",
+        "subject": "tools",
+        "expression": "*tools",
+        "reason": "no binding for tools found in /tmp/asm-internagent-validation/backend/app/agents/orchestrator.py",
+        "file": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py",
+        "line": 84
+      }
+    ]
+  }
+}

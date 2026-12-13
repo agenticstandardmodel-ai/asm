@@ -1,0 +1,149 @@
+{
+  "coverage": {
+    "complete": false,
+    "diagnostics": []
+  },
+  "definitions": [
+    {
+      "complete": false,
+      "conditional": false,
+      "constructor": "langchain.agents.create_agent",
+      "context": [],
+      "coverage": [
+        {
+          "area": "state",
+          "evidence_ids": [
+            "src-e8ab711f79acd4ecd0ec"
+          ],
+          "reason": "CHECKPOINTER_RETENTION_NOT_VERIFIED",
+          "status": "unknown",
+          "subject": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1"
+        },
+        {
+          "area": "tools",
+          "evidence_ids": [
+            "src-28cabbb36a61c6525ec9"
+          ],
+          "reason": "UNRESOLVED_TOOL_INVENTORY",
+          "status": "unknown",
+          "subject": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1"
+        },
+        {
+          "area": "approval",
+          "evidence_ids": [
+            "src-28cabbb36a61c6525ec9"
+          ],
+          "reason": "UNRESOLVED_APPROVAL_CONFIGURATION",
+          "status": "unknown",
+          "subject": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1"
+        },
+        {
+          "area": "initialization",
+          "evidence_ids": [
+            "src-28cabbb36a61c6525ec9"
+          ],
+          "reason": "INITIALIZATION_EFFECTS_NOT_MODELED",
+          "status": "unknown",
+          "subject": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "src-28cabbb36a61c6525ec9",
+          "locator": "deerflow/subagents/executor.py:1398",
+          "sha256": "dfdb661a10147e64d78eaa70deca0390a45eef439b340efe31637ec258a68c83",
+          "type": "source"
+        },
+        {
+          "id": "src-e8ab711f79acd4ecd0ec",
+          "locator": "deerflow/subagents/executor.py:1407",
+          "sha256": "dfdb661a10147e64d78eaa70deca0390a45eef439b340efe31637ec258a68c83",
+          "type": "source"
+        }
+      ],
+      "formula_status": "core_only",
+      "framework": "langchain",
+      "id": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1",
+      "identity": {
+        "composites": {
+          "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1": {
+            "elements": [
+              "C_t",
+              "E_s",
+              "E_x",
+              "G_c",
+              "W_m"
+            ],
+            "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+            "input_boundaries": [
+              "I_ext\u2192E_s"
+            ],
+            "metadata": {
+              "basis": "source_constructor_definition",
+              "capability_basis": [],
+              "constructor": "create_agent",
+              "core_basis": "import-verified constructor contract",
+              "framework": "langchain",
+              "input_boundary_basis": "agent_definition_interface; not a running host",
+              "runtime_reachability": "not_assessed",
+              "tool_references": [],
+              "tools": []
+            },
+            "name": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1"
+          }
+        },
+        "coverage": {
+          "complete": false,
+          "diagnostics": [
+            {
+              "composite": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1",
+              "expression": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1",
+              "file": "deerflow/subagents/executor.py",
+              "kind": "unmodeled",
+              "line": 1407,
+              "reason": "CHECKPOINTER_RETENTION_NOT_VERIFIED",
+              "subject": "state"
+            },
+            {
+              "composite": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1",
+              "expression": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1",
+              "file": "deerflow/subagents/executor.py",
+              "kind": "unresolved",
+              "line": 1398,
+              "reason": "UNRESOLVED_TOOL_INVENTORY",
+              "subject": "tools"
+            },
+            {
+              "composite": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1",
+              "expression": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1",
+              "file": "deerflow/subagents/executor.py",
+              "kind": "unresolved",
+              "line": 1398,
+              "reason": "UNRESOLVED_APPROVAL_CONFIGURATION",
+              "subject": "approval"
+            },
+            {
+              "composite": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1",
+              "expression": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1",
+              "file": "deerflow/subagents/executor.py",
+              "kind": "unmodeled",
+              "line": 1398,
+              "reason": "INITIALIZATION_EFFECTS_NOT_MODELED",
+              "subject": "initialization"
+            }
+          ]
+        },
+        "delegations": [],
+        "kind": "declared",
+        "source": "deerflow/subagents/executor.py:1398 (agent definition; runtime reachability not assessed)"
+      },
+      "line": 1398,
+      "path": "deerflow/subagents/executor.py",
+      "qualname": "SubagentExecutor._create_agent",
+      "runtime_reachability": "not_assessed"
+    }
+  ],
+  "schema_version": "1",
+  "scope": "agent_definitions",
+  "source": "deerflow/subagents/executor.py"
+}

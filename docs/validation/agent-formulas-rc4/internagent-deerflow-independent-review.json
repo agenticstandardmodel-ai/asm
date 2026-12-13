@@ -1,0 +1,148 @@
+{
+  "checks": [
+    {
+      "incomplete_exit_code": 3,
+      "project": "internagent",
+      "raw_report_matches_summary_and_oracle": true,
+      "scope": "copilot",
+      "source_constructor_sites": 1,
+      "source_hash_matches_frozen_selection": true
+    },
+    {
+      "incomplete_exit_code": 3,
+      "project": "deer-flow",
+      "raw_report_matches_summary_and_oracle": true,
+      "scope": "lead",
+      "source_constructor_sites": 2,
+      "source_hash_matches_frozen_selection": true
+    },
+    {
+      "incomplete_exit_code": 3,
+      "project": "deer-flow",
+      "raw_report_matches_summary_and_oracle": true,
+      "scope": "subagent",
+      "source_constructor_sites": 1,
+      "source_hash_matches_frozen_selection": true
+    },
+    {
+      "incomplete_exit_code": 3,
+      "project": "deer-flow",
+      "raw_report_matches_summary_and_oracle": true,
+      "scope": "sdk_factory",
+      "source_constructor_sites": 1,
+      "source_hash_matches_frozen_selection": true
+    },
+    {
+      "incomplete_exit_code": 3,
+      "project": "deer-flow",
+      "raw_report_matches_summary_and_oracle": true,
+      "scope": "embedded_client",
+      "source_constructor_sites": 1,
+      "source_hash_matches_frozen_selection": true
+    }
+  ],
+  "definitions": [
+    {
+      "complete": false,
+      "conditional": false,
+      "formula": "E_s-(G_c\u00b7W_m\u00b7(W_t+F_s)[gated]\u00b7(C_t+E_x))",
+      "formula_status": "partial",
+      "id": "app/agents/orchestrator.py:build_agent#1",
+      "line": 82,
+      "project": "internagent"
+    },
+    {
+      "complete": false,
+      "conditional": true,
+      "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+      "formula_status": "core_only",
+      "id": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#1",
+      "line": 1371,
+      "project": "deer-flow"
+    },
+    {
+      "complete": false,
+      "conditional": true,
+      "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+      "formula_status": "core_only",
+      "id": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#2",
+      "line": 1539,
+      "project": "deer-flow"
+    },
+    {
+      "complete": false,
+      "conditional": false,
+      "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+      "formula_status": "core_only",
+      "id": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1",
+      "line": 1398,
+      "project": "deer-flow"
+    },
+    {
+      "complete": false,
+      "conditional": true,
+      "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+      "formula_status": "core_only",
+      "id": "deerflow/agents/factory.py:create_deerflow_agent#1",
+      "line": 195,
+      "project": "deer-flow"
+    },
+    {
+      "complete": false,
+      "conditional": true,
+      "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+      "formula_status": "core_only",
+      "id": "deerflow/client.py:DeerFlowClient._ensure_agent#1",
+      "line": 613,
+      "project": "deer-flow"
+    }
+  ],
+  "findings": [
+    "InternAgent retains literal tool registration and approval gate; reachable exact Path write now yields source-proven W_t+F_s instead of legacy heuristic W_t+E_x.",
+    "DeerFlow yields all five frozen constructor sites across four files, including distinct conditional bootstrap and normal lead definitions.",
+    "DeerFlow formulas are core-only; dynamic tool lists, middleware and delegation remain unknown rather than recovered capabilities.",
+    "SDK and embedded entry points are construction alternatives, so five definitions do not mean five concurrently deployed agents.",
+    "All reviewed reports correctly return incomplete exit 3 and make no runtime execution or reachability claim.",
+    "Known scope, late-binding, attribute mutation and child-boundary blockers from independent focused review have regression coverage and pass."
+  ],
+  "independent_focused_suite": {
+    "build": "editable module with same frozen agents.py hash; installed-wide suite verified separately by release owner",
+    "command": "/tmp/asm-build-env/bin/python -m pytest tests/test_agent_definitions.py -q",
+    "failed": 0,
+    "passed": 35
+  },
+  "original_baselines_modified": false,
+  "recommendation": "Accept as an agent-first partial formula foundation after release gates; do not describe DeerFlow as complete capability recovery or treat recovered definition count as app pass.",
+  "review_kind": "independent review of isolated-wheel output against previously frozen original source selections and current untouched source bytes",
+  "reviewed_agents_module_sha256": "93ce15b8f04b36318dd49c642cc9447755c138ff52a9edc2a15d8a97aab41478",
+  "reviewed_artifact_sha256": {
+    "docs/validation/agent-formulas-rc4/deer-flow/analyzer.json": "fc52d1f50f08e2cb76ee66aed79fc59060c995c3ef04c2a246594b85a200a2c3",
+    "docs/validation/agent-formulas-rc4/deer-flow/embedded_client.command.json": "008df971eac2f7591913a284d4c6d8af8c9f4a7b0cd4a69d8f0adacfec4944a1",
+    "docs/validation/agent-formulas-rc4/deer-flow/embedded_client.json": "5208ba8fa52c6f8c9d9c43116e1af3eeffab99e59b31247c7764a4debef09eab",
+    "docs/validation/agent-formulas-rc4/deer-flow/lead.command.json": "1adcdfaf5b345d0f59a42234eaff7327389e9d6f3dd7875594e9a15511df0d5a",
+    "docs/validation/agent-formulas-rc4/deer-flow/lead.json": "046077bb5f449df4d91f2cebf7554b9a5ed0c3621f69ae00ee278a3b5eab8f66",
+    "docs/validation/agent-formulas-rc4/deer-flow/result.json": "661d6919927f387575d3d4055a5348cdace47b728395a5f3789a1d6274df6fb0",
+    "docs/validation/agent-formulas-rc4/deer-flow/sdk_factory.command.json": "97354eaa9b442cbcaec4a7467f44b7801191518ecaf5cc33edf1bdf2bb115aa3",
+    "docs/validation/agent-formulas-rc4/deer-flow/sdk_factory.json": "19d0eda885d186c7be1fcc19709e82088ea768da1197589597707ddde51fa20a",
+    "docs/validation/agent-formulas-rc4/deer-flow/selection-before-run.json": "7d1dd70c19eba40c22269450f7d84706498b286daa19769f5994552d919e23b4",
+    "docs/validation/agent-formulas-rc4/deer-flow/subagent.command.json": "ada14d1636a3d391b4321ebd6d5fc0c61a85358fd8726edc8fdf2ecb1510add6",
+    "docs/validation/agent-formulas-rc4/deer-flow/subagent.json": "de0b76c40f596439d49454fc42e6f24867f15379ca5ce55cc62e8b8ac2aadb5e",
+    "docs/validation/agent-formulas-rc4/internagent/analyzer.json": "fc52d1f50f08e2cb76ee66aed79fc59060c995c3ef04c2a246594b85a200a2c3",
+    "docs/validation/agent-formulas-rc4/internagent/copilot.command.json": "d169084557ab1880e1f281cf13c2fa914a3b2a09ebe3971679914471fb186b5e",
+    "docs/validation/agent-formulas-rc4/internagent/copilot.json": "c082aabdb73bacc5b9c96f559ccbc320b771785cfc9bb21b95325b8f9841d3a6",
+    "docs/validation/agent-formulas-rc4/internagent/result.json": "026af12fbd710166bdee2a2057dbd871e85d2ad56323ba0b9ad143fb9b2b438c",
+    "docs/validation/agent-formulas-rc4/internagent/selection-before-run.json": "7d8a6c0091cc205a9181ce30b6868c1b458d90d5e26f711703eab54af5bed5e3"
+  },
+  "reviewed_version": "0.3.0rc4",
+  "schema_version": "1",
+  "target_python_executed": false,
+  "totals": {
+    "agent_specific_partial_definitions": 1,
+    "complete_definitions": 0,
+    "core_only_definitions": 5,
+    "original_source_files": 5,
+    "recovered_definition_cores": 6,
+    "runtime_deployment_count": "not_assessed",
+    "source_constructor_sites": 6
+  }
+}

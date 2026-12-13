@@ -1,0 +1,15 @@
+{
+  "analyzer.json": "98f6f08e0ac72971bf9efa5076650bb986082b8743003ebac176b7c2e3c717d2",
+  "copilot-declared.command.json": "5249cc2ba58a5e57e4c35d55f91a2e6136be3860a9f50fb765109af4a9cd3bed",
+  "copilot-declared.json": "c27e8c5ca2cf3e25fc5e808427a602565725abe93dd008bc58555caf15433375",
+  "copilot-declared.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "copilot-declared.stdout.txt": "d89f171f84e93926767e10bad2589b1fdbe0a2b8eca6e6d2618c35313baad1e9",
+  "copilot-effective.command.json": "dcaa2e86a18968a03065ab2ac0805a62dbfe892152c1d3b3f7b00d7e485781a5",
+  "copilot-effective.json": "4942be4cb4ff1e005babe0304f297a9e999f7fb0b54a62aca3b79fb17677d441",
+  "copilot-effective.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "copilot-effective.stdout.txt": "a492e9f7597ff38cfdc2175f44cda43cd9f78473ec4d871fa29d13f58fa287f4",
+  "measured.json": "ab55bbbe11662636d7d72bbe4ae0ab4489d4db4a68a5373f14de9d25e4a6f9ff",
+  "oracle-before-run.json": "ac931559ea53edd2bc19480dd5e8e9cbd775361b777c4a829c651c407e69b811",
+  "oracle-before-run.sha256": "2944f5fdb8969b0e89668479c4ed93dd9abf56da23620a524b08b702639f8e3f",
+  "summary.json": "74da2d7a339136eb263fdc0689f9fca53338a1f67790704d2fba0b835b82f78b"
+}

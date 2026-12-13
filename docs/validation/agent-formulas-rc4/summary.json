@@ -1,0 +1,245 @@
+{
+  "agent_module_sha256": "93ce15b8f04b36318dd49c642cc9447755c138ff52a9edc2a15d8a97aab41478",
+  "candidate": "0.3.0rc4",
+  "complete_definitions": 0,
+  "composite_formulas": 8,
+  "core_only_definitions": 5,
+  "date": "2026-12-13",
+  "definitions_with_additional_structure": 2,
+  "independent_review": {
+    "audited_composite_formulas": 8,
+    "audited_source_scopes": 10,
+    "note": "Independent source review preceded two final CLI reference-status regression tests. Analyzer source is unchanged at the reviewed hash.",
+    "public_source_audit": "public-source-review.json",
+    "report": "independent-review.md",
+    "sha256": "173ac04c250f7da05c67820de473cc5f98a7b39929fda6306c610e7450296c06",
+    "source_evidence_witnesses_verified": 22
+  },
+  "installed_wheel_tests": {
+    "command": "<installed-python> -I -m pytest --import-mode=importlib -q <asm-checkout>/tests",
+    "failed": 0,
+    "log": "installed-wheel-pytest.txt",
+    "new_cli_and_reference_metadata_tests": 7,
+    "new_definition_semantic_tests": 35,
+    "passed": 310
+  },
+  "interpretation": "Counts cover selected source definitions. They are not an agent-instance count, an ecosystem recall rate, a runtime test or a complete-capability certification.",
+  "manifest_sha256": "3f39aec9b523031a240e3c9e05a361d2c9dcd4adb037eb15bd35a5184a35350f",
+  "no_formula_scopes": 4,
+  "protected_files": [
+    {
+      "file": "asm/elements.py",
+      "sha256": "e6e45c8f534a35f6edab30d18181a8028b4f2d0b1f9594453f306e2e7a21a864",
+      "unchanged_from_merged_rc3": true
+    },
+    {
+      "file": "asm/formula.py",
+      "sha256": "eb518d72c45f09e1afed2f79fb58d310aca00fa0d1c7eafb2218f15136add6fc",
+      "unchanged_from_merged_rc3": true
+    },
+    {
+      "file": "asm/boundary.py",
+      "sha256": "2872158edd348c75fcfed7f39991240a7c79a612d165ca46976a64b97b044a47",
+      "unchanged_from_merged_rc3": true
+    },
+    {
+      "file": "asm/identity.py",
+      "sha256": "1ff67640c6ed54f047399038562f613b5f28e832bddcd34d4d71ed1f9ed96daf",
+      "unchanged_from_merged_rc3": true
+    },
+    {
+      "file": "asm/graph.py",
+      "sha256": "bf177efb8498f9bdf0b525fcb1eab1eb331d51419115a108072865742efcea84",
+      "unchanged_from_merged_rc3": true
+    },
+    {
+      "file": "asm/render/dot.py",
+      "sha256": "62a18a8caeab0ebc6ed640ae65935718b7ad10682286df46428ce5caca3cc182",
+      "unchanged_from_merged_rc3": true
+    },
+    {
+      "file": "asm/render/mermaid.py",
+      "sha256": "0941545e2a2985a99796897f1169c65d502c62b395fbb0f7df7a5e60bae76a01",
+      "unchanged_from_merged_rc3": true
+    },
+    {
+      "file": "asm/snapshot/source.py",
+      "sha256": "1a50360264dd5095660d4bd5c2423ca3052beec33f5497fcdfa060df0a639a4a",
+      "unchanged_from_merged_rc3": true
+    },
+    {
+      "file": "asm/snapshot/model.py",
+      "sha256": "0a055b3458956e2fbb05a26d49474102fc64c555873a8df3a935e0d8ba313c19",
+      "unchanged_from_merged_rc3": true
+    },
+    {
+      "file": "asm/extraction/resolver.py",
+      "sha256": "7dfbd042e3c44266d9861c8ce5d82b981a10899ad080c32e1f39d424c44e7598",
+      "unchanged_from_merged_rc3": true
+    },
+    {
+      "file": "asm/extraction/adapters/deepagents.py",
+      "sha256": "e9d4a32b4b573213cec762295d87f9c0280cc9f0473db1ef82ed95a4b81fadd8",
+      "unchanged_from_merged_rc3": true
+    },
+    {
+      "file": "asm/extraction/adapters/langchain_generic.py",
+      "sha256": "c8cbd8062dbed7afdab9148d897addf970c37b1b2ac4cce1fb12ad59fab68bbb",
+      "unchanged_from_merged_rc3": true
+    }
+  ],
+  "repositories": 6,
+  "rows": [
+    {
+      "complete_definitions": 0,
+      "composite_formulas": 2,
+      "core_only_definitions": 2,
+      "definitions_with_additional_structure": 0,
+      "exit_code": 3,
+      "repository": "bytedance/deer-flow",
+      "revision": "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5",
+      "scope": "lead",
+      "source": "deerflow/agents/lead_agent/agent.py",
+      "source_constructor_sites_expected": 2,
+      "source_constructor_sites_found": 2,
+      "top_level_definitions": 2
+    },
+    {
+      "complete_definitions": 0,
+      "composite_formulas": 1,
+      "core_only_definitions": 1,
+      "definitions_with_additional_structure": 0,
+      "exit_code": 3,
+      "repository": "bytedance/deer-flow",
+      "revision": "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5",
+      "scope": "subagent",
+      "source": "deerflow/subagents/executor.py",
+      "source_constructor_sites_expected": 1,
+      "source_constructor_sites_found": 1,
+      "top_level_definitions": 1
+    },
+    {
+      "complete_definitions": 0,
+      "composite_formulas": 1,
+      "core_only_definitions": 1,
+      "definitions_with_additional_structure": 0,
+      "exit_code": 3,
+      "repository": "bytedance/deer-flow",
+      "revision": "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5",
+      "scope": "sdk_factory",
+      "source": "deerflow/agents/factory.py",
+      "source_constructor_sites_expected": 1,
+      "source_constructor_sites_found": 1,
+      "top_level_definitions": 1
+    },
+    {
+      "complete_definitions": 0,
+      "composite_formulas": 1,
+      "core_only_definitions": 1,
+      "definitions_with_additional_structure": 0,
+      "exit_code": 3,
+      "repository": "bytedance/deer-flow",
+      "revision": "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5",
+      "scope": "embedded_client",
+      "source": "deerflow/client.py",
+      "source_constructor_sites_expected": 1,
+      "source_constructor_sites_found": 1,
+      "top_level_definitions": 1
+    },
+    {
+      "complete_definitions": 0,
+      "composite_formulas": 2,
+      "core_only_definitions": 0,
+      "definitions_with_additional_structure": 1,
+      "exit_code": 3,
+      "repository": "assafelovic/gpt-researcher",
+      "revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+      "scope": "deep-agent",
+      "source": "deep_agents/agent.py",
+      "source_constructor_sites_expected": 1,
+      "source_constructor_sites_found": 1,
+      "top_level_definitions": 1
+    },
+    {
+      "complete_definitions": 0,
+      "composite_formulas": 0,
+      "core_only_definitions": 0,
+      "definitions_with_additional_structure": 0,
+      "exit_code": 1,
+      "repository": "assafelovic/gpt-researcher",
+      "revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+      "scope": "native-chief-editor",
+      "source": "multi_agents/agents/orchestrator.py",
+      "source_constructor_sites_expected": 0,
+      "source_constructor_sites_found": 0,
+      "top_level_definitions": 0
+    },
+    {
+      "complete_definitions": 0,
+      "composite_formulas": 1,
+      "core_only_definitions": 0,
+      "definitions_with_additional_structure": 1,
+      "exit_code": 3,
+      "repository": "AldazRafa/intern-agent",
+      "revision": "2df2d3c97f2820c029515d66f6aff353c97d63eb",
+      "scope": "copilot",
+      "source": "app/agents/orchestrator.py",
+      "source_constructor_sites_expected": 1,
+      "source_constructor_sites_found": 1,
+      "top_level_definitions": 1
+    },
+    {
+      "complete_definitions": 0,
+      "composite_formulas": 0,
+      "core_only_definitions": 0,
+      "definitions_with_additional_structure": 0,
+      "exit_code": 1,
+      "repository": "kagent-dev/kagent",
+      "revision": "872e745269ff53717c0811b9cb9b19b9dc469a2f",
+      "scope": "hitl-agent",
+      "source": "hitl_tools/agent.py",
+      "source_constructor_sites_expected": 0,
+      "source_constructor_sites_found": 0,
+      "top_level_definitions": 0
+    },
+    {
+      "complete_definitions": 0,
+      "composite_formulas": 0,
+      "core_only_definitions": 0,
+      "definitions_with_additional_structure": 0,
+      "exit_code": 1,
+      "repository": "langchain-ai/open_deep_research",
+      "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+      "scope": "native-research-agents",
+      "source": "open_deep_research/deep_researcher.py",
+      "source_constructor_sites_expected": 0,
+      "source_constructor_sites_found": 0,
+      "top_level_definitions": 0
+    },
+    {
+      "complete_definitions": 0,
+      "composite_formulas": 0,
+      "core_only_definitions": 0,
+      "definitions_with_additional_structure": 0,
+      "exit_code": 1,
+      "repository": "langchain-ai/open-swe",
+      "revision": "4205507f27ad29e1f48ce4a4b89e84054b3d7bef",
+      "scope": "managed-agent",
+      "source": "agent.py",
+      "source_constructor_sites_expected": 0,
+      "source_constructor_sites_found": 0,
+      "top_level_definitions": 0
+    }
+  ],
+  "schema_version": "1",
+  "scope": "source_agent_definitions",
+  "source_scopes": 10,
+  "standard_constructor_sites_expected": 7,
+  "standard_constructor_sites_found": 7,
+  "target_dependencies_installed": false,
+  "target_python_executed": false,
+  "tested_wheel": {
+    "filename": "agentic_structural_model-0.3.0rc4-py3-none-any.whl",
+    "sha256": "7098acfd4c64dfbedd00856befdd057a3bd53996a2550e045904a67b1a4f8f7c"
+  }
+}

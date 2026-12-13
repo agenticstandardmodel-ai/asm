@@ -1,0 +1,137 @@
+{
+  "coverage": {
+    "complete": false,
+    "diagnostics": [
+      {
+        "composite": "clarify_with_user",
+        "expression": "ainvoke",
+        "file": "open_deep_research/deep_researcher.py",
+        "kind": "unmodeled",
+        "line": 101,
+        "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+        "subject": "constructor"
+      },
+      {
+        "composite": "write_research_brief",
+        "expression": "ainvoke",
+        "file": "open_deep_research/deep_researcher.py",
+        "kind": "unmodeled",
+        "line": 154,
+        "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+        "subject": "constructor"
+      },
+      {
+        "composite": "supervisor",
+        "expression": "bind_tools",
+        "file": "open_deep_research/deep_researcher.py",
+        "kind": "unmodeled",
+        "line": 206,
+        "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+        "subject": "constructor"
+      },
+      {
+        "composite": "supervisor",
+        "expression": "ainvoke",
+        "file": "open_deep_research/deep_researcher.py",
+        "kind": "unmodeled",
+        "line": 214,
+        "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+        "subject": "constructor"
+      },
+      {
+        "composite": "supervisor_tools",
+        "expression": "ainvoke",
+        "file": "open_deep_research/deep_researcher.py",
+        "kind": "unmodeled",
+        "line": 296,
+        "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+        "subject": "constructor"
+      },
+      {
+        "composite": "<module>",
+        "expression": "StateGraph",
+        "file": "open_deep_research/deep_researcher.py",
+        "kind": "unmodeled",
+        "line": 353,
+        "reason": "UNSUPPORTED_AGENT_CONSTRUCTION",
+        "subject": "constructor"
+      },
+      {
+        "composite": "researcher",
+        "expression": "bind_tools",
+        "file": "open_deep_research/deep_researcher.py",
+        "kind": "unmodeled",
+        "line": 407,
+        "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+        "subject": "constructor"
+      },
+      {
+        "composite": "researcher",
+        "expression": "ainvoke",
+        "file": "open_deep_research/deep_researcher.py",
+        "kind": "unmodeled",
+        "line": 415,
+        "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+        "subject": "constructor"
+      },
+      {
+        "composite": "execute_tool_safely",
+        "expression": "ainvoke",
+        "file": "open_deep_research/deep_researcher.py",
+        "kind": "unmodeled",
+        "line": 430,
+        "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+        "subject": "constructor"
+      },
+      {
+        "composite": "compress_research",
+        "expression": "ainvoke",
+        "file": "open_deep_research/deep_researcher.py",
+        "kind": "unmodeled",
+        "line": 551,
+        "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+        "subject": "constructor"
+      },
+      {
+        "composite": "<module>",
+        "expression": "StateGraph",
+        "file": "open_deep_research/deep_researcher.py",
+        "kind": "unmodeled",
+        "line": 589,
+        "reason": "UNSUPPORTED_AGENT_CONSTRUCTION",
+        "subject": "constructor"
+      },
+      {
+        "composite": "final_report_generation",
+        "expression": "ainvoke",
+        "file": "open_deep_research/deep_researcher.py",
+        "kind": "unmodeled",
+        "line": 650,
+        "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+        "subject": "constructor"
+      },
+      {
+        "composite": "<module>",
+        "expression": "StateGraph",
+        "file": "open_deep_research/deep_researcher.py",
+        "kind": "unmodeled",
+        "line": 701,
+        "reason": "UNSUPPORTED_AGENT_CONSTRUCTION",
+        "subject": "constructor"
+      },
+      {
+        "composite": "<module>",
+        "expression": "open_deep_research/deep_researcher.py",
+        "file": "open_deep_research/deep_researcher.py",
+        "kind": "unresolved",
+        "line": 1,
+        "reason": "NO_IMPORT_VERIFIED_AGENT_DEFINITIONS",
+        "subject": "constructor"
+      }
+    ]
+  },
+  "definitions": [],
+  "schema_version": "1",
+  "scope": "agent_definitions",
+  "source": "open_deep_research/deep_researcher.py"
+}

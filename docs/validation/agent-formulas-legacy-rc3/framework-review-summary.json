@@ -1,0 +1,670 @@
+{
+  "schema": "asm-agent-level-baseline/1",
+  "candidate": "0.3.0rc3",
+  "method": "Installed candidate static extraction only. No target imports, execution, source transforms or dependency installs. Public checkouts and ASM core unchanged.",
+  "projects": {
+    "gpt-researcher": {
+      "root": "/tmp/asm-popular-gpt-researcher",
+      "repo": "assafelovic/gpt-researcher",
+      "revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+      "verified_revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+      "source_evidence": [
+        {
+          "path": "deep_agents/agent.py",
+          "sha256": "323c88c80d609a910bdd3599a6922558fe73a27c976a364fb50f12afe3a3302b",
+          "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py"
+        },
+        {
+          "path": "deep_agents/tools.py",
+          "sha256": "43ec85b58ce50b1f897fa6dc2061d5e7331c25d5ccd804ca732871c1709a323a",
+          "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/tools.py"
+        },
+        {
+          "path": "deep_agents/main.py",
+          "sha256": "a659ccad9cedf059b7142316ef6d351fa56f1a61ce4e7a01714417cd9068dffa",
+          "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/main.py"
+        },
+        {
+          "path": "deep_agents/requirements.txt",
+          "sha256": "bf3f0a6cb0aa621a845b9c2dc6f45d4f099200f51c91c6301e4e1e6c58d7e59f",
+          "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/requirements.txt"
+        },
+        {
+          "path": "multi_agents/agents/orchestrator.py",
+          "sha256": "cda492d11159aae0858545d36905e8d4d91a9964bcbc45c33ccef3a0e090eef1",
+          "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py"
+        },
+        {
+          "path": "multi_agents/agents/editor.py",
+          "sha256": "ecf5148927bafb5751a95860c07bab36254cda14669e331e5022b638eb5aa903",
+          "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/editor.py"
+        },
+        {
+          "path": "gpt_researcher/agent.py",
+          "sha256": "a34bfbe391c1d1c3503a6786d3951edc316b286ee15bf0af90131b12b88ec7e5",
+          "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/gpt_researcher/agent.py"
+        }
+      ],
+      "snapshot": {
+        "formula": {},
+        "agent_nodes": [
+          {
+            "id": "gpt-researcher-agent-baseline:agent",
+            "kind": "agent",
+            "label": "agent",
+            "attributes": {
+              "resolution": "unknown"
+            },
+            "evidence_ids": [
+              "src-27748b5b9e5d3fdc1a43"
+            ]
+          }
+        ],
+        "unknown_reasons": [
+          "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+          "FACTORY_REQUIRES_ARGUMENTS",
+          "NO_HOST_EVIDENCE"
+        ]
+      },
+      "legacy_commands": [
+        {
+          "name": "deep_agents_agent-effective",
+          "source": "deep_agents/agent.py",
+          "source_sha256": "323c88c80d609a910bdd3599a6922558fe73a27c976a364fb50f12afe3a3302b",
+          "root": "/tmp/asm-popular-gpt-researcher",
+          "argv": [
+            "/tmp/asm-rc3-consumer/bin/python",
+            "-I",
+            "-m",
+            "asm.cli",
+            "extract",
+            "/tmp/asm-popular-gpt-researcher/deep_agents/agent.py",
+            "--root",
+            "/tmp/asm-popular-gpt-researcher",
+            "--format",
+            "json",
+            "--fail-on-incomplete"
+          ],
+          "exit_code": 3,
+          "stdout": "deep_agents_agent-effective.stdout.json",
+          "stderr": "deep_agents_agent-effective.stderr.txt"
+        },
+        {
+          "name": "deep_agents_agent-declared",
+          "source": "deep_agents/agent.py",
+          "source_sha256": "323c88c80d609a910bdd3599a6922558fe73a27c976a364fb50f12afe3a3302b",
+          "root": "/tmp/asm-popular-gpt-researcher",
+          "argv": [
+            "/tmp/asm-rc3-consumer/bin/python",
+            "-I",
+            "-m",
+            "asm.cli",
+            "extract",
+            "/tmp/asm-popular-gpt-researcher/deep_agents/agent.py",
+            "--root",
+            "/tmp/asm-popular-gpt-researcher",
+            "--format",
+            "json",
+            "--fail-on-incomplete",
+            "--declared"
+          ],
+          "exit_code": 3,
+          "stdout": "deep_agents_agent-declared.stdout.json",
+          "stderr": "deep_agents_agent-declared.stderr.txt"
+        },
+        {
+          "name": "multi_agents_agents_orchestrator-effective",
+          "source": "multi_agents/agents/orchestrator.py",
+          "source_sha256": "cda492d11159aae0858545d36905e8d4d91a9964bcbc45c33ccef3a0e090eef1",
+          "root": "/tmp/asm-popular-gpt-researcher",
+          "argv": [
+            "/tmp/asm-rc3-consumer/bin/python",
+            "-I",
+            "-m",
+            "asm.cli",
+            "extract",
+            "/tmp/asm-popular-gpt-researcher/multi_agents/agents/orchestrator.py",
+            "--root",
+            "/tmp/asm-popular-gpt-researcher",
+            "--format",
+            "json",
+            "--fail-on-incomplete"
+          ],
+          "exit_code": 1,
+          "stdout": "multi_agents_agents_orchestrator-effective.stdout.json",
+          "stderr": "multi_agents_agents_orchestrator-effective.stderr.txt"
+        },
+        {
+          "name": "multi_agents_agents_editor-effective",
+          "source": "multi_agents/agents/editor.py",
+          "source_sha256": "ecf5148927bafb5751a95860c07bab36254cda14669e331e5022b638eb5aa903",
+          "root": "/tmp/asm-popular-gpt-researcher",
+          "argv": [
+            "/tmp/asm-rc3-consumer/bin/python",
+            "-I",
+            "-m",
+            "asm.cli",
+            "extract",
+            "/tmp/asm-popular-gpt-researcher/multi_agents/agents/editor.py",
+            "--root",
+            "/tmp/asm-popular-gpt-researcher",
+            "--format",
+            "json",
+            "--fail-on-incomplete"
+          ],
+          "exit_code": 1,
+          "stdout": "multi_agents_agents_editor-effective.stdout.json",
+          "stderr": "multi_agents_agents_editor-effective.stderr.txt"
+        },
+        {
+          "name": "gpt_researcher_agent-effective",
+          "source": "gpt_researcher/agent.py",
+          "source_sha256": "a34bfbe391c1d1c3503a6786d3951edc316b286ee15bf0af90131b12b88ec7e5",
+          "root": "/tmp/asm-popular-gpt-researcher",
+          "argv": [
+            "/tmp/asm-rc3-consumer/bin/python",
+            "-I",
+            "-m",
+            "asm.cli",
+            "extract",
+            "/tmp/asm-popular-gpt-researcher/gpt_researcher/agent.py",
+            "--root",
+            "/tmp/asm-popular-gpt-researcher",
+            "--format",
+            "json",
+            "--fail-on-incomplete"
+          ],
+          "exit_code": 1,
+          "stdout": "gpt_researcher_agent-effective.stdout.json",
+          "stderr": "gpt_researcher_agent-effective.stderr.txt"
+        }
+      ],
+      "legacy_effective": {
+        "kind": "effective",
+        "source": "/tmp/asm-popular-gpt-researcher/deep_agents/agent.py",
+        "composites": {
+          "main-agent": {
+            "name": "main-agent",
+            "formula": "E_s-(G_c·W_m·W_s·(R_t+F_s)·(W_t+F_s)·(C_t+E_x))",
+            "elements": [
+              "C_t",
+              "E_s",
+              "E_x",
+              "F_s",
+              "G_c",
+              "R_t",
+              "W_m",
+              "W_s",
+              "W_t"
+            ],
+            "input_boundaries": [
+              "I_ext→E_s"
+            ],
+            "metadata": {
+              "framework": "deepagents",
+              "role": "main",
+              "tools": []
+            }
+          }
+        },
+        "delegations": [],
+        "coverage": {
+          "complete": false,
+          "diagnostics": [
+            {
+              "kind": "unresolved",
+              "composite": "main-agent",
+              "subject": "tool",
+              "expression": "quick_search",
+              "reason": "no binding for quick_search found in /tmp/asm-popular-gpt-researcher/deep_agents/agent.py",
+              "file": "/tmp/asm-popular-gpt-researcher/deep_agents/agent.py",
+              "line": 85
+            },
+            {
+              "kind": "unresolved",
+              "composite": "main-agent",
+              "subject": "subagent",
+              "expression": "researcher_subagent",
+              "reason": "sub-agent is not a resolvable dictionary spec",
+              "file": "/tmp/asm-popular-gpt-researcher/deep_agents/agent.py",
+              "line": 87
+            }
+          ]
+        }
+      },
+      "legacy_declared": {
+        "kind": "declared",
+        "source": "/tmp/asm-popular-gpt-researcher/deep_agents/agent.py",
+        "composites": {
+          "main-agent": {
+            "name": "main-agent",
+            "formula": "E_s-(G_c·W_m)",
+            "elements": [
+              "E_s",
+              "G_c",
+              "W_m"
+            ],
+            "input_boundaries": [
+              "I_ext→E_s"
+            ],
+            "metadata": {
+              "framework": "deepagents",
+              "role": "main",
+              "tools": []
+            }
+          }
+        },
+        "delegations": [],
+        "coverage": {
+          "complete": false,
+          "diagnostics": [
+            {
+              "kind": "unresolved",
+              "composite": "main-agent",
+              "subject": "tool",
+              "expression": "quick_search",
+              "reason": "no binding for quick_search found in /tmp/asm-popular-gpt-researcher/deep_agents/agent.py",
+              "file": "/tmp/asm-popular-gpt-researcher/deep_agents/agent.py",
+              "line": 85
+            },
+            {
+              "kind": "unresolved",
+              "composite": "main-agent",
+              "subject": "subagent",
+              "expression": "researcher_subagent",
+              "reason": "sub-agent is not a resolvable dictionary spec",
+              "file": "/tmp/asm-popular-gpt-researcher/deep_agents/agent.py",
+              "line": 87
+            }
+          ]
+        }
+      },
+      "agent_units": [
+        {
+          "unit": "deep_agents/agent.py:build_agent/create_deep_agent@83",
+          "kind": "explicit standard Deep Agents root definition",
+          "source_lines": [
+            63,
+            89
+          ],
+          "parameters": [
+            "task",
+            "run_dir"
+          ],
+          "recognized_by_legacy": true,
+          "legacy_name": "main-agent",
+          "expected_conservative_core": "E_s-(G_c·W_m)",
+          "known_explicit_tool_registrations": [
+            "quick_search"
+          ],
+          "known_backend": "FilesystemBackend(root_dir=run_dir, virtual_mode=True)",
+          "unresolved": [
+            "model choice at runtime",
+            "run_dir value",
+            "closure tool binding/effects",
+            "version/model-selected implicit harness inventory"
+          ]
+        },
+        {
+          "unit": "deep_agents/agent.py:build_agent/researcher_subagent@72",
+          "kind": "explicit Deep Agents child specification",
+          "source_lines": [
+            72,
+            81
+          ],
+          "name": "researcher",
+          "recognized_by_legacy": false,
+          "expected_conservative_core": "E_s-(G_c·W_m)",
+          "known_explicit_tool_registrations": [
+            "quick_search",
+            "deep_research"
+          ],
+          "expected_relation": "parent A_2 child",
+          "unresolved": [
+            "closure tool effects",
+            "inherited/implicit harness details"
+          ],
+          "outward_response": "return via A_2; no independent external C_t+E_x response inferred"
+        },
+        {
+          "unit": "multi_agents/agents/orchestrator.py:ChiefEditorAgent._create_workflow",
+          "kind": "native StateGraph workflow definition; not evidence that each member is a cognitive agent",
+          "source_lines": [
+            65,
+            81
+          ],
+          "recognized_by_legacy": false,
+          "formula": null,
+          "known_members": [
+            "browser",
+            "planner",
+            "researcher",
+            "writer",
+            "fact_checker",
+            "visualizer",
+            "publisher",
+            "human"
+          ],
+          "unresolved": [
+            "agent cores in custom bound methods",
+            "effects and cognitive capabilities per member"
+          ]
+        },
+        {
+          "unit": "multi_agents/agents/editor.py:EditorAgent._create_workflow",
+          "kind": "nested native StateGraph workflow definition",
+          "source_lines": [
+            131,
+            149
+          ],
+          "recognized_by_legacy": false,
+          "formula": null,
+          "known_members": [
+            "researcher",
+            "reviewer",
+            "reviser"
+          ],
+          "unresolved": [
+            "agent cores in custom bound methods",
+            "effects and cognitive capabilities per member"
+          ]
+        },
+        {
+          "unit": "gpt_researcher/agent.py:GPTResearcher",
+          "kind": "custom research engine class",
+          "source_lines": [
+            41,
+            41
+          ],
+          "recognized_by_legacy": false,
+          "formula": null,
+          "unresolved": [
+            "no supported standard framework constructor in this file; class name alone is not an ASM agent proof"
+          ]
+        }
+      ],
+      "agent_scope_metrics": {
+        "manual_explicit_standard_deep_agent_definitions": 2,
+        "legacy_agent_definitions_found": 1,
+        "legacy_distinct_agent_formulas_emitted": 1,
+        "legacy_declared_core_only": 1,
+        "legacy_complete_agents": 0,
+        "literal_declared_tool_registration_occurrences": 3,
+        "distinct_declared_tool_bindings": 2,
+        "legacy_resolved_explicit_tool_registrations": 0,
+        "legacy_resolved_explicit_delegations": 0,
+        "note": "Declared and effective projections describe the same parent agent; they are not two agents. These metrics do not count StateGraph nodes or Agent-named classes as agent definitions."
+      },
+      "legacy_assessment": {
+        "source_grounded": [
+          "create_deep_agent invocation and declared core",
+          "literal researcher child specification exists",
+          "explicit FilesystemBackend constructor exists"
+        ],
+        "legacy_assumed": [
+          "parent W_s",
+          "default filesystem read/write couplings",
+          "parent external response coupling",
+          "generic input boundary"
+        ],
+        "missed": [
+          "local researcher_subagent dictionary",
+          "quick_search and deep_research closure-return bindings",
+          "explicit parent-child A_2"
+        ],
+        "unsupported_conclusions": [
+          "complete effective tool inventory",
+          "resolved framework/model profile",
+          "confirmed absence of unlisted operations, retention, cognition or gates"
+        ],
+        "actual_formula_error_confirmed_in_selected_output": false,
+        "reason": "Extra effective terms are framework-model assumptions with insufficient app-version/profile provenance, not independently established false for this selected application. Legacy empty metadata.tools plus explicit diagnostics must not be read as a proven empty inventory."
+      }
+    },
+    "open-swe": {
+      "root": "/tmp/asm-popular-open-swe",
+      "repo": "langchain-ai/open-swe",
+      "revision": "4205507f27ad29e1f48ce4a4b89e84054b3d7bef",
+      "verified_revision": "4205507f27ad29e1f48ce4a4b89e84054b3d7bef",
+      "source_evidence": [
+        {
+          "path": "mda/agent.py",
+          "sha256": "c64e1c1959b96ba40d929eeaebb972d0ac05bf4a9b4f4a3873ee8d40ed663e15",
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py"
+        },
+        {
+          "path": "mda/pyproject.toml",
+          "sha256": "a281c3b4e431d78bb53763f7276d11a10385135510d5ff987cb8ed985c496c89",
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/pyproject.toml"
+        },
+        {
+          "path": "mda/rt/file_tools.py",
+          "sha256": "d3608386ada28e3d9ecd3bf4251fe1493f172294603894f9bf672263cf7e19dc",
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/rt/file_tools.py"
+        },
+        {
+          "path": "mda/rt/run_tools.py",
+          "sha256": "e760de28529f6919c84b24a1a740b7f4c5f77c934e6ffe8f8cb60024c774b2d1",
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/rt/run_tools.py"
+        },
+        {
+          "path": "mda/rt/managed_sandbox.py",
+          "sha256": "65cdfea57ebf2d7a46462ca0392eb42aba005d0405846ef9070d0fc99f2c0b6c",
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/rt/managed_sandbox.py"
+        },
+        {
+          "path": "mda/rt/middleware.py",
+          "sha256": "86e476b9595fce029b2e334d9cbeaca821bcc72de8351ceeaf2a6b1c32871d45",
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/rt/middleware.py"
+        }
+      ],
+      "snapshot": {
+        "formula": {},
+        "agent_nodes": [
+          {
+            "id": "open-swe-agent-baseline:agent",
+            "kind": "agent",
+            "label": "agent",
+            "attributes": {
+              "resolution": "unknown"
+            },
+            "evidence_ids": [
+              "src-64406bcf2712e7846a66"
+            ]
+          }
+        ],
+        "unknown_reasons": [
+          "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+          "UNRESOLVED_FACTORY_DECORATOR",
+          "NO_HOST_EVIDENCE"
+        ]
+      },
+      "legacy_commands": [
+        {
+          "name": "agent-effective",
+          "source": "agent.py",
+          "source_sha256": "c64e1c1959b96ba40d929eeaebb972d0ac05bf4a9b4f4a3873ee8d40ed663e15",
+          "root": "/tmp/asm-popular-open-swe/mda",
+          "argv": [
+            "/tmp/asm-rc3-consumer/bin/python",
+            "-I",
+            "-m",
+            "asm.cli",
+            "extract",
+            "/tmp/asm-popular-open-swe/mda/agent.py",
+            "--root",
+            "/tmp/asm-popular-open-swe/mda",
+            "--format",
+            "json",
+            "--fail-on-incomplete"
+          ],
+          "exit_code": 1,
+          "stdout": "agent-effective.stdout.json",
+          "stderr": "agent-effective.stderr.txt"
+        },
+        {
+          "name": "agent-declared",
+          "source": "agent.py",
+          "source_sha256": "c64e1c1959b96ba40d929eeaebb972d0ac05bf4a9b4f4a3873ee8d40ed663e15",
+          "root": "/tmp/asm-popular-open-swe/mda",
+          "argv": [
+            "/tmp/asm-rc3-consumer/bin/python",
+            "-I",
+            "-m",
+            "asm.cli",
+            "extract",
+            "/tmp/asm-popular-open-swe/mda/agent.py",
+            "--root",
+            "/tmp/asm-popular-open-swe/mda",
+            "--format",
+            "json",
+            "--fail-on-incomplete",
+            "--declared"
+          ],
+          "exit_code": 1,
+          "stdout": "agent-declared.stdout.json",
+          "stderr": "agent-declared.stderr.txt"
+        }
+      ],
+      "agent_units": [
+        {
+          "unit": "mda/agent.py:agent/define_deep_agent@402",
+          "kind": "current Managed Deep Agents definition",
+          "source_lines": [
+            386,
+            415
+          ],
+          "name": "open-swe",
+          "recognized_by_legacy": false,
+          "formula": null,
+          "parameters": [
+            "inputs: GraphInputs"
+          ],
+          "known_fields": [
+            "model=inputs.agent_model()",
+            "context_schema=RunContext",
+            "routes=parts.routes",
+            "sandbox=parts.sandbox",
+            "subagents=[*sync_subagents,worker]",
+            "middleware=parts.worker_middleware"
+          ],
+          "unresolved": [
+            "unsupported managed_deepagents.define_deep_agent contract",
+            "custom @cached_agent behavior",
+            "runtime graph/model/catalog selection",
+            "dynamic toolset and middleware effects"
+          ]
+        },
+        {
+          "unit": "mda/agent.py:_parts/sync_subagents@273",
+          "kind": "literal synchronous child specification template with conditional name",
+          "source_lines": [
+            272,
+            294
+          ],
+          "name_expression": "_SUBAGENTS[graph]",
+          "alternatives": [
+            "general-purpose",
+            "reviewer"
+          ],
+          "recognized_by_legacy": false,
+          "formula": null,
+          "tools_expression": "[]",
+          "limitation": "[] is only explicit constructor tools: RunToolsMiddleware supplies runtime tools; it is not an empty effective inventory"
+        },
+        {
+          "unit": "mda/agent.py:agent/worker@390",
+          "kind": "literal asynchronous child specification",
+          "source_lines": [
+            390,
+            401
+          ],
+          "name": "general-purpose",
+          "async": true,
+          "notify_parent": false,
+          "recognized_by_legacy": false,
+          "formula": null,
+          "unresolved": [
+            "conditional webhook fields",
+            "middleware/managed runtime contract"
+          ]
+        }
+      ],
+      "agent_scope_metrics": {
+        "manual_managed_root_definition_templates": 1,
+        "manual_managed_child_specification_sites": 2,
+        "legacy_agent_definitions_found": 0,
+        "legacy_agent_formulas_emitted": 0,
+        "legacy_complete_agents": 0,
+        "note": "Conditional synchronous names are alternatives of one spec site. Managed SDK contract unsupported; no core formula is asserted merely from a constructor-like name."
+      },
+      "known_tool_middleware": {
+        "file": "mda/rt/file_tools.py",
+        "lines": [
+          65,
+          67
+        ],
+        "handled_names": [
+          "ls",
+          "read_file",
+          "write_file",
+          "edit_file",
+          "delete",
+          "glob",
+          "grep",
+          "execute"
+        ],
+        "limitation": "Handled names identify a middleware surface; runtime filters/backend/permissions still determine effective availability. They are not observed tool execution."
+      },
+      "legacy_assessment": {
+        "supported_result": "unsupported adapter, exit 1; no formula emitted",
+        "do_not_substitute": "obsolete root read-only graph entries",
+        "do_not_infer": [
+          "complete filesystem or code-execution capabilities from backend class name",
+          "empty effective tools from child tools=[]",
+          "sandbox containment security from sandbox=parts.sandbox alone",
+          "extra agent instance from each runtime conditional branch"
+        ]
+      }
+    }
+  },
+  "theory": {
+    "element_count": 20,
+    "A_2": "delegation relationship, not a twenty-first element",
+    "formula_rows": [
+      {
+        "unit": "GPT Deep Agents parent",
+        "source_grounded_conservative_core": "E_s-(G_c·W_m)",
+        "status": "core-only until operations resolved",
+        "provenance": "qualified create_deep_agent contract plus parent source declaration"
+      },
+      {
+        "unit": "GPT literal researcher child",
+        "source_grounded_conservative_core": "E_s-(G_c·W_m)",
+        "status": "core-only; current legacy misses it",
+        "provenance": "literal subagent spec passed to qualified constructor; returns through A_2"
+      },
+      {
+        "unit": "GPT native graph wrappers",
+        "source_grounded_conservative_core": null,
+        "status": "workflow structure is not by itself generative cognition"
+      },
+      {
+        "unit": "Open SWE managed root/children",
+        "source_grounded_conservative_core": null,
+        "status": "managed constructor contract not yet supported; source declarations visible, ASM mapping unresolved"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "Use stable per-definition identity tied to relative source path, lexical scope and constructor/spec site; one formula per independently declared agent, not one per app or projection.",
+    "Preserve qualified standard constructor cores in parameterized definitions while marking instance arguments, reachability and unsupported wrappers separately. Do not claim that an analyzed template was instantiated.",
+    "Recover the literal GPT researcher child and explicit A_2 separately from unresolved tool effects. Do not add an external response channel to a child return.",
+    "Retain names and provenance for three tool-registration occurrences/two distinct closures even if their operation/substrate classification remains unknown. Never treat missing bindings as absent tools.",
+    "Keep declared, version-dependent harness-assumed and observed capabilities distinguishable. Unknown model/profile/version must not generate unqualified filesystem or sandbox claims.",
+    "Report definitions found, formulas emitted, resolved explicit capabilities, unresolved fields, and core-only/partial/complete separately. E_s-only graph structure and E_s-(G_c·W_m) core-only results are not rich DNA success.",
+    "Do not assign G_c from a class called Agent, A_s from a route, W_t from a method called write_report, or C_e/containment from a sandbox-like name. Preserve the original20 elements.",
+    "Do not bypass custom decorators or mutate source for analysis; selecting a definition template and resolving a deployed application are different scopes.",
+    "Current Open SWE remains unsupported until the actual managed SDK constructor contract is modeled; do not substitute obsolete graphs or invent an adapter contract."
+  ]
+}

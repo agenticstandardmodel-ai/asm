@@ -1,0 +1,135 @@
+{
+  "schema_version": "1",
+  "scope": "agent_definitions",
+  "source": "global_tool_receiver_rebound_later.py",
+  "definitions": [
+    {
+      "id": "global_tool_receiver_rebound_later.py:<module>#1",
+      "path": "global_tool_receiver_rebound_later.py",
+      "line": 11,
+      "qualname": "<module>",
+      "constructor": "langchain.agents.create_agent",
+      "framework": "langchain",
+      "conditional": false,
+      "context": [],
+      "runtime_reachability": "not_assessed",
+      "formula_status": "partial",
+      "complete": false,
+      "identity": {
+        "kind": "effective",
+        "source": "global_tool_receiver_rebound_later.py:11 (agent definition; runtime reachability not assessed)",
+        "composites": {
+          "global_tool_receiver_rebound_later.py:<module>#1": {
+            "name": "global_tool_receiver_rebound_later.py:<module>#1",
+            "formula": "E_s-(G_c\u00b7W_m\u00b7(W_t+F_s)\u00b7(C_t+E_x))",
+            "elements": [
+              "C_t",
+              "E_s",
+              "E_x",
+              "F_s",
+              "G_c",
+              "W_m",
+              "W_t"
+            ],
+            "input_boundaries": [
+              "I_ext\u2192E_s"
+            ],
+            "metadata": {
+              "basis": "source_constructor_definition",
+              "framework": "langchain",
+              "constructor": "create_agent",
+              "tools": [
+                "save_note"
+              ],
+              "runtime_reachability": "not_assessed",
+              "input_boundary_basis": "agent_definition_interface; not a running host"
+            }
+          }
+        },
+        "delegations": [],
+        "coverage": {
+          "complete": false,
+          "diagnostics": [
+            {
+              "kind": "unmodeled",
+              "composite": "global_tool_receiver_rebound_later.py:<module>#1",
+              "subject": "initialization",
+              "expression": "global_tool_receiver_rebound_later.py:<module>#1",
+              "reason": "INITIALIZATION_EFFECTS_NOT_MODELED",
+              "file": "global_tool_receiver_rebound_later.py",
+              "line": 11
+            }
+          ]
+        }
+      },
+      "evidence": [
+        {
+          "id": "src-25af66f3232321f790ec",
+          "type": "source",
+          "locator": "global_tool_receiver_rebound_later.py:7",
+          "sha256": "5f182868e23ebf19867ee844bc1fe4c9a3890f834ce0f895a0d95982967ddabe"
+        },
+        {
+          "id": "src-c7c4bb2063e033cfbc58",
+          "type": "source",
+          "locator": "global_tool_receiver_rebound_later.py:6",
+          "sha256": "5f182868e23ebf19867ee844bc1fe4c9a3890f834ce0f895a0d95982967ddabe"
+        },
+        {
+          "id": "src-e1d3fa99bb3dcba7d5d2",
+          "type": "source",
+          "locator": "global_tool_receiver_rebound_later.py:11",
+          "sha256": "5f182868e23ebf19867ee844bc1fe4c9a3890f834ce0f895a0d95982967ddabe"
+        },
+        {
+          "id": "src-e87cd0371d7dd01e5596",
+          "type": "source",
+          "locator": "global_tool_receiver_rebound_later.py:4",
+          "sha256": "5f182868e23ebf19867ee844bc1fe4c9a3890f834ce0f895a0d95982967ddabe"
+        }
+      ],
+      "coverage": [
+        {
+          "subject": "global_tool_receiver_rebound_later.py:<module>#1:tool:save_note",
+          "area": "effects",
+          "status": "complete",
+          "reason": "CONFIGURED_TARGET_EFFECTS_ANALYZED",
+          "evidence_ids": [
+            "src-c7c4bb2063e033cfbc58"
+          ]
+        },
+        {
+          "subject": "global_tool_receiver_rebound_later.py:<module>#1",
+          "area": "tools",
+          "status": "complete",
+          "reason": "LITERAL_TOOL_INVENTORY",
+          "evidence_ids": [
+            "src-e1d3fa99bb3dcba7d5d2"
+          ]
+        },
+        {
+          "subject": "global_tool_receiver_rebound_later.py:<module>#1",
+          "area": "approval",
+          "status": "complete",
+          "reason": "LITERAL_APPROVAL_CONFIGURATION",
+          "evidence_ids": [
+            "src-e1d3fa99bb3dcba7d5d2"
+          ]
+        },
+        {
+          "subject": "global_tool_receiver_rebound_later.py:<module>#1",
+          "area": "initialization",
+          "status": "unknown",
+          "reason": "INITIALIZATION_EFFECTS_NOT_MODELED",
+          "evidence_ids": [
+            "src-e1d3fa99bb3dcba7d5d2"
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "complete": false,
+    "diagnostics": []
+  }
+}

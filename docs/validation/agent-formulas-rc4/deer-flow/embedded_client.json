@@ -1,0 +1,145 @@
+{
+  "coverage": {
+    "complete": false,
+    "diagnostics": []
+  },
+  "definitions": [
+    {
+      "complete": false,
+      "conditional": true,
+      "constructor": "langchain.agents.create_agent",
+      "context": [
+        "if:fallthrough@420"
+      ],
+      "coverage": [
+        {
+          "area": "tools",
+          "evidence_ids": [
+            "src-f2310daa359020f5f560"
+          ],
+          "reason": "UNRESOLVED_TOOL_INVENTORY",
+          "status": "unknown",
+          "subject": "deerflow/client.py:DeerFlowClient._ensure_agent#1"
+        },
+        {
+          "area": "approval",
+          "evidence_ids": [
+            "src-f2310daa359020f5f560"
+          ],
+          "reason": "UNRESOLVED_APPROVAL_CONFIGURATION",
+          "status": "unknown",
+          "subject": "deerflow/client.py:DeerFlowClient._ensure_agent#1"
+        },
+        {
+          "area": "framework",
+          "evidence_ids": [
+            "src-f2310daa359020f5f560"
+          ],
+          "reason": "DYNAMIC_CONSTRUCTOR_ARGUMENTS",
+          "status": "unknown",
+          "subject": "deerflow/client.py:DeerFlowClient._ensure_agent#1"
+        },
+        {
+          "area": "initialization",
+          "evidence_ids": [
+            "src-f2310daa359020f5f560"
+          ],
+          "reason": "INITIALIZATION_EFFECTS_NOT_MODELED",
+          "status": "unknown",
+          "subject": "deerflow/client.py:DeerFlowClient._ensure_agent#1"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "src-f2310daa359020f5f560",
+          "locator": "deerflow/client.py:613",
+          "sha256": "4e2b0e458b60479e4ea2aa33428deec6ad3055634a23f3d4fbdf71e824b4bc43",
+          "type": "source"
+        }
+      ],
+      "formula_status": "core_only",
+      "framework": "langchain",
+      "id": "deerflow/client.py:DeerFlowClient._ensure_agent#1",
+      "identity": {
+        "composites": {
+          "deerflow/client.py:DeerFlowClient._ensure_agent#1": {
+            "elements": [
+              "C_t",
+              "E_s",
+              "E_x",
+              "G_c",
+              "W_m"
+            ],
+            "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+            "input_boundaries": [
+              "I_ext\u2192E_s"
+            ],
+            "metadata": {
+              "basis": "source_constructor_definition",
+              "capability_basis": [],
+              "constructor": "create_agent",
+              "core_basis": "import-verified constructor contract",
+              "framework": "langchain",
+              "input_boundary_basis": "agent_definition_interface; not a running host",
+              "runtime_reachability": "not_assessed",
+              "tool_references": [],
+              "tools": []
+            },
+            "name": "deerflow/client.py:DeerFlowClient._ensure_agent#1"
+          }
+        },
+        "coverage": {
+          "complete": false,
+          "diagnostics": [
+            {
+              "composite": "deerflow/client.py:DeerFlowClient._ensure_agent#1",
+              "expression": "deerflow/client.py:DeerFlowClient._ensure_agent#1",
+              "file": "deerflow/client.py",
+              "kind": "unresolved",
+              "line": 613,
+              "reason": "UNRESOLVED_TOOL_INVENTORY",
+              "subject": "tools"
+            },
+            {
+              "composite": "deerflow/client.py:DeerFlowClient._ensure_agent#1",
+              "expression": "deerflow/client.py:DeerFlowClient._ensure_agent#1",
+              "file": "deerflow/client.py",
+              "kind": "unresolved",
+              "line": 613,
+              "reason": "UNRESOLVED_APPROVAL_CONFIGURATION",
+              "subject": "approval"
+            },
+            {
+              "composite": "deerflow/client.py:DeerFlowClient._ensure_agent#1",
+              "expression": "deerflow/client.py:DeerFlowClient._ensure_agent#1",
+              "file": "deerflow/client.py",
+              "kind": "unmodeled",
+              "line": 613,
+              "reason": "DYNAMIC_CONSTRUCTOR_ARGUMENTS",
+              "subject": "framework"
+            },
+            {
+              "composite": "deerflow/client.py:DeerFlowClient._ensure_agent#1",
+              "expression": "deerflow/client.py:DeerFlowClient._ensure_agent#1",
+              "file": "deerflow/client.py",
+              "kind": "unmodeled",
+              "line": 613,
+              "reason": "INITIALIZATION_EFFECTS_NOT_MODELED",
+              "subject": "initialization"
+            }
+          ]
+        },
+        "delegations": [],
+        "kind": "declared",
+        "source": "deerflow/client.py:613 (agent definition; runtime reachability not assessed)"
+      },
+      "line": 613,
+      "path": "deerflow/client.py",
+      "qualname": "DeerFlowClient._ensure_agent",
+      "runtime_reachability": "not_assessed"
+    }
+  ],
+  "schema_version": "1",
+  "scope": "agent_definitions",
+  "source": "deerflow/client.py"
+}

@@ -1,0 +1,327 @@
+{
+  "scope": "independent_review_of_emitted_public_agent_formulas",
+  "candidate": "0.3.0rc4",
+  "manifest_sha256": "3f39aec9b523031a240e3c9e05a361d2c9dcd4adb037eb15bd35a5184a35350f",
+  "reviewed_agents_module_sha256": [
+    "93ce15b8f04b36318dd49c642cc9447755c138ff52a9edc2a15d8a97aab41478"
+  ],
+  "repositories": 6,
+  "scopes": 10,
+  "standard_constructor_sites_expected": 7,
+  "standard_constructor_sites_found": 7,
+  "top_level_definitions": 7,
+  "composite_formulas": 8,
+  "core_only_definitions": 5,
+  "definitions_with_additional_structure": 2,
+  "complete_definitions": 0,
+  "unsupported_scopes": 4,
+  "source_evidence_witnesses_verified": 22,
+  "capability_rows": [
+    {
+      "project": "internagent",
+      "scope": "copilot",
+      "composite": "app/agents/orchestrator.py:build_agent#1",
+      "confidence": "high",
+      "evidence_ids": [
+        "src-7f63d095f6ef2606cf1b"
+      ],
+      "needs_review": false,
+      "operation": "W_t",
+      "operation_basis": "source_effect",
+      "reason": "EXACT_PATH_WRITE_SOURCE_EVIDENCE",
+      "substrate": "F_s",
+      "substrate_basis": "source_effect",
+      "tool": "track_application"
+    }
+  ],
+  "scopes_detail": [
+    {
+      "project": "internagent",
+      "scope": "copilot",
+      "source": "app/agents/orchestrator.py",
+      "source_sha256": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f",
+      "expected_standard_constructor_sites": 1,
+      "found_standard_constructor_sites": 1,
+      "exit_code": 3,
+      "agent_total_oracle": null,
+      "definitions": [
+        {
+          "id": "app/agents/orchestrator.py:build_agent#1",
+          "formula_status": "partial",
+          "complete": false,
+          "formulas": {
+            "app/agents/orchestrator.py:build_agent#1": "E_s-(G_c·W_m·(W_t+F_s)[gated]·(C_t+E_x))"
+          },
+          "references_by_composite": {
+            "app/agents/orchestrator.py:build_agent#1": [
+              {
+                "basis": "source_argument",
+                "evidence_ids": [
+                  "src-a1f03d6ea64ae3fbf92e"
+                ],
+                "name": "track_application",
+                "public_name": "track_application",
+                "status": "resolved"
+              }
+            ]
+          },
+          "delegations": []
+        }
+      ],
+      "unsupported_scope": false,
+      "source_evidence_hashes_verified": true
+    },
+    {
+      "project": "deer-flow",
+      "scope": "lead",
+      "source": "deerflow/agents/lead_agent/agent.py",
+      "source_sha256": "a4f414bbe5556faffcf580e8929af38c956116f2ad0201f0cf15527a1cdc2265",
+      "expected_standard_constructor_sites": 2,
+      "found_standard_constructor_sites": 2,
+      "exit_code": 3,
+      "agent_total_oracle": null,
+      "definitions": [
+        {
+          "id": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#1",
+          "formula_status": "core_only",
+          "complete": false,
+          "formulas": {
+            "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#1": "E_s-(G_c·W_m·(C_t+E_x))"
+          },
+          "references_by_composite": {
+            "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#1": []
+          },
+          "delegations": []
+        },
+        {
+          "id": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#2",
+          "formula_status": "core_only",
+          "complete": false,
+          "formulas": {
+            "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#2": "E_s-(G_c·W_m·(C_t+E_x))"
+          },
+          "references_by_composite": {
+            "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#2": []
+          },
+          "delegations": []
+        }
+      ],
+      "unsupported_scope": false,
+      "source_evidence_hashes_verified": true
+    },
+    {
+      "project": "deer-flow",
+      "scope": "subagent",
+      "source": "deerflow/subagents/executor.py",
+      "source_sha256": "dfdb661a10147e64d78eaa70deca0390a45eef439b340efe31637ec258a68c83",
+      "expected_standard_constructor_sites": 1,
+      "found_standard_constructor_sites": 1,
+      "exit_code": 3,
+      "agent_total_oracle": null,
+      "definitions": [
+        {
+          "id": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1",
+          "formula_status": "core_only",
+          "complete": false,
+          "formulas": {
+            "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1": "E_s-(G_c·W_m·(C_t+E_x))"
+          },
+          "references_by_composite": {
+            "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1": []
+          },
+          "delegations": []
+        }
+      ],
+      "unsupported_scope": false,
+      "source_evidence_hashes_verified": true
+    },
+    {
+      "project": "deer-flow",
+      "scope": "sdk_factory",
+      "source": "deerflow/agents/factory.py",
+      "source_sha256": "80ba72ba805d3dc2a00bbeb11d8737b5a365ee746e2fbcf402e801e0f5bd3047",
+      "expected_standard_constructor_sites": 1,
+      "found_standard_constructor_sites": 1,
+      "exit_code": 3,
+      "agent_total_oracle": null,
+      "definitions": [
+        {
+          "id": "deerflow/agents/factory.py:create_deerflow_agent#1",
+          "formula_status": "core_only",
+          "complete": false,
+          "formulas": {
+            "deerflow/agents/factory.py:create_deerflow_agent#1": "E_s-(G_c·W_m·(C_t+E_x))"
+          },
+          "references_by_composite": {
+            "deerflow/agents/factory.py:create_deerflow_agent#1": []
+          },
+          "delegations": []
+        }
+      ],
+      "unsupported_scope": false,
+      "source_evidence_hashes_verified": true
+    },
+    {
+      "project": "deer-flow",
+      "scope": "embedded_client",
+      "source": "deerflow/client.py",
+      "source_sha256": "4e2b0e458b60479e4ea2aa33428deec6ad3055634a23f3d4fbdf71e824b4bc43",
+      "expected_standard_constructor_sites": 1,
+      "found_standard_constructor_sites": 1,
+      "exit_code": 3,
+      "agent_total_oracle": null,
+      "definitions": [
+        {
+          "id": "deerflow/client.py:DeerFlowClient._ensure_agent#1",
+          "formula_status": "core_only",
+          "complete": false,
+          "formulas": {
+            "deerflow/client.py:DeerFlowClient._ensure_agent#1": "E_s-(G_c·W_m·(C_t+E_x))"
+          },
+          "references_by_composite": {
+            "deerflow/client.py:DeerFlowClient._ensure_agent#1": []
+          },
+          "delegations": []
+        }
+      ],
+      "unsupported_scope": false,
+      "source_evidence_hashes_verified": true
+    },
+    {
+      "project": "gpt-researcher",
+      "scope": "deep-agent",
+      "source": "deep_agents/agent.py",
+      "source_sha256": "323c88c80d609a910bdd3599a6922558fe73a27c976a364fb50f12afe3a3302b",
+      "expected_standard_constructor_sites": 1,
+      "found_standard_constructor_sites": 1,
+      "exit_code": 3,
+      "agent_total_oracle": null,
+      "definitions": [
+        {
+          "id": "deep_agents/agent.py:build_agent#1",
+          "formula_status": "partial",
+          "complete": false,
+          "formulas": {
+            "deep_agents/agent.py:build_agent#1": "E_s-(G_c·W_m·(C_t+E_x))",
+            "deep_agents/agent.py:build_agent#1:researcher": "E_s-(G_c·W_m)"
+          },
+          "references_by_composite": {
+            "deep_agents/agent.py:build_agent#1": [
+              {
+                "basis": "source_argument",
+                "evidence_ids": [
+                  "src-6628662b4de749b1610b"
+                ],
+                "name": "quick_search",
+                "status": "unresolved"
+              }
+            ],
+            "deep_agents/agent.py:build_agent#1:researcher": [
+              {
+                "basis": "source_argument",
+                "evidence_ids": [
+                  "src-7eca2f11ae9972fb6de7"
+                ],
+                "name": "quick_search",
+                "status": "unresolved"
+              },
+              {
+                "basis": "source_argument",
+                "evidence_ids": [
+                  "src-7eca2f11ae9972fb6de7"
+                ],
+                "name": "deep_research",
+                "status": "unresolved"
+              }
+            ]
+          },
+          "delegations": [
+            "deep_agents/agent.py:build_agent#1─A_2→deep_agents/agent.py:build_agent#1:researcher"
+          ]
+        }
+      ],
+      "unsupported_scope": false,
+      "source_evidence_hashes_verified": true
+    },
+    {
+      "project": "gpt-researcher",
+      "scope": "native-chief-editor",
+      "source": "multi_agents/agents/orchestrator.py",
+      "source_sha256": "cda492d11159aae0858545d36905e8d4d91a9964bcbc45c33ccef3a0e090eef1",
+      "expected_standard_constructor_sites": 0,
+      "found_standard_constructor_sites": 0,
+      "exit_code": 1,
+      "agent_total_oracle": null,
+      "definitions": [],
+      "unsupported_scope": true,
+      "source_evidence_hashes_verified": true
+    },
+    {
+      "project": "open-swe",
+      "scope": "managed-agent",
+      "source": "agent.py",
+      "source_sha256": "c64e1c1959b96ba40d929eeaebb972d0ac05bf4a9b4f4a3873ee8d40ed663e15",
+      "expected_standard_constructor_sites": 0,
+      "found_standard_constructor_sites": 0,
+      "exit_code": 1,
+      "agent_total_oracle": null,
+      "definitions": [],
+      "unsupported_scope": true,
+      "source_evidence_hashes_verified": true
+    },
+    {
+      "project": "kagent",
+      "scope": "hitl-agent",
+      "source": "hitl_tools/agent.py",
+      "source_sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+      "expected_standard_constructor_sites": 0,
+      "found_standard_constructor_sites": 0,
+      "exit_code": 1,
+      "agent_total_oracle": null,
+      "definitions": [],
+      "unsupported_scope": true,
+      "source_evidence_hashes_verified": true
+    },
+    {
+      "project": "open-deep-research",
+      "scope": "native-research-agents",
+      "source": "open_deep_research/deep_researcher.py",
+      "source_sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+      "expected_standard_constructor_sites": 0,
+      "found_standard_constructor_sites": 0,
+      "exit_code": 1,
+      "agent_total_oracle": null,
+      "definitions": [],
+      "unsupported_scope": true,
+      "source_evidence_hashes_verified": true
+    }
+  ],
+  "artifact_sha256": {
+    "docs/validation/agent-formulas-rc4/internagent/result.json": "026af12fbd710166bdee2a2057dbd871e85d2ad56323ba0b9ad143fb9b2b438c",
+    "docs/validation/agent-formulas-rc4/internagent/copilot.json": "c082aabdb73bacc5b9c96f559ccbc320b771785cfc9bb21b95325b8f9841d3a6",
+    "docs/validation/agent-formulas-rc4/deer-flow/result.json": "661d6919927f387575d3d4055a5348cdace47b728395a5f3789a1d6274df6fb0",
+    "docs/validation/agent-formulas-rc4/deer-flow/lead.json": "046077bb5f449df4d91f2cebf7554b9a5ed0c3621f69ae00ee278a3b5eab8f66",
+    "docs/validation/agent-formulas-rc4/deer-flow/subagent.json": "de0b76c40f596439d49454fc42e6f24867f15379ca5ce55cc62e8b8ac2aadb5e",
+    "docs/validation/agent-formulas-rc4/deer-flow/sdk_factory.json": "19d0eda885d186c7be1fcc19709e82088ea768da1197589597707ddde51fa20a",
+    "docs/validation/agent-formulas-rc4/deer-flow/embedded_client.json": "5208ba8fa52c6f8c9d9c43116e1af3eeffab99e59b31247c7764a4debef09eab",
+    "docs/validation/agent-formulas-rc4/gpt-researcher/result.json": "badde49573634410da462683c3419591b10c0ec5e43bffe5948052562c3d7f6d",
+    "docs/validation/agent-formulas-rc4/gpt-researcher/deep-agent.json": "d0690d06043103c5ddd1891d795f1b6050af7eb2954190896c862937fc497ab7",
+    "docs/validation/agent-formulas-rc4/gpt-researcher/native-chief-editor.json": "caf7dbd751616dd8c1069179b8045e0916718f1af215efe47a301fb6441bd41d",
+    "docs/validation/agent-formulas-rc4/open-swe/result.json": "898c37363eded0229ed1a16b93caa2cb7debd4a279385d0ef6a9b1cada9404b0",
+    "docs/validation/agent-formulas-rc4/open-swe/managed-agent.json": "65d2d4774bd642abba17227e73955283038c9b9ea6f98bb9bbfbd03dbbaff6c3",
+    "docs/validation/agent-formulas-rc4/kagent/result.json": "6a236c57c113ab6fee2c264a9bd8bab6bab175f566935ae66387037af7003a47",
+    "docs/validation/agent-formulas-rc4/kagent/hitl-agent.json": "23f9a991b0638ad716ea8d9687f9373b22993501e5fa593a0b146a057570166f",
+    "docs/validation/agent-formulas-rc4/open-deep-research/result.json": "c4aeba4c4c7609a9cccb958e761c80123fbe2f344d8eb9d888541c5089cb05b3",
+    "docs/validation/agent-formulas-rc4/open-deep-research/native-research-agents.json": "7d276940ce4305e5fcf4e74266ed1a79dd74db38b271462a6b5c54d55413fdd2"
+  },
+  "verification_errors": [],
+  "target_source_executed_by_review": false,
+  "manual_review_findings": [
+    "All emitted parent cores are qualified standard-constructor/interface-model conventions, not runtime communication evidence.",
+    "InternAgent track_application filesystem write matches the exact Path receiver and direct write_text at source line68; its gated notation matches explicit HumanInTheLoopMiddleware interrupt_on at88. Unknown remaining call effects, tools, middleware and checkpointer retained.",
+    "Five DeerFlow constructor alternatives/definitions expose only cores. Their helper-built or kwargs-based tool inventories remain unknown, not empty.",
+    "GPT Researcher returns one constructor definition with parent and literal researcher child, correct A_2 and child-relative boundary; parent1 and child2 explicit references are all unresolved. No defaults, filesystem terms or W_s were injected.",
+    "GPT native chief editor, Kagent native loop, Open Deep Research native graphs and current managed Open SWE emit no formula under this constructor contract. Agent totals in those scopes remain unknown, not zero.",
+    "No source-proven false assertion or unlabelled heuristic coupling was identified in these eight emitted public formulas. This is a scoped manual review, not an overall zero-error or complete-DNA claim."
+  ]
+}

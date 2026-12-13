@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentic-structural-model"
-version = "0.3.0rc3"
-description = "Static structural analysis for LangChain-family agents: inspect architecture, compare revisions, and evaluate evidence-scoped requirements."
+version = "0.3.0rc4"
+description = "Derive ASM formulas and structural identities for LangChain-family agent definitions, with explicit source evidence and unresolved capabilities."
 readme = "README.md"
 keywords = ["ai-agents", "static-analysis", "agent-architecture", "langchain", "langgraph", "deepagents", "structural-drift"]
 classifiers = [

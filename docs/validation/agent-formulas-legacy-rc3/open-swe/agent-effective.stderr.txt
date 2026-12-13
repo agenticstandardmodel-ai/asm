@@ -1,0 +1,1 @@
+error: no registered adapter recognized an agent construction in this source. Known adapters: deepagents, langchain-generic

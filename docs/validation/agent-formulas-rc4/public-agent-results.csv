@@ -1,0 +1,11 @@
+repository,revision,scope,source,source_constructor_sites_expected,source_constructor_sites_found,top_level_definitions,composite_formulas,core_only_definitions,definitions_with_additional_structure,complete_definitions,exit_code
+bytedance/deer-flow,b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5,lead,deerflow/agents/lead_agent/agent.py,2,2,2,2,2,0,0,3
+bytedance/deer-flow,b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5,subagent,deerflow/subagents/executor.py,1,1,1,1,1,0,0,3
+bytedance/deer-flow,b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5,sdk_factory,deerflow/agents/factory.py,1,1,1,1,1,0,0,3
+bytedance/deer-flow,b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5,embedded_client,deerflow/client.py,1,1,1,1,1,0,0,3
+assafelovic/gpt-researcher,38bfe6814ef48dd9b8787b5f851a3c18236848ef,deep-agent,deep_agents/agent.py,1,1,1,2,0,1,0,3
+assafelovic/gpt-researcher,38bfe6814ef48dd9b8787b5f851a3c18236848ef,native-chief-editor,multi_agents/agents/orchestrator.py,0,0,0,0,0,0,0,1
+AldazRafa/intern-agent,2df2d3c97f2820c029515d66f6aff353c97d63eb,copilot,app/agents/orchestrator.py,1,1,1,1,0,1,0,3
+kagent-dev/kagent,872e745269ff53717c0811b9cb9b19b9dc469a2f,hitl-agent,hitl_tools/agent.py,0,0,0,0,0,0,0,1
+langchain-ai/open_deep_research,1b7d2e80db9faa586165c60e09096dbbfd483a64,native-research-agents,open_deep_research/deep_researcher.py,0,0,0,0,0,0,0,1
+langchain-ai/open-swe,4205507f27ad29e1f48ce4a4b89e84054b3d7bef,managed-agent,agent.py,0,0,0,0,0,0,0,1

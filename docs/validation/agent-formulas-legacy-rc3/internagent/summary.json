@@ -1,0 +1,145 @@
+{
+  "agent_first_success_criteria": [
+    "Recognize qualified constructor definitions in functions and methods even when runtime parameters remain symbolic; emit supported framework core without requiring unrelated host evidence.",
+    "Give every selected constructor/branch a distinct source-backed identity and locator. Never silently choose one ast.walk match, merge alternative branches, or imply that every source definition is instantiated.",
+    "Retain known literal tool/gate/coupling evidence alongside unresolved dynamic inputs. A partial inventory must not erase the recognized agent core or imply absence.",
+    "Trace lexical bindings with proper shadowing, definition order, conditional assignment and mutation handling before attributing tools or middleware.",
+    "Separate template completeness from runtime reachability. Report generic core-only, agent-specific partial, and complete identities distinctly.",
+    "Use a source-proven capability substrate when available; expose fallback classifications as reviewable uncertainty rather than definitive agent DNA.",
+    "Represent A_2 only for a source-backed delegation binding, and make child input/response boundaries relative to that selected parent composition.",
+    "Measure structural-change controls at agent level: literal gate changes, tool/capability changes, selected branch changes, and harmless source moves; keep unsupported behavior unknown."
+  ],
+  "analyzer": {
+    "modules": {
+      "asm.cli": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/cli.py",
+        "sha256": "034f87e01a1a12733cf6c7dfacadd22b779719792ca35e7fd7bcfca80c6c97fc"
+      },
+      "asm.extraction.adapters.common": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/adapters/common.py",
+        "sha256": "bd9c4ce9cbc96e411ff81c446f25439c24df8a8d32b32b032a51cb340200e0a7"
+      },
+      "asm.extraction.adapters.langchain_generic": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/adapters/langchain_generic.py",
+        "sha256": "c8cbd8062dbed7afdab9148d897addf970c37b1b2ac4cce1fb12ad59fab68bbb"
+      },
+      "asm.extraction.ast_utils": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/ast_utils.py",
+        "sha256": "1f4086db78af3a998a12c2a0314cfc0b7da44fe65059cbd951f571643c28b1e5"
+      },
+      "asm.extraction.classify": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/classify.py",
+        "sha256": "5e0b382f7840d1af87765cab03684195e098855734ceec6d4086447b0f399920"
+      },
+      "asm.extraction.references": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/references.py",
+        "sha256": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3"
+      },
+      "asm.extraction.resolver": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/resolver.py",
+        "sha256": "7dfbd042e3c44266d9861c8ce5d82b981a10899ad080c32e1f39d424c44e7598"
+      },
+      "asm.formula": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/formula.py",
+        "sha256": "eb518d72c45f09e1afed2f79fb58d310aca00fa0d1c7eafb2218f15136add6fc"
+      },
+      "asm.identity": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/identity.py",
+        "sha256": "1ff67640c6ed54f047399038562f613b5f28e832bddcd34d4d71ed1f9ed96daf"
+      }
+    },
+    "version": "0.3.0rc3"
+  },
+  "application_python_executed": false,
+  "cases": [
+    {
+      "classification": "agent_specific_partial_with_heuristic_substrate",
+      "complete": false,
+      "coverage_diagnostics": [
+        {
+          "composite": "agent",
+          "expression": "*tools",
+          "file": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py",
+          "kind": "unresolved",
+          "line": 84,
+          "reason": "no binding for tools found in /tmp/asm-internagent-validation/backend/app/agents/orchestrator.py",
+          "subject": "tools"
+        },
+        {
+          "composite": "agent",
+          "expression": "GuardMiddleware(system_body=body, canary=canary, topic=topic)",
+          "file": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py",
+          "kind": "unmodeled",
+          "line": 87,
+          "reason": "middleware effect is not modeled; it may add capability or gates",
+          "subject": "middleware"
+        },
+        {
+          "composite": "agent",
+          "expression": "ModelCallLimitMiddleware(run_limit=settings.max_agent_steps, exit_behavior='e...",
+          "file": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py",
+          "kind": "unmodeled",
+          "line": 89,
+          "reason": "middleware effect is not modeled; it may add capability or gates",
+          "subject": "middleware"
+        }
+      ],
+      "declared_formulas": {
+        "agent": "E_s-(G_c\u00b7W_m\u00b7(W_t+E_x)\u00b7(C_t+E_x))"
+      },
+      "delegations": [],
+      "effective_formulas": {
+        "agent": "E_s-(G_c\u00b7W_m\u00b7(W_t+E_x)[gated]\u00b7(C_t+E_x))"
+      },
+      "emitted_composite_count": 1,
+      "id": "copilot",
+      "input_boundaries": {
+        "agent": [
+          "I_ext\u2192E_s"
+        ]
+      },
+      "metadata_keys": {
+        "agent": [
+          "constructor",
+          "framework",
+          "review",
+          "tools"
+        ]
+      },
+      "source": "app/agents/orchestrator.py",
+      "source_constructor_count": 1,
+      "tool_binding_provenance": [
+        {
+          "binding": "track_application",
+          "call_site": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py:84",
+          "definition": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py:55",
+          "function": "track_application",
+          "name": "track_application",
+          "reference": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py:84"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    "The explicit track_application binding, definition and registration source locations are recovered; the effective formula also preserves its literal approval gate.",
+    "The tool coupling is W_t+E_x with low-confidence review based on the docstring verb save. The actual configured target is pathlib-based APPLICATIONS and has a direct write_text call: the grounded target substrate is F_s. The E_x tool substrate is a generic fallback, not source-proven external transport.",
+    "The final C_t+E_x response-channel coupling is separate and is not the erroneous tool-substrate fallback.",
+    "The declared view omits the middleware-supplied gate by design, while the effective view adds it. Neither establishes runtime approval enforcement.",
+    "Dynamic MCP inventory, custom guard/model-call-limit middleware and persistence semantics remain outside the useful partial formula.",
+    "Single constructor makes file-level selection unambiguous, but the formula lacks explicit constructor/owner metadata and does not encode the agent()->build_agent() binding chain."
+  ],
+  "interpretation": "Agent-level constructor recognition is distinct from application-entry reachability. Existing legacy extraction emits formulas here; incomplete input resolution limits specificity, not existence.",
+  "oracle_sha256": "ac931559ea53edd2bc19480dd5e8e9cbd775361b777c4a829c651c407e69b811",
+  "project": "AldazRafa/intern-agent",
+  "revision": "2df2d3c97f2820c029515d66f6aff353c97d63eb",
+  "scope_counts": {
+    "agent_specific_partial": 1,
+    "complete_identities": 0,
+    "constructor_sites": 1,
+    "effective_composites": 1,
+    "files": 1,
+    "generic_core_only": 0,
+    "no_formula_files": 0
+  },
+  "sources_modified": false
+}

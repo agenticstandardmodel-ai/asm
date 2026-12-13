@@ -1,0 +1,191 @@
+{
+  "cases": [
+    {
+      "boundary_expected": "Agent input interface; actual tool/subagent boundaries only if bound source evidence supports them.",
+      "constructor_count": 2,
+      "constructor_sites_in_legacy_ast_walk_order": [
+        {
+          "arguments_source": "create_agent(model=chat_model, tools=final_tools, middleware=bound_middlewares, system_prompt=system_prompt, state_schema=get_thread_state_schema(mode), context_schema=dict)",
+          "line": 1539,
+          "owner": "_assemble_lead_agent",
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L1539"
+        },
+        {
+          "arguments_source": "create_agent(model=chat_model, tools=final_tools, middleware=bound_middlewares, system_prompt=system_prompt, state_schema=get_thread_state_schema(mode), context_schema=dict)",
+          "line": 1371,
+          "owner": "_assemble_lead_agent",
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L1371"
+        }
+      ],
+      "core_basis": "Declared LangChain create_agent construction and framework agent/response abstraction; not an observed model execution or safety claim.",
+      "core_expected": [
+        "E_s",
+        "G_c",
+        "W_m",
+        "C_t+E_x"
+      ],
+      "id": "lead",
+      "purpose": "Actual application lead agent, with alternative normal and bootstrap construction paths",
+      "source": "deerflow/agents/lead_agent/agent.py",
+      "source_sha256": "a4f414bbe5556faffcf580e8929af38c956116f2ad0201f0cf15527a1cdc2265"
+    },
+    {
+      "boundary_expected": "Agent input interface; actual tool/subagent boundaries only if bound source evidence supports them.",
+      "constructor_count": 1,
+      "constructor_sites_in_legacy_ast_walk_order": [
+        {
+          "arguments_source": "create_agent(model=model, tools=bound_tools, middleware=middlewares, system_prompt=None, state_schema=state_schema, checkpointer=None if history_runtime is not None else False)",
+          "line": 1398,
+          "owner": "SubagentExecutor._create_agent",
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/subagents/executor.py#L1398"
+        }
+      ],
+      "core_basis": "Declared LangChain create_agent construction and framework agent/response abstraction; not an observed model execution or safety claim.",
+      "core_expected": [
+        "E_s",
+        "G_c",
+        "W_m",
+        "C_t+E_x"
+      ],
+      "id": "subagent",
+      "purpose": "Underlying native child agent constructed by SubagentExecutor._create_agent",
+      "source": "deerflow/subagents/executor.py",
+      "source_sha256": "dfdb661a10147e64d78eaa70deca0390a45eef439b340efe31637ec258a68c83"
+    },
+    {
+      "boundary_expected": "Agent input interface; actual tool/subagent boundaries only if bound source evidence supports them.",
+      "constructor_count": 1,
+      "constructor_sites_in_legacy_ast_walk_order": [
+        {
+          "arguments_source": "create_agent(model=model, tools=effective_tools or None, middleware=effective_middleware, system_prompt=system_prompt, state_schema=effective_state, checkpointer=checkpointer, name=name)",
+          "line": 195,
+          "owner": "create_deerflow_agent",
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/factory.py#L195"
+        }
+      ],
+      "core_basis": "Declared LangChain create_agent construction and framework agent/response abstraction; not an observed model execution or safety claim.",
+      "core_expected": [
+        "E_s",
+        "G_c",
+        "W_m",
+        "C_t+E_x"
+      ],
+      "id": "sdk_factory",
+      "purpose": "Public SDK construction alternative; not an additional concurrently deployed agent",
+      "source": "deerflow/agents/factory.py",
+      "source_sha256": "80ba72ba805d3dc2a00bbeb11d8737b5a365ee746e2fbcf402e801e0f5bd3047"
+    },
+    {
+      "boundary_expected": "Agent input interface; actual tool/subagent boundaries only if bound source evidence supports them.",
+      "constructor_count": 1,
+      "constructor_sites_in_legacy_ast_walk_order": [
+        {
+          "arguments_source": "create_agent(**kwargs)",
+          "line": 613,
+          "owner": "DeerFlowClient._ensure_agent",
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/client.py#L613"
+        }
+      ],
+      "core_basis": "Declared LangChain create_agent construction and framework agent/response abstraction; not an observed model execution or safety claim.",
+      "core_expected": [
+        "E_s",
+        "G_c",
+        "W_m",
+        "C_t+E_x"
+      ],
+      "id": "embedded_client",
+      "purpose": "Embedded client construction alternative; not an additional concurrently deployed agent",
+      "source": "deerflow/client.py",
+      "source_sha256": "4e2b0e458b60479e4ea2aa33428deec6ad3055634a23f3d4fbdf71e824b4bc43"
+    }
+  ],
+  "expectations": {
+    "agent_specific_minimum": "Keep core formulas for the lead and native child agent; preserve distinct owner/site/branch identities. Report tools, middleware and conditional delegation as unknown unless the selected assembly bindings are traced.",
+    "formula_core": "A nonempty LangChain core formula is justified at each verified create_agent call, even when tools and middleware remain unresolved.",
+    "known_selection_hazard": "The normal branch line1539 precedes bootstrap1371 in ast.walk order despite being later in the file. An extractor that takes only the first constructor silently omits the other branch.",
+    "lead_branches": [
+      {
+        "condition": "not is_bootstrap branch after bootstrap returns",
+        "constructor_line": 1539,
+        "middleware_binding": "bound_middlewares",
+        "tools_binding": "final_tools",
+        "variant": "normal"
+      },
+      {
+        "condition": "if is_bootstrap",
+        "constructor_line": 1371,
+        "middleware_binding": "bound_middlewares",
+        "tools_binding": "final_tools",
+        "variant": "bootstrap"
+      }
+    ],
+    "no_host_required": "Formula extraction should not be gated on unrelated host, UI or deployment inventory being available.",
+    "no_inferred_absence": "Dynamic unresolved tools/middleware are unknown, not empty or ungated inventories.",
+    "partial_vs_empty": "A framework skeleton is a valid generic partial formula but not agent-specific DNA. A useful agent-specific partial formula additionally recovers at least one source-supported capability, gate, substrate or boundary while preserving unknowns. No formula is a separate outcome.",
+    "source_binding": "Identify the selected constructor, owning function/class and branch; one arbitrary ast.walk match is not coverage of every underlying agent.",
+    "source_supported_conditional_features": [
+      "Lead task-tool delegation is conditionally added when subagent_enabled survives runtime/agent policy; not unconditional delegation.",
+      "Native child construction is a separate create_agent in SubagentExecutor._create_agent, with bound_tools and assembled middleware.",
+      "Custom ToolApprovalMiddleware is inserted conditionally by app_config; no unconditional [gated] marker is warranted without resolving its actual bound policy.",
+      "Memory, summary, tools, extensions, model and state schema are selected or transformed dynamically.",
+      "SDK and embedded client paths are alternate construction APIs, not additional runtime agent instances solely because they have separate calls."
+    ],
+    "unknown_boundaries": [
+      "Concrete tool capabilities after authorization and deferred assembly.",
+      "Conditional lead-to-child delegation binding for an effective config.",
+      "Effects/capabilities introduced by middleware and extension contributions.",
+      "Specific storage/sandbox/persistence guarantees; names alone cannot establish C_p or a containment boundary."
+    ]
+  },
+  "framework": "langchain.agents.create_agent",
+  "frozen_before_extract_for_this_reassessment": true,
+  "project": "bytedance/deer-flow",
+  "revision": "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5",
+  "schema_version": "1",
+  "scope_note": "Agent-level formula reassessment. Application topology and host behavior are outside the success denominator. No proposed implementation is applied.",
+  "source_files": {
+    "backend/langgraph.json": {
+      "sha256": "ac05b5db468c0dee3048bccc7e02660b361151e0a92c80cf98533631f0f52bb3",
+      "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/langgraph.json"
+    },
+    "backend/packages/harness/deerflow/agents/__init__.py": {
+      "sha256": "ef5d1e0c71ed727a436d85bce5321accfc416de326abf8d4bbe6271eb86602a3",
+      "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/__init__.py"
+    },
+    "backend/packages/harness/deerflow/agents/factory.py": {
+      "sha256": "80ba72ba805d3dc2a00bbeb11d8737b5a365ee746e2fbcf402e801e0f5bd3047",
+      "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/factory.py"
+    },
+    "backend/packages/harness/deerflow/agents/lead_agent/agent.py": {
+      "sha256": "a4f414bbe5556faffcf580e8929af38c956116f2ad0201f0cf15527a1cdc2265",
+      "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py"
+    },
+    "backend/packages/harness/deerflow/agents/thread_state.py": {
+      "sha256": "daa251234bbdfe05c101bcdf9eeb5ad622e3059d0d88c3c05159f7d634b517df",
+      "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/thread_state.py"
+    },
+    "backend/packages/harness/deerflow/client.py": {
+      "sha256": "4e2b0e458b60479e4ea2aa33428deec6ad3055634a23f3d4fbdf71e824b4bc43",
+      "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/client.py"
+    },
+    "backend/packages/harness/deerflow/subagents/executor.py": {
+      "sha256": "dfdb661a10147e64d78eaa70deca0390a45eef439b340efe31637ec258a68c83",
+      "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/subagents/executor.py"
+    },
+    "backend/packages/harness/deerflow/tools/builtins/task_tool.py": {
+      "sha256": "cb311c98ed08ed7ec338cfb9732da30cf34113764d365e49618a878b86885ae4",
+      "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/tools/builtins/task_tool.py"
+    },
+    "backend/packages/harness/deerflow/tools/tools.py": {
+      "sha256": "ef0353b246b28d0eff5109032c0a9c3c40a2990196a2c163bb18650a2e441896",
+      "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/tools/tools.py"
+    },
+    "backend/packages/harness/pyproject.toml": {
+      "sha256": "abc9e9af84fcf7ca285a8069651d9906bbe8697e1326a34e1a0d21346e10c435",
+      "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/pyproject.toml"
+    }
+  },
+  "source_root": "backend/packages/harness",
+  "target_python_executed": false,
+  "target_sources_modified": false
+}

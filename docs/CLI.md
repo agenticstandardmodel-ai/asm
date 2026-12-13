@@ -1,5 +1,19 @@
 # CLI reference
 
+The **0.3.0rc4 candidate** adds the agent-first command:
+
+```bash
+asm agents path/to/agent.py --root path/to/source
+asm agents path/to/agent.py --root path/to/source --format json
+asm agents path/to/agent.py --root path/to/source --select build_agent --format mermaid
+```
+
+It derives formulas for recognized agent definitions, including parameterized
+factories, and keeps source alternatives separate. It does not require an
+application configuration or host evidence. See [Agent definitions and formulas](AGENT_DEFINITIONS.md)
+for selection, coverage, exit codes and the distinction between definitions and
+runtime instances.
+
 For the new 0.3 release-candidate `asm snapshot` and `asm compare` commands, see
 [Application snapshots and revision comparison](APPLICATION_SNAPSHOTS.md).
 

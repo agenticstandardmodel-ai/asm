@@ -1,0 +1,56 @@
+{
+  "coverage": {
+    "complete": false,
+    "diagnostics": [
+      {
+        "composite": "<module>",
+        "expression": "bind_tools",
+        "file": "hitl_tools/agent.py",
+        "kind": "unmodeled",
+        "line": 73,
+        "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+        "subject": "constructor"
+      },
+      {
+        "composite": "call_model",
+        "expression": "ainvoke",
+        "file": "hitl_tools/agent.py",
+        "kind": "unmodeled",
+        "line": 78,
+        "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+        "subject": "constructor"
+      },
+      {
+        "composite": "run_tools",
+        "expression": "ainvoke",
+        "file": "hitl_tools/agent.py",
+        "kind": "unmodeled",
+        "line": 142,
+        "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+        "subject": "constructor"
+      },
+      {
+        "composite": "<module>",
+        "expression": "StateGraph",
+        "file": "hitl_tools/agent.py",
+        "kind": "unmodeled",
+        "line": 167,
+        "reason": "UNSUPPORTED_AGENT_CONSTRUCTION",
+        "subject": "constructor"
+      },
+      {
+        "composite": "<module>",
+        "expression": "hitl_tools/agent.py",
+        "file": "hitl_tools/agent.py",
+        "kind": "unresolved",
+        "line": 1,
+        "reason": "NO_IMPORT_VERIFIED_AGENT_DEFINITIONS",
+        "subject": "constructor"
+      }
+    ]
+  },
+  "definitions": [],
+  "schema_version": "1",
+  "scope": "agent_definitions",
+  "source": "hitl_tools/agent.py"
+}
