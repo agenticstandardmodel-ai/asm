@@ -1,0 +1,61 @@
+{
+  "analyzer": {
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "analyzer_module_sha256": {
+      "asm.cli": "034f87e01a1a12733cf6c7dfacadd22b779719792ca35e7fd7bcfca80c6c97fc",
+      "asm.extraction.references": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3",
+      "asm.snapshot.compare": "007d2a4c2f27a0373c88db8c990240b4f23573c3f0c3b87690cbabb85a0c4932",
+      "asm.snapshot.config": "989d6904bc77dbcf23221f063b740491f3e4d05c9c074be7dfb307e43fec52af",
+      "asm.snapshot.evidence": "5c99ad2943298c090c0f0d7c4cad165e42ac8933a4d358f35ad9773d57fcbd59",
+      "asm.snapshot.model": "69c346ca5e002c03a1ffc03289c7a14189ffb1a3aed621b8aa84a94899e2a8f7",
+      "asm.snapshot.source": "877480782f7ce6c536daea05f5c4bb98c17a58db4b7c021733b5b82d7811ecf0"
+    },
+    "version": "0.3.0rc2"
+  },
+  "application_python_executed": false,
+  "control_orchestrator_sha256": {
+    "original": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f",
+    "remove-gate": "028dd5a7a12ffd5f586c8011e97b2b5fc6e56a40090b6cc47b6ab16cd11821fd",
+    "remove-write": "4734da189e9ad4d121b29c86a0b263312478969af2da44b3d26e4a8aeb2b565c"
+  },
+  "project": "AldazRafa/intern-agent",
+  "revision": "2df2d3c97f2820c029515d66f6aff353c97d63eb",
+  "scope_note": "Selected Python source root is backend. Runtime requirements at repository root are separately hashed here; no target dependencies were installed or observed.",
+  "source_files": [
+    {
+      "path": "backend/app/agents/orchestrator.py",
+      "sha256": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f",
+      "url": "https://github.com/AldazRafa/intern-agent/blob/2df2d3c97f2820c029515d66f6aff353c97d63eb/backend/app/agents/orchestrator.py"
+    },
+    {
+      "path": "backend/app/agents/middleware.py",
+      "sha256": "9932fea4c5c6b7bd4e2093ff5302d0306923049a5ae50fd0ac3ab7a9c09d7ec5",
+      "url": "https://github.com/AldazRafa/intern-agent/blob/2df2d3c97f2820c029515d66f6aff353c97d63eb/backend/app/agents/middleware.py"
+    },
+    {
+      "path": "backend/app/agents/mcp_tools.py",
+      "sha256": "0d0038564c66ea69fe98266740d06edc571ad0cc88014d1045f203915990bd5f",
+      "url": "https://github.com/AldazRafa/intern-agent/blob/2df2d3c97f2820c029515d66f6aff353c97d63eb/backend/app/agents/mcp_tools.py"
+    },
+    {
+      "path": "backend/app/guardrails/tool_guard.py",
+      "sha256": "b16cbbf67fb09e66e8ce564f9f63c5a1ca31183b64f7a796607ae05408eba33b",
+      "url": "https://github.com/AldazRafa/intern-agent/blob/2df2d3c97f2820c029515d66f6aff353c97d63eb/backend/app/guardrails/tool_guard.py"
+    },
+    {
+      "path": "backend/tests/test_orchestrator.py",
+      "sha256": "922ce61b8ba74db68989eeb5b26d26422b23bf79b338962c3e480fb6718bbbc8",
+      "url": "https://github.com/AldazRafa/intern-agent/blob/2df2d3c97f2820c029515d66f6aff353c97d63eb/backend/tests/test_orchestrator.py"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "05a15b37cd61c652ca36ceda5b49164e8e7950559572798d46308cc8394eeeca",
+      "url": "https://github.com/AldazRafa/intern-agent/blob/2df2d3c97f2820c029515d66f6aff353c97d63eb/requirements.txt"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "5cecf4c3565f23e77fbea24988f68d8b238d0b648bf543bc1dca6311a8c1b0c1",
+      "url": "https://github.com/AldazRafa/intern-agent/blob/2df2d3c97f2820c029515d66f6aff353c97d63eb/pyproject.toml"
+    }
+  ]
+}

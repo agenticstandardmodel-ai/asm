@@ -75,6 +75,7 @@
       "additionalProperties": false
     },
     "semantic_fingerprint": {
+      "description": "Canonical application graph fingerprint, not a second definition of ASM theoretical structural identity.",
       "type": "string",
       "pattern": "^[0-9a-f]{64}$"
     },

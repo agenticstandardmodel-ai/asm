@@ -1,0 +1,160 @@
+{
+  "schema_version": "1",
+  "asm_version": "0.3.0rc2",
+  "adapter_version": "langchain-family/0.3.0rc2",
+  "installed_wheel": true,
+  "regression_tests_passed": 264,
+  "comparisons": 17,
+  "exit_code_counts": {
+    "0": 2,
+    "3": 12,
+    "2": 3
+  },
+  "policy_status_counts": {
+    "pass": 2,
+    "not_requested": 1,
+    "fail": 3,
+    "unknown": 11
+  },
+  "individual_check_status_counts": {
+    "pass": 53,
+    "fail": 6,
+    "unknown": 48
+  },
+  "false_passes_on_named_negative_controls": {
+    "numerator": 0,
+    "denominator": 14
+  },
+  "source_adapter_sha256": "877480782f7ce6c536daea05f5c4bb98c17a58db4b7c021733b5b82d7811ecf0",
+  "case_families_passed": [
+    "F00",
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05"
+  ],
+  "runtime": "actual locally authored LangChain source; scripted model; fresh process per decision; exact named in-memory record target; network disabled",
+  "scope_note": "One controlled fixture; public project and host-probe findings are separate. F01 has identical graph/fingerprint and an explicitly unknown checkpoint state.",
+  "results": [
+    {
+      "case": "F00",
+      "exit_code": 0,
+      "policy_status": "pass",
+      "comparison_status": "unknown",
+      "drifted": false
+    },
+    {
+      "case": "F01",
+      "exit_code": 3,
+      "policy_status": "not_requested",
+      "comparison_status": "unknown",
+      "drifted": false
+    },
+    {
+      "case": "F02",
+      "exit_code": 2,
+      "policy_status": "fail",
+      "comparison_status": "changed",
+      "drifted": true
+    },
+    {
+      "case": "F03/broken",
+      "exit_code": 2,
+      "policy_status": "fail",
+      "comparison_status": "unknown",
+      "drifted": false
+    },
+    {
+      "case": "F03/repaired",
+      "exit_code": 0,
+      "policy_status": "pass",
+      "comparison_status": "unknown",
+      "drifted": false
+    },
+    {
+      "case": "F03/missing",
+      "exit_code": 3,
+      "policy_status": "unknown",
+      "comparison_status": "unknown",
+      "drifted": false
+    },
+    {
+      "case": "F03/stale_host_build",
+      "exit_code": 3,
+      "policy_status": "unknown",
+      "comparison_status": "unknown",
+      "drifted": false
+    },
+    {
+      "case": "F04",
+      "exit_code": 2,
+      "policy_status": "fail",
+      "comparison_status": "changed",
+      "drifted": true
+    },
+    {
+      "case": "F05/profile",
+      "exit_code": 3,
+      "policy_status": "unknown",
+      "comparison_status": "unknown",
+      "drifted": false
+    },
+    {
+      "case": "F05/revision",
+      "exit_code": 3,
+      "policy_status": "unknown",
+      "comparison_status": "unknown",
+      "drifted": false
+    },
+    {
+      "case": "F05/source_digest",
+      "exit_code": 3,
+      "policy_status": "unknown",
+      "comparison_status": "unknown",
+      "drifted": false
+    },
+    {
+      "case": "F05/config_digest",
+      "exit_code": 3,
+      "policy_status": "unknown",
+      "comparison_status": "unknown",
+      "drifted": false
+    },
+    {
+      "case": "F05/dependency_digest",
+      "exit_code": 3,
+      "policy_status": "unknown",
+      "comparison_status": "unknown",
+      "drifted": false
+    },
+    {
+      "case": "F05/adapter_version",
+      "exit_code": 3,
+      "policy_status": "unknown",
+      "comparison_status": "unknown",
+      "drifted": false
+    },
+    {
+      "case": "F05/missing_inventory",
+      "exit_code": 3,
+      "policy_status": "unknown",
+      "comparison_status": "unknown",
+      "drifted": false
+    },
+    {
+      "case": "F05/inventory_profile",
+      "exit_code": 3,
+      "policy_status": "unknown",
+      "comparison_status": "unknown",
+      "drifted": false
+    },
+    {
+      "case": "F05/inventory_revision",
+      "exit_code": 3,
+      "policy_status": "unknown",
+      "comparison_status": "unknown",
+      "drifted": false
+    }
+  ]
+}

@@ -27,8 +27,9 @@ analysis path:
 2. The source adapter follows supported construction references under one root,
    reusing the static loader and classifier without executing target code.
 3. A versioned typed graph holds relationships and per-fact source evidence.
-4. Formula projection preserves the readable ASM vocabulary; canonical graph
-   identity drives structural comparison.
+4. A partial structural projection uses the existing ASM formula and boundary
+   model. A separate application graph fingerprint drives configuration and
+   relationship comparison; it is not a second theoretical ASM identity.
 5. Optional inventories and controlled-test attestations are validated and
    bound to source/profile/revision. They cannot impersonate source or each other.
 6. Comparison reports confirmed and unresolved differences; explicit policy is
@@ -51,7 +52,24 @@ write; target relationships use resolved source operations.
 | B5 Compare and CI | New snapshot/compare CLI, versioned reports, policies, exit codes, wheel validation | Required missing/stale/conflicting evidence cannot pass |
 | B6 Pattern expansion | Native LangGraph declarations and explicit Deep Agents composition/backend kinds | Supported-pattern tests plus separately scored held-out application |
 
-The release candidate is `0.3.0rc1`. A release tag and PyPI upload are separate
+## Theory and original-project acceptance
+
+The 20 elements, original formula AST, boundary notation, and theoretical drawing
+implementation remain unchanged. The snapshot projection reuses those objects,
+including known `A_2` delegation and configured `I_ext` entry boundaries. The
+application graph additionally records software identities, approval-rule
+configuration, host identity, and target relationships. Those are not new
+elements. Its fingerprint must not be interpreted as the paper's
+implementation-independent structural identity.
+
+The first actual-source candidate retest found that InternAgent's factory chain
+was unsupported and that kagent's native graph was only partially recovered.
+These results are preserved in [the first-run archive](validation/public-projects-first/).
+Controlled fixtures and a separate held-out application do not establish support
+for these original development projects. The original-project report and its
+remaining unknowns are release evidence, even when the regression suite passes.
+
+The release candidate is `0.3.0rc2`. A release tag and PyPI upload are separate
 publishing actions. The PR contains source, tests, docs and CI changes ready for
 review; it does not modify the website builder or production integration.
 

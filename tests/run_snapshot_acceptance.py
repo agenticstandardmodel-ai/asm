@@ -119,9 +119,14 @@ def main():
         (moved / "agent.py").write_text(text)
         moved_snapshot = source_snapshot(moved, "fixture-F01-v1")
         moved_path = dump(temp / "moved.json", moved_snapshot)
-        reports["F01"] = cli("compare", base_path, moved_path, "--fail-on-drift", "--format", "json")
+        # The configured checkpoint has unverified state semantics in rc2.
+        # File-move invariance is still required, but it cannot turn that
+        # pre-existing coverage gap into a complete no-drift certificate.
+        reports["F01"] = cli("compare", base_path, moved_path, "--fail-on-drift", "--format", "json", expected=3)
         assert original["semantic_fingerprint"] == moved_snapshot["semantic_fingerprint"]
         assert not reports["F01"]["drifted"]
+        assert reports["F01"]["comparison_status"] == "unknown"
+        assert {gap["reason"] for gap in reports["F01"]["comparison_gaps"]} == {"CHECKPOINTER_RETENTION_NOT_VERIFIED"}
         assert all(not changes["added"] and not changes["removed"] for changes in reports["F01"]["changes"].values())
         assert any(row["locator"].startswith("actions.py:") for row in moved_snapshot["evidence"])
 

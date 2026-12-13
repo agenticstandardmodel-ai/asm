@@ -1,0 +1,13 @@
+{
+  "schema_version": "1",
+  "application": {
+    "id": "kagent-hitl-tools",
+    "profile": "source-only",
+    "entrypoints": {
+      "graph": "python/samples/langgraph/hitl-tools/hitl_tools/agent.py:graph"
+    }
+  },
+  "host": {
+    "id": "kagent"
+  }
+}

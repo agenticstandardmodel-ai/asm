@@ -71,6 +71,7 @@ class _Builder:
         self.evidence: dict[str, dict] = {}
         self.frameworks: set[str] = set()
         self.active: set[tuple[str, int]] = set()
+        self.factory_scopes: list[SourceModule] = []
         self.targets: dict[str, tuple[ast.AST | None, SourceModule | None]] = {}
         self._node(self.app, "application", self.app)
 
@@ -126,10 +127,13 @@ class _Builder:
         if depth > MAX_DEPTH:
             return None, mod
         seen = set() if seen is None else seen
-        key = (mod.path, id(node))
+        key = (id(mod), id(node))
         if key in seen:
             return None, mod
         seen.add(key)
+        if (isinstance(node, ast.Name) and getattr(mod, "snapshot_global_module", None) is not None and
+                node.id not in mod.snapshot_local_names):
+            return self._resolve(node, mod.snapshot_global_module, depth + 1, seen)
         resolver = ReferenceResolver(mod)
         if isinstance(node, ast.Name):
             found = resolver.lookup(node.id, mod)
@@ -184,6 +188,11 @@ class _Builder:
         return None
 
     def _literal(self, node, mod):
+        sentinel = self._qualified(node, mod)
+        if sentinel in {"langgraph.graph.START", "langgraph.constants.START"}:
+            return "__start__"
+        if sentinel in {"langgraph.graph.END", "langgraph.constants.END"}:
+            return "__end__"
         node, mod = self._resolve(node, mod)
         try:
             return ast.literal_eval(node)
@@ -219,6 +228,34 @@ class _Builder:
         target, target_mod = self._resolve(expression, mod)
         if target is None:
             return True
+        contexts = list(self.factory_scopes)
+        if getattr(mod, "snapshot_factory", False) and all(scope is not mod for scope in contexts):
+            contexts.append(mod)
+        for factory_scope in contexts:
+            effects = self._factory_effect_nodes(factory_scope)
+            if not factory_scope.snapshot_effects_complete:
+                return True
+            for statement, scope, global_mod in effects:
+                for n in self._body_nodes([statement]):
+                    if isinstance(n, ast.Global):
+                        for name in n.names:
+                            referred, origin = self._resolve(ast.Name(id=name), global_mod)
+                            if referred is target and origin.path == target_mod.path:
+                                return True
+                    receiver = (n.func.value if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
+                                else n.value if isinstance(n, (ast.Subscript, ast.Attribute)) and isinstance(n.ctx, (ast.Store, ast.Del))
+                                else n.target if isinstance(n, ast.AugAssign) else None)
+                    if receiver is not None:
+                        referred, origin = self._resolve(receiver, scope)
+                        if referred is target and origin.path == target_mod.path:
+                            return True
+                    if isinstance(n, ast.Call):
+                        if self._qualified(n.func, scope) in set(CONSTRUCTORS) | GATES | TOOL_NODES:
+                            continue
+                        for argument in [*n.args, *(k.value for k in n.keywords)]:
+                            referred, origin = self._resolve(argument, scope)
+                            if referred is target and origin.path == target_mod.path:
+                                return True
         modules = [mod, target_mod] + [m for m in self.loader._cache.values() if isinstance(m, SourceModule)]
         checked = set()
         for candidate in modules:
@@ -333,27 +370,8 @@ class _Builder:
         self.active.add(key)
         try:
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                # A factory with a single straight-line return is inspected,
-                # not called. Parameters remain unresolved in the local scope.
-                returns = [n for n in node.body if isinstance(n, ast.Return)]
-                unsupported = any(isinstance(n, (ast.If, ast.For, ast.While, ast.Try, ast.With, ast.AsyncWith)) for n in node.body)
-                if len(returns) == 1 and not unsupported:
-                    scope = self._function_scope(node, mod)
-                    result, result_mod = self._resolve(returns[0].value, scope)
-                    if isinstance(result, ast.Call):
-                        # Arbitrary factory-side calls can mutate the supplied
-                        # construction. Known graph builder calls are handled
-                        # by _graph; other side effects require a new pattern.
-                        side_effects = [n.value for n in node.body if isinstance(n, ast.Expr) and isinstance(n.value, ast.Call)]
-                        for effect in side_effects:
-                            receiver, receiver_mod = (self._resolve(effect.func.value, scope)
-                                                      if isinstance(effect.func, ast.Attribute) else (None, scope))
-                            if not (isinstance(receiver, ast.Call) and self._qualified(receiver.func, receiver_mod) in STATE_GRAPHS):
-                                self._node(ident, "agent", label, {"resolution": "unknown"}, ev)
-                                self._gap(ident, "framework", "FACTORY_SIDE_EFFECTS_NOT_MODELED", ev)
-                                return
-                        self._component(result, result_mod, ident, label, depth + 1)
-                        return
+                if self._factory(node, mod, ident, label, depth):
+                    return
             if isinstance(node, ast.Call):
                 qualified = self._qualified(node.func, mod)
                 if qualified in CONSTRUCTORS:
@@ -378,15 +396,168 @@ class _Builder:
                     if isinstance(graph, ast.Call) and self._qualified(graph.func, graph_mod) in STATE_GRAPHS:
                         self._graph(graph, graph_mod, node, ident, label, depth, compile_mod=mod)
                         return
+                factory, factory_mod = self._resolve(node.func, mod)
+                if isinstance(factory, (ast.FunctionDef, ast.AsyncFunctionDef)) and not node.args and not node.keywords:
+                    self._component(factory, factory_mod, ident, label, depth + 1)
+                    return
             self._node(ident, "agent", label, {"resolution": "unknown"}, ev)
             self._gap(ident, "framework", "UNSUPPORTED_COMPONENT", ev)
         finally:
             self.active.remove(key)
 
+    @staticmethod
+    def _body_nodes(body):
+        """Walk a lexical body without crossing nested definition boundaries."""
+        for statement in body:
+            yield statement
+            if isinstance(statement, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)):
+                continue
+            stack = list(ast.iter_child_nodes(statement))
+            while stack:
+                child = stack.pop()
+                yield child
+                if not isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)):
+                    stack.extend(ast.iter_child_nodes(child))
+
+    def _factory(self, function, mod, ident, label, depth):
+        """Inspect a no-argument factory's one unconditional result, never call it.
+
+        Conditional local assembly remains unresolved. Independent literal
+        fields on the final constructor still have source witnesses. Opaque
+        initialization is reported rather than treated as executed or pure.
+        """
+        ev = self._ev(mod, function)
+        for decorator in function.decorator_list:
+            target = decorator.func if isinstance(decorator, ast.Call) else decorator
+            qualified = self._qualified(target, mod)
+            valid = qualified in {"functools.cache", "functools.lru_cache"}
+            if isinstance(decorator, ast.Call):
+                valid = qualified == "functools.lru_cache" and len(decorator.args) <= 2
+                values = dict(zip(("maxsize", "typed"), decorator.args))
+                for keyword in decorator.keywords:
+                    if keyword.arg not in {"maxsize", "typed"} or keyword.arg in values:
+                        valid = False
+                    values[keyword.arg] = keyword.value
+                for name, value in values.items():
+                    if not isinstance(value, ast.Constant):
+                        valid = False
+                    elif name == "maxsize":
+                        valid &= value.value is None or type(value.value) is int
+                    elif name == "typed":
+                        valid &= type(value.value) is bool
+            if not valid:
+                self._node(ident, "agent", label, {"resolution": "unknown"}, ev)
+                self._gap(ident, "framework", "UNRESOLVED_FACTORY_DECORATOR", ev)
+                return True
+        args = function.args
+        if len(args.posonlyargs) + len(args.args) > len(args.defaults) or any(v is None for v in args.kw_defaults):
+            self._node(ident, "agent", label, {"resolution": "unknown"}, ev)
+            self._gap(ident, "framework", "FACTORY_REQUIRES_ARGUMENTS", ev)
+            return True
+        returns = [n for n in self._body_nodes(function.body) if isinstance(n, ast.Return)]
+        if len(returns) != 1 or not function.body or function.body[-1] is not returns[0]:
+            self._node(ident, "agent", label, {"resolution": "unknown"}, ev)
+            self._gap(ident, "framework", "FACTORY_RETURN_NOT_UNCONDITIONAL", ev)
+            return True
+        scope = self._function_scope(function, mod)
+        scope.snapshot_factory = True
+        scope.snapshot_initializers = function.body[:-1]
+        scope.snapshot_effect_nodes = None
+        # A name assigned only conditionally is not its global binding or a
+        # default parameter. The same rule covers destructuring and loops.
+        for statement in function.body[:-1]:
+            if isinstance(statement, (ast.If, ast.For, ast.While, ast.Try, ast.With, ast.AsyncWith, ast.Match)):
+                for node in self._body_nodes([statement]):
+                    if isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
+                        scope.symtab[node.id] = ast.Name(id="<conditional-binding>")
+                        scope.imports.pop(node.id, None)
+                        scope.snapshot_local_names.add(node.id)
+            elif isinstance(statement, ast.Assign):
+                for target in statement.targets:
+                    if not isinstance(target, ast.Name):
+                        for name in ast.walk(target):
+                            if isinstance(name, ast.Name) and isinstance(name.ctx, ast.Store):
+                                scope.symtab[name.id] = ast.Name(id="<destructured-binding>")
+                                scope.imports.pop(name.id, None)
+                                scope.snapshot_local_names.add(name.id)
+        result, result_mod = self._resolve(returns[0].value, scope)
+        if not isinstance(result, ast.Call):
+            return False
+        if any(isinstance(n, ast.Call) for n in self._body_nodes(function.body[:-1])):
+            self._gap(ident, "initialization", "FACTORY_SIDE_EFFECTS_NOT_MODELED", ev)
+        if any(isinstance(n, (ast.If, ast.For, ast.While, ast.Try, ast.With, ast.AsyncWith, ast.Match))
+               for n in function.body[:-1]):
+            self._gap(ident, "initialization", "CONDITIONAL_FACTORY_BINDINGS_UNRESOLVED", ev)
+        # A returned factory runs after its caller's initialization. Keep the
+        # caller's possible mutations without copying its lexical bindings
+        # into the callee's globals. Restore this context for other entries.
+        self.factory_scopes.append(scope)
+        try:
+            self._component(result, result_mod, ident, label, depth + 1)
+        finally:
+            self.factory_scopes.pop()
+        return True
+
+    def _factory_effect_nodes(self, mod):
+        """Read bounded local initializer bodies to detect touched literals.
+
+        This is a may-mutate check, not execution or a proof of purity. Unknown
+        initializer effects remain independently visible in coverage.
+        """
+        if mod.snapshot_effect_nodes is not None:
+            return mod.snapshot_effect_nodes
+        rows, visited = [], set()
+        complete = True
+
+        def expand(body, scope, globals_mod, depth):
+            nonlocal complete
+            if depth > 8 or len(rows) > 2048:
+                complete = False
+                return
+            for statement in body:
+                if isinstance(statement, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                    continue
+                rows.append((statement, scope, globals_mod))
+                for node in self._body_nodes([statement]):
+                    if not isinstance(node, ast.Call):
+                        continue
+                    function, origin = self._resolve(node.func, scope)
+                    if not isinstance(function, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                        continue
+                    key = (origin.path, id(function))
+                    if key in visited:
+                        continue
+                    visited.add(key)
+                    nested = self._function_scope(function, origin)
+                    expand(function.body, nested, origin, depth + 1)
+
+        expand(mod.snapshot_initializers, mod, mod.snapshot_global_module, 0)
+        mod.snapshot_effect_nodes = rows
+        mod.snapshot_effects_complete = complete
+        return rows
+
     def _function_scope(self, function, mod):
         tree = ast.Module(body=function.body, type_ignores=[])
         local = SourceModule.from_tree(tree, display=mod.display, path=mod.path)
         bound_names, imported_names = set(local.symtab), set(local.imports)
+        lexical_names, external_names = set(), set()
+        for node in self._body_nodes(function.body):
+            if isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
+                lexical_names.add(node.id)
+            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                lexical_names.add(node.name)
+            elif isinstance(node, (ast.Global, ast.Nonlocal)):
+                external_names.update(node.names)
+            elif isinstance(node, ast.Import):
+                lexical_names.update(alias.asname or alias.name.split(".")[0] for alias in node.names)
+            elif isinstance(node, ast.ImportFrom):
+                lexical_names.update(alias.asname or alias.name for alias in node.names if alias.name != "*")
+            elif isinstance(node, ast.ExceptHandler) and node.name:
+                lexical_names.add(node.name)
+            elif isinstance(node, (ast.MatchAs, ast.MatchStar)) and node.name:
+                lexical_names.add(node.name)
+            elif isinstance(node, ast.MatchMapping) and node.rest:
+                lexical_names.add(node.rest)
         local.symtab = {**mod.symtab, **local.symtab}
         local.imports = {**mod.imports, **local.imports}
         for name in bound_names:
@@ -394,9 +565,20 @@ class _Builder:
         for name in imported_names:
             local.symtab.pop(name, None)
         local.loader = self.loader
-        for arg in [*function.args.posonlyargs, *function.args.args, *function.args.kwonlyargs]:
+        local.snapshot_global_module = mod
+        local.snapshot_local_names = bound_names | imported_names | lexical_names | external_names
+        for name in (lexical_names - bound_names - imported_names) | external_names:
+            # Python's lexical-local rule applies before a conditional
+            # assignment runs. Do not fall back to a same-named global sink.
+            # Global/nonlocal mutation is deliberately not executed/resolved.
+            local.symtab[name] = ast.Name(id="<unresolved-lexical-binding>")
+            local.imports.pop(name, None)
+        parameters = [*function.args.posonlyargs, *function.args.args, *function.args.kwonlyargs]
+        parameters += [p for p in (function.args.vararg, function.args.kwarg) if p is not None]
+        for arg in parameters:
             local.symtab[arg.arg] = ast.Name(id="<parameter>")
             local.imports.pop(arg.arg, None)
+            local.snapshot_local_names.add(arg.arg)
         return local
 
     def _opaque_module_effects(self, mod):
@@ -407,6 +589,10 @@ class _Builder:
         remain inspectable; an opaque standalone call closes neither inventory
         nor topology, even when it has no explicit container argument.
         """
+        if getattr(mod, "snapshot_factory", False):
+            # Factory extraction has a separate coverage gap and checks the
+            # actual referenced literals for mutation. It is not execution.
+            return False
         for statement in mod.tree.body:
             if isinstance(statement, (ast.Assign, ast.AnnAssign)):
                 for call in ast.walk(statement.value) if statement.value is not None else ():
@@ -474,6 +660,7 @@ class _Builder:
         ev = self._ev(mod, call)
         self._node(ident, "agent", label, {"framework": framework, "constructor": qualified.rsplit(".", 1)[-1]}, ev)
         kwargs = call_kwargs(call)
+        self._retention_options(call, mod, ident)
         if self._opaque_module_effects(mod):
             self._gap(ident, "tools", "OPAQUE_MODULE_INITIALIZATION", ev)
             self._gap(ident, "approval", "OPAQUE_MODULE_INITIALIZATION", ev)
@@ -571,6 +758,10 @@ class _Builder:
                 complete = False
                 self._gap(owner, "tools", "UNRESOLVED_TOOL", self._ev(origin, expression))
                 continue
+            if self._mutable(expression, origin):
+                complete = False
+                self._gap(owner, "tools", "TOOL_BINDING_MAY_BE_MUTATED", ev)
+                continue
             if self._opaque_module_effects(defining_mod):
                 complete = False
                 self._gap(owner, "tools", "OPAQUE_TOOL_MODULE_INITIALIZATION", ev)
@@ -628,6 +819,52 @@ class _Builder:
         self._cover(owner, "tools", "complete" if complete else "unknown",
                     "LITERAL_TOOL_INVENTORY" if complete else "UNRESOLVED_TOOL_INVENTORY", call_ev)
 
+    def _retention_options(self, call, mod, owner):
+        """Retain supplied state options without inferring persistence guarantees."""
+        for option in ("checkpointer", "store"):
+            expression = call_kwargs(call).get(option)
+            if expression is None or isinstance(expression, ast.Constant) and expression.value is None:
+                continue
+            self.nodes[owner]["attributes"][option + "_supplied"] = True
+            self._gap(owner, "state", option.upper() + "_RETENTION_NOT_VERIFIED", self._ev(mod, expression))
+
+    def _pathlike(self, expression, mod, depth=0, seen=None):
+        """Recognize pathlib result types without resolving a filesystem path.
+
+        Only exact imported pathlib constructors and their documented path
+        operations are admitted. Subclasses, shadowed constructors, arbitrary
+        path factories and overloaded custom division remain unresolved.
+        """
+        if depth > MAX_DEPTH:
+            return False
+        seen = set() if seen is None else seen
+        key = (id(mod), id(expression))
+        if key in seen:
+            return False
+        seen.add(key)
+        if isinstance(expression, ast.Name):
+            resolved, origin = self._resolve(expression, mod)
+            return resolved is not None and self._pathlike(resolved, origin, depth + 1, seen)
+        if isinstance(expression, ast.BinOp) and isinstance(expression.op, ast.Div):
+            return (isinstance(expression.right, ast.Constant) and isinstance(expression.right.value, str) and
+                    self._pathlike(expression.left, mod, depth + 1, seen))
+        if isinstance(expression, ast.Attribute) and expression.attr == "parent":
+            return self._pathlike(expression.value, mod, depth + 1, seen)
+        if (isinstance(expression, ast.Subscript) and isinstance(expression.value, ast.Attribute) and
+                expression.value.attr == "parents" and isinstance(expression.slice, ast.Constant) and
+                type(expression.slice.value) is int and expression.slice.value >= 0):
+            return self._pathlike(expression.value.value, mod, depth + 1, seen)
+        if isinstance(expression, ast.Call):
+            if self._qualified(expression.func, mod) in {"pathlib.Path", "pathlib.PosixPath", "pathlib.WindowsPath"}:
+                return True
+            if isinstance(expression.func, ast.Attribute) and expression.func.attr in {
+                    "resolve", "absolute", "expanduser", "with_name", "with_suffix", "joinpath"}:
+                return self._pathlike(expression.func.value, mod, depth + 1, seen)
+        if isinstance(expression, ast.Attribute):
+            resolved, origin = self._resolve(expression, mod)
+            return resolved is not None and self._pathlike(resolved, origin, depth + 1, seen)
+        return False
+
     def _effects(self, function, mod, tool_id):
         scope = self._function_scope(function, mod)
         calls, assignments, uncertain = [], [], False
@@ -639,9 +876,7 @@ class _Builder:
                 return method in {"update", "clear", "pop"}
             if isinstance(target, ast.Set):
                 return method in {"add", "update", "clear", "pop", "remove", "discard"}
-            return (isinstance(target, ast.Call) and
-                    self._qualified(target.func, target_mod) in {"pathlib.Path", "pathlib.PosixPath", "pathlib.WindowsPath"} and
-                    method in {"write_text", "write_bytes", "unlink"})
+            return self._pathlike(target, target_mod) and method in {"write_text", "write_bytes", "unlink"}
 
         def inert(expression):
             # Attribute access, subscripting, formatting and operators can
@@ -717,6 +952,8 @@ class _Builder:
                 # A supported direct write is stronger evidence than a
                 # misleading public name such as "read_note".
                 self.nodes[tool_id]["attributes"]["operation"] = "W_t"
+                if self._pathlike(target, target_mod):
+                    self.nodes[tool_id]["attributes"]["substrate"] = "F_s"
                 self.coverage[:] = [row for row in self.coverage
                                     if not (row["subject"] == tool_id and row["reason"] == "HEURISTIC_OPERATION_REQUIRES_REVIEW")]
                 self._edge(tool_id, target_id, "may_write", evidence)
@@ -784,6 +1021,10 @@ class _Builder:
         self.frameworks.add("langgraph")
         ev = self._ev(mod, constructor)
         self._node(owner, "graph", label, {"framework": "langgraph", "constructor": "StateGraph"}, ev)
+        self._retention_options(compile_call, compile_mod or mod, owner)
+        if compile_call.args or any(k.arg is None for k in compile_call.keywords):
+            self._gap(owner, "framework", "GRAPH_COMPILE_OPTIONS_UNRESOLVED",
+                      self._ev(compile_mod or mod, compile_call))
         if self._opaque_module_effects(mod):
             self._gap(owner, "routing", "OPAQUE_MODULE_INITIALIZATION", ev)
             return

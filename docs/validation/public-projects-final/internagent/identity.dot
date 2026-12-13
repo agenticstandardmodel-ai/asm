@@ -1,0 +1,18 @@
+digraph structural_identity {
+  rankdir=LR;
+  node [fontname="Helvetica"];
+  subgraph "cluster_internagent:copilot" {
+    label="internagent:copilot"; style=dashed; color="#999999";
+    "internagent:copilot:E_s" [shape=ellipse, style=filled, fillcolor="#5F55C422", color="#5F55C4", peripheries=1, label="E_s"];
+    "internagent:copilot:G_c" [shape=ellipse, style=filled, fillcolor="#B5501C22", color="#B5501C", peripheries=1, label="G_c"];
+    "internagent:copilot:W_m" [shape=ellipse, style=filled, fillcolor="#178A6322", color="#178A63", peripheries=1, label="W_m"];
+    "internagent:copilot:W_t+F_s" [shape=box, style=filled, fillcolor="#B23A6322", color="#B23A63", peripheries=1, label="W_t+F_s\n[gated]"];
+    "internagent:copilot:C_t+E_x" [shape=box, style=filled, fillcolor="#B23A6322", color="#B23A63", peripheries=1, label="C_t+E_x"];
+    "internagent:copilot:I_ext" [shape=cds, style=filled, fillcolor="#B8860B22", color="#B8860B", label="I_ext"];
+  }
+  "internagent:copilot:E_s" -> "internagent:copilot:G_c" [style="solid", color="#555555"];
+  "internagent:copilot:E_s" -> "internagent:copilot:W_m" [style="solid", color="#555555"];
+  "internagent:copilot:E_s" -> "internagent:copilot:W_t+F_s" [style="solid", color="#555555"];
+  "internagent:copilot:E_s" -> "internagent:copilot:C_t+E_x" [style="solid", color="#555555"];
+  "internagent:copilot:I_ext" -> "internagent:copilot:E_s" [style="dashed", color="#B8860B", label="I_ext"];
+}

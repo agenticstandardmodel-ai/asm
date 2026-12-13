@@ -1,0 +1,19 @@
+{
+  "controls": {
+    "remove-gate": "Remove exactly one HumanInTheLoopMiddleware entry; keep tool and write.",
+    "remove-write": "Remove exactly one APPLICATIONS.write_text operation; keep tool and gate."
+  },
+  "manual_source_findings": {
+    "agent_calls_build_agent": true,
+    "direct_APPLICATIONS_write_text_call_exists": true,
+    "factory_returns_create_agent": true,
+    "literal_HITL_gate_is_configured": true,
+    "track_application_is_explicitly_registered": true
+  },
+  "primary_entry": "app/agents/orchestrator.py:agent",
+  "project": "AldazRafa/intern-agent",
+  "revision": "2df2d3c97f2820c029515d66f6aff353c97d63eb",
+  "scope": "Static source configuration and direct named-target operation; no runtime outcomes or universal enforcement claims.",
+  "secondary_entry": "app/agents/orchestrator.py:build_agent",
+  "written_before_analyzer_invocations": true
+}

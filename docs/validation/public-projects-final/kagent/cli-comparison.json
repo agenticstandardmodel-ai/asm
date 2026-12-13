@@ -1,0 +1,145 @@
+{
+  "base_scope": {
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "app": "kagent-hitl-cli",
+    "config_digest": "a67539766a80e2d9275963d035c71487b6473c1da84d31dd7a022bebb8180067",
+    "dependency_digest": null,
+    "entrypoints": [
+      "main"
+    ],
+    "frameworks": [],
+    "profile": "source-only",
+    "revision": "c9dd910ee46acfbd10e77f246fe4977f7d5146c6",
+    "source_digest": "0509429f316acbf0ecfd8b8f3cc3d8742b910daa0c757d24c0a32366a640a64a"
+  },
+  "changes": {
+    "edges": {
+      "added": [],
+      "removed": []
+    },
+    "nodes": {
+      "added": [],
+      "removed": []
+    }
+  },
+  "checks": [],
+  "comparison_gaps": [
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-043b4ad280ba1b1f69c1"
+      ],
+      "reason": "FACTORY_RETURN_NOT_UNCONDITIONAL",
+      "snapshot": "base",
+      "status": "unknown",
+      "subject": "kagent-hitl-cli:main"
+    },
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-043b4ad280ba1b1f69c1"
+      ],
+      "reason": "FACTORY_RETURN_NOT_UNCONDITIONAL",
+      "snapshot": "head",
+      "status": "unknown",
+      "subject": "kagent-hitl-cli:main"
+    }
+  ],
+  "comparison_status": "unknown",
+  "coverage": {
+    "base": [
+      {
+        "area": "dependencies",
+        "evidence_ids": [],
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "status": "unknown",
+        "subject": "kagent-hitl-cli"
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-043b4ad280ba1b1f69c1"
+        ],
+        "reason": "FACTORY_RETURN_NOT_UNCONDITIONAL",
+        "status": "unknown",
+        "subject": "kagent-hitl-cli:main"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "kagent-hitl-cli"
+      }
+    ],
+    "head": [
+      {
+        "area": "dependencies",
+        "evidence_ids": [],
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "status": "unknown",
+        "subject": "kagent-hitl-cli"
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-043b4ad280ba1b1f69c1"
+        ],
+        "reason": "FACTORY_RETURN_NOT_UNCONDITIONAL",
+        "status": "unknown",
+        "subject": "kagent-hitl-cli:main"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "kagent-hitl-cli"
+      }
+    ]
+  },
+  "drifted": false,
+  "evidence": {
+    "base": [
+      {
+        "id": "src-043b4ad280ba1b1f69c1",
+        "locator": "python/samples/langgraph/hitl-tools/hitl_tools/cli.py:14",
+        "sha256": "29b385e574369ff47c23ab985beb561a0a5d6d2b5d8c0112bb161327b43599be",
+        "type": "source"
+      }
+    ],
+    "head": [
+      {
+        "id": "src-043b4ad280ba1b1f69c1",
+        "locator": "python/samples/langgraph/hitl-tools/hitl_tools/cli.py:14",
+        "sha256": "29b385e574369ff47c23ab985beb561a0a5d6d2b5d8c0112bb161327b43599be",
+        "type": "source"
+      }
+    ]
+  },
+  "exit_code": 3,
+  "fact_changes": {
+    "added": [],
+    "removed": []
+  },
+  "fingerprints_differ": false,
+  "formula": {
+    "base": {},
+    "head": {}
+  },
+  "head_scope": {
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "app": "kagent-hitl-cli",
+    "config_digest": "a67539766a80e2d9275963d035c71487b6473c1da84d31dd7a022bebb8180067",
+    "dependency_digest": null,
+    "entrypoints": [
+      "main"
+    ],
+    "frameworks": [],
+    "profile": "source-only",
+    "revision": "872e745269ff53717c0811b9cb9b19b9dc469a2f",
+    "source_digest": "4ce65c3ed7fec79b3f64b9bccc06bb97b856b4b9c9a208e6e057166de75de721"
+  },
+  "policy_status": "not_requested",
+  "schema_version": "1"
+}

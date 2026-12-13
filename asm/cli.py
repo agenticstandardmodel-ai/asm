@@ -132,16 +132,21 @@ def _cmd_diff(args: argparse.Namespace) -> int:
 
 
 def _cmd_snapshot(args: argparse.Namespace) -> int:
-    from asm.snapshot import snapshot
+    from asm.snapshot import snapshot, project_identity
     try:
         result = snapshot(args.root, args.config, revision=args.revision, evidence=args.evidence)
         if args.format == "json":
             print(json.dumps(result, indent=2, ensure_ascii=False))
+        elif args.format in ("mermaid", "dot"):
+            identity = project_identity(result)
+            graph = StructuralGraph.from_identity(identity)
+            print(graph.to_mermaid() if args.format == "mermaid" else graph.to_dot())
+            _print_coverage(identity.diagnostics)
         else:
             scope = result["scope"]
             print(f"ASM application snapshot: {scope['app']} ({scope['profile']})")
             print(f"  revision: {scope['revision']}")
-            print(f"  semantic fingerprint: {result['semantic_fingerprint']}")
+            print(f"  application graph fingerprint: {result['semantic_fingerprint']}")
             for owner, formula in result["formula"].items():
                 print(f"  {owner}: {formula}")
             for gap in result["coverage"]:
@@ -197,7 +202,8 @@ def build_parser() -> argparse.ArgumentParser:
     ps.add_argument("--config", required=True, help="application configuration in TOML or JSON")
     ps.add_argument("--revision", help="revision label; a verified Python-source digest is always recorded")
     ps.add_argument("--evidence", action="append", default=[], help="optional scoped inventory/test evidence JSON (repeatable)")
-    ps.add_argument("--format", choices=["json", "text"], default="json")
+    ps.add_argument("--format", choices=["json", "text", "mermaid", "dot"], default="json",
+                    help="JSON/text application report, or Mermaid/DOT drawing of the partial ASM identity")
     ps.add_argument("--fail-on-incomplete", action="store_true", help="exit 3 if any coverage area is unknown")
     ps.set_defaults(func=_cmd_snapshot)
 

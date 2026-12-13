@@ -1,0 +1,20 @@
+digraph structural_identity {
+  rankdir=LR;
+  node [fontname="Helvetica"];
+  subgraph "cluster_kagent-hitl-tools:graph" {
+    label="kagent-hitl-tools:graph"; style=dashed; color="#999999";
+    "kagent-hitl-tools:graph:E_s" [shape=ellipse, style=filled, fillcolor="#5F55C422", color="#5F55C4", peripheries=1, label="E_s"];
+    "kagent-hitl-tools:graph:W_s" [shape=ellipse, style=filled, fillcolor="#5F55C422", color="#5F55C4", peripheries=1, label="W_s"];
+    "kagent-hitl-tools:graph:I_ext" [shape=cds, style=filled, fillcolor="#B8860B22", color="#B8860B", label="I_ext"];
+  }
+  subgraph "cluster_kagent-hitl-tools:graph:node:agent" {
+    label="kagent-hitl-tools:graph:node:agent"; style=dashed; color="#999999";
+    "kagent-hitl-tools:graph:node:agent:E_s" [shape=ellipse, style=filled, fillcolor="#5F55C422", color="#5F55C4", peripheries=1, label="E_s"];
+  }
+  subgraph "cluster_kagent-hitl-tools:graph:node:tools" {
+    label="kagent-hitl-tools:graph:node:tools"; style=dashed; color="#999999";
+    "kagent-hitl-tools:graph:node:tools:E_s" [shape=ellipse, style=filled, fillcolor="#5F55C422", color="#5F55C4", peripheries=1, label="E_s"];
+  }
+  "kagent-hitl-tools:graph:E_s" -> "kagent-hitl-tools:graph:W_s" [style="solid", color="#555555"];
+  "kagent-hitl-tools:graph:I_ext" -> "kagent-hitl-tools:graph:E_s" [style="dashed", color="#B8860B", label="I_ext"];
+}

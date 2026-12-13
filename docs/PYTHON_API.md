@@ -1,5 +1,13 @@
 # Python API guide
 
+The 0.3 candidate additionally exposes `snapshot`, `project_identity`, and
+`project_graph` from `asm.snapshot`. The first returns a versioned application
+report; the other two project its supported source findings through the existing
+ASM formula, boundary, and drawing models. See the
+[application snapshot guide](APPLICATION_SNAPSHOTS.md#application-graph-and-asm-structural-projection)
+for the distinction between an application graph fingerprint and theoretical
+structural identity.
+
 The API below is available in `agentic-structural-model==0.2.0`. Install the package and save `my_agent.py` from [Getting started](GETTING_STARTED.md). The scripts here run with ASM alone and never import that agent file.
 
 ## Extract, inspect, and export

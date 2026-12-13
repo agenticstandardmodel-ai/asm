@@ -1,0 +1,76 @@
+{
+  "composites": {
+    "agent": {
+      "elements": [
+        "C_t",
+        "E_s",
+        "E_x",
+        "G_c",
+        "W_m",
+        "W_t"
+      ],
+      "formula": "E_s-(G_c\u00b7W_m\u00b7(W_t+E_x)\u00b7(C_t+E_x))",
+      "input_boundaries": [
+        "I_ext\u2192E_s"
+      ],
+      "metadata": {
+        "constructor": "create_agent",
+        "framework": "langchain",
+        "review": [
+          {
+            "confidence": "low",
+            "element": "W_t+E_x",
+            "reason": "docstring starts with write verb 'save'",
+            "tool": "track_application"
+          }
+        ],
+        "tools": [
+          {
+            "binding": "track_application",
+            "call_site": "<evaluation>/remove-gate/backend/app/agents/orchestrator.py:84",
+            "definition": "<evaluation>/remove-gate/backend/app/agents/orchestrator.py:55",
+            "function": "track_application",
+            "name": "track_application",
+            "reference": "<evaluation>/remove-gate/backend/app/agents/orchestrator.py:84"
+          }
+        ]
+      },
+      "name": "agent"
+    }
+  },
+  "coverage": {
+    "complete": false,
+    "diagnostics": [
+      {
+        "composite": "agent",
+        "expression": "*tools",
+        "file": "<evaluation>/remove-gate/backend/app/agents/orchestrator.py",
+        "kind": "unresolved",
+        "line": 84,
+        "reason": "no binding for tools found in <evaluation>/remove-gate/backend/app/agents/orchestrator.py",
+        "subject": "tools"
+      },
+      {
+        "composite": "agent",
+        "expression": "GuardMiddleware(system_body=body, canary=canary, topic=topic)",
+        "file": "<evaluation>/remove-gate/backend/app/agents/orchestrator.py",
+        "kind": "unmodeled",
+        "line": 87,
+        "reason": "middleware effect is not modeled; it may add capability or gates",
+        "subject": "middleware"
+      },
+      {
+        "composite": "agent",
+        "expression": "ModelCallLimitMiddleware(run_limit=settings.max_agent_steps, exit_behavior='e...",
+        "file": "<evaluation>/remove-gate/backend/app/agents/orchestrator.py",
+        "kind": "unmodeled",
+        "line": 88,
+        "reason": "middleware effect is not modeled; it may add capability or gates",
+        "subject": "middleware"
+      }
+    ]
+  },
+  "delegations": [],
+  "kind": "effective",
+  "source": "<evaluation>/remove-gate/backend/app/agents/orchestrator.py"
+}

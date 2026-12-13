@@ -1,19 +1,27 @@
-"""Versioned application graph contract and provenance-free identity.
+"""Versioned application graph and its projection into ASM structural identity.
 
-The JSON contract is deliberately independent of framework imports. The formula
-is a projection of this graph; it is never the input to revision comparison.
+The application fingerprint compares configuration relationships beyond ASM's
+elemental notation. It is not a second definition of the paper's identity.
+The theoretical graph is built from projected formulas and boundary relations.
+Neither representation imports or executes the target framework.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
-from typing import Any
+from typing import Any, TYPE_CHECKING
 
+from asm.boundary import InputBoundary
+from asm.coverage import Diagnostic, UNMODELED, UNRESOLVED
 from asm.formula import Bond, Coupling, Formula, Gated, Leaf
+from asm.identity import Composite, StructuralIdentity
+
+if TYPE_CHECKING:
+    from asm.graph import StructuralGraph
 
 SCHEMA_VERSION = "1"
-ADAPTER_VERSION = "langchain-family/0.3.0rc1"
+ADAPTER_VERSION = "langchain-family/0.3.0rc2"
 NODE_KINDS = {"application", "agent", "graph", "tool", "approval_rule", "host", "state_target", "backend"}
 RELATIONS = {"contains", "registers_tool", "delegates_to", "routes_to", "requires_approval", "may_write", "uses_backend"}
 FACT_KINDS = {"declared", "inventory", "observed"}
@@ -47,11 +55,12 @@ def semantic_graph(snapshot: dict) -> dict:
 
 
 def fingerprint(snapshot: dict) -> str:
+    """Fingerprint the application graph, not an implementation-invariant ASM identity."""
     return digest(semantic_graph(snapshot))
 
 
-def project_formula(snapshot: dict) -> dict[str, str]:
-    """Project recognized agent and graph structure onto the existing vocabulary.
+def _project_formulas(snapshot: dict) -> dict[str, Formula]:
+    """Build the shared formula objects used by both projection APIs.
 
     Opaque native graph nodes only imply execution/workflow state. Cognition is
     projected for recognized agent constructors, never arbitrary Python nodes.
@@ -65,7 +74,9 @@ def project_formula(snapshot: dict) -> dict[str, str]:
         if node["kind"] not in {"agent", "graph"}:
             continue
         attrs = node.get("attributes", {})
-        if attrs.get("role") == "boundary":
+        if attrs.get("role") == "boundary" or attrs.get("resolution") == "unknown":
+            # An unsupported selected symbol is a coverage placeholder, not
+            # evidence that an agent execution-state element was recovered.
             continue
         recognized_agent = node["kind"] == "agent" and (bool(attrs.get("constructor")) or
                            (attrs.get("framework") == "deepagents" and attrs.get("role") == "subagent"))
@@ -83,8 +94,94 @@ def project_formula(snapshot: dict) -> dict[str, str]:
                 children.append(Gated(coupling) if tool_id in gated else coupling)
         if recognized_agent:
             children.append(Coupling("C_t", "E_x"))
-        result[owner] = Formula(Bond(Leaf("E_s"), tuple(children))).notation()
+        result[owner] = Formula(Bond(Leaf("E_s"), tuple(children)))
     return result
+
+
+def project_formula(snapshot: dict) -> dict[str, str]:
+    """Return the backward-compatible dictionary of composite formula strings.
+
+    A formula describes internal composition. Use :func:`project_identity` for
+    the associated input and delegation boundaries as well as source coverage.
+    """
+    return {owner: formula.notation() for owner, formula in _project_formulas(snapshot).items()}
+
+
+def project_identity(snapshot: dict) -> StructuralIdentity:
+    """Project supported source structure into ASM's existing identity model.
+
+    This is a partial *effective* identity mechanically derived from source,
+    not an author's declared architecture or a verified deployment closure.
+    The snapshot fact kind ``declared`` is a separate evidence vocabulary.
+    Configured entries supply generic input interfaces only: they do not prove
+    that an external host is running or that invocation has occurred.
+
+    Application membership is not containment. Backend names do not establish
+    sandbox boundaries, and routing edges do not establish action selection.
+    Observations, inventory attestations and their coverage never contribute
+    elements, boundaries, or diagnostics to this source projection.
+    """
+    identity = StructuralIdentity(
+        kind="effective", source="ASM source projection (partial; selected entries)"
+    )
+    scope = snapshot.get("scope", {})
+    app = scope.get("app")
+    entries = {f"{app}:{entry}" for entry in scope.get("entrypoints", [])} if app else set()
+    for owner, formula in _project_formulas(snapshot).items():
+        is_entry = owner in entries
+        identity.add(Composite(
+            owner, formula,
+            input_boundaries=[InputBoundary()] if is_entry else [],
+            metadata={"input_boundary_basis": "configured_entrypoint"} if is_entry else {},
+        ))
+
+    def note(subject: str, area: str, reason: str) -> None:
+        # Logical component IDs provide stable ownership without copying source
+        # locations, evidence IDs, framework names, or observed outcomes.
+        owner = max((name for name in identity.composites
+                     if subject == name or subject.startswith(name + ":")),
+                    key=len, default=app or "application")
+        kind = UNRESOLVED if reason.startswith(("UNRESOLVED", "ENTRYPOINT")) else UNMODELED
+        identity.note(Diagnostic(kind, owner, area, subject, reason))
+
+    if not entries:
+        note(app or "application", "input-boundary", "ENTRYPOINT_SCOPE_NOT_AVAILABLE")
+    for entry in sorted(entries - identity.composites.keys()):
+        note(entry, "input-boundary", "ENTRYPOINT_NOT_PROJECTED")
+
+    delegations = {(edge["source"], edge["target"]) for edge in snapshot["edges"]
+                   if edge["relation"] == "delegates_to"}
+    for source, target in sorted(delegations):
+        if source in identity.composites and target in identity.composites:
+            identity.delegate(source, target)
+        else:
+            note(source, "delegation", "DELEGATION_ENDPOINT_NOT_PROJECTED")
+
+    # Routing is retained by the application graph. Until an ASM mapping is
+    # supported, do not quietly present its omission as a complete identity.
+    for source in sorted({edge["source"] for edge in snapshot["edges"]
+                          if edge["relation"] == "routes_to"}):
+        note(source, "routing", "APPLICATION_ROUTING_NOT_PROJECTED")
+
+    for gap in snapshot.get("coverage", []):
+        if (gap.get("status") != "unknown" or
+                gap.get("area") in {"host", "inventory", "outcome"} or
+                gap.get("reason", "").startswith("EVIDENCE_")):
+            continue
+        note(gap.get("subject", app or "application"), gap["area"], gap["reason"])
+    identity.diagnostics.sort(key=lambda diagnostic: canonical_json(diagnostic.to_dict()))
+    return identity
+
+
+def project_graph(snapshot: dict) -> StructuralGraph:
+    """Render the same projected identity through ASM's existing graph model.
+
+    Call ``to_mermaid()`` or ``to_dot()`` on the result. Application-only nodes
+    and relationships remain in the snapshot, rather than becoming elements.
+    """
+    from asm.graph import StructuralGraph
+
+    return StructuralGraph.from_identity(project_identity(snapshot))
 
 
 def _text(value: Any, where: str) -> None:

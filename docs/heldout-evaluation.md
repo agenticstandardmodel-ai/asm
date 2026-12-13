@@ -138,3 +138,11 @@ evidence.
 These are source interpretation constraints, not claims that all listed patterns
 are implemented by ASM. The release's compatibility matrix and measured tests
 define the supported subset.
+
+## Rc2 regression on the frozen labels
+
+The final installed `0.3.0rc2` wheel reproduced **12 correct, 0 wrong, and
+3 unknown** claims on the same selected project and unchanged oracle. The
+blocking self-comparison remains unknown with exit 3. This was a regression
+check, not a newly selected holdout or an additional independent application.
+The [rc2 record](validation/heldout-rc2/result.json) preserves the measured report.

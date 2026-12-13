@@ -1,0 +1,128 @@
+{
+  "coverage": [
+    {
+      "area": "dependencies",
+      "evidence_ids": [],
+      "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+      "status": "unknown",
+      "subject": "internagent"
+    },
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-1c850a918eeedc679b12"
+      ],
+      "reason": "UNSUPPORTED_COMPONENT",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    },
+    {
+      "area": "host",
+      "evidence_ids": [],
+      "reason": "NO_HOST_EVIDENCE",
+      "status": "unknown",
+      "subject": "internagent"
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "relation": "contains",
+      "source": "internagent",
+      "target": "internagent:copilot"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "relation": "contains",
+      "source": "internagent",
+      "target": "internagent:host:python-host"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "src-1c850a918eeedc679b12",
+      "locator": "app/agents/orchestrator.py:96",
+      "sha256": "028dd5a7a12ffd5f586c8011e97b2b5fc6e56a40090b6cc47b6ab16cd11821fd",
+      "type": "source"
+    },
+    {
+      "id": "src-82144d333c6561788c82",
+      "locator": "app/agents/orchestrator.py:95",
+      "sha256": "028dd5a7a12ffd5f586c8011e97b2b5fc6e56a40090b6cc47b6ab16cd11821fd",
+      "type": "source"
+    },
+    {
+      "id": "src-eba89ad6a53220ebe92a",
+      "locator": "app/agents/orchestrator.py:37",
+      "sha256": "028dd5a7a12ffd5f586c8011e97b2b5fc6e56a40090b6cc47b6ab16cd11821fd",
+      "type": "source"
+    }
+  ],
+  "facts": [],
+  "formula": {
+    "internagent:copilot": "E_s"
+  },
+  "nodes": [
+    {
+      "attributes": {
+        "kind": "application_record"
+      },
+      "evidence_ids": [
+        "src-eba89ad6a53220ebe92a"
+      ],
+      "id": "internagent:target:application_record",
+      "kind": "state_target",
+      "label": "application_record"
+    },
+    {
+      "attributes": {
+        "resolution": "unknown"
+      },
+      "evidence_ids": [
+        "src-1c850a918eeedc679b12"
+      ],
+      "id": "internagent:copilot",
+      "kind": "agent",
+      "label": "copilot"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "id": "internagent",
+      "kind": "application",
+      "label": "internagent"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "id": "internagent:host:python-host",
+      "kind": "host",
+      "label": "python-host"
+    }
+  ],
+  "provenance": {
+    "dependencies": [],
+    "dependency_versions": "unknown; manifests are hashed, target packages are not imported",
+    "files": [
+      "app/agents/orchestrator.py"
+    ],
+    "source_digest_scope": "Python source tree, excluding environment and build directories"
+  },
+  "schema_version": "1",
+  "scope": {
+    "adapter_version": "langchain-family/0.3.0rc1",
+    "app": "internagent",
+    "config_digest": "0213db915f004ae80f74b8b51ceca8656fb28f09b4d43651b3eb000d349fb93e",
+    "dependency_digest": null,
+    "entrypoints": [
+      "copilot"
+    ],
+    "frameworks": [],
+    "profile": "pinned-source",
+    "revision": "2df2d3c97f2820c029515d66f6aff353c97d63eb+local-remove-gate",
+    "source_digest": "15acd56893739a435b36b675b509a88964f40b5d5b62231f784260ba33db6762"
+  },
+  "semantic_fingerprint": "806f4b0bb8dfc2bb99212f4b59ade1963ed5cd238fdccb907292e991154f8dcf"
+}

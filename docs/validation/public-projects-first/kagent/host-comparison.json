@@ -1,0 +1,257 @@
+{
+  "schema_version": "1",
+  "base_scope": {
+    "app": "kagent-host-components",
+    "revision": "c9dd910ee46acfbd10e77f246fe4977f7d5146c6",
+    "profile": "source-only",
+    "adapter_version": "langchain-family/0.3.0rc1",
+    "source_digest": "0509429f316acbf0ecfd8b8f3cc3d8742b910daa0c757d24c0a32366a640a64a",
+    "config_digest": "cbbdeb5875936f6b91770863840339f8d186d18906c975b23ef895e8fbe0bf9a",
+    "dependency_digest": null,
+    "entrypoints": [
+      "a2a",
+      "converter",
+      "executor"
+    ],
+    "frameworks": []
+  },
+  "head_scope": {
+    "app": "kagent-host-components",
+    "revision": "872e745269ff53717c0811b9cb9b19b9dc469a2f",
+    "profile": "source-only",
+    "adapter_version": "langchain-family/0.3.0rc1",
+    "source_digest": "4ce65c3ed7fec79b3f64b9bccc06bb97b856b4b9c9a208e6e057166de75de721",
+    "config_digest": "cbbdeb5875936f6b91770863840339f8d186d18906c975b23ef895e8fbe0bf9a",
+    "dependency_digest": null,
+    "entrypoints": [
+      "a2a",
+      "converter",
+      "executor"
+    ],
+    "frameworks": []
+  },
+  "drifted": false,
+  "fingerprints_differ": false,
+  "comparison_status": "unknown",
+  "comparison_gaps": [
+    {
+      "snapshot": "base",
+      "area": "framework",
+      "evidence_ids": [
+        "src-121906b10837d1f1dc4e"
+      ],
+      "reason": "UNSUPPORTED_COMPONENT",
+      "status": "unknown",
+      "subject": "kagent-host-components:a2a"
+    },
+    {
+      "snapshot": "base",
+      "area": "framework",
+      "evidence_ids": [
+        "src-338e4035644eab58246f"
+      ],
+      "reason": "UNSUPPORTED_COMPONENT",
+      "status": "unknown",
+      "subject": "kagent-host-components:executor"
+    },
+    {
+      "snapshot": "base",
+      "area": "framework",
+      "evidence_ids": [
+        "src-4ed9fd4badfcd8d6d31c"
+      ],
+      "reason": "UNSUPPORTED_COMPONENT",
+      "status": "unknown",
+      "subject": "kagent-host-components:converter"
+    },
+    {
+      "snapshot": "head",
+      "area": "framework",
+      "evidence_ids": [
+        "src-5734b3c2fafea966f10f"
+      ],
+      "reason": "UNSUPPORTED_COMPONENT",
+      "status": "unknown",
+      "subject": "kagent-host-components:executor"
+    },
+    {
+      "snapshot": "head",
+      "area": "framework",
+      "evidence_ids": [
+        "src-58a56ebe1b0cf94687a8"
+      ],
+      "reason": "UNSUPPORTED_COMPONENT",
+      "status": "unknown",
+      "subject": "kagent-host-components:a2a"
+    },
+    {
+      "snapshot": "head",
+      "area": "framework",
+      "evidence_ids": [
+        "src-c5510b0a57c1339d02c4"
+      ],
+      "reason": "UNSUPPORTED_COMPONENT",
+      "status": "unknown",
+      "subject": "kagent-host-components:converter"
+    }
+  ],
+  "changes": {
+    "nodes": {
+      "added": [],
+      "removed": []
+    },
+    "edges": {
+      "added": [],
+      "removed": []
+    }
+  },
+  "fact_changes": {
+    "added": [],
+    "removed": []
+  },
+  "formula": {
+    "base": {
+      "kagent-host-components:a2a": "E_s",
+      "kagent-host-components:converter": "E_s",
+      "kagent-host-components:executor": "E_s"
+    },
+    "head": {
+      "kagent-host-components:a2a": "E_s",
+      "kagent-host-components:converter": "E_s",
+      "kagent-host-components:executor": "E_s"
+    }
+  },
+  "policy_status": "not_requested",
+  "checks": [],
+  "evidence": {
+    "base": [
+      {
+        "id": "src-121906b10837d1f1dc4e",
+        "type": "source",
+        "locator": "python/packages/kagent-langgraph/src/kagent/langgraph/_a2a.py:25",
+        "sha256": "2222314522e6b6e735a876dbcc943cb5d6b3ec98f31ae20d17dadb2155408100"
+      },
+      {
+        "id": "src-338e4035644eab58246f",
+        "type": "source",
+        "locator": "python/packages/kagent-langgraph/src/kagent/langgraph/_executor.py:82",
+        "sha256": "d1849bea0ea4041a6106b7335c91b3b4dd15f8a735e5a6e7f06189035ec2ec28"
+      },
+      {
+        "id": "src-4ed9fd4badfcd8d6d31c",
+        "type": "source",
+        "locator": "python/packages/kagent-langgraph/src/kagent/langgraph/_converters.py:33",
+        "sha256": "f877ffb298bce08170b9701cc1d41552e119ed2bd0ed52d5ddeb9c784279b520"
+      }
+    ],
+    "head": [
+      {
+        "id": "src-5734b3c2fafea966f10f",
+        "type": "source",
+        "locator": "python/packages/kagent-langgraph/src/kagent/langgraph/_executor.py:135",
+        "sha256": "92bbdb4e8d04bc77e31b43eb911e185635d0edab70528030f7701cc385f143cf"
+      },
+      {
+        "id": "src-58a56ebe1b0cf94687a8",
+        "type": "source",
+        "locator": "python/packages/kagent-langgraph/src/kagent/langgraph/_a2a.py:28",
+        "sha256": "86d137de782bcee369b37884fd71cb8ebb81cfe2d4fb95a41a306207097d0cd6"
+      },
+      {
+        "id": "src-c5510b0a57c1339d02c4",
+        "type": "source",
+        "locator": "python/packages/kagent-langgraph/src/kagent/langgraph/_converters.py:46",
+        "sha256": "607952c07b1f46b24d9489c0aa4e0b0297a58bbecc88684f29fcbdee716afa7d"
+      }
+    ]
+  },
+  "coverage": {
+    "base": [
+      {
+        "subject": "kagent-host-components",
+        "area": "dependencies",
+        "status": "unknown",
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "evidence_ids": []
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-121906b10837d1f1dc4e"
+        ],
+        "reason": "UNSUPPORTED_COMPONENT",
+        "status": "unknown",
+        "subject": "kagent-host-components:a2a"
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-338e4035644eab58246f"
+        ],
+        "reason": "UNSUPPORTED_COMPONENT",
+        "status": "unknown",
+        "subject": "kagent-host-components:executor"
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-4ed9fd4badfcd8d6d31c"
+        ],
+        "reason": "UNSUPPORTED_COMPONENT",
+        "status": "unknown",
+        "subject": "kagent-host-components:converter"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "kagent-host-components"
+      }
+    ],
+    "head": [
+      {
+        "subject": "kagent-host-components",
+        "area": "dependencies",
+        "status": "unknown",
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "evidence_ids": []
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-5734b3c2fafea966f10f"
+        ],
+        "reason": "UNSUPPORTED_COMPONENT",
+        "status": "unknown",
+        "subject": "kagent-host-components:executor"
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-58a56ebe1b0cf94687a8"
+        ],
+        "reason": "UNSUPPORTED_COMPONENT",
+        "status": "unknown",
+        "subject": "kagent-host-components:a2a"
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-c5510b0a57c1339d02c4"
+        ],
+        "reason": "UNSUPPORTED_COMPONENT",
+        "status": "unknown",
+        "subject": "kagent-host-components:converter"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "kagent-host-components"
+      }
+    ]
+  },
+  "exit_code": 3
+}

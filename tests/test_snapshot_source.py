@@ -435,3 +435,261 @@ def test_opaque_free_graph_mutator_prevents_topology_claims(tmp_path):
     data = snapshot(tmp_path, {"agent.py": source}, entry="agent.py:graph")
     assert not any(e["relation"] == "routes_to" for e in data["edges"])
     assert any(c["reason"] == "OPAQUE_MODULE_INITIALIZATION" for c in data["coverage"])
+
+
+FACTORY_APP = '''from functools import cache
+from pathlib import Path
+from langchain.agents import create_agent
+from langchain.agents.middleware import HumanInTheLoopMiddleware
+from langchain_core.tools import tool
+import json
+
+ROOT = Path(__file__).resolve().parents[2]
+RECORDS = ROOT / "data" / "records.json"
+
+def load_settings(): return Settings()
+def load_instruction(): return "instruction"
+
+@tool
+def write_record(value: str):
+    rows = json.loads(RECORDS.read_text())
+    RECORDS.write_text(json.dumps([*rows, value]))
+    return "stored"
+
+def build(*, tools=None, checkpointer=None):
+    settings = load_settings()
+    instruction = load_instruction()
+    if tools is None:
+        tools = registry(settings)
+    if checkpointer is None:
+        checkpointer = saver(settings)
+    return create_agent("fake", [*tools, write_record], middleware=[
+        CustomMiddleware(instruction),
+        HumanInTheLoopMiddleware(interrupt_on={"write_record": {"allowed_decisions": ["approve", "reject"]}})],
+        checkpointer=checkpointer)
+
+@cache
+def agent():
+    return build()
+'''
+
+
+def test_cached_factory_chain_preserves_literal_facts_inside_partial_assembly(tmp_path):
+    data = snapshot(tmp_path, {"agent.py": FACTORY_APP}, targets={"record": {"symbol": "agent.py:RECORDS"}})
+    action = "tracker:main:tool:write_record"
+    assert facts(data, "registers_tool") == [("tracker:main", action, "present")]
+    assert facts(data, "requires_approval") == [(action, action, "present")]
+    assert facts(data, "may_write") == [(action, "tracker:target:record", "present")]
+    tool = next(n for n in data["nodes"] if n["id"] == action)
+    assert tool["attributes"]["operation"] == "W_t"
+    assert tool["attributes"]["substrate"] == "F_s"
+    assert {c["reason"] for c in data["coverage"]} >= {
+        "UNRESOLVED_TOOL_INVENTORY", "UNMODELED_MIDDLEWARE", "UNRESOLVED_CALL_EFFECTS",
+        "CHECKPOINTER_RETENTION_NOT_VERIFIED", "CONDITIONAL_FACTORY_BINDINGS_UNRESOLVED",
+        "FACTORY_SIDE_EFFECTS_NOT_MODELED"}
+
+
+def test_partial_factory_controls_do_not_force_unknown_effect_or_gate_to_absent(tmp_path):
+    no_write = FACTORY_APP.replace("    RECORDS.write_text(json.dumps([*rows, value]))\n", "")
+    no_gate = FACTORY_APP.replace('HumanInTheLoopMiddleware(interrupt_on={"write_record": {"allowed_decisions": ["approve", "reject"]}})', "OtherMiddleware()")
+    target = {"record": {"symbol": "agent.py:RECORDS"}}
+    without_write = snapshot(tmp_path / "write", {"agent.py": no_write}, targets=target)
+    without_gate = snapshot(tmp_path / "gate", {"agent.py": no_gate}, targets=target)
+    assert facts(without_write, "may_write")[0][-1] == "unknown"
+    assert facts(without_write, "requires_approval")[0][-1] == "present"
+    assert facts(without_gate, "requires_approval")[0][-1] == "unknown"
+    assert facts(without_gate, "may_write")[0][-1] == "present"
+
+
+@pytest.mark.parametrize("body", [
+    '    if flag:\n        return create_agent("fake", tools=[])\n    return create_agent("fake", tools=[])',
+    '    if flag:\n        return create_agent("fake", tools=[])',
+    '    return agent()',
+])
+def test_factory_returns_and_recursion_are_bounded_unknowns(tmp_path, body):
+    source = 'from langchain.agents import create_agent\ndef agent():\n' + body + '\n'
+    data = snapshot(tmp_path, {"agent.py": source})
+    assert facts(data, "registers_tool") == []
+    assert any(c["reason"] in {"FACTORY_RETURN_NOT_UNCONDITIONAL", "COMPONENT_CYCLE", "COMPONENT_DEPTH_LIMIT"}
+               for c in data["coverage"])
+
+
+def test_unknown_factory_decorator_does_not_expose_wrapped_constructor(tmp_path):
+    source = '''from langchain.agents import create_agent
+@unknown_decorator
+def agent():
+    return create_agent("fake", tools=[])
+'''
+    data = snapshot(tmp_path, {"agent.py": source})
+    assert any(c["reason"] == "UNRESOLVED_FACTORY_DECORATOR" for c in data["coverage"])
+    assert not data["frameworks"]
+
+
+@pytest.mark.parametrize("decorator", ["cache(replace)", "cache()", "lru_cache(replace)",
+                                        "lru_cache(**options)", "lru_cache(typed=dynamic)"])
+def test_cache_decorator_calls_cannot_replace_the_selected_factory(tmp_path, decorator):
+    source = '''from functools import cache, lru_cache
+from langchain.agents import create_agent
+def replace(function): return None
+@DECORATOR
+def agent():
+    return create_agent("fake", tools=[])
+'''.replace("DECORATOR", decorator)
+    data = snapshot(tmp_path, {"agent.py": source})
+    assert any(c["reason"] == "UNRESOLVED_FACTORY_DECORATOR" for c in data["coverage"])
+    assert not data["frameworks"]
+
+
+@pytest.mark.parametrize("decorator", ["lru_cache", "lru_cache()", "lru_cache(maxsize=None, typed=True)", "lru_cache(8, False)"])
+def test_literal_lru_cache_factory_forms_remain_supported(tmp_path, decorator):
+    source = '''from functools import lru_cache
+from langchain.agents import create_agent
+@DECORATOR
+def agent():
+    return create_agent("fake", tools=[])
+'''.replace("DECORATOR", decorator)
+    data = snapshot(tmp_path, {"agent.py": source})
+    assert data["frameworks"] == ["langchain"]
+
+
+@pytest.mark.parametrize("mutator, tool_expression", [
+    ("TOOLS.clear()", "TOOLS"),
+    ("global TOOLS\n    TOOLS = []", "TOOLS"),
+    ("global save_note\n    save_note = replacement", "[save_note]"),
+])
+def test_no_argument_factory_helper_mutation_does_not_preserve_affected_literals(tmp_path, mutator, tool_expression):
+    source = '''from langchain.agents import create_agent
+def save_note(): return "done"
+TOOLS = [save_note]
+def mutate():
+    MUTATION
+def agent():
+    ignored = mutate()
+    return create_agent("fake", tools=TOOL_EXPRESSION)
+'''.replace("MUTATION", mutator).replace("TOOL_EXPRESSION", tool_expression)
+    data = snapshot(tmp_path, {"agent.py": source})
+    assert facts(data, "registers_tool") == []
+    assert any(c["area"] == "tools" and c["status"] == "unknown" for c in data["coverage"])
+
+
+def test_factory_conditional_binding_does_not_fall_back_to_global_tools(tmp_path):
+    source = '''from langchain.agents import create_agent
+def save_note(): return "done"
+TOOLS = [save_note]
+def agent():
+    if flag:
+        TOOLS = dynamic()
+    return create_agent("fake", tools=TOOLS)
+'''
+    data = snapshot(tmp_path, {"agent.py": source})
+    assert facts(data, "registers_tool") == []
+    assert any(c["reason"] == "CONDITIONAL_FACTORY_BINDINGS_UNRESOLVED" for c in data["coverage"])
+
+
+@pytest.mark.parametrize("mutation", ["TOOLS.clear()", "mutate()"])
+def test_ancestor_factory_mutation_survives_no_argument_callee_chain(tmp_path, mutation):
+    source = '''from langchain.agents import create_agent
+def save_note(): return "saved"
+TOOLS = [save_note]
+def mutate(): TOOLS.clear()
+def build():
+    return create_agent("fake", tools=TOOLS)
+def agent():
+    MUTATION
+    return build()
+'''.replace("MUTATION", mutation)
+    data = snapshot(tmp_path, {"agent.py": source})
+    assert facts(data, "registers_tool") == []
+    assert any(c["reason"] == "UNRESOLVED_TOOL_INVENTORY" for c in data["coverage"])
+
+
+def test_ancestor_helper_cannot_leave_stale_positive_approval_in_callee(tmp_path):
+    source = '''from langchain.agents import create_agent
+from langchain.agents.middleware import HumanInTheLoopMiddleware
+def save_note(): return "saved"
+POLICY = {"save_note": True}
+def mutate_policy(): POLICY.clear()
+def build():
+    return create_agent("fake", tools=[save_note], middleware=[HumanInTheLoopMiddleware(interrupt_on=POLICY)])
+def agent():
+    ignored = mutate_policy()
+    return build()
+'''
+    data = snapshot(tmp_path, {"agent.py": source})
+    assert facts(data, "requires_approval")[0][-1] == "unknown"
+
+
+def test_conditional_tool_local_cannot_alias_same_named_global_sink(tmp_path):
+    source = AGENT.replace("    records.append(application)",
+                           "    if flag:\n        records = []\n    records.append(application)")
+    data = snapshot(tmp_path, {"agent.py": source, "storage.py": "records = []\n"}, targets=TARGETS)
+    assert facts(data, "may_write")[0][-1] == "unknown"
+
+
+def test_varargs_factory_does_not_resolve_to_global_tool_inventory(tmp_path):
+    source = '''from langchain.agents import create_agent
+def save_note(): return "saved"
+args = [save_note]
+def agent(*args):
+    return create_agent("fake", tools=args)
+'''
+    data = snapshot(tmp_path, {"agent.py": source})
+    assert facts(data, "registers_tool") == []
+    assert any(c["reason"] == "UNRESOLVED_TOOL_INVENTORY" for c in data["coverage"])
+
+
+def test_kwargs_factory_does_not_resolve_to_global_approval_mapping(tmp_path):
+    source = '''from deepagents import create_deep_agent
+def save_note(): return "saved"
+kwargs = {"save_note": True}
+def agent(**kwargs):
+    return create_deep_agent(model="fake", tools=[save_note], interrupt_on=kwargs)
+'''
+    data = snapshot(tmp_path, {"agent.py": source})
+    assert facts(data, "requires_approval")[0][-1] == "unknown"
+
+
+@pytest.mark.parametrize("binding", [
+    "class CustomPath(Path): pass\nRECORDS = CustomPath('records.json')",
+    "class Replacement:\n    def write_text(self, value): pass\nPath = Replacement\nRECORDS = Path()",
+])
+def test_path_subclass_or_shadow_is_not_concrete_filesystem_effect_evidence(tmp_path, binding):
+    source = '''from pathlib import Path
+from langchain.agents import create_agent
+BINDING
+def write_record(value):
+    RECORDS.write_text(value)
+agent = create_agent("fake", tools=[write_record])
+'''.replace("BINDING", binding)
+    data = snapshot(tmp_path, {"agent.py": source}, targets={"record": {"symbol": "agent.py:RECORDS"}})
+    assert facts(data, "may_write")[0][-1] == "unknown"
+
+
+def test_imported_end_key_and_compile_state_options_are_preserved(tmp_path):
+    source = GRAPH.replace('builder.add_edge("reason", "tools")',
+                           'builder.add_conditional_edges("reason", route, {"call": "tools", END: END})')
+    source = source.replace("builder.compile()", "builder.compile(checkpointer=saver, store=store)")
+    data = snapshot(tmp_path, {"agent.py": source}, entry="agent.py:graph")
+    assert any(e["attributes"].get("condition") == "__end__" and e["target"] == "tracker:main:__end__" for e in data["edges"])
+    graph = next(n for n in data["nodes"] if n["id"] == "tracker:main")
+    assert graph["attributes"]["checkpointer_supplied"] is True
+    assert graph["attributes"]["store_supplied"] is True
+    assert {c["reason"] for c in data["coverage"]} >= {
+        "CHECKPOINTER_RETENTION_NOT_VERIFIED", "STORE_RETENTION_NOT_VERIFIED"}
+    assert not any("C_p" in formula for formula in project_formula(data).values())
+
+
+@pytest.mark.parametrize("arguments", ["**options", "saver"])
+def test_dynamic_or_positional_graph_compile_options_are_unknown(tmp_path, arguments):
+    source = GRAPH.replace("builder.compile()", f"builder.compile({arguments})")
+    data = snapshot(tmp_path, {"agent.py": source}, entry="agent.py:graph")
+    assert any(c["reason"] == "GRAPH_COMPILE_OPTIONS_UNRESOLVED" for c in data["coverage"])
+
+
+def test_bind_tools_advertisement_does_not_create_execution_or_approval_facts(tmp_path):
+    source = GRAPH.replace('builder.add_node("tools", ToolNode([read_note]))',
+                           'model = unknown_model.bind_tools([read_note])\nbuilder.add_node("tools", reason)')
+    data = snapshot(tmp_path, {"agent.py": source}, entry="agent.py:graph")
+    assert facts(data, "registers_tool") == []
+    assert facts(data, "requires_approval") == []
+    assert facts(data, "may_write") == []

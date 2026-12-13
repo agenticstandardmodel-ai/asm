@@ -101,6 +101,98 @@ LangGraph 1.3.3, langchain-core 1.9.4 and langgraph-checkpoint 4.3.2, with a scr
 model, fresh processes, and reads of the exact named in-memory sink. They do not
 replay an upstream host or establish durable storage or production behavior.
 
+## First candidate on the original InternAgent project
+
+The original `0.3.0rc1` candidate was also tested against the **unmodified public
+InternAgent source** at `2df2d3c97f2820c029515d66f6aff353c97d63eb`, plus the same
+two one-operation local controls used in the 0.2.0 baseline. This first result
+is frozen separately from subsequent fixes in
+[the original-project archive](validation/public-projects-first/internagent/summary.json).
+Its [provenance record](validation/public-projects-first/internagent/provenance.json)
+includes hashes of the actual upstream tool, middleware, tests and dependency
+files, hashes of the edited controls, and hashes of the installed analyzer
+modules. No upstream application Python was executed.
+
+The new snapshot path **did not satisfy the original application's source
+milestones**. Selecting either the actual exported `agent()` entry or its
+`build_agent()` factory produced an `UNSUPPORTED_COMPONENT` diagnostic, zero
+source facts, and no recognized framework. The original source factory contains
+conditional tool/checkpointer assembly and is reached through a local factory
+call, which that candidate's bounded adapter did not handle.
+
+| First-candidate observation | Measured result |
+| --- | --- |
+| Primary entry `app/agents/orchestrator.py:agent` | 0 recognized source facts; unsupported component |
+| Secondary entry `app/agents/orchestrator.py:build_agent` | Same coverage failure |
+| Explicit tool, literal gate and named record-write claims over original and two controls | 0 correct determinations, 0 wrong determinations, **9 unknowns out of 9 eligible source claims** |
+| Gate-removal comparison | Required source policy unknown; exit 3 |
+| Record-write-removal comparison | Required source policy unknown; exit 3 |
+| Legacy `asm extract` in the same candidate | Retains the 0.2.0 partial result: gate removal changes the formula, record-write removal does not |
+
+The empty recognized structures match each other, but their comparisons are
+**unknown**, not evidence that the two real revisions are unchanged. There was
+no false passing policy result, and there was also no useful new source
+determination. The six successful local acceptance case families therefore did
+not establish support for this original application. These are nine related
+claims from one development project and its controls, not nine independent
+application evaluations or a held-out benchmark.
+
+The manual runner reproduces the evaluation against an explicitly chosen
+installed candidate:
+
+```bash
+python tests/run_public_project_evaluation.py --project internagent --asm-python /path/to/asm-venv/bin/python --output /path/to/new-report-directory
+```
+
+It fetches the immutable public commit only when explicitly invoked. Pass
+`--source /path/to/existing/git-repository` to export the pinned object without
+network access or checkout modification. It writes the source oracle before
+analysis, creates the two exact local controls, preserves snapshots and command
+receipts, and refuses to overwrite an existing report directory. Later
+candidates must use a different output directory so the first failure remains
+reviewable. Static analysis never imports the original application, starts a
+model, discovers MCP tools at runtime, or asserts an observed host/sink result.
+
+The same runner accepts `--project kagent` and uses the frozen parent/head
+revisions, three source scopes, and seventeen source labels from the
+[first kagent evaluation](validation/public-projects-first/kagent/README.md).
+It records six snapshots and three comparisons, checks immutable source hashes,
+and scores supported graph relationships from their linked source evidence.
+Tool names, mock response text, host labels and changed source hashes cannot
+establish approval, effects or host interoperability. With `--source`, the
+local repository must contain both pinned commit objects.
+
+## Corrected candidate and original-project limitations
+
+The final installed rc2 wheel passed **264 regression tests** and all **17**
+controlled comparisons with their expected outcomes: two exit-0 policy passes,
+three exit-2 violations, and twelve exit-3 unknowns. The fourteen named negative
+comparisons have zero false passes. The check-level counts are unchanged at
+53 pass, 6 fail and 48 unknown. See the
+[rc2 acceptance record](validation/rc2-acceptance-summary.json); the historical
+rc1 results above remain unchanged.
+
+The `0.3.0rc2` candidate adds the original ASM identity/drawing projection and
+bounded factory/Path/native-route handling. The direct original-project retest
+recovers seven of nine frozen InternAgent source claims and eight of seventeen
+kagent claims, with no wrong determinations on those labels. Both projects still
+have material unknowns. The original gate/write-removal controls and kagent
+host comparisons remain blocking unknowns rather than complete passes.
+
+The full [original-project report](ORIGINAL_PROJECT_EVALUATION.md) links first
+and final source archives and the separate actual-code kagent host probe. That
+probe verifies five scoped host changes and the head passes fifteen unchanged
+upstream tests; it does not manufacture static host findings or prove the
+deployed application.
+
+The file-move control F01 still requires identical application fingerprints,
+empty graph changes, and changed source locators. Rc2 now exposes the fixture's
+unverified checkpoint state, so its **whole-structure blocking comparison is
+unknown (exit 3)** rather than the rc1 exit 0. The frozen F01 semantic-invariance
+oracle is unchanged. The runner now explicitly asserts that the only structural
+gap in this control is `CHECKPOINTER_RETENTION_NOT_VERIFIED`; the coverage
+change is not a reason to relax the fingerprint or graph invariants.
+
 ## Optional evidence input contract
 
 `asm snapshot --evidence path.json` reads a bounded, sanitized JSON object. It

@@ -96,25 +96,81 @@ Both snapshots must use the same schema, adapter revision, application ID,
 profile, and set of stable entry IDs. Source/configuration digests and revision
 labels can differ. If adapter behavior changes, regenerate both snapshots.
 
-## Two views of one structural model
+## Application graph and ASM structural projection
 
-The graph contains typed application, agent, graph, tool, approval-rule, host,
-state-target, and backend nodes. Relationships include tool registration,
-delegation, routing, approval requirements, potential writes, and backend use.
-Each supported source fact links to a relative `file:line` locator and SHA-256
-source hash.
+The application graph records software components and configuration: application,
+agent, graph, tool, approval-rule, host, state-target, and backend nodes. These are
+not new ASM elements. Relationships include tool registration, delegation,
+routing, approval requirements, potential writes, and backend use. Each supported
+source fact links to a relative `file:line` locator and SHA-256 source hash.
 
-The formula is projected from recognized components and tool relationships
-using ASM's existing elements. Opaque Python nodes are not assumed to contain
-cognition. Unknown Deep Agents defaults are not inserted as certain capabilities.
-The concise formula cannot express every typed relationship; the graph comparison
-therefore detects changes that leave the formula unchanged.
+The existing [20-element inventory](ELEMENTS.md) and [notation](NOTATION.md) remain
+the theoretical vocabulary. `project_identity(snapshot)` builds the existing
+`StructuralIdentity` representation from supported formulas **and** boundary
+relationships. Its theoretical drawing then comes from
+`StructuralGraph.from_identity(identity)`, preserving the paper's relationship
+between identity and its graph. `project_graph(snapshot)` is a convenience for
+that same conversion. Application-only details remain in the application graph.
 
-The semantic fingerprint normalizes unordered node/edge collections and object
-keys. It excludes revision labels, file locations, display labels, timestamps,
-evidence IDs and observations. Ordered values inside control-path attributes
-remain ordered. Reformatting or a file move can change provenance and source
-digests without changing the graph fingerprint.
+| Supported source structure | ASM projection | Limit of the claim |
+|---|---|---|
+| Recognized agent constructor and registered tools | Existing elements, bonds, and operation–substrate couplings | Constructor conventions and tool classification produce a partial source projection; review and unknown diagnostics remain visible. |
+| Configured approval requirement | Existing `[gated]` annotation | This records a gate in the analyzed configuration, not observed enforcement or a successful approval path. |
+| Explicit resolved subagent relationship | Existing `Delegation`, shown as `A_2` | Unresolved or implicit default subagents are not invented. |
+| Selected application entrypoint | Existing generic `I_ext→E_s` input boundary | The configured entry interface does not prove a live host or an actual invocation. Nested children gain no independent external boundary merely because they exist. |
+| Application membership and named backend | Retained in the application graph | Membership is not ASM containment. A backend name does not establish a sandbox or verified permissions. |
+| Native graph routing | Retained in the application graph with a projection diagnostic | A route alone does not establish cognition-dependent `A_s`; opaque Python nodes are not assigned cognition. |
+
+This is a partial **effective** identity in the paper's sense: structure is
+mechanically derived from the construction visible in source. It is not an
+author's declared architecture or a claim that the full deployed execution
+environment has been resolved. The snapshot fact kind `declared` labels source
+configuration evidence; it does not set the paper's identity kind. Entrypoint
+boundaries separately retain `input_boundary_basis: configured_entrypoint`
+metadata. Unknown source structure remains in identity diagnostics. Runtime
+outcomes, inventories, and their coverage gaps stay outside this source identity.
+
+```python
+from asm.snapshot.model import project_identity, project_graph
+
+identity = project_identity(application_snapshot)
+print(identity.summary())       # formulas, input boundaries, and A_2 delegation
+print(project_graph(application_snapshot).to_mermaid())
+print(project_graph(application_snapshot).to_dot())
+```
+
+The CLI uses that same theoretical drawing path:
+
+```bash
+asm snapshot --root . --config asm.toml --format mermaid > identity.mmd
+asm snapshot --root . --config asm.toml --format dot > identity.dot
+```
+
+Drawing output goes to stdout; partial-source diagnostics go to stderr. Add
+`--fail-on-incomplete` when a consuming process must reject incomplete analysis.
+
+The existing snapshot `formula` dictionary remains a backward-compatible view of
+each composite's internal formula. It is not the full boundary representation;
+use `project_identity` for that view. Projection completeness concerns the
+adapter's supported source analysis, not proven behavior or a fully resolved
+deployment.
+
+An unsupported selected symbol remains an application-graph placeholder with
+coverage diagnostics. It does not manufacture an `E_s` element or an input
+boundary in the theoretical drawing.
+
+The JSON field `semantic_fingerprint` is the **application graph fingerprint**.
+It includes stable logical IDs and configuration details that the theoretical
+projection does not express, so an application change can alter this fingerprint
+while leaving the projected formulas and boundaries unchanged. It is not an
+implementation-independent hash of ASM's theoretical identity, and this release
+does not define a separate canonical hash for `StructuralIdentity`.
+
+The application fingerprint normalizes unordered node/edge collections and
+object keys. It excludes revision labels, file locations, display labels,
+timestamps, evidence IDs and observations. Ordered values inside control-path
+attributes remain ordered. Reformatting or a file move can change provenance
+and source digests without changing this application fingerprint.
 
 ## Policies name the required fact and evidence
 
@@ -122,7 +178,7 @@ Approval-rule nodes preserve independent rule configurations, normalized allowed
 decision sets, and explicitly configured interrupt modes. Adding `edit` to the
 allowed decisions or switching from `batched` to `per_call` changes the graph
 even when the formula still shows the same gate. Merely reordering the allowed
-decision alternatives does not change identity. Descriptions and payload text
+decision alternatives does not change the application fingerprint. Descriptions and payload text
 are excluded. A dynamic or invalid interrupt mode remains unknown.
 
 Use a policy owned by the base revision or trusted CI configuration. Do not let
@@ -191,7 +247,7 @@ An example controlled-test envelope:
     "source_digest": "<digest from the source snapshot>",
     "config_digest": "<configuration digest from the source snapshot>",
     "dependency_digest": null,
-    "adapter_version": "langchain-family/0.3.0rc1"
+    "adapter_version": "langchain-family/0.3.0rc2"
   },
   "facts": [{
     "subject": "application-tracker:tracker:tool:track_application",

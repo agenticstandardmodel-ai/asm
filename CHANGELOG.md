@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.3.0rc2 (release candidate, December 13, 2026)
+
+Align application snapshots with the original ASM theory and retest the two
+public projects that motivated the release. Keep the first candidate's failures
+and the corrected candidate's measured coverage separately inspectable.
+
+- Add `project_identity()` and `project_graph()` using the existing formula,
+  input-boundary, delegation, and theoretical drawing objects. Add snapshot
+  Mermaid/DOT output with partial-source diagnostics.
+- Distinguish the application graph fingerprint from theoretical structural
+  identity. Preserve the 20-element inventory and all legacy theory/notation
+  code. Unsupported entries no longer manufacture execution-state elements.
+- Follow bounded no-argument local factory chains, retaining unresolved
+  conditional bindings, opaque initialization and caller mutation context.
+  Validate cache decorators and mask lexical locals and variadic parameters.
+- Derive a configured filesystem write through exact `pathlib` construction
+  and path composition. Use the established `W_t+F_s` coupling when supported.
+- Resolve imported native graph boundary sentinels in conditional maps. Report
+  supplied checkpoint/store configuration and dynamic compile options as
+  explicit unknowns instead of silently omitting their coverage.
+- Add reproducible static evaluations of pinned InternAgent and kagent sources,
+  plus a separate controlled probe of the actual parent/head kagent host code.
+
+The corrected original-project static measurements are 7/9 known claims for
+InternAgent and 8/17 for kagent, with no wrong determinations on those labels.
+Remaining claims are unknown; the negative controls and host comparisons do
+not receive blanket passing results. These are development-project measurements,
+not general accuracy estimates. See the
+[full original-project report](docs/ORIGINAL_PROJECT_EVALUATION.md).
+
 ## 0.3.0rc1 (release candidate, December 13, 2026)
 
 Add application snapshots and cross-revision graph comparison for Python

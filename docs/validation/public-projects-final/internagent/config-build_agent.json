@@ -1,0 +1,19 @@
+{
+  "application": {
+    "entrypoints": {
+      "copilot": "app/agents/orchestrator.py:build_agent"
+    },
+    "id": "internagent",
+    "profile": "pinned-source"
+  },
+  "host": {
+    "id": "python-host"
+  },
+  "schema_version": "1",
+  "targets": {
+    "application_record": {
+      "kind": "application_record",
+      "symbol": "app/agents/orchestrator.py:APPLICATIONS"
+    }
+  }
+}

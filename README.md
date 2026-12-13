@@ -12,11 +12,16 @@ An agent's tool list can describe read-only access while its harness also suppli
 
 ## Next release: application structural tests
 
-This branch prepares **0.3.0rc1**. Its new `asm snapshot` and `asm compare`
+This branch prepares **0.3.0rc2**. Its new `asm snapshot` and `asm compare`
 commands analyze explicitly configured applications across **LangChain,
 LangGraph, and Deep Agents**. They compare a versioned graph of tools, approval
 rules, delegation, routing, backends, and named state targets. The formula remains
 the readable summary; graph relationships can change even when it does not.
+
+The application graph fingerprint is distinct from ASM's theoretical structural
+identity. Snapshot drawings reuse the original 20 elements, formulas and boundary
+notation through `asm snapshot --format mermaid` or `--format dot`; their coverage
+diagnostics identify the parts that remain unresolved.
 
 Source facts, deployment inventory, and controlled-test observations remain
 separate. Required missing or mismatched evidence produces **UNKNOWN**, while a
@@ -37,6 +42,7 @@ pushes. The published 0.2 commands below retain their behavior.
 [Application snapshot guide](docs/APPLICATION_SNAPSHOTS.md) ·
 [Engineering decisions](docs/RELEASE_0_3_PLAN.md) ·
 [Tested framework versions](docs/framework-compatibility.md) ·
+[Original-project retest and theory](docs/ORIGINAL_PROJECT_EVALUATION.md) ·
 [Held-out evaluation](docs/heldout-evaluation.md)
 
 ## Install

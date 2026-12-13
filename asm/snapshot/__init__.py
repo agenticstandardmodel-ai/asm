@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .compare import compare_snapshots, evaluate_policy, load_policy, render_comparison
 from .config import load_config, validate_config
-from .model import ADAPTER_VERSION, SCHEMA_VERSION, digest, finalize, validate_snapshot
+from .model import ADAPTER_VERSION, SCHEMA_VERSION, digest, finalize, validate_snapshot, project_identity, project_graph
 
 _SKIP_DIRS = {".git", ".venv", "venv", "env", "__pycache__", ".pytest_cache", ".mypy_cache", "node_modules", "build", "dist", ".tox"}
 _DEPENDENCIES = ("uv.lock", "poetry.lock", "Pipfile.lock", "requirements.txt", "pyproject.toml")
@@ -91,4 +91,4 @@ def read_snapshot(path: str | Path) -> dict:
     return validate_snapshot(result)
 
 
-__all__ = ["snapshot", "read_snapshot", "compare_snapshots", "evaluate_policy", "load_policy", "render_comparison", "validate_snapshot"]
+__all__ = ["snapshot", "read_snapshot", "compare_snapshots", "evaluate_policy", "load_policy", "render_comparison", "validate_snapshot", "project_identity", "project_graph"]

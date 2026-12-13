@@ -1,0 +1,103 @@
+{
+  "kind": "effective",
+  "source": "ASM source projection (partial; selected entries)",
+  "composites": {
+    "internagent:copilot": {
+      "name": "internagent:copilot",
+      "formula": "E_s-(G_c·W_m·(W_t+F_s)[gated]·(C_t+E_x))",
+      "elements": [
+        "C_t",
+        "E_s",
+        "E_x",
+        "F_s",
+        "G_c",
+        "W_m",
+        "W_t"
+      ],
+      "input_boundaries": [
+        "I_ext→E_s"
+      ],
+      "metadata": {
+        "input_boundary_basis": "configured_entrypoint"
+      }
+    }
+  },
+  "delegations": [],
+  "coverage": {
+    "complete": false,
+    "diagnostics": [
+      {
+        "kind": "unmodeled",
+        "composite": "internagent",
+        "subject": "dependencies",
+        "expression": "internagent",
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "file": null,
+        "line": null
+      },
+      {
+        "kind": "unmodeled",
+        "composite": "internagent:copilot",
+        "subject": "state",
+        "expression": "internagent:copilot",
+        "reason": "CHECKPOINTER_RETENTION_NOT_VERIFIED",
+        "file": null,
+        "line": null
+      },
+      {
+        "kind": "unmodeled",
+        "composite": "internagent:copilot",
+        "subject": "initialization",
+        "expression": "internagent:copilot",
+        "reason": "CONDITIONAL_FACTORY_BINDINGS_UNRESOLVED",
+        "file": null,
+        "line": null
+      },
+      {
+        "kind": "unmodeled",
+        "composite": "internagent:copilot",
+        "subject": "initialization",
+        "expression": "internagent:copilot",
+        "reason": "FACTORY_SIDE_EFFECTS_NOT_MODELED",
+        "file": null,
+        "line": null
+      },
+      {
+        "kind": "unmodeled",
+        "composite": "internagent:copilot",
+        "subject": "framework",
+        "expression": "internagent:copilot",
+        "reason": "UNMODELED_MIDDLEWARE",
+        "file": null,
+        "line": null
+      },
+      {
+        "kind": "unresolved",
+        "composite": "internagent:copilot",
+        "subject": "approval",
+        "expression": "internagent:copilot",
+        "reason": "UNRESOLVED_APPROVAL_CONFIGURATION",
+        "file": null,
+        "line": null
+      },
+      {
+        "kind": "unresolved",
+        "composite": "internagent:copilot",
+        "subject": "tools",
+        "expression": "internagent:copilot",
+        "reason": "UNRESOLVED_TOOL_INVENTORY",
+        "file": null,
+        "line": null
+      },
+      {
+        "kind": "unresolved",
+        "composite": "internagent:copilot",
+        "subject": "effects",
+        "expression": "internagent:copilot:tool:track_application",
+        "reason": "UNRESOLVED_CALL_EFFECTS",
+        "file": null,
+        "line": null
+      }
+    ]
+  }
+}
