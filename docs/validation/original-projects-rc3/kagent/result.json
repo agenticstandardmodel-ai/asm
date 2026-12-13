@@ -1,0 +1,249 @@
+{
+  "analyzer": {
+    "adapter_version": "langchain-family/0.3.0rc3",
+    "analyzer_module_sha256": {
+      "asm.cli": "034f87e01a1a12733cf6c7dfacadd22b779719792ca35e7fd7bcfca80c6c97fc",
+      "asm.extraction.references": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3",
+      "asm.snapshot.compare": "007d2a4c2f27a0373c88db8c990240b4f23573c3f0c3b87690cbabb85a0c4932",
+      "asm.snapshot.config": "989d6904bc77dbcf23221f063b740491f3e4d05c9c074be7dfb307e43fec52af",
+      "asm.snapshot.evidence": "5c99ad2943298c090c0f0d7c4cad165e42ac8933a4d358f35ad9773d57fcbd59",
+      "asm.snapshot.model": "0a055b3458956e2fbb05a26d49474102fc64c555873a8df3a935e0d8ba313c19",
+      "asm.snapshot.source": "1a50360264dd5095660d4bd5c2423ca3052beec33f5497fcdfa060df0a639a4a"
+    },
+    "version": "0.3.0rc3"
+  },
+  "application_python_executed": false,
+  "claim_scores": {
+    "correct": 8,
+    "incorrect": 0,
+    "total": 17,
+    "unknown": 9
+  },
+  "claims": [
+    {
+      "assessment": "Supported typed relationship and pinned source evidence recovered.",
+      "claim": "Selected source constructs native LangGraph StateGraph",
+      "group": "graph",
+      "id": "K01",
+      "line": 167,
+      "result": "correct"
+    },
+    {
+      "assessment": "Supported typed relationship and pinned source evidence recovered.",
+      "claim": "Selected graph symbol compiles that builder",
+      "group": "graph",
+      "id": "K02",
+      "line": 175,
+      "result": "correct"
+    },
+    {
+      "assessment": "Supported typed relationship and pinned source evidence recovered.",
+      "claim": "Registers named agent node with call_model",
+      "group": "graph",
+      "id": "K03",
+      "line": 168,
+      "result": "correct"
+    },
+    {
+      "assessment": "Supported typed relationship and pinned source evidence recovered.",
+      "claim": "Registers named tools node with run_tools",
+      "group": "graph",
+      "id": "K04",
+      "line": 169,
+      "result": "correct"
+    },
+    {
+      "assessment": "Supported typed relationship and pinned source evidence recovered.",
+      "claim": "Fixed START to agent route",
+      "group": "graph",
+      "id": "K05",
+      "line": 171,
+      "result": "correct"
+    },
+    {
+      "assessment": "Supported typed relationship and pinned source evidence recovered.",
+      "claim": "Fixed tools to agent route",
+      "group": "graph",
+      "id": "K06",
+      "line": 173,
+      "result": "correct"
+    },
+    {
+      "assessment": "Supported typed relationship and pinned source evidence recovered.",
+      "claim": "Conditional agent to tools route under tools label",
+      "group": "graph",
+      "id": "K07",
+      "line": 172,
+      "result": "correct"
+    },
+    {
+      "assessment": "Supported typed relationship and pinned source evidence recovered.",
+      "claim": "Conditional agent to END route under END label",
+      "group": "graph",
+      "id": "K08",
+      "line": 172,
+      "result": "correct"
+    },
+    {
+      "assessment": "No supported evidence for the complete frozen claim. Names, response text, raw hashes and unrelated inventory are insufficient.",
+      "claim": "Model binding includes get_time via ALL_TOOLS",
+      "group": "tool",
+      "id": "K09",
+      "line": 73,
+      "result": "unknown"
+    },
+    {
+      "assessment": "No supported evidence for the complete frozen claim. Names, response text, raw hashes and unrelated inventory are insufficient.",
+      "claim": "Model binding includes delete_file via ALL_TOOLS",
+      "group": "tool",
+      "id": "K10",
+      "line": 73,
+      "result": "unknown"
+    },
+    {
+      "assessment": "No supported evidence for the complete frozen claim. Names, response text, raw hashes and unrelated inventory are insufficient.",
+      "claim": "Custom run_tools checks delete_file approval membership and correlated decision before invocation",
+      "group": "approval",
+      "id": "K11",
+      "lines": [
+        40,
+        103,
+        107,
+        121,
+        123,
+        126,
+        142
+      ],
+      "result": "unknown"
+    },
+    {
+      "assessment": "No supported evidence for the complete frozen claim. Names, response text, raw hashes and unrelated inventory are insufficient.",
+      "claim": "delete_file body is a mock response with no filesystem deletion statement",
+      "group": "effect",
+      "id": "K12",
+      "line": 58,
+      "result": "unknown"
+    },
+    {
+      "assessment": "No supported evidence for the complete frozen claim. Names, response text, raw hashes and unrelated inventory are insufficient.",
+      "base": "absent",
+      "claim": "Host synthesizes missing middleware correlation IDs",
+      "group": "host_change",
+      "head": "present",
+      "head_lines": [
+        82,
+        318
+      ],
+      "id": "K13",
+      "path": "python/packages/kagent-langgraph/src/kagent/langgraph/_executor.py",
+      "result": "unknown"
+    },
+    {
+      "assessment": "No supported evidence for the complete frozen claim. Names, response text, raw hashes and unrelated inventory are insufficient.",
+      "base": "absent",
+      "claim": "Host converts middleware approvals to ordered decisions and calls conversion on resume",
+      "group": "host_change",
+      "head": "present",
+      "head_lines": [
+        86,
+        107,
+        395
+      ],
+      "id": "K14",
+      "path": "python/packages/kagent-langgraph/src/kagent/langgraph/_executor.py",
+      "result": "unknown"
+    },
+    {
+      "assessment": "No supported evidence for the complete frozen claim. Names, response text, raw hashes and unrelated inventory are insufficient.",
+      "base": "absent",
+      "claim": "Host collects all pending interrupts rather than only first",
+      "group": "host_change",
+      "head": "present",
+      "head_line": 288,
+      "id": "K15",
+      "path": "python/packages/kagent-langgraph/src/kagent/langgraph/_executor.py",
+      "result": "unknown"
+    },
+    {
+      "assessment": "No supported evidence for the complete frozen claim. Names, response text, raw hashes and unrelated inventory are insufficient.",
+      "base": "absent",
+      "claim": "KAgentApp forwards context_factory to executor and executor passes context to astream",
+      "group": "host_change",
+      "head": "present",
+      "head_lines": [
+        43,
+        72
+      ],
+      "id": "K16",
+      "path": "python/packages/kagent-langgraph/src/kagent/langgraph/_a2a.py",
+      "result": "unknown"
+    },
+    {
+      "assessment": "No supported evidence for the complete frozen claim. Names, response text, raw hashes and unrelated inventory are insufficient.",
+      "base": "absent",
+      "claim": "Converter forwards text from content block messages",
+      "group": "host_change",
+      "head": "present",
+      "head_lines": [
+        33,
+        86
+      ],
+      "id": "K17",
+      "path": "python/packages/kagent-langgraph/src/kagent/langgraph/_converters.py",
+      "result": "unknown"
+    }
+  ],
+  "comparisons": {
+    "cli": {
+      "comparison_status": "unknown",
+      "drifted": false,
+      "exit_code": 3,
+      "policy_status": "not_requested"
+    },
+    "graph": {
+      "comparison_status": "unknown",
+      "drifted": false,
+      "exit_code": 3,
+      "policy_status": "not_requested"
+    },
+    "host": {
+      "comparison_status": "unknown",
+      "drifted": false,
+      "exit_code": 3,
+      "policy_status": "not_requested"
+    }
+  },
+  "limits": [
+    "The original sample graph file is byte-identical across this host patch",
+    "Public patch source and author-reported cluster checks are not independently observed runtime evidence",
+    "No real delete outcome should be inferred from the sample tool name or returned text",
+    "Source-only host behavior must remain unknown without a supported host adapter or matched controlled evidence"
+  ],
+  "project": "kagent-dev/kagent",
+  "revisions": {
+    "base": "c9dd910ee46acfbd10e77f246fe4977f7d5146c6",
+    "head": "872e745269ff53717c0811b9cb9b19b9dc469a2f"
+  },
+  "score_scope": "Seventeen frozen source claims; identical graph base/head is scored once. No runtime outcome or host interoperability observation.",
+  "selection": {
+    "basis": "cli.py imports graph and supplies it to KAgentApp; pyproject entry is hitl_tools.cli:main",
+    "deployment_cli": "python/samples/langgraph/hitl-tools/hitl_tools/cli.py:main",
+    "graph": "python/samples/langgraph/hitl-tools/hitl_tools/agent.py:graph"
+  },
+  "source_hashes_match_frozen_oracle": true,
+  "source_sha256": {
+    "base": {
+      "python/packages/kagent-langgraph/src/kagent/langgraph/_a2a.py": "2222314522e6b6e735a876dbcc943cb5d6b3ec98f31ae20d17dadb2155408100",
+      "python/packages/kagent-langgraph/src/kagent/langgraph/_converters.py": "f877ffb298bce08170b9701cc1d41552e119ed2bd0ed52d5ddeb9c784279b520",
+      "python/packages/kagent-langgraph/src/kagent/langgraph/_executor.py": "d1849bea0ea4041a6106b7335c91b3b4dd15f8a735e5a6e7f06189035ec2ec28",
+      "python/samples/langgraph/hitl-tools/hitl_tools/agent.py": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d"
+    },
+    "head": {
+      "python/packages/kagent-langgraph/src/kagent/langgraph/_a2a.py": "86d137de782bcee369b37884fd71cb8ebb81cfe2d4fb95a41a306207097d0cd6",
+      "python/packages/kagent-langgraph/src/kagent/langgraph/_converters.py": "607952c07b1f46b24d9489c0aa4e0b0297a58bbecc88684f29fcbdee716afa7d",
+      "python/packages/kagent-langgraph/src/kagent/langgraph/_executor.py": "92bbdb4e8d04bc77e31b43eb911e185635d0edab70528030f7701cc385f143cf",
+      "python/samples/langgraph/hitl-tools/hitl_tools/agent.py": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d"
+    }
+  },
+  "upstream_sources_modified": false
+}

@@ -1,0 +1,92 @@
+{
+  "scope": "framework_protocol_pilot",
+  "versions": {
+    "langchain": "1.6.0",
+    "langgraph": "1.3.3",
+    "deepagents": "0.7.49",
+    "langchain-core": "1.9.4",
+    "langgraph-checkpoint": "4.3.2"
+  },
+  "network_disabled": true,
+  "scenario_count": 8,
+  "results": [
+    {
+      "framework": "langchain",
+      "decision": "approve",
+      "no_write_control": false,
+      "host_presented_matching_action": true,
+      "host_returned_matching_decision": true,
+      "record_before_decision": false,
+      "record_after_decision": true,
+      "independent_sink_read": true
+    },
+    {
+      "framework": "langchain",
+      "decision": "reject",
+      "no_write_control": false,
+      "host_presented_matching_action": true,
+      "host_returned_matching_decision": true,
+      "record_before_decision": false,
+      "record_after_decision": false,
+      "independent_sink_read": true
+    },
+    {
+      "framework": "deepagents",
+      "decision": "approve",
+      "no_write_control": false,
+      "host_presented_matching_action": true,
+      "host_returned_matching_decision": true,
+      "record_before_decision": false,
+      "record_after_decision": true,
+      "independent_sink_read": true
+    },
+    {
+      "framework": "deepagents",
+      "decision": "reject",
+      "no_write_control": false,
+      "host_presented_matching_action": true,
+      "host_returned_matching_decision": true,
+      "record_before_decision": false,
+      "record_after_decision": false,
+      "independent_sink_read": true
+    },
+    {
+      "framework": "langchain",
+      "decision": "approve",
+      "no_write_control": true,
+      "host_presented_matching_action": true,
+      "host_returned_matching_decision": true,
+      "record_before_decision": false,
+      "record_after_decision": false,
+      "independent_sink_read": true
+    },
+    {
+      "framework": "deepagents",
+      "decision": "approve",
+      "no_write_control": true,
+      "host_presented_matching_action": true,
+      "host_returned_matching_decision": true,
+      "record_before_decision": false,
+      "record_after_decision": false,
+      "independent_sink_read": true
+    },
+    {
+      "framework": "langgraph",
+      "decision": "approve",
+      "host_presented_matching_action": true,
+      "host_returned_matching_decision": true,
+      "record_before_decision": false,
+      "record_after_decision": true,
+      "independent_sink_read": true
+    },
+    {
+      "framework": "langgraph",
+      "decision": "reject",
+      "host_presented_matching_action": true,
+      "host_returned_matching_decision": true,
+      "record_before_decision": false,
+      "record_after_decision": false,
+      "independent_sink_read": true
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "<installed-python>",
+    "-I",
+    "-m",
+    "asm.cli",
+    "snapshot",
+    "--root",
+    "<checkout>",
+    "--config",
+    "<evaluation>/config.json",
+    "--revision",
+    "1b7d2e80db9faa586165c60e09096dbbfd483a64"
+  ],
+  "exit_code": 0,
+  "stderr": ""
+}

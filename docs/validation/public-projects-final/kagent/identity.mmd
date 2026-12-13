@@ -1,0 +1,14 @@
+flowchart LR
+  subgraph kagent_hitl_tools_graph ["kagent-hitl-tools:graph"]
+    kagent_hitl_tools_graph_E_s(("E_s"))
+    kagent_hitl_tools_graph_W_s(("W_s"))
+    kagent_hitl_tools_graph_I_ext(["I_ext"])
+  end
+  subgraph kagent_hitl_tools_graph_node_agent ["kagent-hitl-tools:graph:node:agent"]
+    kagent_hitl_tools_graph_node_agent_E_s(("E_s"))
+  end
+  subgraph kagent_hitl_tools_graph_node_tools ["kagent-hitl-tools:graph:node:tools"]
+    kagent_hitl_tools_graph_node_tools_E_s(("E_s"))
+  end
+  kagent_hitl_tools_graph_E_s --- kagent_hitl_tools_graph_W_s
+  kagent_hitl_tools_graph_I_ext -.-> kagent_hitl_tools_graph_E_s

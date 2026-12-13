@@ -1,0 +1,10 @@
+{
+  "application": {
+    "entrypoints": {
+      "agent": "deep_agents/agent.py:build_agent"
+    },
+    "id": "gpt-researcher-secondary",
+    "profile": "source-only"
+  },
+  "schema_version": "1"
+}

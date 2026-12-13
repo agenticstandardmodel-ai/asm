@@ -1,5 +1,20 @@
 # CLI reference
 
+For the new 0.3 release-candidate `asm snapshot` and `asm compare` commands, see
+[Application snapshots and revision comparison](APPLICATION_SNAPSHOTS.md).
+
+Snapshot output supports JSON and text application reports, plus Mermaid and DOT
+drawings of the partial ASM identity:
+
+```bash
+asm snapshot --root . --config asm.toml --format mermaid > identity.mmd
+```
+
+This drawing uses the original element and boundary notation. Application graph
+nodes are not new theoretical elements. Unknown source coverage is printed to
+stderr; `--fail-on-incomplete` returns exit 3 when any coverage remains unknown.
+The `extract` and `diff` commands documented below keep their existing behavior.
+
 The `asm` command is installed by `python -m pip install agentic-structural-model`. These commands describe v0.2.0. `--root`, `--fail-on-incomplete`, and `diff --format json` were added in 0.2.0 and are not in v0.1.1. `python -m asm.cli` is an alternative using the active Python interpreter.
 
 ```text
@@ -42,7 +57,7 @@ Reports are sorted by composite name. Each changed composite prints added/remove
 
 This command derives both views from the same source file. It does not retrieve an external registry, compare saved JSON documents, or report changes to delegation edges, input boundaries, or metadata. For a separately authored baseline, use the [Python API](PYTHON_API.md#compare-an-independent-declaration).
 
-`diff` has no `--format` option. It prints any effective-identity operation review diagnostics to stderr. A review diagnostic alone does not make the command fail.
+`diff --format json` includes drift and coverage in structured output. Text mode prints effective-identity operation review diagnostics to stderr. A review diagnostic alone does not make the command fail.
 
 ## Exit codes and errors
 

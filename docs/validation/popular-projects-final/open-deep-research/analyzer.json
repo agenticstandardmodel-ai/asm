@@ -1,0 +1,13 @@
+{
+  "adapter_version": "langchain-family/0.3.0rc3",
+  "analyzer_module_sha256": {
+    "asm.cli": "034f87e01a1a12733cf6c7dfacadd22b779719792ca35e7fd7bcfca80c6c97fc",
+    "asm.extraction.references": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3",
+    "asm.snapshot.compare": "007d2a4c2f27a0373c88db8c990240b4f23573c3f0c3b87690cbabb85a0c4932",
+    "asm.snapshot.config": "989d6904bc77dbcf23221f063b740491f3e4d05c9c074be7dfb307e43fec52af",
+    "asm.snapshot.evidence": "5c99ad2943298c090c0f0d7c4cad165e42ac8933a4d358f35ad9773d57fcbd59",
+    "asm.snapshot.model": "0a055b3458956e2fbb05a26d49474102fc64c555873a8df3a935e0d8ba313c19",
+    "asm.snapshot.source": "1a50360264dd5095660d4bd5c2423ca3052beec33f5497fcdfa060df0a639a4a"
+  },
+  "version": "0.3.0rc3"
+}

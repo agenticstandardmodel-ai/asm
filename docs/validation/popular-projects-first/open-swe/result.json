@@ -1,0 +1,502 @@
+{
+  "project": "langchain-ai/open-swe",
+  "display_name": "Robin",
+  "revision": "4205507f27ad29e1f48ce4a4b89e84054b3d7bef",
+  "source_root": "mda",
+  "entrypoint": "agent.py:agent",
+  "candidate": {
+    "version": "0.3.0rc2",
+    "module": "/tmp/asm-rc2-consumer/lib/python3.12/site-packages/asm",
+    "source_sha256": "877480782f7ce6c536daea05f5c4bb98c17a58db4b7c021733b5b82d7811ecf0"
+  },
+  "adapter_version": "langchain-family/0.3.0rc2",
+  "oracle_sha256": "3197f5d2d2dd1da97616ae751f99ab65b28c198a66aa957d9cbf7a5c815d3546",
+  "claims_frozen_before_run": true,
+  "evaluation_kind": "Current public application, first rc2 static source run; no target execution and no adapter tuning",
+  "metrics": {
+    "claims": 15,
+    "correct": 0,
+    "wrong": 0,
+    "unknown": 15,
+    "recognized_selected_applications": 0,
+    "selected_applications": 1,
+    "snapshot_exit_code": 0,
+    "self_compare_exit_code": 3,
+    "self_compare_status": "unknown",
+    "policy_status": "not_requested"
+  },
+  "raw_output_inventory": {
+    "nodes": 3,
+    "unresolved_entry_placeholders": 1,
+    "configured_application_nodes": 1,
+    "configured_host_identity_nodes": 1,
+    "contains_edges": 2,
+    "frameworks": [],
+    "facts": 0,
+    "formula": {},
+    "tool_nodes": 0,
+    "delegation_edges": 0,
+    "approval_edges": 0,
+    "observed_runtime_claims": 0
+  },
+  "coverage_reasons": [
+    "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+    "UNRESOLVED_FACTORY_DECORATOR",
+    "NO_HOST_EVIDENCE"
+  ],
+  "material_gaps": [
+    "The selected current Managed Deep Agents factory is blocked by its @cached_agent decorator; the output reports UNRESOLVED_FACTORY_DECORATOR at agent.py:387.",
+    "No constructor, context, catalog selection, child agent, sandbox, skill route, dynamic tool middleware or state-schema claim was recovered.",
+    "The backend and root langgraph.json expose legacy read-only graphs. Selecting those would not evaluate the current live coding/reviewer/scout application.",
+    "The current source requires Python>=3.14 and includes syntax not understood by a Python3.12 parser in deeper modules. This run stopped at factory resolution, so deeper parser compatibility was not demonstrated.",
+    "Managed Deep Agents is a path dependency outside this public checkout, and actual per-run catalogs are unavailable. Declared source structures do not establish effective runtime tool inventory or successful outcomes."
+  ],
+  "crash_observed": false,
+  "contradictory_claims_observed": false,
+  "false_pass_observed": false,
+  "false_pass_interpretation": "Self-comparison correctly remains UNKNOWN; there is no requested policy evaluation or observed failing runtime requirement from which to estimate a false-pass rate.",
+  "sources_modified": false,
+  "target_modules_imported_or_executed": false,
+  "git_worktree_clean_after_run": true,
+  "source_hashes_rechecked_after_run": true,
+  "claims": [
+    {
+      "id": "OS01",
+      "group": "constructor",
+      "claim": "The selected cached factory returns managed_deepagents.define_deep_agent with literal name open-swe.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            37,
+            41,
+            386,
+            387,
+            402,
+            403
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L37"
+        }
+      ],
+      "result": "unknown",
+      "result_basis": "Selected factory has UNRESOLVED_FACTORY_DECORATOR; output is an unresolved placeholder with no typed claim recovering this structure."
+    },
+    {
+      "id": "OS02",
+      "group": "context",
+      "claim": "The managed definition explicitly uses RunContext as its context_schema.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            45,
+            405
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L45"
+        },
+        {
+          "path": "mda/rt/backend.py",
+          "lines": [
+            587,
+            596
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/rt/backend.py#L587"
+        }
+      ],
+      "result": "unknown",
+      "result_basis": "Selected factory has UNRESOLVED_FACTORY_DECORATOR; output is an unresolved placeholder with no typed claim recovering this structure."
+    },
+    {
+      "id": "OS03",
+      "group": "construction_input",
+      "claim": "The cache input selector derives graph kind and models from the execution RunContext/catalog; graph kinds are agent, reviewer and review-scout.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            163,
+            164,
+            185,
+            190,
+            192,
+            386
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L163"
+        },
+        {
+          "path": "mda/rt/kinds.py",
+          "lines": [
+            13
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/rt/kinds.py#L13"
+        }
+      ],
+      "result": "unknown",
+      "result_basis": "Selected factory has UNRESOLVED_FACTORY_DECORATOR; output is an unresolved placeholder with no typed claim recovering this structure."
+    },
+    {
+      "id": "OS04",
+      "group": "delegation",
+      "claim": "The subagents passed to the managed definition include an explicit async general-purpose worker with notify_parent=False and parts.middleware.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            390,
+            393,
+            396,
+            397,
+            400,
+            413
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L390"
+        }
+      ],
+      "result": "unknown",
+      "result_basis": "Selected factory has UNRESOLVED_FACTORY_DECORATOR; output is an unresolved placeholder with no typed claim recovering this structure."
+    },
+    {
+      "id": "OS05",
+      "group": "delegation",
+      "claim": "The synchronous child declaration selects general-purpose for agent/review-scout and reviewer for reviewer, then applies the configured subagent model before passing it to the root definition.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            116,
+            117,
+            118,
+            119,
+            205,
+            207,
+            272,
+            275,
+            389,
+            413
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L116"
+        }
+      ],
+      "result": "unknown",
+      "result_basis": "Selected factory has UNRESOLVED_FACTORY_DECORATOR; output is an unresolved placeholder with no typed claim recovering this structure."
+    },
+    {
+      "id": "OS06",
+      "group": "dynamic_tools",
+      "claim": "The synchronous child has explicit RunToolsMiddleware and RunSubagentMiddleware; RunToolsMiddleware obtains its per-run tool selection and overrides model-call tools dynamically.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            278,
+            286,
+            289
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L278"
+        },
+        {
+          "path": "mda/rt/run_tools.py",
+          "lines": [
+            397,
+            398,
+            402,
+            405,
+            419,
+            420
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/rt/run_tools.py#L397"
+        }
+      ],
+      "result": "unknown",
+      "result_basis": "Selected factory has UNRESOLVED_FACTORY_DECORATOR; output is an unresolved placeholder with no typed claim recovering this structure."
+    },
+    {
+      "id": "OS07",
+      "group": "sandbox",
+      "claim": "The root definition receives declared_sandbox(), whose definition uses managed_deepagents.define_sandbox with a runtime resolver and default timeout300 seconds.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            378,
+            411
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L378"
+        },
+        {
+          "path": "mda/rt/managed_sandbox.py",
+          "lines": [
+            62,
+            80,
+            188,
+            190
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/rt/managed_sandbox.py#L62"
+        }
+      ],
+      "result": "unknown",
+      "result_basis": "Selected factory has UNRESOLVED_FACTORY_DECORATOR; output is an unresolved placeholder with no typed claim recovering this structure."
+    },
+    {
+      "id": "OS08",
+      "group": "backend_routes",
+      "claim": "The root routes map contains /organization-skills/ and /my-skills/, backed by HubSkillRoute with personal=False and personal=True respectively.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            379,
+            406
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L251"
+        }
+      ],
+      "result": "unknown",
+      "result_basis": "Selected factory has UNRESOLVED_FACTORY_DECORATOR; output is an unresolved placeholder with no typed claim recovering this structure."
+    },
+    {
+      "id": "OS09",
+      "group": "backend",
+      "claim": "The skills middleware receives a CompositeBackend whose default is a virtual FilesystemBackend rooted at the runtime project directory, with the skill routes attached.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            258,
+            259,
+            260,
+            262,
+            283,
+            364
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L258"
+        }
+      ],
+      "result": "unknown",
+      "result_basis": "Selected factory has UNRESOLVED_FACTORY_DECORATOR; output is an unresolved placeholder with no typed claim recovering this structure."
+    },
+    {
+      "id": "OS10",
+      "group": "tool_middleware",
+      "claim": "FileToolsMiddleware is installed in the parent and synchronous child stacks; its declared handled-tool set is ls/read_file/write_file/edit_file/delete/glob/grep/execute. This is a wrapper declaration, not a claim all tools are offered to every run.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            244,
+            284,
+            353
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L244"
+        },
+        {
+          "path": "mda/rt/file_tools.py",
+          "lines": [
+            65,
+            66,
+            117
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/rt/file_tools.py#L65"
+        }
+      ],
+      "result": "unknown",
+      "result_basis": "Selected factory has UNRESOLVED_FACTORY_DECORATOR; output is an unresolved placeholder with no typed claim recovering this structure."
+    },
+    {
+      "id": "OS11",
+      "group": "state",
+      "claim": "The parent middleware contains BackendRunMiddleware with state_schema=RunState, extending LangChain AgentState.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            342,
+            414
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L342"
+        },
+        {
+          "path": "mda/rt/middleware.py",
+          "lines": [
+            188,
+            506,
+            511
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/rt/middleware.py#L188"
+        }
+      ],
+      "result": "unknown",
+      "result_basis": "Selected factory has UNRESOLVED_FACTORY_DECORATOR; output is an unresolved placeholder with no typed claim recovering this structure."
+    },
+    {
+      "id": "OS12",
+      "group": "code_mode",
+      "claim": "The parent stack includes RunCodeInterpreter; the non-reviewer branch sets subagents=False and mode=turn with a runtime-dependent activation predicate.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            210,
+            215,
+            225,
+            228,
+            229,
+            230,
+            232,
+            233,
+            296,
+            358
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L210"
+        }
+      ],
+      "result": "unknown",
+      "result_basis": "Selected factory has UNRESOLVED_FACTORY_DECORATOR; output is an unresolved placeholder with no typed claim recovering this structure."
+    },
+    {
+      "id": "OS13",
+      "group": "middleware",
+      "claim": "The parent includes RunModelCallLimit with a5000-call default, while its run_limit property permits a per-run catalog override.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            107,
+            366
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L107"
+        },
+        {
+          "path": "mda/rt/run_tools.py",
+          "lines": [
+            713,
+            718,
+            721,
+            724,
+            726,
+            729
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/rt/run_tools.py#L713"
+        }
+      ],
+      "result": "unknown",
+      "result_basis": "Selected factory has UNRESOLVED_FACTORY_DECORATOR; output is an unresolved placeholder with no typed claim recovering this structure."
+    },
+    {
+      "id": "OS14",
+      "group": "middleware",
+      "claim": "Browser middleware selection is conditional on graph kind: AgentBrowserMiddleware for agent and ReviewBrowserMiddleware for reviewer.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            123,
+            124,
+            125,
+            360
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L123"
+        }
+      ],
+      "result": "unknown",
+      "result_basis": "Selected factory has UNRESOLVED_FACTORY_DECORATOR; output is an unresolved placeholder with no typed claim recovering this structure."
+    },
+    {
+      "id": "OS15",
+      "group": "middleware",
+      "claim": "The top-level definition receives the parent middleware stack plus AsyncWorkerLaunchMiddleware through parts.worker_middleware.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            374,
+            377,
+            414
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L374"
+        }
+      ],
+      "result": "unknown",
+      "result_basis": "Selected factory has UNRESOLVED_FACTORY_DECORATOR; output is an unresolved placeholder with no typed claim recovering this structure."
+    }
+  ],
+  "result_interpretation": "Unsupported current application. Successful snapshot emission is not a pass. Missing constructs are unknown, not absent. The configured app/host labels and unresolved agent placeholder are not recognized structure.",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/asm-rc2-consumer/bin/python",
+        "-I",
+        "-c",
+        "import asm,importlib.metadata,json,hashlib; from pathlib import Path; p=Path(asm.__file__).parent; print(json.dumps({\"version\":importlib.metadata.version(\"agentic-structural-model\"),\"module\":str(p),\"source_sha256\":hashlib.sha256((p/\"snapshot/source.py\").read_bytes()).hexdigest()}))"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "candidate.json",
+      "stderr": "candidate.stderr.txt"
+    },
+    {
+      "argv": [
+        "/tmp/asm-rc2-consumer/bin/python",
+        "-I",
+        "-m",
+        "asm.cli",
+        "snapshot",
+        "--root",
+        "/tmp/asm-popular-open-swe/mda",
+        "--config",
+        "/tmp/asm-popular-open-swe-results/asm-config.json",
+        "--revision",
+        "4205507f27ad29e1f48ce4a4b89e84054b3d7bef"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "snapshot.json",
+      "stderr": "snapshot.stderr.txt"
+    },
+    {
+      "argv": [
+        "/tmp/asm-rc2-consumer/bin/python",
+        "-I",
+        "-m",
+        "asm.cli",
+        "compare",
+        "/tmp/asm-popular-open-swe-results/snapshot.json",
+        "/tmp/asm-popular-open-swe-results/snapshot.json",
+        "--fail-on-drift",
+        "--format",
+        "json"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 3,
+      "stdout": "self-comparison.json",
+      "stderr": "self-comparison.stderr.txt"
+    }
+  ],
+  "primary_source_urls": [
+    "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py",
+    "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/README.md",
+    "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/docs/INSTALLATION.md",
+    "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/openswe/graphs/read_only.py"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "application_python_executed": false,
+  "baseline_expectation_is_known_failure": false,
+  "control": "Fixed edge replaced by the same Command.goto destination",
+  "corrected_expected": {
+    "comparison_status": "unknown",
+    "drifted": false,
+    "exit_code": 3,
+    "removed_route_determination": "unknown"
+  },
+  "requested_expectation": "unknown",
+  "source_sha256": {
+    "base": "3fd56c6c29bc79a8bae18ae56612ace84db376a1c4a8731ec6fb08e10da35dba",
+    "head": "78ff60cfcb9c1479228d46d5216bc6acd5311d232055f44507a86d545885d367"
+  }
+}

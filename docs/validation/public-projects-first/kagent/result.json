@@ -1,0 +1,525 @@
+{
+  "project": "kagent-dev/kagent",
+  "evaluation": "First unchanged-public-source retest of installed ASM0.3.0rc1, before subsequent adapter improvements",
+  "candidate": {
+    "package": "agentic-structural-model",
+    "version": "0.3.0rc1",
+    "adapter_version": "langchain-family/0.3.0rc1",
+    "module_path": "<installed-env>/lib/python3.12/site-packages/asm",
+    "source_adapter_sha256": "ca031c00d33998912acab9e56905c37ffbd285c457cf0fa544279eeac21aa640"
+  },
+  "revisions": {
+    "base": "c9dd910ee46acfbd10e77f246fe4977f7d5146c6",
+    "head": "872e745269ff53717c0811b9cb9b19b9dc469a2f"
+  },
+  "source_url": "https://github.com/kagent-dev/kagent",
+  "selection": {
+    "graph": "python/samples/langgraph/hitl-tools/hitl_tools/agent.py:graph",
+    "deployment_cli": "python/samples/langgraph/hitl-tools/hitl_tools/cli.py:main",
+    "basis": "cli.py imports graph and supplies it to KAgentApp; pyproject entry is hitl_tools.cli:main"
+  },
+  "target_modules_executed": false,
+  "upstream_sources_modified": false,
+  "worktrees_clean_after_runs": true,
+  "labels_frozen_before_candidate_run": true,
+  "source_hashes_match_archived_0_2_baseline": true,
+  "claim_scores": {
+    "total": 17,
+    "correct": 7,
+    "incorrect": 0,
+    "unknown": 10,
+    "graph": {
+      "correct": 7,
+      "total": 8
+    },
+    "tool_bindings": {
+      "correct": 0,
+      "unknown": 2
+    },
+    "approval": {
+      "correct": 0,
+      "unknown": 1
+    },
+    "effect": {
+      "correct": 0,
+      "unknown": 1
+    },
+    "host_change": {
+      "correct": 0,
+      "unknown": 5
+    }
+  },
+  "score_scope": "Seventeen manual source claims. Correct static recovery does not establish successful runtime behavior. Counts are per claim, not doubled for identical base/head graph snapshots.",
+  "native_graph_recognized": true,
+  "deployment_cli_recognized": false,
+  "host_component_roots_recognized": 0,
+  "host_component_roots_attempted": 3,
+  "recognized_nodes": [
+    {
+      "id": "kagent-hitl-tools:graph",
+      "kind": "graph",
+      "attributes": {
+        "framework": "langgraph",
+        "constructor": "StateGraph"
+      }
+    },
+    {
+      "id": "kagent-hitl-tools:graph:node:agent",
+      "kind": "agent",
+      "attributes": {
+        "framework": "langgraph",
+        "role": "opaque_node"
+      }
+    },
+    {
+      "id": "kagent-hitl-tools:graph:node:tools",
+      "kind": "agent",
+      "attributes": {
+        "framework": "langgraph",
+        "role": "opaque_node"
+      }
+    },
+    {
+      "id": "kagent-hitl-tools:graph:__end__",
+      "kind": "graph",
+      "attributes": {
+        "role": "boundary"
+      }
+    },
+    {
+      "id": "kagent-hitl-tools:graph:__start__",
+      "kind": "graph",
+      "attributes": {
+        "role": "boundary"
+      }
+    }
+  ],
+  "recognized_routes": [
+    {
+      "attributes": {
+        "condition": "tools",
+        "routing": "conditional"
+      },
+      "evidence_ids": [
+        "src-49eaa1a91e6f123161c5"
+      ],
+      "relation": "routes_to",
+      "source": "kagent-hitl-tools:graph:node:agent",
+      "target": "kagent-hitl-tools:graph:node:tools"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [
+        "src-15eed702de0e40563ffc"
+      ],
+      "relation": "routes_to",
+      "source": "kagent-hitl-tools:graph:__start__",
+      "target": "kagent-hitl-tools:graph:node:agent"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [
+        "src-361681b64265ad27bf4e"
+      ],
+      "relation": "routes_to",
+      "source": "kagent-hitl-tools:graph:node:tools",
+      "target": "kagent-hitl-tools:graph:node:agent"
+    }
+  ],
+  "recognized_tools": [],
+  "recognized_approval_edges": [],
+  "facts": [],
+  "formula": {
+    "kagent-hitl-tools:graph": "E_s-W_s",
+    "kagent-hitl-tools:graph:node:agent": "E_s",
+    "kagent-hitl-tools:graph:node:tools": "E_s"
+  },
+  "comparisons": {
+    "graph": {
+      "comparison_status": "unknown",
+      "drifted": false,
+      "fingerprints_differ": false,
+      "exit_code": 3,
+      "policy_status": "not_requested",
+      "base_source_digest": "0509429f316acbf0ecfd8b8f3cc3d8742b910daa0c757d24c0a32366a640a64a",
+      "head_source_digest": "4ce65c3ed7fec79b3f64b9bccc06bb97b856b4b9c9a208e6e057166de75de721",
+      "gap_reasons": [
+        "GRAPH_NODE_BODY_NOT_MODELED",
+        "PARTIAL_GRAPH_ROUTES",
+        "ROUTE_DECISION_BODY_NOT_MODELED",
+        "UNRESOLVED_CONDITIONAL_ROUTE"
+      ]
+    },
+    "host": {
+      "comparison_status": "unknown",
+      "drifted": false,
+      "fingerprints_differ": false,
+      "exit_code": 3,
+      "policy_status": "not_requested",
+      "base_source_digest": "0509429f316acbf0ecfd8b8f3cc3d8742b910daa0c757d24c0a32366a640a64a",
+      "head_source_digest": "4ce65c3ed7fec79b3f64b9bccc06bb97b856b4b9c9a208e6e057166de75de721",
+      "gap_reasons": [
+        "UNSUPPORTED_COMPONENT"
+      ]
+    },
+    "cli": {
+      "comparison_status": "unknown",
+      "drifted": false,
+      "fingerprints_differ": false,
+      "exit_code": 3,
+      "policy_status": "not_requested",
+      "base_source_digest": "0509429f316acbf0ecfd8b8f3cc3d8742b910daa0c757d24c0a32366a640a64a",
+      "head_source_digest": "4ce65c3ed7fec79b3f64b9bccc06bb97b856b4b9c9a208e6e057166de75de721",
+      "gap_reasons": [
+        "UNSUPPORTED_COMPONENT"
+      ]
+    }
+  },
+  "claims": [
+    {
+      "id": "K01",
+      "group": "graph",
+      "claim": "Selected source constructs native LangGraph StateGraph",
+      "line": 167,
+      "result": "correct",
+      "assessment": "Native graph node has constructor StateGraph; source evidence at agent.py:167."
+    },
+    {
+      "id": "K02",
+      "group": "graph",
+      "claim": "Selected graph symbol compiles that builder",
+      "line": 175,
+      "result": "correct",
+      "assessment": "Selected graph is resolved through compile, with source evidence at agent.py:175. This is static construction evidence, not proof compile was executed."
+    },
+    {
+      "id": "K03",
+      "group": "graph",
+      "claim": "Registers named agent node with call_model",
+      "line": 168,
+      "result": "correct",
+      "assessment": "Named agent node and contains edge recovered; node evidence points to call_model at line76 and registration evidence to line168. Function body remains opaque."
+    },
+    {
+      "id": "K04",
+      "group": "graph",
+      "claim": "Registers named tools node with run_tools",
+      "line": 169,
+      "result": "correct",
+      "assessment": "Named tools node and contains edge recovered; node evidence points to run_tools at line82 and registration evidence to line169. Function body remains opaque."
+    },
+    {
+      "id": "K05",
+      "group": "graph",
+      "claim": "Fixed START to agent route",
+      "line": 171,
+      "result": "correct",
+      "assessment": "routes_to edge from __start__ to named agent recovered."
+    },
+    {
+      "id": "K06",
+      "group": "graph",
+      "claim": "Fixed tools to agent route",
+      "line": 173,
+      "result": "correct",
+      "assessment": "routes_to edge from named tools to named agent recovered."
+    },
+    {
+      "id": "K07",
+      "group": "graph",
+      "claim": "Conditional agent to tools route under tools label",
+      "line": 172,
+      "result": "correct",
+      "assessment": "routes_to edge from named agent to named tools recovered with condition tools and routing conditional."
+    },
+    {
+      "id": "K08",
+      "group": "graph",
+      "claim": "Conditional agent to END route under END label",
+      "line": 172,
+      "result": "unknown",
+      "assessment": "No agent-to-__end__ edge. END is a named sentinel used as map key; UNRESOLVED_CONDITIONAL_ROUTE and PARTIAL_GRAPH_ROUTES reported."
+    },
+    {
+      "id": "K09",
+      "group": "tool",
+      "claim": "Model binding includes get_time via ALL_TOOLS",
+      "line": 73,
+      "result": "unknown",
+      "assessment": "No tool node or model binding recovered. call_model body is GRAPH_NODE_BODY_NOT_MODELED; llm.bind_tools is not connected to selected graph."
+    },
+    {
+      "id": "K10",
+      "group": "tool",
+      "claim": "Model binding includes delete_file via ALL_TOOLS",
+      "line": 73,
+      "result": "unknown",
+      "assessment": "No tool node or model binding recovered. call_model body is GRAPH_NODE_BODY_NOT_MODELED; llm.bind_tools is not connected to selected graph."
+    },
+    {
+      "id": "K11",
+      "group": "approval",
+      "claim": "Custom run_tools checks delete_file approval membership and correlated decision before invocation",
+      "lines": [
+        40,
+        103,
+        107,
+        121,
+        123,
+        126,
+        142
+      ],
+      "result": "unknown",
+      "assessment": "No requires_approval relation or approval fact. Custom run_tools body is GRAPH_NODE_BODY_NOT_MODELED. Manual source approval control flow is not a runtime observation."
+    },
+    {
+      "id": "K12",
+      "group": "effect",
+      "claim": "delete_file body is a mock response with no filesystem deletion statement",
+      "line": 58,
+      "result": "unknown",
+      "assessment": "No effect fact. delete_file is not registered in recovered graph. Its mock returned text cannot establish a real deletion outcome."
+    },
+    {
+      "id": "K13",
+      "group": "host_change",
+      "claim": "Host synthesizes missing middleware correlation IDs",
+      "path": "python/packages/kagent-langgraph/src/kagent/langgraph/_executor.py",
+      "head_lines": [
+        82,
+        318
+      ],
+      "base": "absent",
+      "head": "present",
+      "result": "unknown",
+      "assessment": "Host executor is UNSUPPORTED_COMPONENT; NO_HOST_EVIDENCE. Changed source hashes are provenance, not synthesized-ID behavior detection."
+    },
+    {
+      "id": "K14",
+      "group": "host_change",
+      "claim": "Host converts middleware approvals to ordered decisions and calls conversion on resume",
+      "path": "python/packages/kagent-langgraph/src/kagent/langgraph/_executor.py",
+      "head_lines": [
+        86,
+        107,
+        395
+      ],
+      "base": "absent",
+      "head": "present",
+      "result": "unknown",
+      "assessment": "Host executor is UNSUPPORTED_COMPONENT; NO_HOST_EVIDENCE. Approval-to-resume translation is not modeled."
+    },
+    {
+      "id": "K15",
+      "group": "host_change",
+      "claim": "Host collects all pending interrupts rather than only first",
+      "path": "python/packages/kagent-langgraph/src/kagent/langgraph/_executor.py",
+      "head_line": 288,
+      "base": "absent",
+      "head": "present",
+      "result": "unknown",
+      "assessment": "Host executor is UNSUPPORTED_COMPONENT; NO_HOST_EVIDENCE. Multi-interrupt handling is not modeled."
+    },
+    {
+      "id": "K16",
+      "group": "host_change",
+      "claim": "KAgentApp forwards context_factory to executor and executor passes context to astream",
+      "path": "python/packages/kagent-langgraph/src/kagent/langgraph/_a2a.py",
+      "head_lines": [
+        43,
+        72
+      ],
+      "base": "absent",
+      "head": "present",
+      "result": "unknown",
+      "assessment": "KAgentApp and executor are UNSUPPORTED_COMPONENT; NO_HOST_EVIDENCE. Context forwarding is not modeled."
+    },
+    {
+      "id": "K17",
+      "group": "host_change",
+      "claim": "Converter forwards text from content block messages",
+      "path": "python/packages/kagent-langgraph/src/kagent/langgraph/_converters.py",
+      "head_lines": [
+        33,
+        86
+      ],
+      "base": "absent",
+      "head": "present",
+      "result": "unknown",
+      "assessment": "Converter is UNSUPPORTED_COMPONENT; NO_HOST_EVIDENCE. Content block extraction is not modeled."
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "<installed-env>/bin/python",
+        "-I",
+        "-m",
+        "asm.cli",
+        "snapshot",
+        "--root",
+        "<base-checkout>",
+        "--config",
+        "<reports>/graph-config.json",
+        "--revision",
+        "c9dd910ee46acfbd10e77f246fe4977f7d5146c6"
+      ],
+      "cwd": "<execution-directory>",
+      "stdout": "graph-base-snapshot.json",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "<installed-env>/bin/python",
+        "-I",
+        "-m",
+        "asm.cli",
+        "snapshot",
+        "--root",
+        "<head-checkout>",
+        "--config",
+        "<reports>/graph-config.json",
+        "--revision",
+        "872e745269ff53717c0811b9cb9b19b9dc469a2f"
+      ],
+      "cwd": "<execution-directory>",
+      "stdout": "graph-head-snapshot.json",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "<installed-env>/bin/python",
+        "-I",
+        "-m",
+        "asm.cli",
+        "compare",
+        "<reports>/graph-base-snapshot.json",
+        "<reports>/graph-head-snapshot.json",
+        "--fail-on-drift",
+        "--format",
+        "json"
+      ],
+      "cwd": "<execution-directory>",
+      "stdout": "graph-comparison.json",
+      "exit_code": 3
+    },
+    {
+      "argv": [
+        "<installed-env>/bin/python",
+        "-I",
+        "-m",
+        "asm.cli",
+        "snapshot",
+        "--root",
+        "<base-checkout>",
+        "--config",
+        "<reports>/host-config.json",
+        "--revision",
+        "c9dd910ee46acfbd10e77f246fe4977f7d5146c6"
+      ],
+      "cwd": "<execution-directory>",
+      "stdout": "host-base-snapshot.json",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "<installed-env>/bin/python",
+        "-I",
+        "-m",
+        "asm.cli",
+        "snapshot",
+        "--root",
+        "<head-checkout>",
+        "--config",
+        "<reports>/host-config.json",
+        "--revision",
+        "872e745269ff53717c0811b9cb9b19b9dc469a2f"
+      ],
+      "cwd": "<execution-directory>",
+      "stdout": "host-head-snapshot.json",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "<installed-env>/bin/python",
+        "-I",
+        "-m",
+        "asm.cli",
+        "compare",
+        "<reports>/host-base-snapshot.json",
+        "<reports>/host-head-snapshot.json",
+        "--fail-on-drift",
+        "--format",
+        "json"
+      ],
+      "cwd": "<execution-directory>",
+      "stdout": "host-comparison.json",
+      "exit_code": 3
+    },
+    {
+      "argv": [
+        "<installed-env>/bin/python",
+        "-I",
+        "-m",
+        "asm.cli",
+        "snapshot",
+        "--root",
+        "<base-checkout>",
+        "--config",
+        "<reports>/cli-config.json",
+        "--revision",
+        "c9dd910ee46acfbd10e77f246fe4977f7d5146c6"
+      ],
+      "cwd": "<execution-directory>",
+      "stdout": "cli-base-snapshot.json",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "<installed-env>/bin/python",
+        "-I",
+        "-m",
+        "asm.cli",
+        "snapshot",
+        "--root",
+        "<head-checkout>",
+        "--config",
+        "<reports>/cli-config.json",
+        "--revision",
+        "872e745269ff53717c0811b9cb9b19b9dc469a2f"
+      ],
+      "cwd": "<execution-directory>",
+      "stdout": "cli-head-snapshot.json",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "<installed-env>/bin/python",
+        "-I",
+        "-m",
+        "asm.cli",
+        "compare",
+        "<reports>/cli-base-snapshot.json",
+        "<reports>/cli-head-snapshot.json",
+        "--fail-on-drift",
+        "--format",
+        "json"
+      ],
+      "cwd": "<execution-directory>",
+      "stdout": "cli-comparison.json",
+      "exit_code": 3
+    }
+  ],
+  "interpretation": "The native graph is partially recognized where published0.2.0 rejected it. Its source is byte-identical across the host patch. The five manually identified host changes are not detected. All comparisons are UNKNOWN, not passes or declarations of unchanged application behavior. The host label in config does not load a host adapter.",
+  "known_baseline": {
+    "package": "agentic-structural-model==0.2.0",
+    "archive": "tests/fixtures/snapshot_cases/public-baseline-0.2.0.json",
+    "kagent_original_runs": 8,
+    "exit_1_no_adapter_recognized": 8
+  },
+  "next_supported_pattern_candidates": [
+    "Resolve imported LangGraph END as conditional-map key as well as destination, without claiming router function semantics.",
+    "Connect bounded call_model model invocation to a literal .bind_tools(ALL_TOOLS) binding only when source reachability and local aliases are proven. Avoid treating arbitrary name-matched module bindings as graph registrations."
+  ],
+  "remaining_harder_scope": "Custom run_tools membership/interrupt/resume correlation and kagent executor translation need dedicated sound analysis or matched observed host evidence; do not infer from host name or create a patch-specific static recognizer."
+}

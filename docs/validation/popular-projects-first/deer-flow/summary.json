@@ -1,0 +1,317 @@
+{
+  "analyzer": {
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "modules": {
+      "asm.cli": {
+        "path": "/tmp/asm-rc2-consumer/lib/python3.12/site-packages/asm/cli.py",
+        "sha256": "034f87e01a1a12733cf6c7dfacadd22b779719792ca35e7fd7bcfca80c6c97fc"
+      },
+      "asm.extraction.references": {
+        "path": "/tmp/asm-rc2-consumer/lib/python3.12/site-packages/asm/extraction/references.py",
+        "sha256": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3"
+      },
+      "asm.snapshot.compare": {
+        "path": "/tmp/asm-rc2-consumer/lib/python3.12/site-packages/asm/snapshot/compare.py",
+        "sha256": "007d2a4c2f27a0373c88db8c990240b4f23573c3f0c3b87690cbabb85a0c4932"
+      },
+      "asm.snapshot.config": {
+        "path": "/tmp/asm-rc2-consumer/lib/python3.12/site-packages/asm/snapshot/config.py",
+        "sha256": "989d6904bc77dbcf23221f063b740491f3e4d05c9c074be7dfb307e43fec52af"
+      },
+      "asm.snapshot.evidence": {
+        "path": "/tmp/asm-rc2-consumer/lib/python3.12/site-packages/asm/snapshot/evidence.py",
+        "sha256": "5c99ad2943298c090c0f0d7c4cad165e42ac8933a4d358f35ad9773d57fcbd59"
+      },
+      "asm.snapshot.model": {
+        "path": "/tmp/asm-rc2-consumer/lib/python3.12/site-packages/asm/snapshot/model.py",
+        "sha256": "69c346ca5e002c03a1ffc03289c7a14189ffb1a3aed621b8aa84a94899e2a8f7"
+      },
+      "asm.snapshot.source": {
+        "path": "/tmp/asm-rc2-consumer/lib/python3.12/site-packages/asm/snapshot/source.py",
+        "sha256": "877480782f7ce6c536daea05f5c4bb98c17a58db4b7c021733b5b82d7811ecf0"
+      }
+    },
+    "version": "0.3.0rc2"
+  },
+  "concrete_determinations": 0,
+  "crashes": 0,
+  "entries": {
+    "gateway": {
+      "claim_counts": {
+        "correct": 0,
+        "unknown": 12,
+        "wrong": 0
+      },
+      "claim_scores": [
+        {
+          "area": "constructor",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF01",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "tools",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF02",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "delegation",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF03",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "middleware",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF04",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "approval",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF05",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "middleware",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF06",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "state",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF07",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "configuration",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF08",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "model",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF09",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "memory",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF10",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "deployment",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF11",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "delegation",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF12",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        }
+      ],
+      "comparison_status": "unknown",
+      "coverage_reasons": [
+        "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "FACTORY_REQUIRES_ARGUMENTS",
+        "NO_HOST_EVIDENCE"
+      ],
+      "drifted": false,
+      "entry": "deerflow/agents/lead_agent/agent.py:assemble_lead_agent",
+      "fact_count": 0,
+      "fingerprints_differ": false,
+      "formula": {},
+      "frameworks": [],
+      "included_in_cross_project_aggregate": false,
+      "node_count": 2,
+      "policy_status": "not_requested",
+      "self_comparison_exit_code": 3,
+      "snapshot_exit_code": 0
+    },
+    "published": {
+      "claim_counts": {
+        "correct": 0,
+        "unknown": 12,
+        "wrong": 0
+      },
+      "claim_scores": [
+        {
+          "area": "constructor",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF01",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "tools",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF02",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "delegation",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF03",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "middleware",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF04",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "approval",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF05",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "middleware",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF06",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "state",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF07",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "configuration",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF08",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "model",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF09",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "memory",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF10",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "deployment",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF11",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        },
+        {
+          "area": "delegation",
+          "determination": "unknown",
+          "evidence_ids": [],
+          "id": "DF12",
+          "reason": "FACTORY_REQUIRES_ARGUMENTS; no source structure beyond configured application containment recognized",
+          "score": "unknown"
+        }
+      ],
+      "comparison_status": "unknown",
+      "coverage_reasons": [
+        "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "FACTORY_REQUIRES_ARGUMENTS",
+        "NO_HOST_EVIDENCE"
+      ],
+      "drifted": false,
+      "entry": "deerflow/agents/__init__.py:make_lead_agent",
+      "fact_count": 0,
+      "fingerprints_differ": false,
+      "formula": {},
+      "frameworks": [],
+      "included_in_cross_project_aggregate": true,
+      "node_count": 2,
+      "policy_status": "not_requested",
+      "self_comparison_exit_code": 3,
+      "snapshot_exit_code": 0
+    }
+  },
+  "false_pass_rate": null,
+  "false_pass_rate_note": "No mutation or runtime negative controls were run, so no false-pass rate is estimated. Neither self-comparison returned a passing exit code.",
+  "interpretation": "ASM safely reports UNKNOWN at both genuine config-taking entries but recovers none of the 12 manually grounded positive source structures. A valid snapshot command does not establish application support, safety or unchanged behavior.",
+  "main_gaps": [
+    "Required RunnableConfig factory parameters stop traversal at both actual entries.",
+    "Conditional/dynamic factory assembly, selected model, transformed tool inventory, custom middleware, optional approvals/delegation and state schema remain unresolved.",
+    "Deployment manifest and checkpointer declaration are outside the selected harness source root and are only manually hashed provenance."
+  ],
+  "oracle_sha256": "a2017ebf7a41bf389931ae0cc9d3568d0e9e44c3b40efdfb337a9bf559e0acff",
+  "primary": "published",
+  "primary_claim_counts": {
+    "correct": 0,
+    "unknown": 12,
+    "wrong": 0
+  },
+  "primary_denominator": 12,
+  "project": "bytedance/deer-flow",
+  "reproduction": {
+    "commands": [
+      "python /tmp/run_deerflow_evaluation.py published",
+      "python /tmp/run_deerflow_evaluation.py gateway",
+      "python /tmp/score_deerflow_evaluation.py"
+    ],
+    "runner": "/tmp/run_deerflow_evaluation.py",
+    "scorer": "/tmp/score_deerflow_evaluation.py"
+  },
+  "revision": "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5",
+  "scoring_note": "Twelve shared ground-truth claims are counted once for the published primary. Gateway measurement is separate; it does not increase the denominator. Helpful UNKNOWN diagnostics are not recovered capabilities.",
+  "source_modified": false,
+  "source_root": "backend/packages/harness",
+  "target_dependencies_installed": false,
+  "target_python_executed": false,
+  "wrong_concrete_determinations": 0
+}

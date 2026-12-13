@@ -1,0 +1,132 @@
+{
+  "analyzer": {
+    "adapter_version": "langchain-family/0.3.0rc3",
+    "analyzer_module_sha256": {
+      "asm.cli": "034f87e01a1a12733cf6c7dfacadd22b779719792ca35e7fd7bcfca80c6c97fc",
+      "asm.extraction.references": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3",
+      "asm.snapshot.compare": "007d2a4c2f27a0373c88db8c990240b4f23573c3f0c3b87690cbabb85a0c4932",
+      "asm.snapshot.config": "989d6904bc77dbcf23221f063b740491f3e4d05c9c074be7dfb307e43fec52af",
+      "asm.snapshot.evidence": "5c99ad2943298c090c0f0d7c4cad165e42ac8933a4d358f35ad9773d57fcbd59",
+      "asm.snapshot.model": "0a055b3458956e2fbb05a26d49474102fc64c555873a8df3a935e0d8ba313c19",
+      "asm.snapshot.source": "1a50360264dd5095660d4bd5c2423ca3052beec33f5497fcdfa060df0a639a4a"
+    },
+    "version": "0.3.0rc3"
+  },
+  "application_python_executed": false,
+  "framework_classification": "Instance-method LangGraph construction and a parameterized Deep Agents application",
+  "independent_review_required": false,
+  "limits": [
+    "Frozen positive source labels are not an ecosystem accuracy estimate",
+    "Exit 0 from snapshot means an artifact was generated, not application validation",
+    "Self-comparison UNKNOWN is not a behavioral test or a failing-policy detection rate",
+    "New assertions require independent review; unchanged labels are never retuned here"
+  ],
+  "oracle_sha256": "140d1cfda2dd4459efce1f1850c24f6080056089711d6bfd825ea7db0973a0e5",
+  "project": "assafelovic/gpt-researcher",
+  "revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+  "runtime_or_approval_negative_control_denominator": 0,
+  "schema_version": "1",
+  "scopes": [
+    {
+      "claim_counts": {
+        "correct": 0,
+        "unknown": 20,
+        "wrong": 0
+      },
+      "claims": null,
+      "coverage": [
+        {
+          "area": "dependencies",
+          "evidence_ids": [],
+          "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+          "status": "unknown",
+          "subject": "gpt-researcher-primary"
+        },
+        {
+          "area": "framework",
+          "evidence_ids": [
+            "src-9264475a304744b6e509"
+          ],
+          "reason": "UNSUPPORTED_COMPONENT",
+          "status": "unknown",
+          "subject": "gpt-researcher-primary:graph"
+        },
+        {
+          "area": "host",
+          "evidence_ids": [],
+          "reason": "NO_HOST_EVIDENCE",
+          "status": "unknown",
+          "subject": "gpt-researcher-primary"
+        }
+      ],
+      "entrypoints": {
+        "graph": "multi_agents/agent.py:graph"
+      },
+      "first_reviewed_assertions_reproduced": true,
+      "formula": {},
+      "frameworks": [],
+      "included_in_primary_counts": true,
+      "scope": "primary",
+      "scoring": "manual_score_for_identical_reviewed_assertions",
+      "self_comparison": {
+        "drifted": false,
+        "exit_code": 3,
+        "policy_status": "not_requested",
+        "status": "unknown"
+      },
+      "snapshot_exit_code": 0,
+      "unsupported_runtime_claims": []
+    },
+    {
+      "claim_counts": {
+        "correct": 0,
+        "unknown": 9,
+        "wrong": 0
+      },
+      "claims": null,
+      "coverage": [
+        {
+          "area": "dependencies",
+          "evidence_ids": [],
+          "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+          "status": "unknown",
+          "subject": "gpt-researcher-secondary"
+        },
+        {
+          "area": "framework",
+          "evidence_ids": [
+            "src-27748b5b9e5d3fdc1a43"
+          ],
+          "reason": "FACTORY_REQUIRES_ARGUMENTS",
+          "status": "unknown",
+          "subject": "gpt-researcher-secondary:agent"
+        },
+        {
+          "area": "host",
+          "evidence_ids": [],
+          "reason": "NO_HOST_EVIDENCE",
+          "status": "unknown",
+          "subject": "gpt-researcher-secondary"
+        }
+      ],
+      "entrypoints": {
+        "agent": "deep_agents/agent.py:build_agent"
+      },
+      "first_reviewed_assertions_reproduced": true,
+      "formula": {},
+      "frameworks": [],
+      "included_in_primary_counts": false,
+      "scope": "secondary",
+      "scoring": "manual_score_for_identical_reviewed_assertions",
+      "self_comparison": {
+        "drifted": false,
+        "exit_code": 3,
+        "policy_status": "not_requested",
+        "status": "unknown"
+      },
+      "snapshot_exit_code": 0,
+      "unsupported_runtime_claims": []
+    }
+  ],
+  "target_dependencies_installed": false
+}

@@ -1,5 +1,96 @@
 # Changelog
 
+## 0.3.0rc3 (release candidate, December 13, 2026)
+
+Expand the public-application evaluation and fix a routing-coverage defect it
+exposed before merge. Preserve the original rc2 measurements and frozen labels.
+
+- Mark unmodeled native graph action return routes as unknown on both the action
+  and its enclosing graph. Literal edges remain recoverable, but missing edges
+  cannot establish absence while `Command` or nested parent routing is opaque.
+- Add four focused regressions and an installed-wheel routing probe to CI. A
+  literal edge replaced by the same `Command.goto` destination now yields an
+  unknown comparison, exit 3, rather than a falsely confirmed removal, exit 2.
+- Add pinned evaluations of Open Deep Research, Open SWE, DeerFlow and GPT
+  Researcher, plus a separately labeled AI Hedge Fund custom-orchestration
+  challenge. Record TradingAgents' current TypeScript/Vercel AI SDK exclusion
+  before analysis; do not substitute its historical Python implementation.
+- Add immutable source oracles, first and corrected reports, independent review,
+  a source-only reproduction runner, and an explicit coverage roadmap.
+- Advance the adapter identifier to `langchain-family/0.3.0rc3`. Regenerate both
+  sides of comparisons and any scoped evidence with the same adapter version.
+
+The existing 20 elements and theory/drawing code are unchanged. Installed-wheel
+regression tests pass (268 tests), and the original-project and held-out label
+counts remain unchanged. The new popular applications expose substantial
+unsupported factories and dynamic construction; this candidate does not
+establish broad LangChain-family application coverage. See the
+[expanded evaluation](docs/POPULAR_PROJECT_EVALUATION.md).
+
+## 0.3.0rc2 (release candidate, December 13, 2026)
+
+Align application snapshots with the original ASM theory and retest the two
+public projects that motivated the release. Keep the first candidate's failures
+and the corrected candidate's measured coverage separately inspectable.
+
+- Add `project_identity()` and `project_graph()` using the existing formula,
+  input-boundary, delegation, and theoretical drawing objects. Add snapshot
+  Mermaid/DOT output with partial-source diagnostics.
+- Distinguish the application graph fingerprint from theoretical structural
+  identity. Preserve the 20-element inventory and all legacy theory/notation
+  code. Unsupported entries no longer manufacture execution-state elements.
+- Follow bounded no-argument local factory chains, retaining unresolved
+  conditional bindings, opaque initialization and caller mutation context.
+  Validate cache decorators and mask lexical locals and variadic parameters.
+- Derive a configured filesystem write through exact `pathlib` construction
+  and path composition. Use the established `W_t+F_s` coupling when supported.
+- Resolve imported native graph boundary sentinels in conditional maps. Report
+  supplied checkpoint/store configuration and dynamic compile options as
+  explicit unknowns instead of silently omitting their coverage.
+- Add reproducible static evaluations of pinned InternAgent and kagent sources,
+  plus a separate controlled probe of the actual parent/head kagent host code.
+
+The corrected original-project static measurements are 7/9 known claims for
+InternAgent and 8/17 for kagent, with no wrong determinations on those labels.
+Remaining claims are unknown; the negative controls and host comparisons do
+not receive blanket passing results. These are development-project measurements,
+not general accuracy estimates. See the
+[full original-project report](docs/ORIGINAL_PROJECT_EVALUATION.md).
+
+## 0.3.0rc1 (release candidate, December 13, 2026)
+
+Add application snapshots and cross-revision graph comparison for Python
+LangChain-family applications. Existing `extract`, `diff` and their legacy
+Python APIs retain their behavior.
+
+- Select explicit application entry symbols and stable component IDs through
+  data-only TOML/JSON configuration, rather than taking the first constructor.
+- Add a versioned graph with typed tool registration, approval, routing,
+  delegation, backend and exact configured-target write relationships. Reuse
+  the static loader, classifier and ASM formula vocabulary.
+- Add qualified-import recognition for selected LangChain, native LangGraph
+  and Deep Agents patterns; report dynamic construction, middleware, opaque
+  effects and implicit harness defaults as unknown.
+- Preserve canonical structural identity across source moves and import aliases.
+  Formula projection and graph identity exclude evidence locations and runtime
+  observations; control-path attributes retain meaningful ordering.
+- Import strictly typed inventory/test attestations bound to application,
+  revision, profile, source, configuration, dependency manifests and adapter.
+  Stale evidence contributes no determined facts; matching conflicts are unknown.
+- Add `asm snapshot` and `asm compare`, independent head-policy evaluation,
+  per-check pass/fail/unknown, and exits 0/1/2/3. Distinguish confirmed structural
+  changes from apparent differences caused by lost coverage.
+- Add frozen F00-F05 controls, an installed-wheel acceptance runner using a real
+  local LangChain fixture, a pinned three-framework approval pilot, an independent
+  held-out public application evaluation, and a one-command source-only demo.
+- Add `tomli` only on Python 3.10 for TOML configuration. Framework dependencies
+  remain optional and are not required for static analysis.
+
+This candidate does not claim arbitrary Python effect inference, comprehensive
+framework coverage, runtime permission enforcement, or security certification.
+See [the application guide](docs/APPLICATION_SNAPSHOTS.md) and
+[release plan](docs/RELEASE_0_3_PLAN.md).
+
 ## 0.2.0 (December 11, 2026)
 
 Multi-file LangChain support with explicit coverage reporting. Formulas for

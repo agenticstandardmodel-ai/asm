@@ -1,0 +1,145 @@
+{
+  "schema_version": "1",
+  "base_scope": {
+    "app": "open-swe-current-mda",
+    "revision": "4205507f27ad29e1f48ce4a4b89e84054b3d7bef",
+    "profile": "source-only",
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "source_digest": "fca3d9cec64e9b4866a942bfa4cc187b7be296fd40aea7af2e8a072b7397e965",
+    "config_digest": "cb92d5706dd6c01949efa61a138972acec00af7cbab73a5e529dc440101f8448",
+    "dependency_digest": "fbfa4d1b554734b0e07b09e4b262a5894fb53797678035d37540e86e711da0a7",
+    "entrypoints": [
+      "agent"
+    ],
+    "frameworks": []
+  },
+  "head_scope": {
+    "app": "open-swe-current-mda",
+    "revision": "4205507f27ad29e1f48ce4a4b89e84054b3d7bef",
+    "profile": "source-only",
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "source_digest": "fca3d9cec64e9b4866a942bfa4cc187b7be296fd40aea7af2e8a072b7397e965",
+    "config_digest": "cb92d5706dd6c01949efa61a138972acec00af7cbab73a5e529dc440101f8448",
+    "dependency_digest": "fbfa4d1b554734b0e07b09e4b262a5894fb53797678035d37540e86e711da0a7",
+    "entrypoints": [
+      "agent"
+    ],
+    "frameworks": []
+  },
+  "drifted": false,
+  "fingerprints_differ": false,
+  "comparison_status": "unknown",
+  "comparison_gaps": [
+    {
+      "snapshot": "base",
+      "area": "framework",
+      "evidence_ids": [
+        "src-64406bcf2712e7846a66"
+      ],
+      "reason": "UNRESOLVED_FACTORY_DECORATOR",
+      "status": "unknown",
+      "subject": "open-swe-current-mda:agent"
+    },
+    {
+      "snapshot": "head",
+      "area": "framework",
+      "evidence_ids": [
+        "src-64406bcf2712e7846a66"
+      ],
+      "reason": "UNRESOLVED_FACTORY_DECORATOR",
+      "status": "unknown",
+      "subject": "open-swe-current-mda:agent"
+    }
+  ],
+  "changes": {
+    "nodes": {
+      "added": [],
+      "removed": []
+    },
+    "edges": {
+      "added": [],
+      "removed": []
+    }
+  },
+  "fact_changes": {
+    "added": [],
+    "removed": []
+  },
+  "formula": {
+    "base": {},
+    "head": {}
+  },
+  "policy_status": "not_requested",
+  "checks": [],
+  "evidence": {
+    "base": [
+      {
+        "id": "src-64406bcf2712e7846a66",
+        "type": "source",
+        "locator": "agent.py:387",
+        "sha256": "c64e1c1959b96ba40d929eeaebb972d0ac05bf4a9b4f4a3873ee8d40ed663e15"
+      }
+    ],
+    "head": [
+      {
+        "id": "src-64406bcf2712e7846a66",
+        "type": "source",
+        "locator": "agent.py:387",
+        "sha256": "c64e1c1959b96ba40d929eeaebb972d0ac05bf4a9b4f4a3873ee8d40ed663e15"
+      }
+    ]
+  },
+  "coverage": {
+    "base": [
+      {
+        "subject": "open-swe-current-mda",
+        "area": "dependencies",
+        "status": "unknown",
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "evidence_ids": []
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-64406bcf2712e7846a66"
+        ],
+        "reason": "UNRESOLVED_FACTORY_DECORATOR",
+        "status": "unknown",
+        "subject": "open-swe-current-mda:agent"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "open-swe-current-mda"
+      }
+    ],
+    "head": [
+      {
+        "subject": "open-swe-current-mda",
+        "area": "dependencies",
+        "status": "unknown",
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "evidence_ids": []
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-64406bcf2712e7846a66"
+        ],
+        "reason": "UNRESOLVED_FACTORY_DECORATOR",
+        "status": "unknown",
+        "subject": "open-swe-current-mda:agent"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "open-swe-current-mda"
+      }
+    ]
+  },
+  "exit_code": 3
+}

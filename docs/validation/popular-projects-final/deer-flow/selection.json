@@ -1,0 +1,54 @@
+{
+  "framework_classification": "LangChain create_agent with configuration-driven assembly",
+  "id": "deer-flow",
+  "included_in_framework_application_summary": true,
+  "oracle": {
+    "path": "docs/validation/popular-projects-first/deer-flow/frozen-oracle.json",
+    "sha256": "a2017ebf7a41bf389931ae0cc9d3568d0e9e44c3b40efdfb337a9bf559e0acff"
+  },
+  "repository": "bytedance/deer-flow",
+  "revision": "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5",
+  "scopes": [
+    {
+      "config": "docs/validation/popular-projects-first/deer-flow/published-config.json",
+      "first_comparison": "docs/validation/popular-projects-first/deer-flow/published-self-comparison.json",
+      "first_snapshot": "docs/validation/popular-projects-first/deer-flow/published-snapshot.json",
+      "id": "published",
+      "included_in_primary_counts": true,
+      "reviewed_claim_counts": {
+        "correct": 0,
+        "unknown": 12,
+        "wrong": 0
+      },
+      "selector_claims": false
+    },
+    {
+      "config": "docs/validation/popular-projects-first/deer-flow/gateway-config.json",
+      "first_comparison": "docs/validation/popular-projects-first/deer-flow/gateway-self-comparison.json",
+      "first_snapshot": "docs/validation/popular-projects-first/deer-flow/gateway-snapshot.json",
+      "id": "gateway",
+      "included_in_primary_counts": false,
+      "reviewed_claim_counts": {
+        "correct": 0,
+        "unknown": 12,
+        "wrong": 0
+      },
+      "selector_claims": false
+    }
+  ],
+  "source_root": "backend/packages/harness",
+  "source_sha256": {
+    "backend/app/gateway/services.py": "b095dcc0bb479a9d4a5bcaa006aa1e54fff87f85ea309a353c53b3bdd357ce80",
+    "backend/langgraph.json": "ac05b5db468c0dee3048bccc7e02660b361151e0a92c80cf98533631f0f52bb3",
+    "backend/packages/harness/deerflow/agents/__init__.py": "ef5d1e0c71ed727a436d85bce5321accfc416de326abf8d4bbe6271eb86602a3",
+    "backend/packages/harness/deerflow/agents/lead_agent/agent.py": "a4f414bbe5556faffcf580e8929af38c956116f2ad0201f0cf15527a1cdc2265",
+    "backend/packages/harness/deerflow/agents/thread_state.py": "daa251234bbdfe05c101bcdf9eeb5ad622e3059d0d88c3c05159f7d634b517df",
+    "backend/packages/harness/deerflow/tools/builtins/task_tool.py": "cb311c98ed08ed7ec338cfb9732da30cf34113764d365e49618a878b86885ae4",
+    "backend/packages/harness/deerflow/tools/tools.py": "ef0353b246b28d0eff5109032c0a9c3c40a2990196a2c163bb18650a2e441896",
+    "backend/packages/harness/pyproject.toml": "abc9e9af84fcf7ca285a8069651d9906bbe8697e1326a34e1a0d21346e10c435",
+    "backend/pyproject.toml": "e53aa256a98598ec14c1f3540967a550b5ad7bf836f5328d6224d7769769eb03",
+    "backend/uv.lock": "968b3ad363735fe1a583dc958034a6776cfd7bcd67cc13a5726d7bc2e1f96dcb"
+  },
+  "stars_observed": 86404,
+  "stars_observed_on": "2026-12-13"
+}

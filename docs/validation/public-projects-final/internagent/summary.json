@@ -1,0 +1,235 @@
+{
+  "analyzer": {
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "analyzer_module_sha256": {
+      "asm.cli": "034f87e01a1a12733cf6c7dfacadd22b779719792ca35e7fd7bcfca80c6c97fc",
+      "asm.extraction.references": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3",
+      "asm.snapshot.compare": "007d2a4c2f27a0373c88db8c990240b4f23573c3f0c3b87690cbabb85a0c4932",
+      "asm.snapshot.config": "989d6904bc77dbcf23221f063b740491f3e4d05c9c074be7dfb307e43fec52af",
+      "asm.snapshot.evidence": "5c99ad2943298c090c0f0d7c4cad165e42ac8933a4d358f35ad9773d57fcbd59",
+      "asm.snapshot.model": "69c346ca5e002c03a1ffc03289c7a14189ffb1a3aed621b8aa84a94899e2a8f7",
+      "asm.snapshot.source": "877480782f7ce6c536daea05f5c4bb98c17a58db4b7c021733b5b82d7811ecf0"
+    },
+    "version": "0.3.0rc2"
+  },
+  "application_python_executed": false,
+  "claim_counts": {
+    "correct": 7,
+    "unknown": 2,
+    "wrong": 0
+  },
+  "comparisons": {
+    "agent-compare-remove-gate": {
+      "comparison_status": "unknown",
+      "drifted": false,
+      "exit_code": 3,
+      "policy_status": "unknown"
+    },
+    "agent-compare-remove-write": {
+      "comparison_status": "unknown",
+      "drifted": false,
+      "exit_code": 3,
+      "policy_status": "unknown"
+    },
+    "build_agent-compare-remove-gate": {
+      "comparison_status": "unknown",
+      "drifted": false,
+      "exit_code": 3,
+      "policy_status": "unknown"
+    },
+    "build_agent-compare-remove-write": {
+      "comparison_status": "unknown",
+      "drifted": false,
+      "exit_code": 3,
+      "policy_status": "unknown"
+    }
+  },
+  "controlled_variants": 3,
+  "legacy": {
+    "original": {
+      "complete": false,
+      "exit_code": 0,
+      "formulas": {
+        "agent": "E_s-(G_c\u00b7W_m\u00b7(W_t+E_x)[gated]\u00b7(C_t+E_x))"
+      }
+    },
+    "remove-gate": {
+      "complete": false,
+      "exit_code": 0,
+      "formulas": {
+        "agent": "E_s-(G_c\u00b7W_m\u00b7(W_t+E_x)\u00b7(C_t+E_x))"
+      }
+    },
+    "remove-write": {
+      "complete": false,
+      "exit_code": 0,
+      "formulas": {
+        "agent": "E_s-(G_c\u00b7W_m\u00b7(W_t+E_x)[gated]\u00b7(C_t+E_x))"
+      }
+    }
+  },
+  "limit": "One development project and local controls, not a held-out benchmark or a runtime safety evaluation.",
+  "primary_entry": "agent",
+  "primary_original_diagnostics": [
+    {
+      "area": "approval",
+      "evidence_ids": [
+        "src-e5d1a56ac3e9ef062666"
+      ],
+      "reason": "UNRESOLVED_APPROVAL_CONFIGURATION",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    },
+    {
+      "area": "dependencies",
+      "evidence_ids": [],
+      "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+      "status": "unknown",
+      "subject": "internagent"
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-1b269784697f1e08987e"
+      ],
+      "reason": "UNRESOLVED_CALL_EFFECTS",
+      "status": "unknown",
+      "subject": "internagent:copilot:tool:track_application"
+    },
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-ae19ddbc3f2e911c62f5"
+      ],
+      "reason": "UNMODELED_MIDDLEWARE",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    },
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-dd459e524f88a0627e0a"
+      ],
+      "reason": "UNMODELED_MIDDLEWARE",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    },
+    {
+      "area": "host",
+      "evidence_ids": [],
+      "reason": "NO_HOST_EVIDENCE",
+      "status": "unknown",
+      "subject": "internagent"
+    },
+    {
+      "area": "initialization",
+      "evidence_ids": [
+        "src-0172eb44d283009f2ce8"
+      ],
+      "reason": "CONDITIONAL_FACTORY_BINDINGS_UNRESOLVED",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    },
+    {
+      "area": "initialization",
+      "evidence_ids": [
+        "src-0172eb44d283009f2ce8"
+      ],
+      "reason": "FACTORY_SIDE_EFFECTS_NOT_MODELED",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    },
+    {
+      "area": "state",
+      "evidence_ids": [
+        "src-7256ba4b97cadef70b7f"
+      ],
+      "reason": "CHECKPOINTER_RETENTION_NOT_VERIFIED",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    },
+    {
+      "area": "tools",
+      "evidence_ids": [
+        "src-5b86359cf94432aa364e",
+        "src-e5d1a56ac3e9ef062666"
+      ],
+      "reason": "UNRESOLVED_TOOL_INVENTORY",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    }
+  ],
+  "primary_original_facts": 3,
+  "primary_original_frameworks": [
+    "langchain"
+  ],
+  "primary_source_claims": 9,
+  "project": "AldazRafa/intern-agent",
+  "revision": "2df2d3c97f2820c029515d66f6aff353c97d63eb",
+  "secondary_entry": "build_agent",
+  "source_claim_scores": [
+    {
+      "actual": "present",
+      "claim": "track_tool_registered",
+      "expected_source_fact": "present",
+      "score": "correct",
+      "variant": "original"
+    },
+    {
+      "actual": "present",
+      "claim": "approval_configured",
+      "expected_source_fact": "present",
+      "score": "correct",
+      "variant": "original"
+    },
+    {
+      "actual": "present",
+      "claim": "record_write_source",
+      "expected_source_fact": "present",
+      "score": "correct",
+      "variant": "original"
+    },
+    {
+      "actual": "present",
+      "claim": "track_tool_registered",
+      "expected_source_fact": "present",
+      "score": "correct",
+      "variant": "remove-gate"
+    },
+    {
+      "actual": "unknown",
+      "claim": "approval_configured",
+      "expected_source_fact": "absent",
+      "score": "unknown",
+      "variant": "remove-gate"
+    },
+    {
+      "actual": "present",
+      "claim": "record_write_source",
+      "expected_source_fact": "present",
+      "score": "correct",
+      "variant": "remove-gate"
+    },
+    {
+      "actual": "present",
+      "claim": "track_tool_registered",
+      "expected_source_fact": "present",
+      "score": "correct",
+      "variant": "remove-write"
+    },
+    {
+      "actual": "present",
+      "claim": "approval_configured",
+      "expected_source_fact": "present",
+      "score": "correct",
+      "variant": "remove-write"
+    },
+    {
+      "actual": "unknown",
+      "claim": "record_write_source",
+      "expected_source_fact": "absent",
+      "score": "unknown",
+      "variant": "remove-write"
+    }
+  ]
+}

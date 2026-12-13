@@ -1,0 +1,355 @@
+{
+  "analyzer": {
+    "adapter_version": "langchain-family/0.3.0rc3",
+    "analyzer_module_sha256": {
+      "asm.cli": "034f87e01a1a12733cf6c7dfacadd22b779719792ca35e7fd7bcfca80c6c97fc",
+      "asm.extraction.references": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3",
+      "asm.snapshot.compare": "007d2a4c2f27a0373c88db8c990240b4f23573c3f0c3b87690cbabb85a0c4932",
+      "asm.snapshot.config": "989d6904bc77dbcf23221f063b740491f3e4d05c9c074be7dfb307e43fec52af",
+      "asm.snapshot.evidence": "5c99ad2943298c090c0f0d7c4cad165e42ac8933a4d358f35ad9773d57fcbd59",
+      "asm.snapshot.model": "0a055b3458956e2fbb05a26d49474102fc64c555873a8df3a935e0d8ba313c19",
+      "asm.snapshot.source": "1a50360264dd5095660d4bd5c2423ca3052beec33f5497fcdfa060df0a639a4a"
+    },
+    "version": "0.3.0rc3"
+  },
+  "application_python_executed": false,
+  "framework_classification": "Native LangGraph; archived upstream main",
+  "independent_review_required": false,
+  "limits": [
+    "Frozen positive source labels are not an ecosystem accuracy estimate",
+    "Exit 0 from snapshot means an artifact was generated, not application validation",
+    "Self-comparison UNKNOWN is not a behavioral test or a failing-policy detection rate",
+    "New assertions require independent review; unchanged labels are never retuned here"
+  ],
+  "oracle_sha256": "916b8803e1dea4bbb98f73a9c59a49f519ed50d4e3b6f5006c2261b8729c6ab2",
+  "project": "langchain-ai/open_deep_research",
+  "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+  "runtime_or_approval_negative_control_denominator": 0,
+  "schema_version": "1",
+  "scopes": [
+    {
+      "claim_counts": {
+        "correct": 12,
+        "unknown": 8,
+        "wrong": 0
+      },
+      "claims": [
+        {
+          "claim": "Selected entry is a compiled native LangGraph StateGraph",
+          "determination": "correct",
+          "id": "ODR01"
+        },
+        {
+          "claim": "Selected graph retains source evidence for its compile call",
+          "determination": "unknown",
+          "id": "ODR02"
+        },
+        {
+          "claim": "Main graph registers node clarify_with_user",
+          "determination": "correct",
+          "id": "ODR03"
+        },
+        {
+          "claim": "Main graph registers node write_research_brief",
+          "determination": "correct",
+          "id": "ODR04"
+        },
+        {
+          "claim": "Main graph registers node research_supervisor",
+          "determination": "correct",
+          "id": "ODR05"
+        },
+        {
+          "claim": "Main graph registers node final_report_generation",
+          "determination": "correct",
+          "id": "ODR06"
+        },
+        {
+          "claim": "Main fixed route __start__ to clarify_with_user",
+          "determination": "correct",
+          "id": "ODR07"
+        },
+        {
+          "claim": "Main fixed route research_supervisor to final_report_generation",
+          "determination": "correct",
+          "id": "ODR08"
+        },
+        {
+          "claim": "Main fixed route final_report_generation to __end__",
+          "determination": "correct",
+          "id": "ODR09"
+        },
+        {
+          "claim": "research_supervisor is the nested compiled supervisor graph",
+          "determination": "correct",
+          "id": "ODR10"
+        },
+        {
+          "claim": "Nested supervisor graph registers node supervisor",
+          "determination": "correct",
+          "id": "ODR11"
+        },
+        {
+          "claim": "Nested supervisor graph registers node supervisor_tools",
+          "determination": "correct",
+          "id": "ODR12"
+        },
+        {
+          "claim": "Nested supervisor fixed route START to supervisor",
+          "determination": "correct",
+          "id": "ODR13"
+        },
+        {
+          "claim": "Command may route clarify_with_user to write_research_brief",
+          "determination": "unknown",
+          "id": "ODR14"
+        },
+        {
+          "claim": "Command may route clarify_with_user to __end__",
+          "determination": "unknown",
+          "id": "ODR15"
+        },
+        {
+          "claim": "Command may route write_research_brief to research_supervisor",
+          "determination": "unknown",
+          "id": "ODR16"
+        },
+        {
+          "claim": "Command may route supervisor to supervisor_tools",
+          "determination": "unknown",
+          "id": "ODR17"
+        },
+        {
+          "claim": "Command may route supervisor_tools to supervisor",
+          "determination": "unknown",
+          "id": "ODR18"
+        },
+        {
+          "claim": "Supervisor tool handler can delegate to the researcher subgraph through ainvoke",
+          "determination": "unknown",
+          "id": "ODR19"
+        },
+        {
+          "claim": "Reachable researcher StateGraph is represented with construction evidence",
+          "determination": "unknown",
+          "id": "ODR20"
+        }
+      ],
+      "coverage": [
+        {
+          "area": "dependencies",
+          "evidence_ids": [],
+          "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+          "status": "unknown",
+          "subject": "open-deep-research"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-332b1235c8b189c0d21e"
+          ],
+          "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+          "status": "unknown",
+          "subject": "open-deep-research:main:node:research_supervisor:node:supervisor_tools"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-6bf2d8e55c61bf24eb9e"
+          ],
+          "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+          "status": "unknown",
+          "subject": "open-deep-research:main:node:clarify_with_user"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-9a56b1cf9e9345cf356f"
+          ],
+          "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+          "status": "unknown",
+          "subject": "open-deep-research:main:node:research_supervisor:node:supervisor"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-b9ca6e8673e0e1fbc78b"
+          ],
+          "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+          "status": "unknown",
+          "subject": "open-deep-research:main:node:write_research_brief"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-cf38e63c2c1ffac0727d"
+          ],
+          "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+          "status": "unknown",
+          "subject": "open-deep-research:main:node:final_report_generation"
+        },
+        {
+          "area": "host",
+          "evidence_ids": [],
+          "reason": "NO_HOST_EVIDENCE",
+          "status": "unknown",
+          "subject": "open-deep-research"
+        },
+        {
+          "area": "routing",
+          "evidence_ids": [
+            "src-332b1235c8b189c0d21e"
+          ],
+          "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+          "status": "unknown",
+          "subject": "open-deep-research:main:node:research_supervisor"
+        },
+        {
+          "area": "routing",
+          "evidence_ids": [
+            "src-332b1235c8b189c0d21e"
+          ],
+          "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+          "status": "unknown",
+          "subject": "open-deep-research:main:node:research_supervisor:node:supervisor_tools"
+        },
+        {
+          "area": "routing",
+          "evidence_ids": [
+            "src-637428942f375ffbe57e"
+          ],
+          "reason": "PARTIAL_GRAPH_ROUTES",
+          "status": "unknown",
+          "subject": "open-deep-research:main"
+        },
+        {
+          "area": "routing",
+          "evidence_ids": [
+            "src-6bf2d8e55c61bf24eb9e"
+          ],
+          "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+          "status": "unknown",
+          "subject": "open-deep-research:main"
+        },
+        {
+          "area": "routing",
+          "evidence_ids": [
+            "src-6bf2d8e55c61bf24eb9e"
+          ],
+          "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+          "status": "unknown",
+          "subject": "open-deep-research:main:node:clarify_with_user"
+        },
+        {
+          "area": "routing",
+          "evidence_ids": [
+            "src-71fb6a2f266793c7d42f"
+          ],
+          "reason": "PARTIAL_GRAPH_ROUTES",
+          "status": "unknown",
+          "subject": "open-deep-research:main:node:research_supervisor"
+        },
+        {
+          "area": "routing",
+          "evidence_ids": [
+            "src-9a56b1cf9e9345cf356f"
+          ],
+          "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+          "status": "unknown",
+          "subject": "open-deep-research:main:node:research_supervisor"
+        },
+        {
+          "area": "routing",
+          "evidence_ids": [
+            "src-9a56b1cf9e9345cf356f"
+          ],
+          "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+          "status": "unknown",
+          "subject": "open-deep-research:main:node:research_supervisor:node:supervisor"
+        },
+        {
+          "area": "routing",
+          "evidence_ids": [
+            "src-b9ca6e8673e0e1fbc78b"
+          ],
+          "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+          "status": "unknown",
+          "subject": "open-deep-research:main"
+        },
+        {
+          "area": "routing",
+          "evidence_ids": [
+            "src-b9ca6e8673e0e1fbc78b"
+          ],
+          "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+          "status": "unknown",
+          "subject": "open-deep-research:main:node:write_research_brief"
+        },
+        {
+          "area": "routing",
+          "evidence_ids": [
+            "src-cf38e63c2c1ffac0727d"
+          ],
+          "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+          "status": "unknown",
+          "subject": "open-deep-research:main"
+        },
+        {
+          "area": "routing",
+          "evidence_ids": [
+            "src-cf38e63c2c1ffac0727d"
+          ],
+          "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+          "status": "unknown",
+          "subject": "open-deep-research:main:node:final_report_generation"
+        },
+        {
+          "area": "routing",
+          "evidence_ids": [
+            "src-e77cbf15bd5b873e6181"
+          ],
+          "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+          "status": "unknown",
+          "subject": "open-deep-research:main"
+        },
+        {
+          "area": "routing",
+          "evidence_ids": [
+            "src-e77cbf15bd5b873e6181"
+          ],
+          "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+          "status": "unknown",
+          "subject": "open-deep-research:main:node:research_supervisor"
+        }
+      ],
+      "entrypoints": {
+        "main": "src/open_deep_research/deep_researcher.py:deep_researcher"
+      },
+      "first_reviewed_assertions_reproduced": true,
+      "formula": {
+        "open-deep-research:main": "E_s-W_s",
+        "open-deep-research:main:node:clarify_with_user": "E_s",
+        "open-deep-research:main:node:final_report_generation": "E_s",
+        "open-deep-research:main:node:research_supervisor": "E_s-W_s",
+        "open-deep-research:main:node:research_supervisor:node:supervisor": "E_s",
+        "open-deep-research:main:node:research_supervisor:node:supervisor_tools": "E_s",
+        "open-deep-research:main:node:write_research_brief": "E_s"
+      },
+      "frameworks": [
+        "langgraph"
+      ],
+      "included_in_primary_counts": true,
+      "scope": "main",
+      "scoring": "frozen_selectors",
+      "self_comparison": {
+        "drifted": false,
+        "exit_code": 3,
+        "policy_status": "not_requested",
+        "status": "unknown"
+      },
+      "snapshot_exit_code": 0,
+      "unsupported_runtime_claims": []
+    }
+  ],
+  "target_dependencies_installed": false
+}

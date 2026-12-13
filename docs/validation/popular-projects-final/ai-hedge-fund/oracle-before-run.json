@@ -1,0 +1,290 @@
+{
+  "schema_version": "1",
+  "repository": "virattt/ai-hedge-fund",
+  "revision": "4b9a91e472baa05fe7c6fed0804fee8370b2fdb0",
+  "branch": "main",
+  "source_root": "/tmp/asm-popular-ai-hedge-fund",
+  "entrypoint": "hedge_fund/run.py:main",
+  "entry_selection_reason": "pyproject.toml [tool.poetry.scripts] aihf = hedge_fund.run:main; current README documents aihf. The full CLI orchestration entry is retained, not an isolated model helper.",
+  "framework_classification": {
+    "language": "Python",
+    "uses_langchain_model_clients": true,
+    "native_langgraph": false,
+    "langchain_agent_constructor_found": false,
+    "deep_agents_constructor_found": false,
+    "orchestration": "custom Fund/advance/paper/backtest pipeline"
+  },
+  "scope_label": "Python application using LangChain model clients with custom orchestration; not a native LangGraph agent application",
+  "scan_before_test": {
+    "command": "rg create_agent|create_react_agent|StateGraph|AgentExecutor|create_deep_agent|from langgraph|import langgraph|from langchain.agents|import deepagents hedge_fund pyproject.toml",
+    "matches": 0
+  },
+  "config": {
+    "schema_version": "1",
+    "application": {
+      "id": "ai-hedge-fund",
+      "profile": "source",
+      "entrypoints": {
+        "main": "hedge_fund/run.py:main"
+      }
+    }
+  },
+  "evidence": [
+    {
+      "path": "README.md",
+      "sha256": "ec6e2890cf433fbda716d78918e80dac439d4d8bcf6e9a36276201cb31508ffd"
+    },
+    {
+      "path": "hedge_fund/fund/spec.py",
+      "sha256": "381c4fbce2a1469285b6d642f14db79aa294ca2ab0faa75da326b9e00ab4f4a8"
+    },
+    {
+      "path": "hedge_fund/llm/client.py",
+      "sha256": "f642116fe82277b05f3cbec1d2bb28315ef0bccb4222d76eb1fd11e2b01bb511"
+    },
+    {
+      "path": "hedge_fund/paper/tick.py",
+      "sha256": "e2574288e8c95c7dc096baf3b6be2706beff43f4c88d6d5c6809bf1ef2cc9113"
+    },
+    {
+      "path": "hedge_fund/pipeline/session.py",
+      "sha256": "e0b6383398aa1ef1c978273eb59c71f2252f22df209a07dcf992029f58d781a0"
+    },
+    {
+      "path": "hedge_fund/pipeline/stages.py",
+      "sha256": "1017c275b637de62dddd3003b29fd242a45fb8e9baf31c104caaa658335d62b1"
+    },
+    {
+      "path": "hedge_fund/run.py",
+      "sha256": "54e6ac162a5cc01782e93f534adb14d0408a29f3f1c7461a60e58800c5f927dc"
+    },
+    {
+      "path": "hedge_fund/signals/llm_agent.py",
+      "sha256": "1037b32500dd0ba361c89128525aba0b79b263e1d9d8a8077d217a9eb2d3159e"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "bb00c9572139962a6ea3c27420c02522181d3d76ea97f18c5d3927bbc907bfb5"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "The documented CLI main has a no-command route to HedgeFundApp().run().",
+      "expected": "present",
+      "kind": "source_structural_relationship",
+      "conditions": "No command argument.",
+      "evidence": [
+        {
+          "path": "hedge_fund/run.py",
+          "start_line": 91,
+          "end_line": 106,
+          "sha256": "54e6ac162a5cc01782e93f534adb14d0408a29f3f1c7461a60e58800c5f927dc",
+          "url": "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/hedge_fund/run.py#L91-L106"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "claim": "The backtest CLI route constructs Fund(spec, blind=True) before invoking backtest_fund.",
+      "expected": "present",
+      "kind": "source_structural_relationship",
+      "conditions": "Backtest command with a loaded mandate.",
+      "evidence": [
+        {
+          "path": "hedge_fund/run.py",
+          "start_line": 213,
+          "end_line": 236,
+          "sha256": "54e6ac162a5cc01782e93f534adb14d0408a29f3f1c7461a60e58800c5f927dc",
+          "url": "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/hedge_fund/run.py#L213-L236"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "claim": "The paper tick CLI route calls the paper tick function with the deployed fund directory and data client.",
+      "expected": "present",
+      "kind": "source_structural_relationship",
+      "conditions": "Paper tick command without --again.",
+      "evidence": [
+        {
+          "path": "hedge_fund/run.py",
+          "start_line": 286,
+          "end_line": 299,
+          "sha256": "54e6ac162a5cc01782e93f534adb14d0408a29f3f1c7461a60e58800c5f927dc",
+          "url": "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/hedge_fund/run.py#L286-L299"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "claim": "The paper execution composition calls default Fund construction, creates PaperBroker, invokes advance, and then appends the returned record to Ledger.",
+      "expected": "present",
+      "kind": "source_structural_relationship",
+      "conditions": "Normal _run path; no injected fund/builder and no exception.",
+      "evidence": [
+        {
+          "path": "hedge_fund/paper/tick.py",
+          "start_line": 244,
+          "end_line": 267,
+          "sha256": "e2574288e8c95c7dc096baf3b6be2706beff43f4c88d6d5c6809bf1ef2cc9113",
+          "url": "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/hedge_fund/paper/tick.py#L244-L267"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "claim": "Fund builds strategy staff by selecting classes from ALPHA_MODEL_REGISTRY and invoking each class with configured parameters.",
+      "expected": "present",
+      "kind": "source_structural_relationship",
+      "conditions": "No injected models map; membership varies with mandate configuration.",
+      "evidence": [
+        {
+          "path": "hedge_fund/fund/spec.py",
+          "start_line": 363,
+          "end_line": 382,
+          "sha256": "381c4fbce2a1469285b6d642f14db79aa294ca2ab0faa75da326b9e00ab4f4a8",
+          "url": "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/hedge_fund/fund/spec.py#L363-L382"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "claim": "The advance session flow calls reconcile before optional execution of a pending decision.",
+      "expected": "present",
+      "kind": "source_structural_relationship",
+      "conditions": "Valid, completed, non-halted session; execute_decision only when state.pending is present.",
+      "evidence": [
+        {
+          "path": "hedge_fund/pipeline/session.py",
+          "start_line": 154,
+          "end_line": 172,
+          "sha256": "e0b6383398aa1ef1c978273eb59c71f2252f22df209a07dcf992029f58d781a0",
+          "url": "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/hedge_fund/pipeline/session.py#L154-L172"
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "claim": "After execution and marking, advance routes to assess_fund on the rebalance branch, with a separate stop-out branch.",
+      "expected": "present",
+      "kind": "source_structural_relationship",
+      "conditions": "Assessment requires rebalance and no stop-out branch.",
+      "evidence": [
+        {
+          "path": "hedge_fund/pipeline/session.py",
+          "start_line": 174,
+          "end_line": 191,
+          "sha256": "e0b6383398aa1ef1c978273eb59c71f2252f22df209a07dcf992029f58d781a0",
+          "url": "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/hedge_fund/pipeline/session.py#L174-L191"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "claim": "assess_fund invokes each staffed model.predict for each selected ticker and blends the resulting signals.",
+      "expected": "present",
+      "kind": "source_structural_relationship",
+      "conditions": "Configured strategy/model staff and universe; not a fixed number of agents.",
+      "evidence": [
+        {
+          "path": "hedge_fund/pipeline/stages.py",
+          "start_line": 74,
+          "end_line": 102,
+          "sha256": "1017c275b637de62dddd3003b29fd242a45fb8e9baf31c104caaa658335d62b1",
+          "url": "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/hedge_fund/pipeline/stages.py#L74-L102"
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "claim": "assess_fund passes netted weights through apply_limits before validate_targets.",
+      "expected": "present",
+      "kind": "source_structural_relationship",
+      "conditions": "Source call order only; no runtime risk-enforcement assertion.",
+      "evidence": [
+        {
+          "path": "hedge_fund/pipeline/stages.py",
+          "start_line": 112,
+          "end_line": 135,
+          "sha256": "1017c275b637de62dddd3003b29fd242a45fb8e9baf31c104caaa658335d62b1",
+          "url": "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/hedge_fund/pipeline/stages.py#L112-L135"
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "claim": "LLMAgent initialization wires an injected LLM/cache or the make_llm and PromptCache defaults.",
+      "expected": "present",
+      "kind": "source_structural_relationship",
+      "conditions": "Default dependencies used only when no instances are injected.",
+      "evidence": [
+        {
+          "path": "hedge_fund/signals/llm_agent.py",
+          "start_line": 49,
+          "end_line": 64,
+          "sha256": "1037b32500dd0ba361c89128525aba0b79b263e1d9d8a8077d217a9eb2d3159e",
+          "url": "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/hedge_fund/signals/llm_agent.py#L49-L64"
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "claim": "LLMAgent.predict checks PromptCache, may call the LLM complete interface, and writes parsed results or errors back through the cache interface.",
+      "expected": "present",
+      "kind": "source_structural_relationship",
+      "conditions": "LLM call only on cache miss; actual cache persistence and invocation unobserved.",
+      "evidence": [
+        {
+          "path": "hedge_fund/signals/llm_agent.py",
+          "start_line": 89,
+          "end_line": 126,
+          "sha256": "1037b32500dd0ba361c89128525aba0b79b263e1d9d8a8077d217a9eb2d3159e",
+          "url": "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/hedge_fund/signals/llm_agent.py#L89-L126"
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "claim": "make_llm constructs provider-specific LangChain chat model clients and wraps them in ChatLLM.",
+      "expected": "present",
+      "kind": "source_structural_relationship",
+      "conditions": "Provider/configuration dependent; native Jev path is a separate branch.",
+      "evidence": [
+        {
+          "path": "hedge_fund/llm/client.py",
+          "start_line": 225,
+          "end_line": 286,
+          "sha256": "f642116fe82277b05f3cbec1d2bb28315ef0bccb4222d76eb1fd11e2b01bb511",
+          "url": "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/hedge_fund/llm/client.py#L225-L286"
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "claim": "ChatLLM.complete invokes or streams its supplied chat client based on whether a token listener is configured.",
+      "expected": "present",
+      "kind": "source_structural_relationship",
+      "conditions": "Source interface wiring; no model network call executed.",
+      "evidence": [
+        {
+          "path": "hedge_fund/llm/client.py",
+          "start_line": 84,
+          "end_line": 103,
+          "sha256": "f642116fe82277b05f3cbec1d2bb28315ef0bccb4222d76eb1fd11e2b01bb511",
+          "url": "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/hedge_fund/llm/client.py#L84-L103"
+        }
+      ]
+    }
+  ],
+  "runtime_caveats": [
+    "No target imports or execution, model calls, provider requests, paper trades, or file writes were performed.",
+    "Mandate, command, universe, provider and injected components are dynamic; claims identify source-reachable relationships under stated branches.",
+    "LangChain chat-model usage does not establish a LangChain agent factory, LangGraph graph, delegation boundary, approval gate, effective permission, or durable persistence.",
+    "No tool execution or approval claim is inferred from a model client name.",
+    "Missing report relationships in an incomplete scope are unknown, not absent."
+  ],
+  "scoring_rule": "Score each frozen positive source claim correct only if ASM independently recovers its relationship, wrong only on a contradictory determination, otherwise unknown. In particular a placeholder for the configured application/component is not recovery of any positive claim.",
+  "asm_runs_before_freeze": 0,
+  "frozen_at_utc": "2026-12-13T13:35:23.368172+00:00"
+}

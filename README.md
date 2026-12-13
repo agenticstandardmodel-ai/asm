@@ -10,6 +10,49 @@
 
 An agent's tool list can describe read-only access while its harness also supplies filesystem writes, code execution, or delegation. ASM makes the recognized structure inspectable. It does not execute the target agent, import its framework, or call a model. No model API key is needed for analysis.
 
+## Next release: application structural tests
+
+This branch prepares **0.3.0rc3**. Its new `asm snapshot` and `asm compare`
+commands analyze explicitly configured applications across **LangChain,
+LangGraph, and Deep Agents**. They compare a versioned graph of tools, approval
+rules, delegation, routing, backends, and named state targets. The formula remains
+the readable summary; graph relationships can change even when it does not.
+
+The application graph fingerprint is distinct from ASM's theoretical structural
+identity. Snapshot drawings reuse the original 20 elements, formulas and boundary
+notation through `asm snapshot --format mermaid` or `--format dot`; their coverage
+diagnostics identify the parts that remain unresolved.
+
+Source facts, deployment inventory, and controlled-test observations remain
+separate. Required missing or mismatched evidence produces **UNKNOWN**, while a
+supported contradiction produces **FAIL**. A passing gate configuration cannot
+stand in for a functioning host or a successful record write.
+
+Current application coverage is limited. The expanded public-repository test
+recovers part of Open Deep Research, while the selected current Open SWE,
+DeerFlow, and GPT Researcher entrypoints remain unresolved. Rc3 also fixes a
+routing-completeness error found by that review. Read the
+[public-application results and next coverage work](docs/POPULAR_PROJECT_EVALUATION.md)
+before treating framework recognition as application support.
+
+Try the candidate from this checkout with no framework or model key:
+
+```bash
+python -m pip install .
+python examples/snapshot_demo.py
+```
+
+The demo keeps the tool and gate, removes one record write, and shows the three
+independent findings. The candidate is not published to PyPI by ordinary PRs or
+pushes. The published 0.2 commands below retain their behavior.
+
+[Application snapshot guide](docs/APPLICATION_SNAPSHOTS.md) ·
+[Engineering decisions](docs/RELEASE_0_3_PLAN.md) ·
+[Tested framework versions](docs/framework-compatibility.md) ·
+[Original-project retest and theory](docs/ORIGINAL_PROJECT_EVALUATION.md) ·
+[Expanded public-repository evaluation](docs/POPULAR_PROJECT_EVALUATION.md) ·
+[Held-out evaluation](docs/heldout-evaluation.md)
+
 ## Install
 
 Use Python **3.10 or later** in a virtual environment:

@@ -1,0 +1,14 @@
+flowchart LR
+  subgraph internagent_copilot ["internagent:copilot"]
+    internagent_copilot_E_s(("E_s"))
+    internagent_copilot_G_c(("G_c"))
+    internagent_copilot_W_m(("W_m"))
+    internagent_copilot_W_t_F_s["W_t+F_s [gated]"]
+    internagent_copilot_C_t_E_x["C_t+E_x"]
+    internagent_copilot_I_ext(["I_ext"])
+  end
+  internagent_copilot_E_s --- internagent_copilot_G_c
+  internagent_copilot_E_s --- internagent_copilot_W_m
+  internagent_copilot_E_s --- internagent_copilot_W_t_F_s
+  internagent_copilot_E_s --- internagent_copilot_C_t_E_x
+  internagent_copilot_I_ext -.-> internagent_copilot_E_s

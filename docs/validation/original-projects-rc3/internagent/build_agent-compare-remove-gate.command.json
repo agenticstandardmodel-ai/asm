@@ -1,0 +1,18 @@
+{
+  "command": [
+    "<installed-python>",
+    "-I",
+    "-m",
+    "asm.cli",
+    "compare",
+    "<evaluation>/build_agent-original.json",
+    "<evaluation>/build_agent-remove-gate.json",
+    "--policy",
+    "<evaluation>/policy.json",
+    "--fail-on-drift",
+    "--format",
+    "json"
+  ],
+  "exit_code": 3,
+  "stderr": ""
+}

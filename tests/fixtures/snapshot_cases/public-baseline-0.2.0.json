@@ -1,0 +1,353 @@
+{
+  "asm_version": "0.2.0",
+  "package": "agentic-structural-model==0.2.0",
+  "method": "Installed published wheel; static extraction only. Local variants are not upstream releases. No target modules imported or executed.",
+  "runs": [
+    {
+      "project": "kagent",
+      "revision": "c9dd910ee46acfbd10e77f246fe4977f7d5146c6",
+      "path": "python/packages/kagent-langgraph/src/kagent/langgraph/_a2a.py",
+      "source_url": "https://raw.githubusercontent.com/kagent-dev/kagent/c9dd910ee46acfbd10e77f246fe4977f7d5146c6/python/packages/kagent-langgraph/src/kagent/langgraph/_a2a.py",
+      "variant": "original",
+      "source_sha256": "2222314522e6b6e735a876dbcc943cb5d6b3ec98f31ae20d17dadb2155408100",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "error: no registered adapter recognized an agent construction in this source. Known adapters: deepagents, langchain-generic\n"
+    },
+    {
+      "project": "kagent",
+      "revision": "c9dd910ee46acfbd10e77f246fe4977f7d5146c6",
+      "path": "python/packages/kagent-langgraph/src/kagent/langgraph/_converters.py",
+      "source_url": "https://raw.githubusercontent.com/kagent-dev/kagent/c9dd910ee46acfbd10e77f246fe4977f7d5146c6/python/packages/kagent-langgraph/src/kagent/langgraph/_converters.py",
+      "variant": "original",
+      "source_sha256": "f877ffb298bce08170b9701cc1d41552e119ed2bd0ed52d5ddeb9c784279b520",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "error: no registered adapter recognized an agent construction in this source. Known adapters: deepagents, langchain-generic\n"
+    },
+    {
+      "project": "kagent",
+      "revision": "c9dd910ee46acfbd10e77f246fe4977f7d5146c6",
+      "path": "python/packages/kagent-langgraph/src/kagent/langgraph/_executor.py",
+      "source_url": "https://raw.githubusercontent.com/kagent-dev/kagent/c9dd910ee46acfbd10e77f246fe4977f7d5146c6/python/packages/kagent-langgraph/src/kagent/langgraph/_executor.py",
+      "variant": "original",
+      "source_sha256": "d1849bea0ea4041a6106b7335c91b3b4dd15f8a735e5a6e7f06189035ec2ec28",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "error: no registered adapter recognized an agent construction in this source. Known adapters: deepagents, langchain-generic\n"
+    },
+    {
+      "project": "kagent",
+      "revision": "c9dd910ee46acfbd10e77f246fe4977f7d5146c6",
+      "path": "python/samples/langgraph/hitl-tools/hitl_tools/agent.py",
+      "source_url": "https://raw.githubusercontent.com/kagent-dev/kagent/c9dd910ee46acfbd10e77f246fe4977f7d5146c6/python/samples/langgraph/hitl-tools/hitl_tools/agent.py",
+      "variant": "original",
+      "source_sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "error: no registered adapter recognized an agent construction in this source. Known adapters: deepagents, langchain-generic\n"
+    },
+    {
+      "project": "kagent",
+      "revision": "872e745269ff53717c0811b9cb9b19b9dc469a2f",
+      "path": "python/packages/kagent-langgraph/src/kagent/langgraph/_a2a.py",
+      "source_url": "https://raw.githubusercontent.com/kagent-dev/kagent/872e745269ff53717c0811b9cb9b19b9dc469a2f/python/packages/kagent-langgraph/src/kagent/langgraph/_a2a.py",
+      "variant": "original",
+      "source_sha256": "86d137de782bcee369b37884fd71cb8ebb81cfe2d4fb95a41a306207097d0cd6",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "error: no registered adapter recognized an agent construction in this source. Known adapters: deepagents, langchain-generic\n"
+    },
+    {
+      "project": "kagent",
+      "revision": "872e745269ff53717c0811b9cb9b19b9dc469a2f",
+      "path": "python/packages/kagent-langgraph/src/kagent/langgraph/_converters.py",
+      "source_url": "https://raw.githubusercontent.com/kagent-dev/kagent/872e745269ff53717c0811b9cb9b19b9dc469a2f/python/packages/kagent-langgraph/src/kagent/langgraph/_converters.py",
+      "variant": "original",
+      "source_sha256": "607952c07b1f46b24d9489c0aa4e0b0297a58bbecc88684f29fcbdee716afa7d",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "error: no registered adapter recognized an agent construction in this source. Known adapters: deepagents, langchain-generic\n"
+    },
+    {
+      "project": "kagent",
+      "revision": "872e745269ff53717c0811b9cb9b19b9dc469a2f",
+      "path": "python/packages/kagent-langgraph/src/kagent/langgraph/_executor.py",
+      "source_url": "https://raw.githubusercontent.com/kagent-dev/kagent/872e745269ff53717c0811b9cb9b19b9dc469a2f/python/packages/kagent-langgraph/src/kagent/langgraph/_executor.py",
+      "variant": "original",
+      "source_sha256": "92bbdb4e8d04bc77e31b43eb911e185635d0edab70528030f7701cc385f143cf",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "error: no registered adapter recognized an agent construction in this source. Known adapters: deepagents, langchain-generic\n"
+    },
+    {
+      "project": "kagent",
+      "revision": "872e745269ff53717c0811b9cb9b19b9dc469a2f",
+      "path": "python/samples/langgraph/hitl-tools/hitl_tools/agent.py",
+      "source_url": "https://raw.githubusercontent.com/kagent-dev/kagent/872e745269ff53717c0811b9cb9b19b9dc469a2f/python/samples/langgraph/hitl-tools/hitl_tools/agent.py",
+      "variant": "original",
+      "source_sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "error: no registered adapter recognized an agent construction in this source. Known adapters: deepagents, langchain-generic\n"
+    },
+    {
+      "project": "InternAgent",
+      "revision": "2df2d3c97f2820c029515d66f6aff353c97d63eb",
+      "path": "backend/app/agents/orchestrator.py",
+      "source_url": "https://raw.githubusercontent.com/AldazRafa/intern-agent/2df2d3c97f2820c029515d66f6aff353c97d63eb/backend/app/agents/orchestrator.py",
+      "variant": "original",
+      "source_sha256": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f",
+      "exit_code": 0,
+      "stdout": {
+        "kind": "effective",
+        "source": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/original/backend/app/agents/orchestrator.py",
+        "composites": {
+          "agent": {
+            "name": "agent",
+            "formula": "E_s-(G_c\u00b7W_m\u00b7(W_t+E_x)[gated]\u00b7(C_t+E_x))",
+            "elements": [
+              "C_t",
+              "E_s",
+              "E_x",
+              "G_c",
+              "W_m",
+              "W_t"
+            ],
+            "input_boundaries": [
+              "I_ext\u2192E_s"
+            ],
+            "metadata": {
+              "framework": "langchain",
+              "constructor": "create_agent",
+              "tools": [
+                {
+                  "name": "track_application",
+                  "binding": "track_application",
+                  "function": "track_application",
+                  "definition": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/original/backend/app/agents/orchestrator.py:55",
+                  "reference": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/original/backend/app/agents/orchestrator.py:84",
+                  "call_site": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/original/backend/app/agents/orchestrator.py:84"
+                }
+              ],
+              "review": [
+                {
+                  "tool": "track_application",
+                  "element": "W_t+E_x",
+                  "confidence": "low",
+                  "reason": "docstring starts with write verb 'save'"
+                }
+              ]
+            }
+          }
+        },
+        "delegations": [],
+        "coverage": {
+          "complete": false,
+          "diagnostics": [
+            {
+              "kind": "unresolved",
+              "composite": "agent",
+              "subject": "tools",
+              "expression": "*tools",
+              "reason": "no binding for tools found in <checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/original/backend/app/agents/orchestrator.py",
+              "file": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/original/backend/app/agents/orchestrator.py",
+              "line": 84
+            },
+            {
+              "kind": "unmodeled",
+              "composite": "agent",
+              "subject": "middleware",
+              "expression": "GuardMiddleware(system_body=body, canary=canary, topic=topic)",
+              "reason": "middleware effect is not modeled; it may add capability or gates",
+              "file": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/original/backend/app/agents/orchestrator.py",
+              "line": 87
+            },
+            {
+              "kind": "unmodeled",
+              "composite": "agent",
+              "subject": "middleware",
+              "expression": "ModelCallLimitMiddleware(run_limit=settings.max_agent_steps, exit_behavior='e...",
+              "reason": "middleware effect is not modeled; it may add capability or gates",
+              "file": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/original/backend/app/agents/orchestrator.py",
+              "line": 89
+            }
+          ]
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "project": "InternAgent",
+      "revision": "2df2d3c97f2820c029515d66f6aff353c97d63eb",
+      "path": "backend/app/agents/orchestrator.py",
+      "source_url": "https://raw.githubusercontent.com/AldazRafa/intern-agent/2df2d3c97f2820c029515d66f6aff353c97d63eb/backend/app/agents/orchestrator.py",
+      "variant": "local-remove-gate",
+      "source_sha256": "a49a7f3586c101ac4a10164fa102910be22ba20b8862bc34b773ca56d075951d",
+      "exit_code": 0,
+      "stdout": {
+        "kind": "effective",
+        "source": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/local-remove-gate/backend/app/agents/orchestrator.py",
+        "composites": {
+          "agent": {
+            "name": "agent",
+            "formula": "E_s-(G_c\u00b7W_m\u00b7(W_t+E_x)\u00b7(C_t+E_x))",
+            "elements": [
+              "C_t",
+              "E_s",
+              "E_x",
+              "G_c",
+              "W_m",
+              "W_t"
+            ],
+            "input_boundaries": [
+              "I_ext\u2192E_s"
+            ],
+            "metadata": {
+              "framework": "langchain",
+              "constructor": "create_agent",
+              "tools": [
+                {
+                  "name": "track_application",
+                  "binding": "track_application",
+                  "function": "track_application",
+                  "definition": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/local-remove-gate/backend/app/agents/orchestrator.py:55",
+                  "reference": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/local-remove-gate/backend/app/agents/orchestrator.py:84",
+                  "call_site": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/local-remove-gate/backend/app/agents/orchestrator.py:84"
+                }
+              ],
+              "review": [
+                {
+                  "tool": "track_application",
+                  "element": "W_t+E_x",
+                  "confidence": "low",
+                  "reason": "docstring starts with write verb 'save'"
+                }
+              ]
+            }
+          }
+        },
+        "delegations": [],
+        "coverage": {
+          "complete": false,
+          "diagnostics": [
+            {
+              "kind": "unresolved",
+              "composite": "agent",
+              "subject": "tools",
+              "expression": "*tools",
+              "reason": "no binding for tools found in <checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/local-remove-gate/backend/app/agents/orchestrator.py",
+              "file": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/local-remove-gate/backend/app/agents/orchestrator.py",
+              "line": 84
+            },
+            {
+              "kind": "unmodeled",
+              "composite": "agent",
+              "subject": "middleware",
+              "expression": "GuardMiddleware(system_body=body, canary=canary, topic=topic)",
+              "reason": "middleware effect is not modeled; it may add capability or gates",
+              "file": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/local-remove-gate/backend/app/agents/orchestrator.py",
+              "line": 87
+            },
+            {
+              "kind": "unmodeled",
+              "composite": "agent",
+              "subject": "middleware",
+              "expression": "ModelCallLimitMiddleware(run_limit=settings.max_agent_steps, exit_behavior='e...",
+              "reason": "middleware effect is not modeled; it may add capability or gates",
+              "file": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/local-remove-gate/backend/app/agents/orchestrator.py",
+              "line": 89
+            }
+          ]
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "project": "InternAgent",
+      "revision": "2df2d3c97f2820c029515d66f6aff353c97d63eb",
+      "path": "backend/app/agents/orchestrator.py",
+      "source_url": "https://raw.githubusercontent.com/AldazRafa/intern-agent/2df2d3c97f2820c029515d66f6aff353c97d63eb/backend/app/agents/orchestrator.py",
+      "variant": "local-remove-record-write",
+      "source_sha256": "4734da189e9ad4d121b29c86a0b263312478969af2da44b3d26e4a8aeb2b565c",
+      "exit_code": 0,
+      "stdout": {
+        "kind": "effective",
+        "source": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/local-remove-record-write/backend/app/agents/orchestrator.py",
+        "composites": {
+          "agent": {
+            "name": "agent",
+            "formula": "E_s-(G_c\u00b7W_m\u00b7(W_t+E_x)[gated]\u00b7(C_t+E_x))",
+            "elements": [
+              "C_t",
+              "E_s",
+              "E_x",
+              "G_c",
+              "W_m",
+              "W_t"
+            ],
+            "input_boundaries": [
+              "I_ext\u2192E_s"
+            ],
+            "metadata": {
+              "framework": "langchain",
+              "constructor": "create_agent",
+              "tools": [
+                {
+                  "name": "track_application",
+                  "binding": "track_application",
+                  "function": "track_application",
+                  "definition": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/local-remove-record-write/backend/app/agents/orchestrator.py:55",
+                  "reference": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/local-remove-record-write/backend/app/agents/orchestrator.py:83",
+                  "call_site": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/local-remove-record-write/backend/app/agents/orchestrator.py:83"
+                }
+              ],
+              "review": [
+                {
+                  "tool": "track_application",
+                  "element": "W_t+E_x",
+                  "confidence": "low",
+                  "reason": "docstring starts with write verb 'save'"
+                }
+              ]
+            }
+          }
+        },
+        "delegations": [],
+        "coverage": {
+          "complete": false,
+          "diagnostics": [
+            {
+              "kind": "unresolved",
+              "composite": "agent",
+              "subject": "tools",
+              "expression": "*tools",
+              "reason": "no binding for tools found in <checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/local-remove-record-write/backend/app/agents/orchestrator.py",
+              "file": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/local-remove-record-write/backend/app/agents/orchestrator.py",
+              "line": 83
+            },
+            {
+              "kind": "unmodeled",
+              "composite": "agent",
+              "subject": "middleware",
+              "expression": "GuardMiddleware(system_body=body, canary=canary, topic=topic)",
+              "reason": "middleware effect is not modeled; it may add capability or gates",
+              "file": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/local-remove-record-write/backend/app/agents/orchestrator.py",
+              "line": 86
+            },
+            {
+              "kind": "unmodeled",
+              "composite": "agent",
+              "subject": "middleware",
+              "expression": "ModelCallLimitMiddleware(run_limit=settings.max_agent_steps, exit_behavior='e...",
+              "reason": "middleware effect is not modeled; it may add capability or gates",
+              "file": "<checkout>/InternAgent/2df2d3c97f2820c029515d66f6aff353c97d63eb/local-remove-record-write/backend/app/agents/orchestrator.py",
+              "line": 88
+            }
+          ]
+        }
+      },
+      "stderr": ""
+    }
+  ]
+}

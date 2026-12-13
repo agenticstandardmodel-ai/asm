@@ -1,0 +1,103 @@
+{
+  "coverage": [
+    {
+      "area": "dependencies",
+      "evidence_ids": [],
+      "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+      "status": "unknown",
+      "subject": "kagent-hitl-cli"
+    },
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-043b4ad280ba1b1f69c1"
+      ],
+      "reason": "FACTORY_RETURN_NOT_UNCONDITIONAL",
+      "status": "unknown",
+      "subject": "kagent-hitl-cli:main"
+    },
+    {
+      "area": "host",
+      "evidence_ids": [],
+      "reason": "NO_HOST_EVIDENCE",
+      "status": "unknown",
+      "subject": "kagent-hitl-cli"
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "relation": "contains",
+      "source": "kagent-hitl-cli",
+      "target": "kagent-hitl-cli:host:kagent"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "relation": "contains",
+      "source": "kagent-hitl-cli",
+      "target": "kagent-hitl-cli:main"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "src-043b4ad280ba1b1f69c1",
+      "locator": "python/samples/langgraph/hitl-tools/hitl_tools/cli.py:14",
+      "sha256": "29b385e574369ff47c23ab985beb561a0a5d6d2b5d8c0112bb161327b43599be",
+      "type": "source"
+    }
+  ],
+  "facts": [],
+  "formula": {},
+  "nodes": [
+    {
+      "attributes": {
+        "resolution": "unknown"
+      },
+      "evidence_ids": [
+        "src-043b4ad280ba1b1f69c1"
+      ],
+      "id": "kagent-hitl-cli:main",
+      "kind": "agent",
+      "label": "main"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "id": "kagent-hitl-cli",
+      "kind": "application",
+      "label": "kagent-hitl-cli"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "id": "kagent-hitl-cli:host:kagent",
+      "kind": "host",
+      "label": "kagent"
+    }
+  ],
+  "provenance": {
+    "dependencies": [],
+    "dependency_versions": "unknown; manifests are hashed, target packages are not imported",
+    "files": [
+      "python/samples/langgraph/hitl-tools/hitl_tools/cli.py"
+    ],
+    "source_digest_scope": "Python source tree, excluding environment and build directories"
+  },
+  "schema_version": "1",
+  "scope": {
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "app": "kagent-hitl-cli",
+    "config_digest": "a67539766a80e2d9275963d035c71487b6473c1da84d31dd7a022bebb8180067",
+    "dependency_digest": null,
+    "entrypoints": [
+      "main"
+    ],
+    "frameworks": [],
+    "profile": "source-only",
+    "revision": "872e745269ff53717c0811b9cb9b19b9dc469a2f",
+    "source_digest": "4ce65c3ed7fec79b3f64b9bccc06bb97b856b4b9c9a208e6e057166de75de721"
+  },
+  "semantic_fingerprint": "8e804774abe35a8f89cb8be132d60129d25b5bfa85b0285e46e95978f3d747a0"
+}

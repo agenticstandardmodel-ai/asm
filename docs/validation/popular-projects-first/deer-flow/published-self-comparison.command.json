@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/tmp/asm-rc2-consumer/bin/python",
+    "-I",
+    "-m",
+    "asm.cli",
+    "compare",
+    "/tmp/asm-popular-deer-flow-results/published-snapshot.json",
+    "/tmp/asm-popular-deer-flow-results/published-snapshot.json",
+    "--fail-on-drift",
+    "--format",
+    "json"
+  ],
+  "cwd": "/tmp",
+  "exit_code": 3,
+  "stderr_file": "published-self-comparison.stderr",
+  "stdout_file": "published-self-comparison.stdout"
+}

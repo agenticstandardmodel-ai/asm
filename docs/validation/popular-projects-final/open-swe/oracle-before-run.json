@@ -1,0 +1,473 @@
+{
+  "schema_version": 1,
+  "project": "langchain-ai/open-swe",
+  "display_name": "Robin",
+  "repository": "https://github.com/langchain-ai/open-swe",
+  "branch_selected": "main",
+  "revision": "4205507f27ad29e1f48ce4a4b89e84054b3d7bef",
+  "selection": "Current deployed coding/reviewer/review-scout Managed Deep Agents project; not the legacy read-only LangGraph aliases.",
+  "source_root": "mda",
+  "entrypoint": "agent.py:agent",
+  "repo_relative_entrypoint": "mda/agent.py:agent",
+  "source_root_local": "/tmp/asm-popular-open-swe/mda",
+  "selection_evidence": [
+    {
+      "path": "README.md",
+      "lines": [
+        27,
+        28
+      ],
+      "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/README.md#L27"
+    },
+    {
+      "path": "AGENTS.md",
+      "lines": [
+        12,
+        13,
+        15,
+        26
+      ],
+      "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/AGENTS.md#L12"
+    },
+    {
+      "path": "docs/INSTALLATION.md",
+      "lines": [
+        445,
+        446
+      ],
+      "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/docs/INSTALLATION.md#L445"
+    },
+    {
+      "path": "mda/README.md",
+      "lines": [
+        3,
+        4,
+        146,
+        278,
+        279
+      ],
+      "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/README.md#L3"
+    },
+    {
+      "path": "mda/agent.py",
+      "lines": [
+        386,
+        387,
+        402,
+        403
+      ],
+      "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L386"
+    }
+  ],
+  "rejected_legacy_selection": {
+    "entry": "openswe/graphs/agent.py:traced_agent",
+    "reason": "Explicit alias of read_only_graph for pre-MDA threads; source says execution is rejected for existing thread runs.",
+    "evidence": [
+      {
+        "path": "openswe/graphs/agent.py",
+        "lines": [
+          1,
+          3,
+          4
+        ],
+        "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/openswe/graphs/agent.py#L1"
+      },
+      {
+        "path": "openswe/graphs/read_only.py",
+        "lines": [
+          1,
+          3,
+          4,
+          23,
+          24,
+          25
+        ],
+        "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/openswe/graphs/read_only.py#L1"
+      }
+    ]
+  },
+  "evidence_sha256": {
+    "README.md": "87d0da246c80a3126b01a50a6ae0dd0820db0d02e1f9f0a4513eae03c79203e2",
+    "AGENTS.md": "31fd84923c16ebb363e050c443edb93b7f6710e8bef2f8005840cfac38485a4f",
+    "langgraph.json": "9bb28e582df7334d1fb0b9e4818215c335f2eb98dc80d6193962feaecc8d9558",
+    "docs/INSTALLATION.md": "5eb262c1dd28d512baffa3dea0ac0fb08de64be6a2b5987609246f3b16c48569",
+    "mda/README.md": "d4ce5d564c5f4f2e890a7efea0c8cc7e3f97141002b2f8592fb7d63dfdfb1716",
+    "mda/pyproject.toml": "a281c3b4e431d78bb53763f7276d11a10385135510d5ff987cb8ed985c496c89",
+    "mda/uv.lock": "beebe6ea06bbe964192dcaa984bb0a660b6eeeb6cd27a27e647533476244cb56",
+    "mda/agent.py": "c64e1c1959b96ba40d929eeaebb972d0ac05bf4a9b4f4a3873ee8d40ed663e15",
+    "mda/rt/backend.py": "90e6ac80f1297c53bb3feaccd31310a307cc6d0b74e9aa9bb4cb03a1d289d114",
+    "mda/rt/kinds.py": "0cb2044e40204965ef7fb59c582847e8c9b09a410d6137cf1997e951053b8b78",
+    "mda/rt/managed_sandbox.py": "65cdfea57ebf2d7a46462ca0392eb42aba005d0405846ef9070d0fc99f2c0b6c",
+    "mda/rt/file_tools.py": "d3608386ada28e3d9ecd3bf4251fe1493f172294603894f9bf672263cf7e19dc",
+    "mda/rt/middleware.py": "86e476b9595fce029b2e334d9cbeaca821bcc72de8351ceeaf2a6b1c32871d45",
+    "mda/rt/run_tools.py": "e760de28529f6919c84b24a1a740b7f4c5f77c934e6ffe8f8cb60024c774b2d1",
+    "openswe/graphs/agent.py": "3c0190e35454e6c1a3c605353452b30ad4c020d164fe17fd2feada5f6417ceda",
+    "openswe/graphs/read_only.py": "9920d79c5ca6d28092fe93887170c04247ea935e1688818a6c0e9d69807ba17b"
+  },
+  "claims": [
+    {
+      "id": "OS01",
+      "group": "constructor",
+      "claim": "The selected cached factory returns managed_deepagents.define_deep_agent with literal name open-swe.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            37,
+            41,
+            386,
+            387,
+            402,
+            403
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L37"
+        }
+      ]
+    },
+    {
+      "id": "OS02",
+      "group": "context",
+      "claim": "The managed definition explicitly uses RunContext as its context_schema.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            45,
+            405
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L45"
+        },
+        {
+          "path": "mda/rt/backend.py",
+          "lines": [
+            587,
+            596
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/rt/backend.py#L587"
+        }
+      ]
+    },
+    {
+      "id": "OS03",
+      "group": "construction_input",
+      "claim": "The cache input selector derives graph kind and models from the execution RunContext/catalog; graph kinds are agent, reviewer and review-scout.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            163,
+            164,
+            185,
+            190,
+            192,
+            386
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L163"
+        },
+        {
+          "path": "mda/rt/kinds.py",
+          "lines": [
+            13
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/rt/kinds.py#L13"
+        }
+      ]
+    },
+    {
+      "id": "OS04",
+      "group": "delegation",
+      "claim": "The subagents passed to the managed definition include an explicit async general-purpose worker with notify_parent=False and parts.middleware.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            390,
+            393,
+            396,
+            397,
+            400,
+            413
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L390"
+        }
+      ]
+    },
+    {
+      "id": "OS05",
+      "group": "delegation",
+      "claim": "The synchronous child declaration selects general-purpose for agent/review-scout and reviewer for reviewer, then applies the configured subagent model before passing it to the root definition.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            116,
+            117,
+            118,
+            119,
+            205,
+            207,
+            272,
+            275,
+            389,
+            413
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L116"
+        }
+      ]
+    },
+    {
+      "id": "OS06",
+      "group": "dynamic_tools",
+      "claim": "The synchronous child has explicit RunToolsMiddleware and RunSubagentMiddleware; RunToolsMiddleware obtains its per-run tool selection and overrides model-call tools dynamically.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            278,
+            286,
+            289
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L278"
+        },
+        {
+          "path": "mda/rt/run_tools.py",
+          "lines": [
+            397,
+            398,
+            402,
+            405,
+            419,
+            420
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/rt/run_tools.py#L397"
+        }
+      ]
+    },
+    {
+      "id": "OS07",
+      "group": "sandbox",
+      "claim": "The root definition receives declared_sandbox(), whose definition uses managed_deepagents.define_sandbox with a runtime resolver and default timeout300 seconds.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            378,
+            411
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L378"
+        },
+        {
+          "path": "mda/rt/managed_sandbox.py",
+          "lines": [
+            62,
+            80,
+            188,
+            190
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/rt/managed_sandbox.py#L62"
+        }
+      ]
+    },
+    {
+      "id": "OS08",
+      "group": "backend_routes",
+      "claim": "The root routes map contains /organization-skills/ and /my-skills/, backed by HubSkillRoute with personal=False and personal=True respectively.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            379,
+            406
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L251"
+        }
+      ]
+    },
+    {
+      "id": "OS09",
+      "group": "backend",
+      "claim": "The skills middleware receives a CompositeBackend whose default is a virtual FilesystemBackend rooted at the runtime project directory, with the skill routes attached.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            258,
+            259,
+            260,
+            262,
+            283,
+            364
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L258"
+        }
+      ]
+    },
+    {
+      "id": "OS10",
+      "group": "tool_middleware",
+      "claim": "FileToolsMiddleware is installed in the parent and synchronous child stacks; its declared handled-tool set is ls/read_file/write_file/edit_file/delete/glob/grep/execute. This is a wrapper declaration, not a claim all tools are offered to every run.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            244,
+            284,
+            353
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L244"
+        },
+        {
+          "path": "mda/rt/file_tools.py",
+          "lines": [
+            65,
+            66,
+            117
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/rt/file_tools.py#L65"
+        }
+      ]
+    },
+    {
+      "id": "OS11",
+      "group": "state",
+      "claim": "The parent middleware contains BackendRunMiddleware with state_schema=RunState, extending LangChain AgentState.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            342,
+            414
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L342"
+        },
+        {
+          "path": "mda/rt/middleware.py",
+          "lines": [
+            188,
+            506,
+            511
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/rt/middleware.py#L188"
+        }
+      ]
+    },
+    {
+      "id": "OS12",
+      "group": "code_mode",
+      "claim": "The parent stack includes RunCodeInterpreter; the non-reviewer branch sets subagents=False and mode=turn with a runtime-dependent activation predicate.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            210,
+            215,
+            225,
+            228,
+            229,
+            230,
+            232,
+            233,
+            296,
+            358
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L210"
+        }
+      ]
+    },
+    {
+      "id": "OS13",
+      "group": "middleware",
+      "claim": "The parent includes RunModelCallLimit with a5000-call default, while its run_limit property permits a per-run catalog override.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            107,
+            366
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L107"
+        },
+        {
+          "path": "mda/rt/run_tools.py",
+          "lines": [
+            713,
+            718,
+            721,
+            724,
+            726,
+            729
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/rt/run_tools.py#L713"
+        }
+      ]
+    },
+    {
+      "id": "OS14",
+      "group": "middleware",
+      "claim": "Browser middleware selection is conditional on graph kind: AgentBrowserMiddleware for agent and ReviewBrowserMiddleware for reviewer.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            123,
+            124,
+            125,
+            360
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L123"
+        }
+      ]
+    },
+    {
+      "id": "OS15",
+      "group": "middleware",
+      "claim": "The top-level definition receives the parent middleware stack plus AsyncWorkerLaunchMiddleware through parts.worker_middleware.",
+      "expected": "present",
+      "evidence": [
+        {
+          "path": "mda/agent.py",
+          "lines": [
+            374,
+            377,
+            414
+          ],
+          "url": "https://github.com/langchain-ai/open-swe/blob/4205507f27ad29e1f48ce4a4b89e84054b3d7bef/mda/agent.py#L374"
+        }
+      ]
+    }
+  ],
+  "claim_count": 15,
+  "labels_frozen_before_any_asm_execution": true,
+  "target_modules_imported_or_executed": false,
+  "claim_scoring": "Correct requires a supported typed structural assertion or relationship with source evidence. A selected entry placeholder, a diagnostic, a provenance file mention, or CLI exit0 alone is not recovery. Missing assertions with an explicit coverage gap are unknown, never absent. Contradictory positive/negative assertions are wrong. Conditional claims retain their conditions.",
+  "limits": [
+    "No run catalog, provider credentials, deployment context or host observations are available. Conditions refer to source declarations, not a chosen live run.",
+    "Middleware dynamically injects, hides and executes tools. Literal tools=[] in the sync subagent declaration does not establish absence of effective tools.",
+    "No claim that a file write, shell execution, PR creation, approval or any end-user outcome succeeds is included.",
+    "The project requires Python>=3.14. Its source includes Python3.14 except A, B syntax; candidate parser compatibility is part of the evaluation.",
+    "managed-deepagents is a local path dependency pointing outside this public checkout to ../../sdks/managed-deepagents/packages/pypi. Its runtime definition/compile implementation is not present here; only public application declarations are labeled.",
+    "The backend runtime_api local dependency is outside the selected mda source root. It remains an unverified external input to a standalone source snapshot.",
+    "No source rewriting, target importing, target dependency installation, target tests or network calls by the target application are authorized for this static evaluation.",
+    "These are manually selected structural claims in one current public app, not an exhaustive correctness benchmark or historical independent holdout."
+  ]
+}

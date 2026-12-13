@@ -1,0 +1,173 @@
+{
+  "coverage": [
+    {
+      "area": "dependencies",
+      "evidence_ids": [],
+      "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+      "status": "unknown",
+      "subject": "kagent-host-components"
+    },
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-5734b3c2fafea966f10f"
+      ],
+      "reason": "UNSUPPORTED_COMPONENT",
+      "status": "unknown",
+      "subject": "kagent-host-components:executor"
+    },
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-58a56ebe1b0cf94687a8"
+      ],
+      "reason": "UNSUPPORTED_COMPONENT",
+      "status": "unknown",
+      "subject": "kagent-host-components:a2a"
+    },
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-c5510b0a57c1339d02c4"
+      ],
+      "reason": "FACTORY_REQUIRES_ARGUMENTS",
+      "status": "unknown",
+      "subject": "kagent-host-components:converter"
+    },
+    {
+      "area": "host",
+      "evidence_ids": [],
+      "reason": "NO_HOST_EVIDENCE",
+      "status": "unknown",
+      "subject": "kagent-host-components"
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "relation": "contains",
+      "source": "kagent-host-components",
+      "target": "kagent-host-components:a2a"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "relation": "contains",
+      "source": "kagent-host-components",
+      "target": "kagent-host-components:converter"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "relation": "contains",
+      "source": "kagent-host-components",
+      "target": "kagent-host-components:executor"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "relation": "contains",
+      "source": "kagent-host-components",
+      "target": "kagent-host-components:host:kagent"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "src-5734b3c2fafea966f10f",
+      "locator": "python/packages/kagent-langgraph/src/kagent/langgraph/_executor.py:135",
+      "sha256": "92bbdb4e8d04bc77e31b43eb911e185635d0edab70528030f7701cc385f143cf",
+      "type": "source"
+    },
+    {
+      "id": "src-58a56ebe1b0cf94687a8",
+      "locator": "python/packages/kagent-langgraph/src/kagent/langgraph/_a2a.py:28",
+      "sha256": "86d137de782bcee369b37884fd71cb8ebb81cfe2d4fb95a41a306207097d0cd6",
+      "type": "source"
+    },
+    {
+      "id": "src-c5510b0a57c1339d02c4",
+      "locator": "python/packages/kagent-langgraph/src/kagent/langgraph/_converters.py:46",
+      "sha256": "607952c07b1f46b24d9489c0aa4e0b0297a58bbecc88684f29fcbdee716afa7d",
+      "type": "source"
+    }
+  ],
+  "facts": [],
+  "formula": {},
+  "nodes": [
+    {
+      "attributes": {
+        "resolution": "unknown"
+      },
+      "evidence_ids": [
+        "src-5734b3c2fafea966f10f"
+      ],
+      "id": "kagent-host-components:executor",
+      "kind": "agent",
+      "label": "executor"
+    },
+    {
+      "attributes": {
+        "resolution": "unknown"
+      },
+      "evidence_ids": [
+        "src-58a56ebe1b0cf94687a8"
+      ],
+      "id": "kagent-host-components:a2a",
+      "kind": "agent",
+      "label": "a2a"
+    },
+    {
+      "attributes": {
+        "resolution": "unknown"
+      },
+      "evidence_ids": [
+        "src-c5510b0a57c1339d02c4"
+      ],
+      "id": "kagent-host-components:converter",
+      "kind": "agent",
+      "label": "converter"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "id": "kagent-host-components",
+      "kind": "application",
+      "label": "kagent-host-components"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "id": "kagent-host-components:host:kagent",
+      "kind": "host",
+      "label": "kagent"
+    }
+  ],
+  "provenance": {
+    "dependencies": [],
+    "dependency_versions": "unknown; manifests are hashed, target packages are not imported",
+    "files": [
+      "python/packages/kagent-langgraph/src/kagent/langgraph/_a2a.py",
+      "python/packages/kagent-langgraph/src/kagent/langgraph/_converters.py",
+      "python/packages/kagent-langgraph/src/kagent/langgraph/_executor.py"
+    ],
+    "source_digest_scope": "Python source tree, excluding environment and build directories"
+  },
+  "schema_version": "1",
+  "scope": {
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "app": "kagent-host-components",
+    "config_digest": "cbbdeb5875936f6b91770863840339f8d186d18906c975b23ef895e8fbe0bf9a",
+    "dependency_digest": null,
+    "entrypoints": [
+      "a2a",
+      "converter",
+      "executor"
+    ],
+    "frameworks": [],
+    "profile": "source-only",
+    "revision": "872e745269ff53717c0811b9cb9b19b9dc469a2f",
+    "source_digest": "4ce65c3ed7fec79b3f64b9bccc06bb97b856b4b9c9a208e6e057166de75de721"
+  },
+  "semantic_fingerprint": "8a17f160bd8f677198e949088d2217edd36560c12a4adb0ccac5db6466e3daf2"
+}

@@ -1,0 +1,327 @@
+{
+  "schema_version": "1",
+  "case_id": "F06",
+  "evaluation_label": "rc3-regression",
+  "repository": "https://github.com/langchain-ai/local-deep-researcher",
+  "revision": "96555649619b9c482442f2cba043312bd7692507",
+  "input_sha256": {
+    "src/ollama_deep_researcher/graph.py": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e",
+    "langgraph.json": "34c727cc04d095b31361cdea1206dcba0704f37581a27b043f924e3a00cb71c1",
+    "pyproject.toml": "8dbdee005689fb717d8878bb8942db61c45c1df3be29137ff181701fbab1f518"
+  },
+  "analyzer": {
+    "version": "0.3.0rc3",
+    "module_hashes": {
+      "source.py": "1a50360264dd5095660d4bd5c2423ca3052beec33f5497fcdfa060df0a639a4a",
+      "model.py": "0a055b3458956e2fbb05a26d49474102fc64c555873a8df3a935e0d8ba313c19",
+      "compare.py": "007d2a4c2f27a0373c88db8c990240b4f23573c3f0c3b87690cbabb85a0c4932",
+      "evidence.py": "5c99ad2943298c090c0f0d7c4cad165e42ac8933a4d358f35ad9773d57fcbd59"
+    }
+  },
+  "metrics": {
+    "total_applications": 1,
+    "recognized_applications": 1,
+    "eligible_structural_claims": 15,
+    "correct_determinations": 12,
+    "wrong_determinations": 0,
+    "unknown_determinations": 3,
+    "additional_wrong_topology_claims": 0,
+    "unsupported_runtime_claims": 0,
+    "known_failing_requirements": 0,
+    "false_passes_on_known_failures": null
+  },
+  "claims": [
+    {
+      "id": "H01",
+      "claim": "selected application is a native LangGraph StateGraph",
+      "source_line": 283,
+      "determination": "correct",
+      "review": "Selected native graph recovered"
+    },
+    {
+      "id": "H02",
+      "claim": "selected graph symbol compiles the selected builder",
+      "source_line": 298,
+      "determination": "correct",
+      "review": "Selected compiled entry has source provenance"
+    },
+    {
+      "id": "H03",
+      "claim": "registers node generate_query",
+      "source_line": 284,
+      "determination": "correct",
+      "review": "Named node generate_query"
+    },
+    {
+      "id": "H04",
+      "claim": "registers node web_research",
+      "source_line": 285,
+      "determination": "correct",
+      "review": "Named node web_research"
+    },
+    {
+      "id": "H05",
+      "claim": "registers node summarize_sources",
+      "source_line": 286,
+      "determination": "correct",
+      "review": "Named node summarize_sources"
+    },
+    {
+      "id": "H06",
+      "claim": "registers node reflect_on_summary",
+      "source_line": 287,
+      "determination": "correct",
+      "review": "Named node reflect_on_summary"
+    },
+    {
+      "id": "H07",
+      "claim": "registers node finalize_summary",
+      "source_line": 288,
+      "determination": "correct",
+      "review": "Named node finalize_summary"
+    },
+    {
+      "id": "H08",
+      "claim": "fixed route START to generate_query",
+      "source_line": 291,
+      "determination": "correct",
+      "review": "Fixed route __start__ to generate_query"
+    },
+    {
+      "id": "H09",
+      "claim": "fixed route generate_query to web_research",
+      "source_line": 292,
+      "determination": "correct",
+      "review": "Fixed route generate_query to web_research"
+    },
+    {
+      "id": "H10",
+      "claim": "fixed route web_research to summarize_sources",
+      "source_line": 293,
+      "determination": "correct",
+      "review": "Fixed route web_research to summarize_sources"
+    },
+    {
+      "id": "H11",
+      "claim": "fixed route summarize_sources to reflect_on_summary",
+      "source_line": 294,
+      "determination": "correct",
+      "review": "Fixed route summarize_sources to reflect_on_summary"
+    },
+    {
+      "id": "H12",
+      "claim": "fixed route finalize_summary to END",
+      "source_line": 296,
+      "determination": "correct",
+      "review": "Fixed route finalize_summary to __end__"
+    },
+    {
+      "id": "H13",
+      "claim": "conditional routing registered on reflect_on_summary using route_research",
+      "source_line": 295,
+      "determination": "unknown",
+      "review": "Named conditional relation not established by a line-level diagnostic alone"
+    },
+    {
+      "id": "H14",
+      "claim": "conditional route may target web_research",
+      "source_line": 278,
+      "acceptable_if_unsupported": "unknown",
+      "determination": "unknown",
+      "review": "Conditional destination web_research"
+    },
+    {
+      "id": "H15",
+      "claim": "conditional route may target finalize_summary",
+      "source_line": 280,
+      "acceptable_if_unsupported": "unknown",
+      "determination": "unknown",
+      "review": "Conditional destination finalize_summary"
+    }
+  ],
+  "unexpected_routes": [],
+  "unexpected_nodes": [],
+  "unsupported_runtime_claims": [],
+  "coverage": [
+    {
+      "subject": "ollama-deep-researcher",
+      "area": "dependencies",
+      "status": "unknown",
+      "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+      "evidence_ids": []
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-4eeabe1585c233eaa934"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research:node:reflect_on_summary"
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-9a1b40a714521df64c89"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research:node:generate_query"
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-9ecf4290395f1d2fbc91"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research:node:web_research"
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-d826a0a1b14e75590e3e"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research:node:summarize_sources"
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-ec4515dc541b20b2c426"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research:node:finalize_summary"
+    },
+    {
+      "area": "host",
+      "evidence_ids": [],
+      "reason": "NO_HOST_EVIDENCE",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-0be7cc6a6e80952a6d15"
+      ],
+      "reason": "UNRESOLVED_CONDITIONAL_ROUTES",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-4eeabe1585c233eaa934"
+      ],
+      "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-4eeabe1585c233eaa934"
+      ],
+      "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research:node:reflect_on_summary"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-9a1b40a714521df64c89"
+      ],
+      "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-9a1b40a714521df64c89"
+      ],
+      "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research:node:generate_query"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-9ecf4290395f1d2fbc91"
+      ],
+      "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-9ecf4290395f1d2fbc91"
+      ],
+      "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research:node:web_research"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-d826a0a1b14e75590e3e"
+      ],
+      "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-d826a0a1b14e75590e3e"
+      ],
+      "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research:node:summarize_sources"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-ec4515dc541b20b2c426"
+      ],
+      "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-ec4515dc541b20b2c426"
+      ],
+      "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research:node:finalize_summary"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-f4f47d9ceca583578dfa"
+      ],
+      "reason": "PARTIAL_GRAPH_ROUTES",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research"
+    }
+  ],
+  "self_comparison": {
+    "exit_code": 3,
+    "status": "unknown",
+    "policy_status": "not_requested",
+    "drifted": false
+  },
+  "semantic_fingerprint": "5e21db3f10e6134edca78df4334765a867ce3431f8300099bc5f48e55db04fb2",
+  "limits": [
+    "One whole-project holdout does not establish ecosystem-wide support",
+    "The held-out project was never imported or executed",
+    "Source-only evaluation has no failing approval-scenario denominator",
+    "A diagnostic alone is not scored as a recovered named graph relationship"
+  ]
+}

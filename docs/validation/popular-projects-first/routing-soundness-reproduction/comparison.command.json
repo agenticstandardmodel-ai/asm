@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/tmp/asm-rc2-consumer/bin/python",
+    "-I",
+    "-m",
+    "asm.cli",
+    "compare",
+    "/tmp/asm-routing-runner-rc2/base-snapshot.json",
+    "/tmp/asm-routing-runner-rc2/head-snapshot.json",
+    "--fail-on-drift",
+    "--format",
+    "json"
+  ],
+  "cwd": "/tmp/asm-routing-runner-rc2",
+  "exit_code": 2
+}

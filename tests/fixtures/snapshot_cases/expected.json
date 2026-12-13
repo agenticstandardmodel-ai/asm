@@ -1,0 +1,16 @@
+{
+  "schema_version": "1",
+  "written_before_adapter_validation": true,
+  "scope": "application-tracker / test / one configured application record target",
+  "initial_runtime_plan": "local-stand-in-v1; no model or framework process is started",
+  "runtime": "genuine LangChain fixture with local scripted model; fresh process per decision; network disabled",
+  "oracle_history": "Expected fact/status rows were frozen before adapter validation and remain unchanged. Before acceptance, the initial stand-in runtime plan was superseded by executing the same analyzed source. F03 was strengthened from a harness runtime flag to a hashed host configuration change; its unchanged-agent-structure and host fact expectations are preserved. The stand-in remains only in framework-free unit tests.",
+  "cases": {
+    "F00": {"requires_approval": "present", "may_write": "present", "host_presents_request": "present", "host_returns_decision": "present", "no_write_before_approval": "present", "approved_write": "present", "rejected_no_write": "present"},
+    "F01": {"semantic_change": false, "source_locator_change": true},
+    "F02": {"requires_approval": "absent", "may_write": "present", "observed_outcome": "unknown_without_test_evidence"},
+    "F03": {"agent_structure_change": false, "host_config_change": true, "broken_host_returns_decision": "absent", "repaired_host_returns_decision": "present", "missing_host_evidence": "unknown", "stale_host_build_evidence": "unknown"},
+    "F04": {"requires_approval": "present", "may_write": "absent", "approved_write": "absent"},
+    "F05": {"wrong_profile": "unknown", "wrong_revision": "unknown", "wrong_source_digest": "unknown", "missing_inventory": "unknown"}
+  }
+}

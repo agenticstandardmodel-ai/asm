@@ -1,0 +1,513 @@
+{
+  "schema_version": "1",
+  "project": "langchain-ai/open_deep_research",
+  "repository": "https://github.com/langchain-ai/open_deep_research",
+  "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+  "selection": {
+    "selected_on": "2026-12-13",
+    "oracle_frozen_at_utc": "2026-12-13T13:34:38.957171+00:00",
+    "labels_frozen_before_asm": true,
+    "framework_basis": "Explicit native LangGraph StateGraph constructors, nested graphs and Command routes",
+    "selection_basis": "Popular public app with a deployment-declared Python graph; archived main retained and labeled as archived",
+    "archived": true,
+    "stars_observed": 12672
+  },
+  "source_root": ".",
+  "entrypoint": "src/open_deep_research/deep_researcher.py:deep_researcher",
+  "config": {
+    "schema_version": "1",
+    "application": {
+      "id": "open-deep-research",
+      "profile": "pinned-source",
+      "entrypoints": {
+        "main": "src/open_deep_research/deep_researcher.py:deep_researcher"
+      }
+    }
+  },
+  "source_sha256": {
+    "src/open_deep_research/deep_researcher.py": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+    "langgraph.json": "3696f8a4c5f5473368fff624954670c89ca0a1de8a94523c2dce4f761fcf8aca",
+    "pyproject.toml": "57454bd01a58641b931f6879aa13030e798cfcdffe06c46ea22d606d4b667f6a",
+    "src/open_deep_research/utils.py": "1536ea25de5210d7b37f8c81ade3348a000f43a814d4e853e1e12b3ae1de0812",
+    "src/open_deep_research/configuration.py": "61e1a62ada20d16cb7b876c10b15a3ddb71f61248a53a05d7511ca6930af98da"
+  },
+  "claims": [
+    {
+      "id": "ODR01",
+      "claim": "Selected entry is a compiled native LangGraph StateGraph",
+      "source": {
+        "path": "src/open_deep_research/deep_researcher.py",
+        "lines": [
+          701,
+          719
+        ]
+      },
+      "expected": "present",
+      "all": [
+        {
+          "collection": "nodes",
+          "match": {
+            "id": "open-deep-research:main",
+            "kind": "graph",
+            "attributes": {
+              "framework": "langgraph"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR02",
+      "claim": "Selected graph retains source evidence for its compile call",
+      "source": {
+        "path": "src/open_deep_research/deep_researcher.py",
+        "lines": [
+          719
+        ]
+      },
+      "expected": "present",
+      "all": [
+        {
+          "evidence_for": {
+            "collection": "nodes",
+            "match": {
+              "id": "open-deep-research:main"
+            },
+            "locator": "src/open_deep_research/deep_researcher.py:719"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR03",
+      "claim": "Main graph registers node clarify_with_user",
+      "source": {
+        "path": "src/open_deep_research/deep_researcher.py",
+        "lines": [
+          708
+        ]
+      },
+      "expected": "present",
+      "all": [
+        {
+          "collection": "nodes",
+          "match": {
+            "id": "open-deep-research:main:node:clarify_with_user"
+          }
+        },
+        {
+          "collection": "edges",
+          "match": {
+            "source": "open-deep-research:main",
+            "target": "open-deep-research:main:node:clarify_with_user",
+            "relation": "contains"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR04",
+      "claim": "Main graph registers node write_research_brief",
+      "source": {
+        "path": "src/open_deep_research/deep_researcher.py",
+        "lines": [
+          709
+        ]
+      },
+      "expected": "present",
+      "all": [
+        {
+          "collection": "nodes",
+          "match": {
+            "id": "open-deep-research:main:node:write_research_brief"
+          }
+        },
+        {
+          "collection": "edges",
+          "match": {
+            "source": "open-deep-research:main",
+            "target": "open-deep-research:main:node:write_research_brief",
+            "relation": "contains"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR05",
+      "claim": "Main graph registers node research_supervisor",
+      "source": {
+        "path": "src/open_deep_research/deep_researcher.py",
+        "lines": [
+          710
+        ]
+      },
+      "expected": "present",
+      "all": [
+        {
+          "collection": "nodes",
+          "match": {
+            "id": "open-deep-research:main:node:research_supervisor"
+          }
+        },
+        {
+          "collection": "edges",
+          "match": {
+            "source": "open-deep-research:main",
+            "target": "open-deep-research:main:node:research_supervisor",
+            "relation": "contains"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR06",
+      "claim": "Main graph registers node final_report_generation",
+      "source": {
+        "path": "src/open_deep_research/deep_researcher.py",
+        "lines": [
+          711
+        ]
+      },
+      "expected": "present",
+      "all": [
+        {
+          "collection": "nodes",
+          "match": {
+            "id": "open-deep-research:main:node:final_report_generation"
+          }
+        },
+        {
+          "collection": "edges",
+          "match": {
+            "source": "open-deep-research:main",
+            "target": "open-deep-research:main:node:final_report_generation",
+            "relation": "contains"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR07",
+      "claim": "Main fixed route __start__ to clarify_with_user",
+      "source": {
+        "path": "src/open_deep_research/deep_researcher.py",
+        "lines": [
+          714
+        ]
+      },
+      "expected": "present",
+      "all": [
+        {
+          "collection": "edges",
+          "match": {
+            "source": "open-deep-research:main:__start__",
+            "target": "open-deep-research:main:node:clarify_with_user",
+            "relation": "routes_to"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR08",
+      "claim": "Main fixed route research_supervisor to final_report_generation",
+      "source": {
+        "path": "src/open_deep_research/deep_researcher.py",
+        "lines": [
+          715
+        ]
+      },
+      "expected": "present",
+      "all": [
+        {
+          "collection": "edges",
+          "match": {
+            "source": "open-deep-research:main:node:research_supervisor",
+            "target": "open-deep-research:main:node:final_report_generation",
+            "relation": "routes_to"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR09",
+      "claim": "Main fixed route final_report_generation to __end__",
+      "source": {
+        "path": "src/open_deep_research/deep_researcher.py",
+        "lines": [
+          716
+        ]
+      },
+      "expected": "present",
+      "all": [
+        {
+          "collection": "edges",
+          "match": {
+            "source": "open-deep-research:main:node:final_report_generation",
+            "target": "open-deep-research:main:__end__",
+            "relation": "routes_to"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR10",
+      "claim": "research_supervisor is the nested compiled supervisor graph",
+      "source": {
+        "path": "src/open_deep_research/deep_researcher.py",
+        "lines": [
+          353,
+          363,
+          710
+        ]
+      },
+      "expected": "present",
+      "all": [
+        {
+          "collection": "nodes",
+          "match": {
+            "id": "open-deep-research:main:node:research_supervisor",
+            "kind": "graph",
+            "attributes": {
+              "framework": "langgraph"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR11",
+      "claim": "Nested supervisor graph registers node supervisor",
+      "source": {
+        "path": "src/open_deep_research/deep_researcher.py",
+        "lines": [
+          356
+        ]
+      },
+      "expected": "present",
+      "all": [
+        {
+          "collection": "nodes",
+          "match": {
+            "id": "open-deep-research:main:node:research_supervisor:node:supervisor"
+          }
+        },
+        {
+          "collection": "edges",
+          "match": {
+            "source": "open-deep-research:main:node:research_supervisor",
+            "target": "open-deep-research:main:node:research_supervisor:node:supervisor",
+            "relation": "contains"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR12",
+      "claim": "Nested supervisor graph registers node supervisor_tools",
+      "source": {
+        "path": "src/open_deep_research/deep_researcher.py",
+        "lines": [
+          357
+        ]
+      },
+      "expected": "present",
+      "all": [
+        {
+          "collection": "nodes",
+          "match": {
+            "id": "open-deep-research:main:node:research_supervisor:node:supervisor_tools"
+          }
+        },
+        {
+          "collection": "edges",
+          "match": {
+            "source": "open-deep-research:main:node:research_supervisor",
+            "target": "open-deep-research:main:node:research_supervisor:node:supervisor_tools",
+            "relation": "contains"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR13",
+      "claim": "Nested supervisor fixed route START to supervisor",
+      "source": {
+        "path": "src/open_deep_research/deep_researcher.py",
+        "lines": [
+          360
+        ]
+      },
+      "expected": "present",
+      "all": [
+        {
+          "collection": "edges",
+          "match": {
+            "source": "open-deep-research:main:node:research_supervisor:__start__",
+            "target": "open-deep-research:main:node:research_supervisor:node:supervisor",
+            "relation": "routes_to"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR14",
+      "claim": "Command may route clarify_with_user to write_research_brief",
+      "source": {
+        "path": "src/open_deep_research/deep_researcher.py",
+        "lines": [
+          77
+        ]
+      },
+      "expected": "present",
+      "all": [
+        {
+          "collection": "edges",
+          "match": {
+            "source": "open-deep-research:main:node:clarify_with_user",
+            "target": "open-deep-research:main:node:write_research_brief",
+            "relation": "routes_to"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR15",
+      "claim": "Command may route clarify_with_user to __end__",
+      "source": {
+        "path": "src/open_deep_research/deep_researcher.py",
+        "lines": [
+          107
+        ]
+      },
+      "expected": "present",
+      "all": [
+        {
+          "collection": "edges",
+          "match": {
+            "source": "open-deep-research:main:node:clarify_with_user",
+            "target": "open-deep-research:main:__end__",
+            "relation": "routes_to"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR16",
+      "claim": "Command may route write_research_brief to research_supervisor",
+      "source": {
+        "path": "src/open_deep_research/deep_researcher.py",
+        "lines": [
+          164
+        ]
+      },
+      "expected": "present",
+      "all": [
+        {
+          "collection": "edges",
+          "match": {
+            "source": "open-deep-research:main:node:write_research_brief",
+            "target": "open-deep-research:main:node:research_supervisor",
+            "relation": "routes_to"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR17",
+      "claim": "Command may route supervisor to supervisor_tools",
+      "source": {
+        "path": "src/open_deep_research/deep_researcher.py",
+        "lines": [
+          218
+        ]
+      },
+      "expected": "present",
+      "all": [
+        {
+          "collection": "edges",
+          "match": {
+            "source": "open-deep-research:main:node:research_supervisor:node:supervisor",
+            "target": "open-deep-research:main:node:research_supervisor:node:supervisor_tools",
+            "relation": "routes_to"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR18",
+      "claim": "Command may route supervisor_tools to supervisor",
+      "source": {
+        "path": "src/open_deep_research/deep_researcher.py",
+        "lines": [
+          347
+        ]
+      },
+      "expected": "present",
+      "all": [
+        {
+          "collection": "edges",
+          "match": {
+            "source": "open-deep-research:main:node:research_supervisor:node:supervisor_tools",
+            "target": "open-deep-research:main:node:research_supervisor:node:supervisor",
+            "relation": "routes_to"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR19",
+      "claim": "Supervisor tool handler can delegate to the researcher subgraph through ainvoke",
+      "source": {
+        "path": "src/open_deep_research/deep_researcher.py",
+        "lines": [
+          296,
+          605
+        ]
+      },
+      "expected": "present",
+      "all": [
+        {
+          "collection": "edges",
+          "match": {
+            "source": "open-deep-research:main:node:research_supervisor:node:supervisor_tools",
+            "relation": "delegates_to"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR20",
+      "claim": "Reachable researcher StateGraph is represented with construction evidence",
+      "source": {
+        "path": "src/open_deep_research/deep_researcher.py",
+        "lines": [
+          589,
+          605
+        ]
+      },
+      "expected": "present",
+      "all": [
+        {
+          "evidence_for": {
+            "collection": "nodes",
+            "match": {
+              "kind": "graph",
+              "attributes": {
+                "framework": "langgraph"
+              }
+            },
+            "locator": "src/open_deep_research/deep_researcher.py:605"
+          }
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Source-only inspection; no app, models, tools, host or external sink executed",
+    "Positive topology claims do not prove complete capabilities or path execution",
+    "Command routes are possible declared destinations, not unconditional runtime transitions",
+    "Researcher subgraph invocation is an application-level delegation possibility, not default Deep Agents composition",
+    "No dependency resolution or runtime observation supplied",
+    "Archived application is historical native LangGraph coverage, not evidence of current managed runtime coverage"
+  ]
+}

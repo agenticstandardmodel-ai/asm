@@ -1,0 +1,17 @@
+{
+  "command": [
+    "<installed-python>",
+    "-I",
+    "-m",
+    "asm.cli",
+    "snapshot",
+    "--root",
+    "<evaluation>/remove-gate/backend",
+    "--config",
+    "<evaluation>/config-build_agent.json",
+    "--revision",
+    "2df2d3c97f2820c029515d66f6aff353c97d63eb+local-remove-gate"
+  ],
+  "exit_code": 0,
+  "stderr": ""
+}

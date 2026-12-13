@@ -31,7 +31,7 @@ jobs:
       - name: Validate release inputs
         shell: bash
         run: |
-          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(rc[0-9]+)?$ ]]
           [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
@@ -77,7 +77,7 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/asm-consumer"
           consumer="$RUNNER_TEMP/asm-consumer/bin"
-          "$consumer/python" -m pip install dist/*.whl pytest
+          "$consumer/python" -m pip install dist/*.whl pytest jsonschema
           "$consumer/python" -m pip check
           "$consumer/python" -I -c 'import asm, os; from importlib.metadata import version; assert asm.__version__ == version("agentic-structural-model") == os.environ["RELEASE_TAG"][1:]'
           "$consumer/asm" --help
@@ -89,8 +89,15 @@ jobs:
             "$consumer/asm" diff tests/fixtures/vacation_agent.py
             "$consumer/python" -I examples/inspect_agent.py
             "$consumer/python" -I examples/extract_vacation.py
+            "$consumer/python" -I examples/snapshot_demo.py
             "$consumer/python" -I -m pytest --import-mode=importlib -q tests
           )
+      - name: Validate scoped approval and write controls from the installed wheel
+        run: |
+          python -m venv "$RUNNER_TEMP/asm-frameworks"
+          "$RUNNER_TEMP/asm-frameworks/bin/python" -m pip install -r tests/framework-pilot-requirements.txt
+          "$RUNNER_TEMP/asm-consumer/bin/python" -I tests/run_snapshot_acceptance.py --runtime-python "$RUNNER_TEMP/asm-frameworks/bin/python" --output "$RUNNER_TEMP/asm-snapshot-acceptance.json"
+          "$RUNNER_TEMP/asm-frameworks/bin/python" tests/run_framework_pilot.py --output "$RUNNER_TEMP/asm-framework-pilot.json"
       - name: Validate source installation
         run: |
           python -m venv "$RUNNER_TEMP/asm-sdist-consumer"

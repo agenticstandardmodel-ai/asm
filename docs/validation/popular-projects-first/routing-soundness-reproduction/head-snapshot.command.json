@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/tmp/asm-rc2-consumer/bin/python",
+    "-I",
+    "-m",
+    "asm.cli",
+    "snapshot",
+    "--root",
+    "/tmp/asm-routing-runner-rc2/head",
+    "--config",
+    "/tmp/asm-routing-runner-rc2/config.json",
+    "--revision",
+    "head"
+  ],
+  "cwd": "/tmp/asm-routing-runner-rc2",
+  "exit_code": 0
+}

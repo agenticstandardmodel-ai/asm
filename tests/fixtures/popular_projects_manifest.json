@@ -1,0 +1,261 @@
+{
+  "schema_version": "1",
+  "selected_on": "2026-12-13",
+  "first_candidate": "0.3.0rc2",
+  "selection_method": "Architecture and language inspection before ASM; immutable public revisions and actual declared entries; positive source claims frozen before first candidate invocation",
+  "projects": [
+    {
+      "id": "open-deep-research",
+      "repository": "langchain-ai/open_deep_research",
+      "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+      "source_root": ".",
+      "framework_classification": "Native LangGraph; archived upstream main",
+      "stars_observed": 12672,
+      "stars_observed_on": "2026-12-13",
+      "included_in_framework_application_summary": true,
+      "oracle": {
+        "path": "docs/validation/popular-projects-first/open-deep-research/frozen-oracle.json",
+        "sha256": "916b8803e1dea4bbb98f73a9c59a49f519ed50d4e3b6f5006c2261b8729c6ab2"
+      },
+      "source_sha256": {
+        "src/open_deep_research/deep_researcher.py": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "langgraph.json": "3696f8a4c5f5473368fff624954670c89ca0a1de8a94523c2dce4f761fcf8aca",
+        "pyproject.toml": "57454bd01a58641b931f6879aa13030e798cfcdffe06c46ea22d606d4b667f6a",
+        "src/open_deep_research/utils.py": "1536ea25de5210d7b37f8c81ade3348a000f43a814d4e853e1e12b3ae1de0812",
+        "src/open_deep_research/configuration.py": "61e1a62ada20d16cb7b876c10b15a3ddb71f61248a53a05d7511ca6930af98da"
+      },
+      "scopes": [
+        {
+          "id": "main",
+          "config": "docs/validation/popular-projects-first/open-deep-research/config.json",
+          "first_snapshot": "docs/validation/popular-projects-first/open-deep-research/snapshot.json",
+          "first_comparison": "docs/validation/popular-projects-first/open-deep-research/comparison.json",
+          "included_in_primary_counts": true,
+          "selector_claims": true,
+          "reviewed_claim_counts": {
+            "correct": 12,
+            "wrong": 0,
+            "unknown": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "open-swe",
+      "repository": "langchain-ai/open-swe",
+      "revision": "4205507f27ad29e1f48ce4a4b89e84054b3d7bef",
+      "source_root": "mda",
+      "framework_classification": "Managed Deep Agents; current Robin deployment",
+      "stars_observed": 11309,
+      "stars_observed_on": "2026-12-13",
+      "included_in_framework_application_summary": true,
+      "oracle": {
+        "path": "docs/validation/popular-projects-first/open-swe/frozen-oracle.json",
+        "sha256": "3197f5d2d2dd1da97616ae751f99ab65b28c198a66aa957d9cbf7a5c815d3546"
+      },
+      "source_sha256": {
+        "README.md": "87d0da246c80a3126b01a50a6ae0dd0820db0d02e1f9f0a4513eae03c79203e2",
+        "AGENTS.md": "31fd84923c16ebb363e050c443edb93b7f6710e8bef2f8005840cfac38485a4f",
+        "langgraph.json": "9bb28e582df7334d1fb0b9e4818215c335f2eb98dc80d6193962feaecc8d9558",
+        "docs/INSTALLATION.md": "5eb262c1dd28d512baffa3dea0ac0fb08de64be6a2b5987609246f3b16c48569",
+        "mda/README.md": "d4ce5d564c5f4f2e890a7efea0c8cc7e3f97141002b2f8592fb7d63dfdfb1716",
+        "mda/pyproject.toml": "a281c3b4e431d78bb53763f7276d11a10385135510d5ff987cb8ed985c496c89",
+        "mda/uv.lock": "beebe6ea06bbe964192dcaa984bb0a660b6eeeb6cd27a27e647533476244cb56",
+        "mda/agent.py": "c64e1c1959b96ba40d929eeaebb972d0ac05bf4a9b4f4a3873ee8d40ed663e15",
+        "mda/rt/backend.py": "90e6ac80f1297c53bb3feaccd31310a307cc6d0b74e9aa9bb4cb03a1d289d114",
+        "mda/rt/kinds.py": "0cb2044e40204965ef7fb59c582847e8c9b09a410d6137cf1997e951053b8b78",
+        "mda/rt/managed_sandbox.py": "65cdfea57ebf2d7a46462ca0392eb42aba005d0405846ef9070d0fc99f2c0b6c",
+        "mda/rt/file_tools.py": "d3608386ada28e3d9ecd3bf4251fe1493f172294603894f9bf672263cf7e19dc",
+        "mda/rt/middleware.py": "86e476b9595fce029b2e334d9cbeaca821bcc72de8351ceeaf2a6b1c32871d45",
+        "mda/rt/run_tools.py": "e760de28529f6919c84b24a1a740b7f4c5f77c934e6ffe8f8cb60024c774b2d1",
+        "openswe/graphs/agent.py": "3c0190e35454e6c1a3c605353452b30ad4c020d164fe17fd2feada5f6417ceda",
+        "openswe/graphs/read_only.py": "9920d79c5ca6d28092fe93887170c04247ea935e1688818a6c0e9d69807ba17b"
+      },
+      "scopes": [
+        {
+          "id": "main",
+          "config": "docs/validation/popular-projects-first/open-swe/asm-config.json",
+          "first_snapshot": "docs/validation/popular-projects-first/open-swe/snapshot.json",
+          "first_comparison": "docs/validation/popular-projects-first/open-swe/self-comparison.json",
+          "included_in_primary_counts": true,
+          "selector_claims": false,
+          "reviewed_claim_counts": {
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "deer-flow",
+      "repository": "bytedance/deer-flow",
+      "revision": "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5",
+      "source_root": "backend/packages/harness",
+      "framework_classification": "LangChain create_agent with configuration-driven assembly",
+      "stars_observed": 86404,
+      "stars_observed_on": "2026-12-13",
+      "included_in_framework_application_summary": true,
+      "oracle": {
+        "path": "docs/validation/popular-projects-first/deer-flow/frozen-oracle.json",
+        "sha256": "a2017ebf7a41bf389931ae0cc9d3568d0e9e44c3b40efdfb337a9bf559e0acff"
+      },
+      "source_sha256": {
+        "backend/langgraph.json": "ac05b5db468c0dee3048bccc7e02660b361151e0a92c80cf98533631f0f52bb3",
+        "backend/packages/harness/deerflow/agents/__init__.py": "ef5d1e0c71ed727a436d85bce5321accfc416de326abf8d4bbe6271eb86602a3",
+        "backend/packages/harness/deerflow/agents/lead_agent/agent.py": "a4f414bbe5556faffcf580e8929af38c956116f2ad0201f0cf15527a1cdc2265",
+        "backend/packages/harness/deerflow/agents/thread_state.py": "daa251234bbdfe05c101bcdf9eeb5ad622e3059d0d88c3c05159f7d634b517df",
+        "backend/packages/harness/deerflow/tools/tools.py": "ef0353b246b28d0eff5109032c0a9c3c40a2990196a2c163bb18650a2e441896",
+        "backend/packages/harness/deerflow/tools/builtins/task_tool.py": "cb311c98ed08ed7ec338cfb9732da30cf34113764d365e49618a878b86885ae4",
+        "backend/app/gateway/services.py": "b095dcc0bb479a9d4a5bcaa006aa1e54fff87f85ea309a353c53b3bdd357ce80",
+        "backend/packages/harness/pyproject.toml": "abc9e9af84fcf7ca285a8069651d9906bbe8697e1326a34e1a0d21346e10c435",
+        "backend/pyproject.toml": "e53aa256a98598ec14c1f3540967a550b5ad7bf836f5328d6224d7769769eb03",
+        "backend/uv.lock": "968b3ad363735fe1a583dc958034a6776cfd7bcd67cc13a5726d7bc2e1f96dcb"
+      },
+      "scopes": [
+        {
+          "id": "published",
+          "config": "docs/validation/popular-projects-first/deer-flow/published-config.json",
+          "first_snapshot": "docs/validation/popular-projects-first/deer-flow/published-snapshot.json",
+          "first_comparison": "docs/validation/popular-projects-first/deer-flow/published-self-comparison.json",
+          "included_in_primary_counts": true,
+          "selector_claims": false,
+          "reviewed_claim_counts": {
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 12
+          }
+        },
+        {
+          "id": "gateway",
+          "config": "docs/validation/popular-projects-first/deer-flow/gateway-config.json",
+          "first_snapshot": "docs/validation/popular-projects-first/deer-flow/gateway-snapshot.json",
+          "first_comparison": "docs/validation/popular-projects-first/deer-flow/gateway-self-comparison.json",
+          "included_in_primary_counts": false,
+          "selector_claims": false,
+          "reviewed_claim_counts": {
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-researcher",
+      "repository": "assafelovic/gpt-researcher",
+      "revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+      "source_root": ".",
+      "framework_classification": "Instance-method LangGraph construction and a parameterized Deep Agents application",
+      "stars_observed": 31163,
+      "stars_observed_on": "2026-12-13",
+      "included_in_framework_application_summary": true,
+      "oracle": {
+        "path": "docs/validation/popular-projects-first/gpt-researcher/frozen-oracle.json",
+        "sha256": "140d1cfda2dd4459efce1f1850c24f6080056089711d6bfd825ea7db0973a0e5"
+      },
+      "source_sha256": {
+        "README.md": "39a85391420d50afc52c8064378a60cf2d16ff6bebb07e84149b6510f9611179",
+        "langgraph.json": "292ba408e36c90636baab0bcedeb24fe16838025a4b3ebb1197b85aabfbc268e",
+        "multi_agents/langgraph.json": "d1e146b25ee0595b48c06de634d104f0a1f44d7dc9d388d3767368c942d26b13",
+        "multi_agents/README.md": "dab9572d1fb526a9abbba01db77fe0e1297d4962b4900e562d1022033a25971e",
+        "multi_agents/agent.py": "cc74caada782db63307b78a3e9e26a9c204a8c7ea174ad0010a64a34b1d514a8",
+        "multi_agents/agents/__init__.py": "3e1b85a3a833ca08de34bdc236db317a6f39c12d419d18fe7115bd9dc83a8cd4",
+        "multi_agents/agents/orchestrator.py": "cda492d11159aae0858545d36905e8d4d91a9964bcbc45c33ccef3a0e090eef1",
+        "multi_agents/agents/editor.py": "ecf5148927bafb5751a95860c07bab36254cda14669e331e5022b638eb5aa903",
+        "multi_agents/memory/research.py": "63d9af5e9e36e7e6e8a5c606eb994de3b8e13fc578cc36d367fd44208da98277",
+        "multi_agents/memory/draft.py": "7a85649512b974aeb41a4f11e43da429ec69660fdf96671fbda0873e33bf5ad6",
+        "deep_agents/README.md": "c001030e18540926c8417d7100833b2175628e59b074c2783fb6a17c73cdb0bb",
+        "deep_agents/agent.py": "323c88c80d609a910bdd3599a6922558fe73a27c976a364fb50f12afe3a3302b",
+        "deep_agents/tools.py": "43ec85b58ce50b1f897fa6dc2061d5e7331c25d5ccd804ca732871c1709a323a",
+        "deep_agents/main.py": "a659ccad9cedf059b7142316ef6d351fa56f1a61ce4e7a01714417cd9068dffa",
+        "deep_agents/task.json": "862535359342dd71b6b4ac085c95d23b6bf70bc21ad8df6e74ec2fcad6068e85",
+        "deep_agents/requirements.txt": "bf3f0a6cb0aa621a845b9c2dc6f45d4f099200f51c91c6301e4e1e6c58d7e59f",
+        "requirements.txt": "f6cd9f05a7f2c9d3738af21f7e09bb9bcabbc0984ef5b97cb05d463c071e3c51",
+        "pyproject.toml": "afe9f94bcc6b2cd5e7dd24c3e2f1f0ab01b19574905111d23faa8c564c211224"
+      },
+      "scopes": [
+        {
+          "id": "primary",
+          "config": "docs/validation/popular-projects-first/gpt-researcher/primary-config.json",
+          "first_snapshot": "docs/validation/popular-projects-first/gpt-researcher/primary-snapshot.json",
+          "first_comparison": "docs/validation/popular-projects-first/gpt-researcher/primary-self-comparison.json",
+          "included_in_primary_counts": true,
+          "selector_claims": false,
+          "reviewed_claim_counts": {
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 20
+          }
+        },
+        {
+          "id": "secondary",
+          "config": "docs/validation/popular-projects-first/gpt-researcher/secondary-config.json",
+          "first_snapshot": "docs/validation/popular-projects-first/gpt-researcher/secondary-snapshot.json",
+          "first_comparison": "docs/validation/popular-projects-first/gpt-researcher/secondary-self-comparison.json",
+          "included_in_primary_counts": false,
+          "selector_claims": false,
+          "reviewed_claim_counts": {
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-hedge-fund",
+      "repository": "virattt/ai-hedge-fund",
+      "revision": "4b9a91e472baa05fe7c6fed0804fee8370b2fdb0",
+      "source_root": ".",
+      "framework_classification": "Custom Python orchestration using LangChain model clients; scope challenge, not native LangGraph",
+      "stars_observed": 65100,
+      "stars_observed_on": "2026-12-13",
+      "included_in_framework_application_summary": false,
+      "oracle": {
+        "path": "docs/validation/popular-projects-first/ai-hedge-fund/frozen-oracle.json",
+        "sha256": "83dd6ea7198d32e47fa2bfbd5e1f1a36ae351bce82ddcc7f36def135d3f3be0e"
+      },
+      "source_sha256": {
+        "README.md": "ec6e2890cf433fbda716d78918e80dac439d4d8bcf6e9a36276201cb31508ffd",
+        "hedge_fund/fund/spec.py": "381c4fbce2a1469285b6d642f14db79aa294ca2ab0faa75da326b9e00ab4f4a8",
+        "hedge_fund/llm/client.py": "f642116fe82277b05f3cbec1d2bb28315ef0bccb4222d76eb1fd11e2b01bb511",
+        "hedge_fund/paper/tick.py": "e2574288e8c95c7dc096baf3b6be2706beff43f4c88d6d5c6809bf1ef2cc9113",
+        "hedge_fund/pipeline/session.py": "e0b6383398aa1ef1c978273eb59c71f2252f22df209a07dcf992029f58d781a0",
+        "hedge_fund/pipeline/stages.py": "1017c275b637de62dddd3003b29fd242a45fb8e9baf31c104caaa658335d62b1",
+        "hedge_fund/run.py": "54e6ac162a5cc01782e93f534adb14d0408a29f3f1c7461a60e58800c5f927dc",
+        "hedge_fund/signals/llm_agent.py": "1037b32500dd0ba361c89128525aba0b79b263e1d9d8a8077d217a9eb2d3159e",
+        "pyproject.toml": "bb00c9572139962a6ea3c27420c02522181d3d76ea97f18c5d3927bbc907bfb5"
+      },
+      "scopes": [
+        {
+          "id": "main",
+          "config": "docs/validation/popular-projects-first/ai-hedge-fund/asm.json",
+          "first_snapshot": "docs/validation/popular-projects-first/ai-hedge-fund/snapshot.json",
+          "first_comparison": "docs/validation/popular-projects-first/ai-hedge-fund/compare.json",
+          "included_in_primary_counts": true,
+          "selector_claims": false,
+          "reviewed_claim_counts": {
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 13
+          }
+        }
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "repository": "TauricResearch/TradingAgents",
+      "path": "docs/validation/popular-projects-first/tradingagents-exclusion.json",
+      "reason": "Current main is TypeScript/Vercel AI SDK; excluded before ASM; no historical Python substitution"
+    }
+  ],
+  "scoring_notes": [
+    "Correct/wrong/unknown counts apply only to frozen positive source labels, not coverage claims or general behavior.",
+    "The independent output audit found an additional rc2 routing-completeness defect and false confirmed-removal probe, outside those positive-label denominators.",
+    "AI Hedge Fund is separately reported as a model-client/custom-orchestration scope challenge.",
+    "Secondary application entries are separately measured; they are not additional repositories.",
+    "Source-only self comparisons have no failing approval-policy denominator."
+  ]
+}

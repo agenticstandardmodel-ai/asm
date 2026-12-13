@@ -1,0 +1,62 @@
+{
+  "framework_classification": "Instance-method LangGraph construction and a parameterized Deep Agents application",
+  "id": "gpt-researcher",
+  "included_in_framework_application_summary": true,
+  "oracle": {
+    "path": "docs/validation/popular-projects-first/gpt-researcher/frozen-oracle.json",
+    "sha256": "140d1cfda2dd4459efce1f1850c24f6080056089711d6bfd825ea7db0973a0e5"
+  },
+  "repository": "assafelovic/gpt-researcher",
+  "revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+  "scopes": [
+    {
+      "config": "docs/validation/popular-projects-first/gpt-researcher/primary-config.json",
+      "first_comparison": "docs/validation/popular-projects-first/gpt-researcher/primary-self-comparison.json",
+      "first_snapshot": "docs/validation/popular-projects-first/gpt-researcher/primary-snapshot.json",
+      "id": "primary",
+      "included_in_primary_counts": true,
+      "reviewed_claim_counts": {
+        "correct": 0,
+        "unknown": 20,
+        "wrong": 0
+      },
+      "selector_claims": false
+    },
+    {
+      "config": "docs/validation/popular-projects-first/gpt-researcher/secondary-config.json",
+      "first_comparison": "docs/validation/popular-projects-first/gpt-researcher/secondary-self-comparison.json",
+      "first_snapshot": "docs/validation/popular-projects-first/gpt-researcher/secondary-snapshot.json",
+      "id": "secondary",
+      "included_in_primary_counts": false,
+      "reviewed_claim_counts": {
+        "correct": 0,
+        "unknown": 9,
+        "wrong": 0
+      },
+      "selector_claims": false
+    }
+  ],
+  "source_root": ".",
+  "source_sha256": {
+    "README.md": "39a85391420d50afc52c8064378a60cf2d16ff6bebb07e84149b6510f9611179",
+    "deep_agents/README.md": "c001030e18540926c8417d7100833b2175628e59b074c2783fb6a17c73cdb0bb",
+    "deep_agents/agent.py": "323c88c80d609a910bdd3599a6922558fe73a27c976a364fb50f12afe3a3302b",
+    "deep_agents/main.py": "a659ccad9cedf059b7142316ef6d351fa56f1a61ce4e7a01714417cd9068dffa",
+    "deep_agents/requirements.txt": "bf3f0a6cb0aa621a845b9c2dc6f45d4f099200f51c91c6301e4e1e6c58d7e59f",
+    "deep_agents/task.json": "862535359342dd71b6b4ac085c95d23b6bf70bc21ad8df6e74ec2fcad6068e85",
+    "deep_agents/tools.py": "43ec85b58ce50b1f897fa6dc2061d5e7331c25d5ccd804ca732871c1709a323a",
+    "langgraph.json": "292ba408e36c90636baab0bcedeb24fe16838025a4b3ebb1197b85aabfbc268e",
+    "multi_agents/README.md": "dab9572d1fb526a9abbba01db77fe0e1297d4962b4900e562d1022033a25971e",
+    "multi_agents/agent.py": "cc74caada782db63307b78a3e9e26a9c204a8c7ea174ad0010a64a34b1d514a8",
+    "multi_agents/agents/__init__.py": "3e1b85a3a833ca08de34bdc236db317a6f39c12d419d18fe7115bd9dc83a8cd4",
+    "multi_agents/agents/editor.py": "ecf5148927bafb5751a95860c07bab36254cda14669e331e5022b638eb5aa903",
+    "multi_agents/agents/orchestrator.py": "cda492d11159aae0858545d36905e8d4d91a9964bcbc45c33ccef3a0e090eef1",
+    "multi_agents/langgraph.json": "d1e146b25ee0595b48c06de634d104f0a1f44d7dc9d388d3767368c942d26b13",
+    "multi_agents/memory/draft.py": "7a85649512b974aeb41a4f11e43da429ec69660fdf96671fbda0873e33bf5ad6",
+    "multi_agents/memory/research.py": "63d9af5e9e36e7e6e8a5c606eb994de3b8e13fc578cc36d367fd44208da98277",
+    "pyproject.toml": "afe9f94bcc6b2cd5e7dd24c3e2f1f0ab01b19574905111d23faa8c564c211224",
+    "requirements.txt": "f6cd9f05a7f2c9d3738af21f7e09bb9bcabbc0984ef5b97cb05d463c071e3c51"
+  },
+  "stars_observed": 31163,
+  "stars_observed_on": "2026-12-13"
+}

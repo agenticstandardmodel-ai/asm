@@ -1,5 +1,12 @@
 # Documentation and PyPI release maintenance
 
+The 0.3 candidate adds application snapshot/compare validation. Release tags may
+use a final version (`v0.3.0`) or an explicit release candidate (`v0.3.0rc3`). The
+manual workflow still defaults to validation without publishing. Its gates now
+include JSON contract tests, the installed-wheel snapshot demo and F00-F05
+controls, plus pinned local framework protocols. Framework packages are installed
+only in the isolated validation environment, not as ASM runtime dependencies.
+
 ## Initial publication record
 
 Verified on **December 9, 2026**: [agentic-structural-model 0.1.0](https://pypi.org/project/agentic-structural-model/0.1.0/) is available on production PyPI. The [publication run](https://github.com/agenticstandardmodel-ai/asm/actions/runs/48296226922) succeeded. Both uploaded distributions are not yanked and match the SHA-256 values pinned in the initial 0.1.0 publishing workflow:

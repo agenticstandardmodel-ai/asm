@@ -1,0 +1,116 @@
+{
+  "kind": "effective",
+  "source": "ASM source projection (partial; selected entries)",
+  "composites": {
+    "kagent-hitl-tools:graph": {
+      "name": "kagent-hitl-tools:graph",
+      "formula": "E_s-W_s",
+      "elements": [
+        "E_s",
+        "W_s"
+      ],
+      "input_boundaries": [
+        "I_ext→E_s"
+      ],
+      "metadata": {
+        "input_boundary_basis": "configured_entrypoint"
+      }
+    },
+    "kagent-hitl-tools:graph:node:agent": {
+      "name": "kagent-hitl-tools:graph:node:agent",
+      "formula": "E_s",
+      "elements": [
+        "E_s"
+      ],
+      "input_boundaries": [],
+      "metadata": {}
+    },
+    "kagent-hitl-tools:graph:node:tools": {
+      "name": "kagent-hitl-tools:graph:node:tools",
+      "formula": "E_s",
+      "elements": [
+        "E_s"
+      ],
+      "input_boundaries": [],
+      "metadata": {}
+    }
+  },
+  "delegations": [],
+  "coverage": {
+    "complete": false,
+    "diagnostics": [
+      {
+        "kind": "unmodeled",
+        "composite": "kagent-hitl-tools",
+        "subject": "dependencies",
+        "expression": "kagent-hitl-tools",
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "file": null,
+        "line": null
+      },
+      {
+        "kind": "unmodeled",
+        "composite": "kagent-hitl-tools:graph",
+        "subject": "state",
+        "expression": "kagent-hitl-tools:graph",
+        "reason": "CHECKPOINTER_RETENTION_NOT_VERIFIED",
+        "file": null,
+        "line": null
+      },
+      {
+        "kind": "unmodeled",
+        "composite": "kagent-hitl-tools:graph",
+        "subject": "routing",
+        "expression": "kagent-hitl-tools:graph",
+        "reason": "ROUTE_DECISION_BODY_NOT_MODELED",
+        "file": null,
+        "line": null
+      },
+      {
+        "kind": "unmodeled",
+        "composite": "kagent-hitl-tools:graph",
+        "subject": "routing",
+        "expression": "kagent-hitl-tools:graph:__start__",
+        "reason": "APPLICATION_ROUTING_NOT_PROJECTED",
+        "file": null,
+        "line": null
+      },
+      {
+        "kind": "unmodeled",
+        "composite": "kagent-hitl-tools:graph:node:agent",
+        "subject": "routing",
+        "expression": "kagent-hitl-tools:graph:node:agent",
+        "reason": "APPLICATION_ROUTING_NOT_PROJECTED",
+        "file": null,
+        "line": null
+      },
+      {
+        "kind": "unmodeled",
+        "composite": "kagent-hitl-tools:graph:node:agent",
+        "subject": "effects",
+        "expression": "kagent-hitl-tools:graph:node:agent",
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "file": null,
+        "line": null
+      },
+      {
+        "kind": "unmodeled",
+        "composite": "kagent-hitl-tools:graph:node:tools",
+        "subject": "routing",
+        "expression": "kagent-hitl-tools:graph:node:tools",
+        "reason": "APPLICATION_ROUTING_NOT_PROJECTED",
+        "file": null,
+        "line": null
+      },
+      {
+        "kind": "unmodeled",
+        "composite": "kagent-hitl-tools:graph:node:tools",
+        "subject": "effects",
+        "expression": "kagent-hitl-tools:graph:node:tools",
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "file": null,
+        "line": null
+      }
+    ]
+  }
+}

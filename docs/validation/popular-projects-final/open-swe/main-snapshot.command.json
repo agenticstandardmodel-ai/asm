@@ -1,0 +1,17 @@
+{
+  "command": [
+    "<installed-python>",
+    "-I",
+    "-m",
+    "asm.cli",
+    "snapshot",
+    "--root",
+    "<evaluation>/source/mda",
+    "--config",
+    "<evaluation>/main-config.json",
+    "--revision",
+    "4205507f27ad29e1f48ce4a4b89e84054b3d7bef"
+  ],
+  "exit_code": 0,
+  "stderr": ""
+}

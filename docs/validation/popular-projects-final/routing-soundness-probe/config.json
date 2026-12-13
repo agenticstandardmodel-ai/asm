@@ -1,0 +1,9 @@
+{
+  "application": {
+    "entrypoints": {
+      "main": "agent.py:graph"
+    },
+    "id": "routing-review"
+  },
+  "schema_version": "1"
+}

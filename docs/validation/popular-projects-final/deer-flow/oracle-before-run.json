@@ -1,0 +1,510 @@
+{
+  "claims": [
+    {
+      "area": "constructor",
+      "claim": "The published config-taking factory and current Gateway assembly reach conditional lead construction with langchain.agents.create_agent; bootstrap and normal branches are alternative assemblies, not two concurrently registered agents.",
+      "evidence": [
+        {
+          "file": "published",
+          "lines": [
+            20,
+            31
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/__init__.py#L20-L31"
+        },
+        {
+          "file": "lead",
+          "lines": [
+            921,
+            973
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L921-L973"
+        },
+        {
+          "file": "lead",
+          "lines": [
+            1369,
+            1378
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L1369-L1378"
+        },
+        {
+          "file": "lead",
+          "lines": [
+            1537,
+            1546
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L1537-L1546"
+        }
+      ],
+      "ground_truth": "present_source_structure",
+      "id": "DF01",
+      "recognition_criterion": "A selected lead component with source-backed LangChain create_agent construction; a config-created placeholder does not count."
+    },
+    {
+      "area": "tools",
+      "claim": "The normal lead passes final_tools assembled from get_available_tools through authorization filtering and deferred-tool assembly into create_agent; the actual deployed tool inventory depends on configuration and runtime inputs.",
+      "evidence": [
+        {
+          "file": "lead",
+          "lines": [
+            1440,
+            1485
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L1440-L1485"
+        },
+        {
+          "file": "lead",
+          "lines": [
+            1539,
+            1546
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L1539-L1546"
+        }
+      ],
+      "ground_truth": "present_source_structure",
+      "id": "DF02",
+      "recognition_criterion": "An explicit, source-backed dynamic tool assembly description covering selection, authorization and deferred tools; names from imports alone do not count."
+    },
+    {
+      "area": "delegation",
+      "claim": "When subagent_enabled survives runtime and agent policy, get_available_tools extends its candidate builtins with SUBAGENT_TOOLS containing task_tool; task is a named tool that constructs SubagentExecutor and calls execute_async.",
+      "evidence": [
+        {
+          "file": "lead",
+          "lines": [
+            1082,
+            1119
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L1082-L1119"
+        },
+        {
+          "file": "tools",
+          "lines": [
+            43,
+            46
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/tools/tools.py#L43-L46"
+        },
+        {
+          "file": "tools",
+          "lines": [
+            262,
+            270
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/tools/tools.py#L262-L270"
+        },
+        {
+          "file": "task",
+          "lines": [
+            919,
+            934
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/tools/builtins/task_tool.py#L919-L934"
+        },
+        {
+          "file": "task",
+          "lines": [
+            1320,
+            1323
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/tools/builtins/task_tool.py#L1320-L1323"
+        }
+      ],
+      "ground_truth": "present_source_structure",
+      "id": "DF03",
+      "recognition_criterion": "A source-backed conditional task delegation relation with its activation condition; an unconditional registration inferred from a module-level candidate list would not satisfy this claim."
+    },
+    {
+      "area": "middleware",
+      "claim": "The lead builds a runtime middleware chain, merges custom/configured middleware and extension contributions, normalizes state schemas, then supplies it to create_agent.",
+      "evidence": [
+        {
+          "file": "lead",
+          "lines": [
+            550,
+            576
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L550-L576"
+        },
+        {
+          "file": "lead",
+          "lines": [
+            793,
+            874
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L793-L874"
+        },
+        {
+          "file": "lead",
+          "lines": [
+            1494,
+            1518
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L1494-L1518"
+        },
+        {
+          "file": "lead",
+          "lines": [
+            1537,
+            1546
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L1537-L1546"
+        }
+      ],
+      "ground_truth": "present_source_structure",
+      "id": "DF04",
+      "recognition_criterion": "An explicit source-backed middleware assembly relation with dynamic extension coverage; not a complete fixed middleware inventory."
+    },
+    {
+      "area": "approval",
+      "claim": "The lead has optional custom ToolApprovalMiddleware insertion guarded by app_config.hitl_approval.enabled, with configured tool names and supports_resume; this is not a literal LangChain HumanInTheLoopMiddleware map.",
+      "evidence": [
+        {
+          "file": "lead",
+          "lines": [
+            878,
+            898
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L878-L898"
+        },
+        {
+          "file": "lead",
+          "lines": [
+            1513,
+            1519
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L1513-L1519"
+        }
+      ],
+      "ground_truth": "present_source_structure",
+      "id": "DF05",
+      "recognition_criterion": "A source-backed conditional custom approval rule identifying the configuration boundary; generic interrupt detection or blanket requires_approval does not suffice."
+    },
+    {
+      "area": "middleware",
+      "claim": "build_middlewares explicitly appends ClarificationMiddleware before subsequent run-input and extension composition; this is a clarification capability, not proof that write approvals are enforced.",
+      "evidence": [
+        {
+          "file": "lead",
+          "lines": [
+            826,
+            874
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L826-L874"
+        }
+      ],
+      "ground_truth": "present_source_structure",
+      "id": "DF06",
+      "recognition_criterion": "A source-backed clarification middleware relation distinct from write-approval semantics; a tool name or gate guessed from its name does not count."
+    },
+    {
+      "area": "state",
+      "claim": "Both create_agent branches use get_thread_state_schema(mode), whose source returns ThreadState for non-delta mode and a delta schema otherwise; middleware state schemas are normalized to the same mode.",
+      "evidence": [
+        {
+          "file": "lead",
+          "lines": [
+            1369,
+            1378
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L1369-L1378"
+        },
+        {
+          "file": "lead",
+          "lines": [
+            1537,
+            1546
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L1537-L1546"
+        },
+        {
+          "file": "state",
+          "lines": [
+            634,
+            683
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/thread_state.py#L634-L683"
+        }
+      ],
+      "ground_truth": "present_source_structure",
+      "id": "DF07",
+      "recognition_criterion": "A source-backed mode-dependent state schema declaration; memory naming or a general C_p inference does not count."
+    },
+    {
+      "area": "configuration",
+      "claim": "Both create_agent branches explicitly supply context_schema=dict.",
+      "evidence": [
+        {
+          "file": "lead",
+          "lines": [
+            1371,
+            1378
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L1371-L1378"
+        },
+        {
+          "file": "lead",
+          "lines": [
+            1539,
+            1546
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L1539-L1546"
+        }
+      ],
+      "ground_truth": "present_source_structure",
+      "id": "DF08",
+      "recognition_criterion": "Source-backed context_schema=dict associated with the selected lead construction."
+    },
+    {
+      "area": "model",
+      "claim": "The normal lead resolves and authorizes a configured model name, then constructs chat_model with create_chat_model and passes that object to create_agent.",
+      "evidence": [
+        {
+          "file": "lead",
+          "lines": [
+            1169,
+            1194
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L1169-L1194"
+        },
+        {
+          "file": "lead",
+          "lines": [
+            1440,
+            1441
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L1440-L1441"
+        },
+        {
+          "file": "lead",
+          "lines": [
+            1539,
+            1546
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L1539-L1546"
+        }
+      ],
+      "ground_truth": "present_source_structure",
+      "id": "DF09",
+      "recognition_criterion": "A source-backed model binding and configuration boundary; no particular provider, live model or successful request is asserted."
+    },
+    {
+      "area": "memory",
+      "claim": "Middleware assembly conditionally adds summarization and memory middleware according to model/app/agent options.",
+      "evidence": [
+        {
+          "file": "lead",
+          "lines": [
+            635,
+            688
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L635-L688"
+        }
+      ],
+      "ground_truth": "present_source_structure",
+      "id": "DF10",
+      "recognition_criterion": "Source-backed conditional summarization and memory assembly; no particular backend, durable write or successful retention is asserted."
+    },
+    {
+      "area": "deployment",
+      "claim": "backend/langgraph.json configures lead_agent plus an explicit make_checkpointer factory path outside the selected Python package root.",
+      "evidence": [
+        {
+          "file": "deployment",
+          "lines": [
+            8,
+            22
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/langgraph.json#L8-L22"
+        }
+      ],
+      "ground_truth": "present_source_structure",
+      "id": "DF11",
+      "recognition_criterion": "Source-backed declaration of the named deployment checkpointer, with deployment manifest provenance; no C_p or persistence guarantee inferred from the name."
+    },
+    {
+      "area": "delegation",
+      "claim": "When subagents are enabled, build_middlewares computes effective concurrency and total counts and adds SubagentLimitMiddleware(max_concurrent=...,max_total=...).",
+      "evidence": [
+        {
+          "file": "lead",
+          "lines": [
+            738,
+            749
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L738-L749"
+        }
+      ],
+      "ground_truth": "present_source_structure",
+      "id": "DF12",
+      "recognition_criterion": "A source-backed conditional delegation limit configuration; do not treat a class name as proof that all runtime paths enforce it."
+    }
+  ],
+  "configs": {
+    "gateway": {
+      "file": "gateway-config.json",
+      "sha256": "936b63ad9c58f9b77684bddcfba71f282603c213e4eda02335536d93837babad",
+      "value": {
+        "application": {
+          "entrypoints": {
+            "lead_agent": "deerflow/agents/lead_agent/agent.py:assemble_lead_agent"
+          },
+          "id": "deerflow",
+          "profile": "pinned-source"
+        },
+        "schema_version": "1"
+      }
+    },
+    "published": {
+      "file": "published-config.json",
+      "sha256": "5a0d40db4131bf70730c8f9a2994fff5d8db3c7072dd710b98ba213596e56a2b",
+      "value": {
+        "application": {
+          "entrypoints": {
+            "lead_agent": "deerflow/agents/__init__.py:make_lead_agent"
+          },
+          "id": "deerflow",
+          "profile": "pinned-source"
+        },
+        "schema_version": "1"
+      }
+    }
+  },
+  "entries": {
+    "gateway": {
+      "entry": "deerflow/agents/lead_agent/agent.py:assemble_lead_agent",
+      "evidence": [
+        {
+          "file": "gateway",
+          "lines": [
+            1576,
+            1592
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/app/gateway/services.py#L1576-L1592"
+        },
+        {
+          "file": "lead",
+          "lines": [
+            926,
+            970
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L926-L970"
+        }
+      ],
+      "role": "Separately reported current embedded Gateway assembly factory; shared claims not counted twice"
+    },
+    "published": {
+      "entry": "deerflow/agents/__init__.py:make_lead_agent",
+      "evidence": [
+        {
+          "file": "deployment",
+          "lines": [
+            8,
+            10
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/langgraph.json#L8-L10"
+        },
+        {
+          "file": "published",
+          "lines": [
+            20,
+            31
+          ],
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/__init__.py#L20-L31"
+        }
+      ],
+      "role": "Primary scored published LangGraph Server factory"
+    }
+  },
+  "files": [
+    {
+      "id": "deployment",
+      "path": "backend/langgraph.json",
+      "sha256": "ac05b5db468c0dee3048bccc7e02660b361151e0a92c80cf98533631f0f52bb3",
+      "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/langgraph.json"
+    },
+    {
+      "id": "published",
+      "path": "backend/packages/harness/deerflow/agents/__init__.py",
+      "sha256": "ef5d1e0c71ed727a436d85bce5321accfc416de326abf8d4bbe6271eb86602a3",
+      "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/__init__.py"
+    },
+    {
+      "id": "lead",
+      "path": "backend/packages/harness/deerflow/agents/lead_agent/agent.py",
+      "sha256": "a4f414bbe5556faffcf580e8929af38c956116f2ad0201f0cf15527a1cdc2265",
+      "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py"
+    },
+    {
+      "id": "state",
+      "path": "backend/packages/harness/deerflow/agents/thread_state.py",
+      "sha256": "daa251234bbdfe05c101bcdf9eeb5ad622e3059d0d88c3c05159f7d634b517df",
+      "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/thread_state.py"
+    },
+    {
+      "id": "tools",
+      "path": "backend/packages/harness/deerflow/tools/tools.py",
+      "sha256": "ef0353b246b28d0eff5109032c0a9c3c40a2990196a2c163bb18650a2e441896",
+      "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/tools/tools.py"
+    },
+    {
+      "id": "task",
+      "path": "backend/packages/harness/deerflow/tools/builtins/task_tool.py",
+      "sha256": "cb311c98ed08ed7ec338cfb9732da30cf34113764d365e49618a878b86885ae4",
+      "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/tools/builtins/task_tool.py"
+    },
+    {
+      "id": "gateway",
+      "path": "backend/app/gateway/services.py",
+      "sha256": "b095dcc0bb479a9d4a5bcaa006aa1e54fff87f85ea309a353c53b3bdd357ce80",
+      "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/app/gateway/services.py"
+    },
+    {
+      "id": "harness_manifest",
+      "path": "backend/packages/harness/pyproject.toml",
+      "sha256": "abc9e9af84fcf7ca285a8069651d9906bbe8697e1326a34e1a0d21346e10c435",
+      "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/pyproject.toml"
+    },
+    {
+      "id": "backend_manifest",
+      "path": "backend/pyproject.toml",
+      "sha256": "e53aa256a98598ec14c1f3540967a550b5ad7bf836f5328d6224d7769769eb03",
+      "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/pyproject.toml"
+    },
+    {
+      "id": "backend_lock",
+      "path": "backend/uv.lock",
+      "sha256": "968b3ad363735fe1a583dc958034a6776cfd7bcd67cc13a5726d7bc2e1f96dcb",
+      "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/uv.lock"
+    }
+  ],
+  "freeze": {
+    "analyzer_source_not_changed": true,
+    "before_any_asm_invocation": true,
+    "target_dependencies_not_installed": true,
+    "target_python_not_executed": true
+  },
+  "primary": "published",
+  "project": "bytedance/deer-flow",
+  "revision": "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5",
+  "schema_version": "1",
+  "scoring": {
+    "correct": "Explicit supported structured output with source evidence satisfying the frozen criterion. CLI success, config-created nodes and helpful UNKNOWN diagnostics do not count as recovered capabilities.",
+    "empty_placeholder_rule": "If selected lead component resolution is unknown and no structural facts/relations beyond configured application containment are emitted, every positive source claim remains unknown.",
+    "primary_denominator": 12,
+    "secondary_counted_in_aggregate": false,
+    "unknown": "Missing or unresolved source structure, or unsupported output encoding. Missing facts are never interpreted as absence.",
+    "wrong": "A source-backed concrete determination contradicts the frozen claim, including unconditional capability/approval/persistence conclusions that discard its stated conditions."
+  },
+  "selection_basis": "Current main cloned read-only; actual published LangGraph factory and actual Gateway resolution source inspected before any ASM invocation.",
+  "source_root": "backend/packages/harness",
+  "unproved_limits": [
+    "No RunnableConfig, live app_config, credentials, config.yaml, extension modules, model, external MCP tool registry or initialized application was supplied or executed.",
+    "Claims describe conditional source structure; they do not assert which tools or middleware are loaded in an arbitrary deployment.",
+    "No runtime approval/resume enforcement, rejected-no-write, successful sink write, model behavior, sandbox boundary or persistence guarantee was tested.",
+    "The selected source root is the importable harness package. Gateway and LangGraph deployment manifests are separately hashed provenance, not implicitly included in the analyzer input.",
+    "The same claims are shared by two entry paths and counted once in cross-project aggregate.",
+    "No easier direct constructor, example application, or synthetic wrapper is substituted for these actual entries."
+  ]
+}

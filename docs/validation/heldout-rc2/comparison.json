@@ -1,0 +1,595 @@
+{
+  "schema_version": "1",
+  "base_scope": {
+    "app": "ollama-deep-researcher",
+    "revision": "96555649619b9c482442f2cba043312bd7692507",
+    "profile": "source-only",
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "source_digest": "bfdf26e1027bcfdcca0c439d7a7085d1a72f9e7cff4d5e193e0941c52bbb3701",
+    "config_digest": "0a9f1adc8a28a35c651ad4e85c4c6268235588a1757565330135acd20156cc8d",
+    "dependency_digest": "544e951b1fac724ad9c8828f95e67f37d1622ce6982d373747010f4053793af4",
+    "entrypoints": [
+      "research"
+    ],
+    "frameworks": [
+      "langgraph"
+    ]
+  },
+  "head_scope": {
+    "app": "ollama-deep-researcher",
+    "revision": "96555649619b9c482442f2cba043312bd7692507",
+    "profile": "source-only",
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "source_digest": "bfdf26e1027bcfdcca0c439d7a7085d1a72f9e7cff4d5e193e0941c52bbb3701",
+    "config_digest": "0a9f1adc8a28a35c651ad4e85c4c6268235588a1757565330135acd20156cc8d",
+    "dependency_digest": "544e951b1fac724ad9c8828f95e67f37d1622ce6982d373747010f4053793af4",
+    "entrypoints": [
+      "research"
+    ],
+    "frameworks": [
+      "langgraph"
+    ]
+  },
+  "drifted": false,
+  "fingerprints_differ": false,
+  "comparison_status": "unknown",
+  "comparison_gaps": [
+    {
+      "snapshot": "base",
+      "area": "effects",
+      "evidence_ids": [
+        "src-4eeabe1585c233eaa934"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research:node:reflect_on_summary"
+    },
+    {
+      "snapshot": "base",
+      "area": "effects",
+      "evidence_ids": [
+        "src-9a1b40a714521df64c89"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research:node:generate_query"
+    },
+    {
+      "snapshot": "base",
+      "area": "effects",
+      "evidence_ids": [
+        "src-9ecf4290395f1d2fbc91"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research:node:web_research"
+    },
+    {
+      "snapshot": "base",
+      "area": "effects",
+      "evidence_ids": [
+        "src-d826a0a1b14e75590e3e"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research:node:summarize_sources"
+    },
+    {
+      "snapshot": "base",
+      "area": "effects",
+      "evidence_ids": [
+        "src-ec4515dc541b20b2c426"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research:node:finalize_summary"
+    },
+    {
+      "snapshot": "base",
+      "area": "routing",
+      "evidence_ids": [
+        "src-0be7cc6a6e80952a6d15"
+      ],
+      "reason": "UNRESOLVED_CONDITIONAL_ROUTES",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research"
+    },
+    {
+      "snapshot": "base",
+      "area": "routing",
+      "evidence_ids": [
+        "src-f4f47d9ceca583578dfa"
+      ],
+      "reason": "PARTIAL_GRAPH_ROUTES",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research"
+    },
+    {
+      "snapshot": "head",
+      "area": "effects",
+      "evidence_ids": [
+        "src-4eeabe1585c233eaa934"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research:node:reflect_on_summary"
+    },
+    {
+      "snapshot": "head",
+      "area": "effects",
+      "evidence_ids": [
+        "src-9a1b40a714521df64c89"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research:node:generate_query"
+    },
+    {
+      "snapshot": "head",
+      "area": "effects",
+      "evidence_ids": [
+        "src-9ecf4290395f1d2fbc91"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research:node:web_research"
+    },
+    {
+      "snapshot": "head",
+      "area": "effects",
+      "evidence_ids": [
+        "src-d826a0a1b14e75590e3e"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research:node:summarize_sources"
+    },
+    {
+      "snapshot": "head",
+      "area": "effects",
+      "evidence_ids": [
+        "src-ec4515dc541b20b2c426"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research:node:finalize_summary"
+    },
+    {
+      "snapshot": "head",
+      "area": "routing",
+      "evidence_ids": [
+        "src-0be7cc6a6e80952a6d15"
+      ],
+      "reason": "UNRESOLVED_CONDITIONAL_ROUTES",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research"
+    },
+    {
+      "snapshot": "head",
+      "area": "routing",
+      "evidence_ids": [
+        "src-f4f47d9ceca583578dfa"
+      ],
+      "reason": "PARTIAL_GRAPH_ROUTES",
+      "status": "unknown",
+      "subject": "ollama-deep-researcher:research"
+    }
+  ],
+  "changes": {
+    "nodes": {
+      "added": [],
+      "removed": []
+    },
+    "edges": {
+      "added": [],
+      "removed": []
+    }
+  },
+  "fact_changes": {
+    "added": [],
+    "removed": []
+  },
+  "formula": {
+    "base": {
+      "ollama-deep-researcher:research": "E_s-W_s",
+      "ollama-deep-researcher:research:node:finalize_summary": "E_s",
+      "ollama-deep-researcher:research:node:generate_query": "E_s",
+      "ollama-deep-researcher:research:node:reflect_on_summary": "E_s",
+      "ollama-deep-researcher:research:node:summarize_sources": "E_s",
+      "ollama-deep-researcher:research:node:web_research": "E_s"
+    },
+    "head": {
+      "ollama-deep-researcher:research": "E_s-W_s",
+      "ollama-deep-researcher:research:node:finalize_summary": "E_s",
+      "ollama-deep-researcher:research:node:generate_query": "E_s",
+      "ollama-deep-researcher:research:node:reflect_on_summary": "E_s",
+      "ollama-deep-researcher:research:node:summarize_sources": "E_s",
+      "ollama-deep-researcher:research:node:web_research": "E_s"
+    }
+  },
+  "policy_status": "not_requested",
+  "checks": [],
+  "evidence": {
+    "base": [
+      {
+        "id": "src-0be7cc6a6e80952a6d15",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:295",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-4eeabe1585c233eaa934",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:177",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-58d779ba956fadeb9bda",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:285",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-5b61a296533fdcfe6004",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:296",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-69a339de0a7ee7946cc7",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:284",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-950e236465db9bfeead8",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:294",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-9a1b40a714521df64c89",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:17",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-9cb340088db85b07fa7a",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:298",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-9ecf4290395f1d2fbc91",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:76",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-b3b7d93f188881bb180c",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:286",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-c0d3ed8dd8319516e572",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:291",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-cc24dbfaa74bb8646053",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:292",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-cd9dd350b096f8f662ae",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:293",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-d826a0a1b14e75590e3e",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:114",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-ec4515dc541b20b2c426",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:231",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-ed661bb7820f69b43684",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:287",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-f4f47d9ceca583578dfa",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:283",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-f5d15d0352d85cc4ee5e",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:288",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      }
+    ],
+    "head": [
+      {
+        "id": "src-0be7cc6a6e80952a6d15",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:295",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-4eeabe1585c233eaa934",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:177",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-58d779ba956fadeb9bda",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:285",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-5b61a296533fdcfe6004",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:296",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-69a339de0a7ee7946cc7",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:284",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-950e236465db9bfeead8",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:294",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-9a1b40a714521df64c89",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:17",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-9cb340088db85b07fa7a",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:298",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-9ecf4290395f1d2fbc91",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:76",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-b3b7d93f188881bb180c",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:286",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-c0d3ed8dd8319516e572",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:291",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-cc24dbfaa74bb8646053",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:292",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-cd9dd350b096f8f662ae",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:293",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-d826a0a1b14e75590e3e",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:114",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-ec4515dc541b20b2c426",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:231",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-ed661bb7820f69b43684",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:287",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-f4f47d9ceca583578dfa",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:283",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      },
+      {
+        "id": "src-f5d15d0352d85cc4ee5e",
+        "type": "source",
+        "locator": "src/ollama_deep_researcher/graph.py:288",
+        "sha256": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e"
+      }
+    ]
+  },
+  "coverage": {
+    "base": [
+      {
+        "subject": "ollama-deep-researcher",
+        "area": "dependencies",
+        "status": "unknown",
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "evidence_ids": []
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-4eeabe1585c233eaa934"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "ollama-deep-researcher:research:node:reflect_on_summary"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-9a1b40a714521df64c89"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "ollama-deep-researcher:research:node:generate_query"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-9ecf4290395f1d2fbc91"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "ollama-deep-researcher:research:node:web_research"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-d826a0a1b14e75590e3e"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "ollama-deep-researcher:research:node:summarize_sources"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-ec4515dc541b20b2c426"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "ollama-deep-researcher:research:node:finalize_summary"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "ollama-deep-researcher"
+      },
+      {
+        "area": "routing",
+        "evidence_ids": [
+          "src-0be7cc6a6e80952a6d15"
+        ],
+        "reason": "UNRESOLVED_CONDITIONAL_ROUTES",
+        "status": "unknown",
+        "subject": "ollama-deep-researcher:research"
+      },
+      {
+        "area": "routing",
+        "evidence_ids": [
+          "src-f4f47d9ceca583578dfa"
+        ],
+        "reason": "PARTIAL_GRAPH_ROUTES",
+        "status": "unknown",
+        "subject": "ollama-deep-researcher:research"
+      }
+    ],
+    "head": [
+      {
+        "subject": "ollama-deep-researcher",
+        "area": "dependencies",
+        "status": "unknown",
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "evidence_ids": []
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-4eeabe1585c233eaa934"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "ollama-deep-researcher:research:node:reflect_on_summary"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-9a1b40a714521df64c89"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "ollama-deep-researcher:research:node:generate_query"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-9ecf4290395f1d2fbc91"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "ollama-deep-researcher:research:node:web_research"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-d826a0a1b14e75590e3e"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "ollama-deep-researcher:research:node:summarize_sources"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-ec4515dc541b20b2c426"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "ollama-deep-researcher:research:node:finalize_summary"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "ollama-deep-researcher"
+      },
+      {
+        "area": "routing",
+        "evidence_ids": [
+          "src-0be7cc6a6e80952a6d15"
+        ],
+        "reason": "UNRESOLVED_CONDITIONAL_ROUTES",
+        "status": "unknown",
+        "subject": "ollama-deep-researcher:research"
+      },
+      {
+        "area": "routing",
+        "evidence_ids": [
+          "src-f4f47d9ceca583578dfa"
+        ],
+        "reason": "PARTIAL_GRAPH_ROUTES",
+        "status": "unknown",
+        "subject": "ollama-deep-researcher:research"
+      }
+    ]
+  },
+  "exit_code": 3
+}

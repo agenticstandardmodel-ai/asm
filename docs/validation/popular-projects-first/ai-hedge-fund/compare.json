@@ -1,0 +1,145 @@
+{
+  "schema_version": "1",
+  "base_scope": {
+    "app": "ai-hedge-fund",
+    "revision": "4b9a91e472baa05fe7c6fed0804fee8370b2fdb0",
+    "profile": "source",
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "source_digest": "8c1af4f3aa674f479ce213a99d9d456c62062e69c77dee683458cfee72fbb36e",
+    "config_digest": "066469f944c48c2d674cea856bb28719edabd50951cb9db33d194d4f79e6127e",
+    "dependency_digest": "a19485c7ab7bf5f6a84d249988d579794b43a1180796e5ce8905f6adefe5e0e1",
+    "entrypoints": [
+      "main"
+    ],
+    "frameworks": []
+  },
+  "head_scope": {
+    "app": "ai-hedge-fund",
+    "revision": "4b9a91e472baa05fe7c6fed0804fee8370b2fdb0",
+    "profile": "source",
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "source_digest": "8c1af4f3aa674f479ce213a99d9d456c62062e69c77dee683458cfee72fbb36e",
+    "config_digest": "066469f944c48c2d674cea856bb28719edabd50951cb9db33d194d4f79e6127e",
+    "dependency_digest": "a19485c7ab7bf5f6a84d249988d579794b43a1180796e5ce8905f6adefe5e0e1",
+    "entrypoints": [
+      "main"
+    ],
+    "frameworks": []
+  },
+  "drifted": false,
+  "fingerprints_differ": false,
+  "comparison_status": "unknown",
+  "comparison_gaps": [
+    {
+      "snapshot": "base",
+      "area": "framework",
+      "evidence_ids": [
+        "src-fb214bf9d644740045ce"
+      ],
+      "reason": "FACTORY_RETURN_NOT_UNCONDITIONAL",
+      "status": "unknown",
+      "subject": "ai-hedge-fund:main"
+    },
+    {
+      "snapshot": "head",
+      "area": "framework",
+      "evidence_ids": [
+        "src-fb214bf9d644740045ce"
+      ],
+      "reason": "FACTORY_RETURN_NOT_UNCONDITIONAL",
+      "status": "unknown",
+      "subject": "ai-hedge-fund:main"
+    }
+  ],
+  "changes": {
+    "nodes": {
+      "added": [],
+      "removed": []
+    },
+    "edges": {
+      "added": [],
+      "removed": []
+    }
+  },
+  "fact_changes": {
+    "added": [],
+    "removed": []
+  },
+  "formula": {
+    "base": {},
+    "head": {}
+  },
+  "policy_status": "not_requested",
+  "checks": [],
+  "evidence": {
+    "base": [
+      {
+        "id": "src-fb214bf9d644740045ce",
+        "type": "source",
+        "locator": "hedge_fund/run.py:91",
+        "sha256": "54e6ac162a5cc01782e93f534adb14d0408a29f3f1c7461a60e58800c5f927dc"
+      }
+    ],
+    "head": [
+      {
+        "id": "src-fb214bf9d644740045ce",
+        "type": "source",
+        "locator": "hedge_fund/run.py:91",
+        "sha256": "54e6ac162a5cc01782e93f534adb14d0408a29f3f1c7461a60e58800c5f927dc"
+      }
+    ]
+  },
+  "coverage": {
+    "base": [
+      {
+        "subject": "ai-hedge-fund",
+        "area": "dependencies",
+        "status": "unknown",
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "evidence_ids": []
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-fb214bf9d644740045ce"
+        ],
+        "reason": "FACTORY_RETURN_NOT_UNCONDITIONAL",
+        "status": "unknown",
+        "subject": "ai-hedge-fund:main"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "ai-hedge-fund"
+      }
+    ],
+    "head": [
+      {
+        "subject": "ai-hedge-fund",
+        "area": "dependencies",
+        "status": "unknown",
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "evidence_ids": []
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-fb214bf9d644740045ce"
+        ],
+        "reason": "FACTORY_RETURN_NOT_UNCONDITIONAL",
+        "status": "unknown",
+        "subject": "ai-hedge-fund:main"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "ai-hedge-fund"
+      }
+    ]
+  },
+  "exit_code": 3
+}

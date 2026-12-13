@@ -1,0 +1,10 @@
+{
+  "application": {
+    "entrypoints": {
+      "lead_agent": "deerflow/agents/__init__.py:make_lead_agent"
+    },
+    "id": "deerflow",
+    "profile": "pinned-source"
+  },
+  "schema_version": "1"
+}

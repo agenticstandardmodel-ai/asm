@@ -1,0 +1,40 @@
+{
+  "framework_classification": "Custom Python orchestration using LangChain model clients; scope challenge, not native LangGraph",
+  "id": "ai-hedge-fund",
+  "included_in_framework_application_summary": false,
+  "oracle": {
+    "path": "docs/validation/popular-projects-first/ai-hedge-fund/frozen-oracle.json",
+    "sha256": "83dd6ea7198d32e47fa2bfbd5e1f1a36ae351bce82ddcc7f36def135d3f3be0e"
+  },
+  "repository": "virattt/ai-hedge-fund",
+  "revision": "4b9a91e472baa05fe7c6fed0804fee8370b2fdb0",
+  "scopes": [
+    {
+      "config": "docs/validation/popular-projects-first/ai-hedge-fund/asm.json",
+      "first_comparison": "docs/validation/popular-projects-first/ai-hedge-fund/compare.json",
+      "first_snapshot": "docs/validation/popular-projects-first/ai-hedge-fund/snapshot.json",
+      "id": "main",
+      "included_in_primary_counts": true,
+      "reviewed_claim_counts": {
+        "correct": 0,
+        "unknown": 13,
+        "wrong": 0
+      },
+      "selector_claims": false
+    }
+  ],
+  "source_root": ".",
+  "source_sha256": {
+    "README.md": "ec6e2890cf433fbda716d78918e80dac439d4d8bcf6e9a36276201cb31508ffd",
+    "hedge_fund/fund/spec.py": "381c4fbce2a1469285b6d642f14db79aa294ca2ab0faa75da326b9e00ab4f4a8",
+    "hedge_fund/llm/client.py": "f642116fe82277b05f3cbec1d2bb28315ef0bccb4222d76eb1fd11e2b01bb511",
+    "hedge_fund/paper/tick.py": "e2574288e8c95c7dc096baf3b6be2706beff43f4c88d6d5c6809bf1ef2cc9113",
+    "hedge_fund/pipeline/session.py": "e0b6383398aa1ef1c978273eb59c71f2252f22df209a07dcf992029f58d781a0",
+    "hedge_fund/pipeline/stages.py": "1017c275b637de62dddd3003b29fd242a45fb8e9baf31c104caaa658335d62b1",
+    "hedge_fund/run.py": "54e6ac162a5cc01782e93f534adb14d0408a29f3f1c7461a60e58800c5f927dc",
+    "hedge_fund/signals/llm_agent.py": "1037b32500dd0ba361c89128525aba0b79b263e1d9d8a8077d217a9eb2d3159e",
+    "pyproject.toml": "bb00c9572139962a6ea3c27420c02522181d3d76ea97f18c5d3927bbc907bfb5"
+  },
+  "stars_observed": 65100,
+  "stars_observed_on": "2026-12-13"
+}

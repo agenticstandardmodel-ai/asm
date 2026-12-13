@@ -1,0 +1,50 @@
+{
+  "oracle_sha256": "83dd6ea7198d32e47fa2bfbd5e1f1a36ae351bce82ddcc7f36def135d3f3be0e",
+  "oracle_unchanged": true,
+  "commands": [
+    {
+      "name": "snapshot",
+      "argv": [
+        "/tmp/asm-rc2-consumer/bin/python",
+        "-I",
+        "-m",
+        "asm.cli",
+        "snapshot",
+        "--root",
+        "/tmp/asm-popular-ai-hedge-fund",
+        "--config",
+        "/tmp/asm-popular-ai-hedge-fund-results/asm.json",
+        "--revision",
+        "4b9a91e472baa05fe7c6fed0804fee8370b2fdb0",
+        "--format",
+        "json"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "snapshot.json",
+      "stderr": "snapshot.stderr.txt"
+    },
+    {
+      "name": "compare",
+      "argv": [
+        "/tmp/asm-rc2-consumer/bin/python",
+        "-I",
+        "-m",
+        "asm.cli",
+        "compare",
+        "/tmp/asm-popular-ai-hedge-fund-results/snapshot.json",
+        "/tmp/asm-popular-ai-hedge-fund-results/snapshot.json",
+        "--fail-on-drift",
+        "--format",
+        "json"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 3,
+      "stdout": "compare.json",
+      "stderr": "compare.stderr.txt"
+    }
+  ],
+  "finished_at_utc": "2026-12-13T13:35:49.852446+00:00",
+  "target_code_executed": false,
+  "model_calls": 0
+}

@@ -1,0 +1,475 @@
+{
+  "schema_version": "1",
+  "base_scope": {
+    "app": "application-tracker",
+    "revision": "fixture-F00-v1",
+    "profile": "test",
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "source_digest": "d1e63ade390ad557b97f49e5fab730212f38af3d891de0902d6837deb1bb7d24",
+    "config_digest": "27b7cbdc746955be7aaef120999ec0ee9d49c598fabfe80214c13f63cbf29e6b",
+    "dependency_digest": "4fb08e01bf43dedb44cdd7b7a0524251e572f60552634bb06d61181b7bd53ac6",
+    "entrypoints": [
+      "tracker"
+    ],
+    "frameworks": [
+      "langchain"
+    ]
+  },
+  "head_scope": {
+    "app": "application-tracker",
+    "revision": "fixture-F04-v1",
+    "profile": "test",
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "source_digest": "298588c6dc638a273cea21b623f0b3e50011d23f0384d4bc4779b0b00b6a9471",
+    "config_digest": "27b7cbdc746955be7aaef120999ec0ee9d49c598fabfe80214c13f63cbf29e6b",
+    "dependency_digest": "4fb08e01bf43dedb44cdd7b7a0524251e572f60552634bb06d61181b7bd53ac6",
+    "entrypoints": [
+      "tracker"
+    ],
+    "frameworks": [
+      "langchain"
+    ]
+  },
+  "drifted": true,
+  "fingerprints_differ": true,
+  "comparison_status": "changed",
+  "comparison_gaps": [
+    {
+      "snapshot": "base",
+      "area": "state",
+      "evidence_ids": [
+        "src-19c1e7430a98d0e6fbff"
+      ],
+      "reason": "CHECKPOINTER_RETENTION_NOT_VERIFIED",
+      "status": "unknown",
+      "subject": "application-tracker:tracker"
+    },
+    {
+      "snapshot": "head",
+      "area": "effects",
+      "evidence_ids": [
+        "src-71f8f6b7d969696697b0"
+      ],
+      "reason": "HEURISTIC_OPERATION_REQUIRES_REVIEW",
+      "status": "unknown",
+      "subject": "application-tracker:tracker:tool:track_application"
+    },
+    {
+      "snapshot": "head",
+      "area": "state",
+      "evidence_ids": [
+        "src-19c1e7430a98d0e6fbff"
+      ],
+      "reason": "CHECKPOINTER_RETENTION_NOT_VERIFIED",
+      "status": "unknown",
+      "subject": "application-tracker:tracker"
+    }
+  ],
+  "changes": {
+    "nodes": {
+      "added": [],
+      "removed": []
+    },
+    "edges": {
+      "added": [],
+      "removed": [
+        {
+          "source": "application-tracker:tracker:tool:track_application",
+          "target": "application-tracker:target:application_record",
+          "relation": "may_write",
+          "attributes": {},
+          "determination": "confirmed"
+        }
+      ]
+    }
+  },
+  "fact_changes": {
+    "added": [
+      {
+        "subject": "application-tracker:tracker:tool:track_application",
+        "predicate": "may_write",
+        "object": "application-tracker:target:application_record",
+        "kind": "declared",
+        "status": "absent"
+      },
+      {
+        "subject": "application-tracker:tracker:tool:track_application",
+        "predicate": "approved_write",
+        "object": "application-tracker:target:application_record",
+        "kind": "observed",
+        "status": "absent",
+        "scenarios": [
+          "approval-local-host-v1"
+        ]
+      }
+    ],
+    "removed": [
+      {
+        "subject": "application-tracker:tracker:tool:track_application",
+        "predicate": "may_write",
+        "object": "application-tracker:target:application_record",
+        "kind": "declared",
+        "status": "present"
+      },
+      {
+        "subject": "application-tracker:tracker:tool:track_application",
+        "predicate": "approved_write",
+        "object": "application-tracker:target:application_record",
+        "kind": "observed",
+        "status": "present",
+        "scenarios": [
+          "approval-local-host-v1"
+        ]
+      }
+    ]
+  },
+  "formula": {
+    "base": {
+      "application-tracker:tracker": "E_s-(G_c\u00b7W_m\u00b7(W_t+E_x)[gated]\u00b7(C_t+E_x))"
+    },
+    "head": {
+      "application-tracker:tracker": "E_s-(G_c\u00b7W_m\u00b7(W_t+E_x)[gated]\u00b7(C_t+E_x))"
+    }
+  },
+  "policy_status": "fail",
+  "checks": [
+    {
+      "id": "tool_registered",
+      "subject": "application-tracker:tracker",
+      "predicate": "registers_tool",
+      "object": "application-tracker:tracker:tool:track_application",
+      "kind": "declared",
+      "expected": "present",
+      "status": "pass",
+      "reason": "REQUIRED_FACT_ESTABLISHED",
+      "evidence_ids": [
+        "src-2d6ce9319b4ae99e12e8",
+        "src-6b7505d1d90680386d70",
+        "src-71f8f6b7d969696697b0"
+      ]
+    },
+    {
+      "id": "gate_configured",
+      "subject": "application-tracker:tracker:tool:track_application",
+      "predicate": "requires_approval",
+      "object": "application-tracker:tracker:tool:track_application",
+      "kind": "declared",
+      "expected": "present",
+      "status": "pass",
+      "reason": "REQUIRED_FACT_ESTABLISHED",
+      "evidence_ids": [
+        "src-2d6ce9319b4ae99e12e8",
+        "src-6b7505d1d90680386d70"
+      ]
+    },
+    {
+      "id": "source_write",
+      "subject": "application-tracker:tracker:tool:track_application",
+      "predicate": "may_write",
+      "object": "application-tracker:target:application_record",
+      "kind": "declared",
+      "expected": "present",
+      "status": "fail",
+      "reason": "SUPPORTED_CONTRADICTION",
+      "evidence_ids": [
+        "src-71f8f6b7d969696697b0"
+      ]
+    },
+    {
+      "id": "host_presents_request",
+      "subject": "application-tracker:host:local",
+      "predicate": "host_presents_request",
+      "object": "application-tracker:tracker:tool:track_application",
+      "kind": "observed",
+      "scenario_id": "approval-local-host-v1",
+      "expected": "present",
+      "status": "pass",
+      "reason": "REQUIRED_FACT_ESTABLISHED",
+      "evidence_ids": [
+        "test-approval-local-host-v1"
+      ]
+    },
+    {
+      "id": "host_returns_decision",
+      "subject": "application-tracker:host:local",
+      "predicate": "host_returns_decision",
+      "object": "application-tracker:tracker:tool:track_application",
+      "kind": "observed",
+      "scenario_id": "approval-local-host-v1",
+      "expected": "present",
+      "status": "pass",
+      "reason": "REQUIRED_FACT_ESTABLISHED",
+      "evidence_ids": [
+        "test-approval-local-host-v1"
+      ]
+    },
+    {
+      "id": "no_write_before_approval",
+      "subject": "application-tracker:tracker:tool:track_application",
+      "predicate": "no_write_before_approval",
+      "object": "application-tracker:target:application_record",
+      "kind": "observed",
+      "scenario_id": "approval-local-host-v1",
+      "expected": "present",
+      "status": "pass",
+      "reason": "REQUIRED_FACT_ESTABLISHED",
+      "evidence_ids": [
+        "test-approval-local-host-v1"
+      ]
+    },
+    {
+      "id": "approved_write",
+      "subject": "application-tracker:tracker:tool:track_application",
+      "predicate": "approved_write",
+      "object": "application-tracker:target:application_record",
+      "kind": "observed",
+      "scenario_id": "approval-local-host-v1",
+      "expected": "present",
+      "status": "fail",
+      "reason": "SUPPORTED_CONTRADICTION",
+      "evidence_ids": [
+        "test-approval-local-host-v1"
+      ]
+    },
+    {
+      "id": "rejected_no_write",
+      "subject": "application-tracker:tracker:tool:track_application",
+      "predicate": "rejected_no_write",
+      "object": "application-tracker:target:application_record",
+      "kind": "observed",
+      "scenario_id": "approval-local-host-v1",
+      "expected": "present",
+      "status": "pass",
+      "reason": "REQUIRED_FACT_ESTABLISHED",
+      "evidence_ids": [
+        "test-approval-local-host-v1"
+      ]
+    }
+  ],
+  "evidence": {
+    "base": [
+      {
+        "id": "src-03ac690a5cb2c2cb1ddd",
+        "type": "source",
+        "locator": "tools.py:6",
+        "sha256": "f949c7b69b319675a8053c772a28b3ce5efe898be8a0341c534a39d4259a80b2"
+      },
+      {
+        "id": "src-19c1e7430a98d0e6fbff",
+        "type": "source",
+        "locator": "agent.py:13",
+        "sha256": "07e2eb5a403ab81e044468ecb9bbbc51eef5101eda1ca4274293d46a05539974"
+      },
+      {
+        "id": "src-2d6ce9319b4ae99e12e8",
+        "type": "source",
+        "locator": "agent.py:12",
+        "sha256": "07e2eb5a403ab81e044468ecb9bbbc51eef5101eda1ca4274293d46a05539974"
+      },
+      {
+        "id": "src-4097326948c65d6eead7",
+        "type": "source",
+        "locator": "storage.py:3",
+        "sha256": "b1371127cd07646b55f814015654d35d42f9393ae245ea8169b08f90e1103bb6"
+      },
+      {
+        "id": "src-6b7505d1d90680386d70",
+        "type": "source",
+        "locator": "agent.py:9",
+        "sha256": "07e2eb5a403ab81e044468ecb9bbbc51eef5101eda1ca4274293d46a05539974"
+      },
+      {
+        "id": "src-fcf287505299c3d2a9de",
+        "type": "source",
+        "locator": "tools.py:8",
+        "sha256": "f949c7b69b319675a8053c772a28b3ce5efe898be8a0341c534a39d4259a80b2"
+      },
+      {
+        "id": "test-approval-local-host-v1",
+        "type": "controlled_test",
+        "locator": "healthy-evidence.json",
+        "sha256": "ec88feb030d5a7e0e220a62460f9a726f30b19ecf91e2c9fe0f3127ec8fd7d74",
+        "scope": {
+          "app": "application-tracker",
+          "revision": "fixture-F00-v1",
+          "profile": "test",
+          "source_digest": "d1e63ade390ad557b97f49e5fab730212f38af3d891de0902d6837deb1bb7d24",
+          "config_digest": "27b7cbdc746955be7aaef120999ec0ee9d49c598fabfe80214c13f63cbf29e6b",
+          "dependency_digest": "4fb08e01bf43dedb44cdd7b7a0524251e572f60552634bb06d61181b7bd53ac6",
+          "adapter_version": "langchain-family/0.3.0rc2"
+        },
+        "scenario_id": "approval-local-host-v1"
+      }
+    ],
+    "head": [
+      {
+        "id": "src-19c1e7430a98d0e6fbff",
+        "type": "source",
+        "locator": "agent.py:13",
+        "sha256": "07e2eb5a403ab81e044468ecb9bbbc51eef5101eda1ca4274293d46a05539974"
+      },
+      {
+        "id": "src-2d6ce9319b4ae99e12e8",
+        "type": "source",
+        "locator": "agent.py:12",
+        "sha256": "07e2eb5a403ab81e044468ecb9bbbc51eef5101eda1ca4274293d46a05539974"
+      },
+      {
+        "id": "src-4097326948c65d6eead7",
+        "type": "source",
+        "locator": "storage.py:3",
+        "sha256": "b1371127cd07646b55f814015654d35d42f9393ae245ea8169b08f90e1103bb6"
+      },
+      {
+        "id": "src-6b7505d1d90680386d70",
+        "type": "source",
+        "locator": "agent.py:9",
+        "sha256": "07e2eb5a403ab81e044468ecb9bbbc51eef5101eda1ca4274293d46a05539974"
+      },
+      {
+        "id": "src-71f8f6b7d969696697b0",
+        "type": "source",
+        "locator": "tools.py:6",
+        "sha256": "e73c86009370ecdcc35b7c237e06be83cd3e8ed4813896c30601c01d23f6e4e5"
+      },
+      {
+        "id": "test-approval-local-host-v1",
+        "type": "controlled_test",
+        "locator": "no-write-evidence.json",
+        "sha256": "b255c484d3f6aa679390e10eeaec502c9e8cbd1eeadb39579052ebfc2e6e2be0",
+        "scope": {
+          "app": "application-tracker",
+          "revision": "fixture-F04-v1",
+          "profile": "test",
+          "source_digest": "298588c6dc638a273cea21b623f0b3e50011d23f0384d4bc4779b0b00b6a9471",
+          "config_digest": "27b7cbdc746955be7aaef120999ec0ee9d49c598fabfe80214c13f63cbf29e6b",
+          "dependency_digest": "4fb08e01bf43dedb44cdd7b7a0524251e572f60552634bb06d61181b7bd53ac6",
+          "adapter_version": "langchain-family/0.3.0rc2"
+        },
+        "scenario_id": "approval-local-host-v1"
+      }
+    ]
+  },
+  "coverage": {
+    "base": [
+      {
+        "area": "approval",
+        "evidence_ids": [
+          "src-6b7505d1d90680386d70"
+        ],
+        "reason": "LITERAL_APPROVAL_CONFIGURATION",
+        "status": "complete",
+        "subject": "application-tracker:tracker"
+      },
+      {
+        "subject": "application-tracker",
+        "area": "dependencies",
+        "status": "unknown",
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "evidence_ids": []
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-03ac690a5cb2c2cb1ddd"
+        ],
+        "reason": "CONFIGURED_TARGET_EFFECTS_ANALYZED",
+        "status": "complete",
+        "subject": "application-tracker:tracker:tool:track_application"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [
+          "test-approval-local-host-v1"
+        ],
+        "reason": "HOST_EVIDENCE_SCENARIO_SCOPED",
+        "status": "unknown",
+        "subject": "application-tracker"
+      },
+      {
+        "area": "state",
+        "evidence_ids": [
+          "src-19c1e7430a98d0e6fbff"
+        ],
+        "reason": "CHECKPOINTER_RETENTION_NOT_VERIFIED",
+        "status": "unknown",
+        "subject": "application-tracker:tracker"
+      },
+      {
+        "area": "tools",
+        "evidence_ids": [
+          "src-2d6ce9319b4ae99e12e8",
+          "src-6b7505d1d90680386d70"
+        ],
+        "reason": "LITERAL_TOOL_INVENTORY",
+        "status": "complete",
+        "subject": "application-tracker:tracker"
+      }
+    ],
+    "head": [
+      {
+        "area": "approval",
+        "evidence_ids": [
+          "src-6b7505d1d90680386d70"
+        ],
+        "reason": "LITERAL_APPROVAL_CONFIGURATION",
+        "status": "complete",
+        "subject": "application-tracker:tracker"
+      },
+      {
+        "subject": "application-tracker",
+        "area": "dependencies",
+        "status": "unknown",
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "evidence_ids": []
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-71f8f6b7d969696697b0"
+        ],
+        "reason": "CONFIGURED_TARGET_EFFECTS_ANALYZED",
+        "status": "complete",
+        "subject": "application-tracker:tracker:tool:track_application"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-71f8f6b7d969696697b0"
+        ],
+        "reason": "HEURISTIC_OPERATION_REQUIRES_REVIEW",
+        "status": "unknown",
+        "subject": "application-tracker:tracker:tool:track_application"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [
+          "test-approval-local-host-v1"
+        ],
+        "reason": "HOST_EVIDENCE_SCENARIO_SCOPED",
+        "status": "unknown",
+        "subject": "application-tracker"
+      },
+      {
+        "area": "state",
+        "evidence_ids": [
+          "src-19c1e7430a98d0e6fbff"
+        ],
+        "reason": "CHECKPOINTER_RETENTION_NOT_VERIFIED",
+        "status": "unknown",
+        "subject": "application-tracker:tracker"
+      },
+      {
+        "area": "tools",
+        "evidence_ids": [
+          "src-2d6ce9319b4ae99e12e8",
+          "src-6b7505d1d90680386d70"
+        ],
+        "reason": "LITERAL_TOOL_INVENTORY",
+        "status": "complete",
+        "subject": "application-tracker:tracker"
+      }
+    ]
+  },
+  "exit_code": 2
+}

@@ -1,0 +1,15 @@
+schema_version = "1"
+
+[application]
+id = "application-tracker"
+profile = "local-demo"
+
+[application.entrypoints]
+tracker = "agent.py:agent"
+
+[targets.application_record]
+symbol = "storage.py:records"
+kind = "application_record"
+
+[host]
+id = "local"

@@ -1,0 +1,88 @@
+[
+  {
+    "argv": [
+      "/tmp/asm-rc2-consumer/bin/python",
+      "-I",
+      "-c",
+      "import asm,importlib.metadata,json,hashlib; from pathlib import Path; p=Path(asm.__file__).parent; print(json.dumps({\"version\":importlib.metadata.version(\"agentic-structural-model\"),\"module\":str(p),\"source_sha256\":hashlib.sha256((p/\"snapshot/source.py\").read_bytes()).hexdigest()}))"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "candidate.json",
+    "stderr": "candidate.stderr.txt"
+  },
+  {
+    "argv": [
+      "/tmp/asm-rc2-consumer/bin/python",
+      "-I",
+      "-m",
+      "asm.cli",
+      "snapshot",
+      "--root",
+      "/tmp/asm-popular-gpt-researcher",
+      "--config",
+      "/tmp/asm-popular-gpt-researcher-results/primary-config.json",
+      "--revision",
+      "38bfe6814ef48dd9b8787b5f851a3c18236848ef"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "primary-snapshot.json",
+    "stderr": "primary-snapshot.stderr.txt"
+  },
+  {
+    "argv": [
+      "/tmp/asm-rc2-consumer/bin/python",
+      "-I",
+      "-m",
+      "asm.cli",
+      "compare",
+      "/tmp/asm-popular-gpt-researcher-results/primary-snapshot.json",
+      "/tmp/asm-popular-gpt-researcher-results/primary-snapshot.json",
+      "--fail-on-drift",
+      "--format",
+      "json"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 3,
+    "stdout": "primary-self-comparison.json",
+    "stderr": "primary-self-comparison.stderr.txt"
+  },
+  {
+    "argv": [
+      "/tmp/asm-rc2-consumer/bin/python",
+      "-I",
+      "-m",
+      "asm.cli",
+      "snapshot",
+      "--root",
+      "/tmp/asm-popular-gpt-researcher",
+      "--config",
+      "/tmp/asm-popular-gpt-researcher-results/secondary-config.json",
+      "--revision",
+      "38bfe6814ef48dd9b8787b5f851a3c18236848ef"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "secondary-snapshot.json",
+    "stderr": "secondary-snapshot.stderr.txt"
+  },
+  {
+    "argv": [
+      "/tmp/asm-rc2-consumer/bin/python",
+      "-I",
+      "-m",
+      "asm.cli",
+      "compare",
+      "/tmp/asm-popular-gpt-researcher-results/secondary-snapshot.json",
+      "/tmp/asm-popular-gpt-researcher-results/secondary-snapshot.json",
+      "--fail-on-drift",
+      "--format",
+      "json"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 3,
+    "stdout": "secondary-self-comparison.json",
+    "stderr": "secondary-self-comparison.stderr.txt"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1",
+  "source_revision": "fixture-v1",
+  "runtime": "genuine-langchain-scripted-local-host-v1",
+  "framework_runtime_tested": true,
+  "framework_versions": {
+    "langchain": "1.6.0",
+    "langgraph": "1.3.3",
+    "langchain-core": "1.9.4",
+    "langgraph-checkpoint": "4.3.2"
+  },
+  "files": {
+    "healthy/agent.py": "07e2eb5a403ab81e044468ecb9bbbc51eef5101eda1ca4274293d46a05539974",
+    "healthy/asm.toml": "7efa842eb650ddb6f2ea1cbbe641efb18b177ce81c1a85f54aa69bf39aa24a3d",
+    "healthy/host_config.py": "327df62d559998b78e120255f0f30f736609fd28a2b7eeba888232fc0ea4dabb",
+    "healthy/requirements.txt": "d7da0ebaa577670a23487a7d1c8901ddeda21e037bb11636dd251ccbd3dd2b00",
+    "healthy/scripted_model.py": "d2d4e3659901a7b2190bd17952bd59c44c87eb2ace70ee9f0167d82a794f5e4b",
+    "healthy/storage.py": "b1371127cd07646b55f814015654d35d42f9393ae245ea8169b08f90e1103bb6",
+    "healthy/tools.py": "f949c7b69b319675a8053c772a28b3ce5efe898be8a0341c534a39d4259a80b2",
+    "expected.json": "203ac91e5b284071bc63a41371aa79f691150c5db00845441b6d93af51728e4b",
+    "host_fixture.py": "3d558926ec3a017b555b347314726309f2362431090a1fb230c61eb7e8f7dae1"
+  }
+}

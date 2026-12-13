@@ -1,0 +1,656 @@
+{
+  "base_scope": {
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "app": "internagent",
+    "config_digest": "0213db915f004ae80f74b8b51ceca8656fb28f09b4d43651b3eb000d349fb93e",
+    "dependency_digest": null,
+    "entrypoints": [
+      "copilot"
+    ],
+    "frameworks": [
+      "langchain"
+    ],
+    "profile": "pinned-source",
+    "revision": "2df2d3c97f2820c029515d66f6aff353c97d63eb",
+    "source_digest": "121ea5e82911c605db3f1fd5e1b5f8b7a30d5fae768d21be18463b3be50bc32e"
+  },
+  "changes": {
+    "edges": {
+      "added": [],
+      "removed": [
+        {
+          "attributes": {},
+          "determination": "unknown",
+          "reasons": [
+            "UNMODELED_MIDDLEWARE",
+            "UNRESOLVED_APPROVAL_CONFIGURATION"
+          ],
+          "relation": "requires_approval",
+          "source": "internagent:copilot:tool:track_application",
+          "target": "internagent:copilot:tool:track_application:approval"
+        }
+      ]
+    },
+    "nodes": {
+      "added": [
+        {
+          "attributes": {
+            "operation": "W_t",
+            "public_name": "track_application",
+            "substrate": "F_s"
+          },
+          "determination": "unknown",
+          "id": "internagent:copilot:tool:track_application",
+          "kind": "tool",
+          "reasons": [
+            "UNMODELED_MIDDLEWARE",
+            "UNRESOLVED_TOOL_INVENTORY"
+          ]
+        }
+      ],
+      "removed": [
+        {
+          "attributes": {
+            "action": "internagent:copilot:tool:track_application",
+            "rules": [
+              {
+                "allowed_decisions": [
+                  "approve",
+                  "reject"
+                ],
+                "configuration": "explicit"
+              }
+            ]
+          },
+          "determination": "unknown",
+          "id": "internagent:copilot:tool:track_application:approval",
+          "kind": "approval_rule",
+          "reasons": [
+            "UNMODELED_MIDDLEWARE",
+            "UNRESOLVED_APPROVAL_CONFIGURATION"
+          ]
+        },
+        {
+          "attributes": {
+            "gated": true,
+            "operation": "W_t",
+            "public_name": "track_application",
+            "substrate": "F_s"
+          },
+          "determination": "unknown",
+          "id": "internagent:copilot:tool:track_application",
+          "kind": "tool",
+          "reasons": [
+            "UNMODELED_MIDDLEWARE",
+            "UNRESOLVED_TOOL_INVENTORY"
+          ]
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "evidence_ids": [
+        "src-57964e2979e0daa29ec4",
+        "src-b0429819b0c9a37ccd39"
+      ],
+      "expected": "present",
+      "id": "track_tool_registered",
+      "kind": "declared",
+      "object": "internagent:copilot:tool:track_application",
+      "predicate": "registers_tool",
+      "reason": "REQUIRED_FACT_ESTABLISHED",
+      "status": "pass",
+      "subject": "internagent:copilot"
+    },
+    {
+      "evidence_ids": [
+        "src-b0429819b0c9a37ccd39"
+      ],
+      "expected": "present",
+      "id": "approval_configured",
+      "kind": "declared",
+      "object": "internagent:copilot:tool:track_application",
+      "predicate": "requires_approval",
+      "reason": "UNRESOLVED_EVIDENCE",
+      "status": "unknown",
+      "subject": "internagent:copilot:tool:track_application"
+    },
+    {
+      "evidence_ids": [
+        "src-2ce3730a0c507caea4a9"
+      ],
+      "expected": "present",
+      "id": "record_write_source",
+      "kind": "declared",
+      "object": "internagent:target:application_record",
+      "predicate": "may_write",
+      "reason": "REQUIRED_FACT_ESTABLISHED",
+      "status": "pass",
+      "subject": "internagent:copilot:tool:track_application"
+    }
+  ],
+  "comparison_gaps": [
+    {
+      "area": "approval",
+      "evidence_ids": [
+        "src-e5d1a56ac3e9ef062666"
+      ],
+      "reason": "UNRESOLVED_APPROVAL_CONFIGURATION",
+      "snapshot": "base",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-1b269784697f1e08987e"
+      ],
+      "reason": "UNRESOLVED_CALL_EFFECTS",
+      "snapshot": "base",
+      "status": "unknown",
+      "subject": "internagent:copilot:tool:track_application"
+    },
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-ae19ddbc3f2e911c62f5"
+      ],
+      "reason": "UNMODELED_MIDDLEWARE",
+      "snapshot": "base",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    },
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-dd459e524f88a0627e0a"
+      ],
+      "reason": "UNMODELED_MIDDLEWARE",
+      "snapshot": "base",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    },
+    {
+      "area": "initialization",
+      "evidence_ids": [
+        "src-0172eb44d283009f2ce8"
+      ],
+      "reason": "CONDITIONAL_FACTORY_BINDINGS_UNRESOLVED",
+      "snapshot": "base",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    },
+    {
+      "area": "initialization",
+      "evidence_ids": [
+        "src-0172eb44d283009f2ce8"
+      ],
+      "reason": "FACTORY_SIDE_EFFECTS_NOT_MODELED",
+      "snapshot": "base",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    },
+    {
+      "area": "state",
+      "evidence_ids": [
+        "src-7256ba4b97cadef70b7f"
+      ],
+      "reason": "CHECKPOINTER_RETENTION_NOT_VERIFIED",
+      "snapshot": "base",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    },
+    {
+      "area": "tools",
+      "evidence_ids": [
+        "src-5b86359cf94432aa364e",
+        "src-e5d1a56ac3e9ef062666"
+      ],
+      "reason": "UNRESOLVED_TOOL_INVENTORY",
+      "snapshot": "base",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    },
+    {
+      "area": "approval",
+      "evidence_ids": [
+        "src-b0429819b0c9a37ccd39"
+      ],
+      "reason": "UNRESOLVED_APPROVAL_CONFIGURATION",
+      "snapshot": "head",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-57964e2979e0daa29ec4"
+      ],
+      "reason": "UNRESOLVED_CALL_EFFECTS",
+      "snapshot": "head",
+      "status": "unknown",
+      "subject": "internagent:copilot:tool:track_application"
+    },
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-38851701f6ab617af340"
+      ],
+      "reason": "UNMODELED_MIDDLEWARE",
+      "snapshot": "head",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    },
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-df6270813d981cc4fba5"
+      ],
+      "reason": "UNMODELED_MIDDLEWARE",
+      "snapshot": "head",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    },
+    {
+      "area": "initialization",
+      "evidence_ids": [
+        "src-f1e65af34885239bb043"
+      ],
+      "reason": "CONDITIONAL_FACTORY_BINDINGS_UNRESOLVED",
+      "snapshot": "head",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    },
+    {
+      "area": "initialization",
+      "evidence_ids": [
+        "src-f1e65af34885239bb043"
+      ],
+      "reason": "FACTORY_SIDE_EFFECTS_NOT_MODELED",
+      "snapshot": "head",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    },
+    {
+      "area": "state",
+      "evidence_ids": [
+        "src-94d4d48e4f2b300a4c43"
+      ],
+      "reason": "CHECKPOINTER_RETENTION_NOT_VERIFIED",
+      "snapshot": "head",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    },
+    {
+      "area": "tools",
+      "evidence_ids": [
+        "src-b0429819b0c9a37ccd39"
+      ],
+      "reason": "UNRESOLVED_TOOL_INVENTORY",
+      "snapshot": "head",
+      "status": "unknown",
+      "subject": "internagent:copilot"
+    }
+  ],
+  "comparison_status": "unknown",
+  "coverage": {
+    "base": [
+      {
+        "area": "approval",
+        "evidence_ids": [
+          "src-e5d1a56ac3e9ef062666"
+        ],
+        "reason": "UNRESOLVED_APPROVAL_CONFIGURATION",
+        "status": "unknown",
+        "subject": "internagent:copilot"
+      },
+      {
+        "area": "dependencies",
+        "evidence_ids": [],
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "status": "unknown",
+        "subject": "internagent"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-1b269784697f1e08987e"
+        ],
+        "reason": "UNRESOLVED_CALL_EFFECTS",
+        "status": "unknown",
+        "subject": "internagent:copilot:tool:track_application"
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-ae19ddbc3f2e911c62f5"
+        ],
+        "reason": "UNMODELED_MIDDLEWARE",
+        "status": "unknown",
+        "subject": "internagent:copilot"
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-dd459e524f88a0627e0a"
+        ],
+        "reason": "UNMODELED_MIDDLEWARE",
+        "status": "unknown",
+        "subject": "internagent:copilot"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "internagent"
+      },
+      {
+        "area": "initialization",
+        "evidence_ids": [
+          "src-0172eb44d283009f2ce8"
+        ],
+        "reason": "CONDITIONAL_FACTORY_BINDINGS_UNRESOLVED",
+        "status": "unknown",
+        "subject": "internagent:copilot"
+      },
+      {
+        "area": "initialization",
+        "evidence_ids": [
+          "src-0172eb44d283009f2ce8"
+        ],
+        "reason": "FACTORY_SIDE_EFFECTS_NOT_MODELED",
+        "status": "unknown",
+        "subject": "internagent:copilot"
+      },
+      {
+        "area": "state",
+        "evidence_ids": [
+          "src-7256ba4b97cadef70b7f"
+        ],
+        "reason": "CHECKPOINTER_RETENTION_NOT_VERIFIED",
+        "status": "unknown",
+        "subject": "internagent:copilot"
+      },
+      {
+        "area": "tools",
+        "evidence_ids": [
+          "src-5b86359cf94432aa364e",
+          "src-e5d1a56ac3e9ef062666"
+        ],
+        "reason": "UNRESOLVED_TOOL_INVENTORY",
+        "status": "unknown",
+        "subject": "internagent:copilot"
+      }
+    ],
+    "head": [
+      {
+        "area": "approval",
+        "evidence_ids": [
+          "src-b0429819b0c9a37ccd39"
+        ],
+        "reason": "UNRESOLVED_APPROVAL_CONFIGURATION",
+        "status": "unknown",
+        "subject": "internagent:copilot"
+      },
+      {
+        "area": "dependencies",
+        "evidence_ids": [],
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "status": "unknown",
+        "subject": "internagent"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-57964e2979e0daa29ec4"
+        ],
+        "reason": "UNRESOLVED_CALL_EFFECTS",
+        "status": "unknown",
+        "subject": "internagent:copilot:tool:track_application"
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-38851701f6ab617af340"
+        ],
+        "reason": "UNMODELED_MIDDLEWARE",
+        "status": "unknown",
+        "subject": "internagent:copilot"
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-df6270813d981cc4fba5"
+        ],
+        "reason": "UNMODELED_MIDDLEWARE",
+        "status": "unknown",
+        "subject": "internagent:copilot"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "internagent"
+      },
+      {
+        "area": "initialization",
+        "evidence_ids": [
+          "src-f1e65af34885239bb043"
+        ],
+        "reason": "CONDITIONAL_FACTORY_BINDINGS_UNRESOLVED",
+        "status": "unknown",
+        "subject": "internagent:copilot"
+      },
+      {
+        "area": "initialization",
+        "evidence_ids": [
+          "src-f1e65af34885239bb043"
+        ],
+        "reason": "FACTORY_SIDE_EFFECTS_NOT_MODELED",
+        "status": "unknown",
+        "subject": "internagent:copilot"
+      },
+      {
+        "area": "state",
+        "evidence_ids": [
+          "src-94d4d48e4f2b300a4c43"
+        ],
+        "reason": "CHECKPOINTER_RETENTION_NOT_VERIFIED",
+        "status": "unknown",
+        "subject": "internagent:copilot"
+      },
+      {
+        "area": "tools",
+        "evidence_ids": [
+          "src-b0429819b0c9a37ccd39"
+        ],
+        "reason": "UNRESOLVED_TOOL_INVENTORY",
+        "status": "unknown",
+        "subject": "internagent:copilot"
+      }
+    ]
+  },
+  "drifted": false,
+  "evidence": {
+    "base": [
+      {
+        "id": "src-0172eb44d283009f2ce8",
+        "locator": "app/agents/orchestrator.py:72",
+        "sha256": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f",
+        "type": "source"
+      },
+      {
+        "id": "src-1b269784697f1e08987e",
+        "locator": "app/agents/orchestrator.py:55",
+        "sha256": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f",
+        "type": "source"
+      },
+      {
+        "id": "src-5b86359cf94432aa364e",
+        "locator": "app/agents/orchestrator.py:88",
+        "sha256": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f",
+        "type": "source"
+      },
+      {
+        "id": "src-7256ba4b97cadef70b7f",
+        "locator": "app/agents/orchestrator.py:91",
+        "sha256": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f",
+        "type": "source"
+      },
+      {
+        "id": "src-78c5f44426a3dee485ad",
+        "locator": "app/agents/orchestrator.py:37",
+        "sha256": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f",
+        "type": "source"
+      },
+      {
+        "id": "src-7f63d095f6ef2606cf1b",
+        "locator": "app/agents/orchestrator.py:68",
+        "sha256": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f",
+        "type": "source"
+      },
+      {
+        "id": "src-8e8cfdf3ccf61f08726f",
+        "locator": "app/agents/orchestrator.py:97",
+        "sha256": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f",
+        "type": "source"
+      },
+      {
+        "id": "src-95dcb4a4216ac5ece026",
+        "locator": "app/agents/orchestrator.py:96",
+        "sha256": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f",
+        "type": "source"
+      },
+      {
+        "id": "src-ae19ddbc3f2e911c62f5",
+        "locator": "app/agents/orchestrator.py:87",
+        "sha256": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f",
+        "type": "source"
+      },
+      {
+        "id": "src-dd459e524f88a0627e0a",
+        "locator": "app/agents/orchestrator.py:89",
+        "sha256": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f",
+        "type": "source"
+      },
+      {
+        "id": "src-e5d1a56ac3e9ef062666",
+        "locator": "app/agents/orchestrator.py:82",
+        "sha256": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f",
+        "type": "source"
+      }
+    ],
+    "head": [
+      {
+        "id": "src-1c850a918eeedc679b12",
+        "locator": "app/agents/orchestrator.py:96",
+        "sha256": "028dd5a7a12ffd5f586c8011e97b2b5fc6e56a40090b6cc47b6ab16cd11821fd",
+        "type": "source"
+      },
+      {
+        "id": "src-2ce3730a0c507caea4a9",
+        "locator": "app/agents/orchestrator.py:68",
+        "sha256": "028dd5a7a12ffd5f586c8011e97b2b5fc6e56a40090b6cc47b6ab16cd11821fd",
+        "type": "source"
+      },
+      {
+        "id": "src-38851701f6ab617af340",
+        "locator": "app/agents/orchestrator.py:88",
+        "sha256": "028dd5a7a12ffd5f586c8011e97b2b5fc6e56a40090b6cc47b6ab16cd11821fd",
+        "type": "source"
+      },
+      {
+        "id": "src-57964e2979e0daa29ec4",
+        "locator": "app/agents/orchestrator.py:55",
+        "sha256": "028dd5a7a12ffd5f586c8011e97b2b5fc6e56a40090b6cc47b6ab16cd11821fd",
+        "type": "source"
+      },
+      {
+        "id": "src-82144d333c6561788c82",
+        "locator": "app/agents/orchestrator.py:95",
+        "sha256": "028dd5a7a12ffd5f586c8011e97b2b5fc6e56a40090b6cc47b6ab16cd11821fd",
+        "type": "source"
+      },
+      {
+        "id": "src-94d4d48e4f2b300a4c43",
+        "locator": "app/agents/orchestrator.py:90",
+        "sha256": "028dd5a7a12ffd5f586c8011e97b2b5fc6e56a40090b6cc47b6ab16cd11821fd",
+        "type": "source"
+      },
+      {
+        "id": "src-b0429819b0c9a37ccd39",
+        "locator": "app/agents/orchestrator.py:82",
+        "sha256": "028dd5a7a12ffd5f586c8011e97b2b5fc6e56a40090b6cc47b6ab16cd11821fd",
+        "type": "source"
+      },
+      {
+        "id": "src-df6270813d981cc4fba5",
+        "locator": "app/agents/orchestrator.py:87",
+        "sha256": "028dd5a7a12ffd5f586c8011e97b2b5fc6e56a40090b6cc47b6ab16cd11821fd",
+        "type": "source"
+      },
+      {
+        "id": "src-eba89ad6a53220ebe92a",
+        "locator": "app/agents/orchestrator.py:37",
+        "sha256": "028dd5a7a12ffd5f586c8011e97b2b5fc6e56a40090b6cc47b6ab16cd11821fd",
+        "type": "source"
+      },
+      {
+        "id": "src-f1e65af34885239bb043",
+        "locator": "app/agents/orchestrator.py:72",
+        "sha256": "028dd5a7a12ffd5f586c8011e97b2b5fc6e56a40090b6cc47b6ab16cd11821fd",
+        "type": "source"
+      }
+    ]
+  },
+  "exit_code": 3,
+  "fact_changes": {
+    "added": [
+      {
+        "kind": "declared",
+        "object": "internagent:copilot:tool:track_application",
+        "predicate": "requires_approval",
+        "status": "unknown",
+        "subject": "internagent:copilot:tool:track_application"
+      }
+    ],
+    "removed": [
+      {
+        "kind": "declared",
+        "object": "internagent:copilot:tool:track_application",
+        "predicate": "requires_approval",
+        "status": "present",
+        "subject": "internagent:copilot:tool:track_application"
+      }
+    ]
+  },
+  "fingerprints_differ": true,
+  "formula": {
+    "base": {
+      "internagent:copilot": "E_s-(G_c\u00b7W_m\u00b7(W_t+F_s)[gated]\u00b7(C_t+E_x))"
+    },
+    "head": {
+      "internagent:copilot": "E_s-(G_c\u00b7W_m\u00b7(W_t+F_s)\u00b7(C_t+E_x))"
+    }
+  },
+  "head_scope": {
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "app": "internagent",
+    "config_digest": "0213db915f004ae80f74b8b51ceca8656fb28f09b4d43651b3eb000d349fb93e",
+    "dependency_digest": null,
+    "entrypoints": [
+      "copilot"
+    ],
+    "frameworks": [
+      "langchain"
+    ],
+    "profile": "pinned-source",
+    "revision": "2df2d3c97f2820c029515d66f6aff353c97d63eb+local-remove-gate",
+    "source_digest": "15acd56893739a435b36b675b509a88964f40b5d5b62231f784260ba33db6762"
+  },
+  "policy_status": "unknown",
+  "schema_version": "1"
+}

@@ -1,0 +1,10 @@
+{
+  "application": {
+    "entrypoints": {
+      "main": "hedge_fund/run.py:main"
+    },
+    "id": "ai-hedge-fund",
+    "profile": "source"
+  },
+  "schema_version": "1"
+}

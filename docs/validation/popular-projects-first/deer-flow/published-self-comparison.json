@@ -1,0 +1,145 @@
+{
+  "base_scope": {
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "app": "deerflow",
+    "config_digest": "7feefa0cc22e81cebfd533eda496fd080b6e9503a44ae8e5e958a1d394843295",
+    "dependency_digest": "e15bbfd2f73bc38d3aed7875e7808da35f0446a4eca203e7d4d2b10f502dec9c",
+    "entrypoints": [
+      "lead_agent"
+    ],
+    "frameworks": [],
+    "profile": "pinned-source",
+    "revision": "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5",
+    "source_digest": "5fd0d0769cacc28df93a46723a382ccd57883a8bb5397aff7fc972e309f65470"
+  },
+  "changes": {
+    "edges": {
+      "added": [],
+      "removed": []
+    },
+    "nodes": {
+      "added": [],
+      "removed": []
+    }
+  },
+  "checks": [],
+  "comparison_gaps": [
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-ae1543ade3809d73758c"
+      ],
+      "reason": "FACTORY_REQUIRES_ARGUMENTS",
+      "snapshot": "base",
+      "status": "unknown",
+      "subject": "deerflow:lead_agent"
+    },
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-ae1543ade3809d73758c"
+      ],
+      "reason": "FACTORY_REQUIRES_ARGUMENTS",
+      "snapshot": "head",
+      "status": "unknown",
+      "subject": "deerflow:lead_agent"
+    }
+  ],
+  "comparison_status": "unknown",
+  "coverage": {
+    "base": [
+      {
+        "area": "dependencies",
+        "evidence_ids": [],
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "status": "unknown",
+        "subject": "deerflow"
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-ae1543ade3809d73758c"
+        ],
+        "reason": "FACTORY_REQUIRES_ARGUMENTS",
+        "status": "unknown",
+        "subject": "deerflow:lead_agent"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "deerflow"
+      }
+    ],
+    "head": [
+      {
+        "area": "dependencies",
+        "evidence_ids": [],
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "status": "unknown",
+        "subject": "deerflow"
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-ae1543ade3809d73758c"
+        ],
+        "reason": "FACTORY_REQUIRES_ARGUMENTS",
+        "status": "unknown",
+        "subject": "deerflow:lead_agent"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "deerflow"
+      }
+    ]
+  },
+  "drifted": false,
+  "evidence": {
+    "base": [
+      {
+        "id": "src-ae1543ade3809d73758c",
+        "locator": "deerflow/agents/__init__.py:20",
+        "sha256": "ef5d1e0c71ed727a436d85bce5321accfc416de326abf8d4bbe6271eb86602a3",
+        "type": "source"
+      }
+    ],
+    "head": [
+      {
+        "id": "src-ae1543ade3809d73758c",
+        "locator": "deerflow/agents/__init__.py:20",
+        "sha256": "ef5d1e0c71ed727a436d85bce5321accfc416de326abf8d4bbe6271eb86602a3",
+        "type": "source"
+      }
+    ]
+  },
+  "exit_code": 3,
+  "fact_changes": {
+    "added": [],
+    "removed": []
+  },
+  "fingerprints_differ": false,
+  "formula": {
+    "base": {},
+    "head": {}
+  },
+  "head_scope": {
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "app": "deerflow",
+    "config_digest": "7feefa0cc22e81cebfd533eda496fd080b6e9503a44ae8e5e958a1d394843295",
+    "dependency_digest": "e15bbfd2f73bc38d3aed7875e7808da35f0446a4eca203e7d4d2b10f502dec9c",
+    "entrypoints": [
+      "lead_agent"
+    ],
+    "frameworks": [],
+    "profile": "pinned-source",
+    "revision": "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5",
+    "source_digest": "5fd0d0769cacc28df93a46723a382ccd57883a8bb5397aff7fc972e309f65470"
+  },
+  "policy_status": "not_requested",
+  "schema_version": "1"
+}
