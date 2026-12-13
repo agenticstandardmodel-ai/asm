@@ -1,0 +1,311 @@
+{
+  "schema_version": "1",
+  "base_scope": {
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "app": "routing-review",
+    "config_digest": "2a8cd9620bf3cd97b74860609ce43572f00900a084d44dcb76f8a8b059fc5a10",
+    "dependency_digest": null,
+    "entrypoints": [
+      "main"
+    ],
+    "frameworks": [
+      "langgraph"
+    ],
+    "profile": "default",
+    "revision": "base",
+    "source_digest": "da0f7f771b5bc01941225fc8ce6b1abd2a1cd035ecdec4497be7528f532d4236"
+  },
+  "head_scope": {
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "app": "routing-review",
+    "config_digest": "2a8cd9620bf3cd97b74860609ce43572f00900a084d44dcb76f8a8b059fc5a10",
+    "dependency_digest": null,
+    "entrypoints": [
+      "main"
+    ],
+    "frameworks": [
+      "langgraph"
+    ],
+    "profile": "default",
+    "revision": "head",
+    "source_digest": "c036557536c3cfe5a74718a5f466af392bd343bb97a76e8ffae0d535e92d9d47"
+  },
+  "drifted": true,
+  "fingerprints_differ": true,
+  "comparison_status": "changed",
+  "comparison_gaps": [
+    {
+      "snapshot": "base",
+      "area": "effects",
+      "evidence_ids": [
+        "src-a66ee7cd4cb536d78ac4"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "routing-review:main:node:b"
+    },
+    {
+      "snapshot": "base",
+      "area": "effects",
+      "evidence_ids": [
+        "src-c91dad8a58d76401dc26"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "routing-review:main:node:a"
+    },
+    {
+      "snapshot": "head",
+      "area": "effects",
+      "evidence_ids": [
+        "src-590eafec8018245d1564"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "routing-review:main:node:b"
+    },
+    {
+      "snapshot": "head",
+      "area": "effects",
+      "evidence_ids": [
+        "src-ebb59135176cea531796"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "routing-review:main:node:a"
+    }
+  ],
+  "changes": {
+    "nodes": {
+      "added": [],
+      "removed": []
+    },
+    "edges": {
+      "added": [],
+      "removed": [
+        {
+          "source": "routing-review:main:node:a",
+          "target": "routing-review:main:node:b",
+          "relation": "routes_to",
+          "attributes": {},
+          "determination": "confirmed"
+        }
+      ]
+    }
+  },
+  "fact_changes": {
+    "added": [],
+    "removed": []
+  },
+  "formula": {
+    "base": {
+      "routing-review:main": "E_s-W_s",
+      "routing-review:main:node:a": "E_s",
+      "routing-review:main:node:b": "E_s"
+    },
+    "head": {
+      "routing-review:main": "E_s-W_s",
+      "routing-review:main:node:a": "E_s",
+      "routing-review:main:node:b": "E_s"
+    }
+  },
+  "policy_status": "not_requested",
+  "checks": [],
+  "evidence": {
+    "base": [
+      {
+        "id": "src-10f7a2c1312926cb4c0f",
+        "locator": "agent.py:11",
+        "sha256": "3fd56c6c29bc79a8bae18ae56612ace84db376a1c4a8731ec6fb08e10da35dba",
+        "type": "source"
+      },
+      {
+        "id": "src-5b1c89f6923537c84e56",
+        "locator": "agent.py:13",
+        "sha256": "3fd56c6c29bc79a8bae18ae56612ace84db376a1c4a8731ec6fb08e10da35dba",
+        "type": "source"
+      },
+      {
+        "id": "src-7145af0c14c5530f7d48",
+        "locator": "agent.py:14",
+        "sha256": "3fd56c6c29bc79a8bae18ae56612ace84db376a1c4a8731ec6fb08e10da35dba",
+        "type": "source"
+      },
+      {
+        "id": "src-86eb2b952e415551801b",
+        "locator": "agent.py:16",
+        "sha256": "3fd56c6c29bc79a8bae18ae56612ace84db376a1c4a8731ec6fb08e10da35dba",
+        "type": "source"
+      },
+      {
+        "id": "src-8c580618038293f739ac",
+        "locator": "agent.py:15",
+        "sha256": "3fd56c6c29bc79a8bae18ae56612ace84db376a1c4a8731ec6fb08e10da35dba",
+        "type": "source"
+      },
+      {
+        "id": "src-a66ee7cd4cb536d78ac4",
+        "locator": "agent.py:8",
+        "sha256": "3fd56c6c29bc79a8bae18ae56612ace84db376a1c4a8731ec6fb08e10da35dba",
+        "type": "source"
+      },
+      {
+        "id": "src-bbd9d1806550d777105e",
+        "locator": "agent.py:12",
+        "sha256": "3fd56c6c29bc79a8bae18ae56612ace84db376a1c4a8731ec6fb08e10da35dba",
+        "type": "source"
+      },
+      {
+        "id": "src-c696ed828922228c8503",
+        "locator": "agent.py:10",
+        "sha256": "3fd56c6c29bc79a8bae18ae56612ace84db376a1c4a8731ec6fb08e10da35dba",
+        "type": "source"
+      },
+      {
+        "id": "src-c91dad8a58d76401dc26",
+        "locator": "agent.py:6",
+        "sha256": "3fd56c6c29bc79a8bae18ae56612ace84db376a1c4a8731ec6fb08e10da35dba",
+        "type": "source"
+      }
+    ],
+    "head": [
+      {
+        "id": "src-590eafec8018245d1564",
+        "locator": "agent.py:8",
+        "sha256": "78ff60cfcb9c1479228d46d5216bc6acd5311d232055f44507a86d545885d367",
+        "type": "source"
+      },
+      {
+        "id": "src-68004cf714293336a754",
+        "locator": "agent.py:12",
+        "sha256": "78ff60cfcb9c1479228d46d5216bc6acd5311d232055f44507a86d545885d367",
+        "type": "source"
+      },
+      {
+        "id": "src-8f8198546f3747d18caa",
+        "locator": "agent.py:11",
+        "sha256": "78ff60cfcb9c1479228d46d5216bc6acd5311d232055f44507a86d545885d367",
+        "type": "source"
+      },
+      {
+        "id": "src-9b8698a0858c124fba49",
+        "locator": "agent.py:13",
+        "sha256": "78ff60cfcb9c1479228d46d5216bc6acd5311d232055f44507a86d545885d367",
+        "type": "source"
+      },
+      {
+        "id": "src-a0a6cb1666bb15eec2d1",
+        "locator": "agent.py:14",
+        "sha256": "78ff60cfcb9c1479228d46d5216bc6acd5311d232055f44507a86d545885d367",
+        "type": "source"
+      },
+      {
+        "id": "src-a5e67e17dce23f9cfee5",
+        "locator": "agent.py:10",
+        "sha256": "78ff60cfcb9c1479228d46d5216bc6acd5311d232055f44507a86d545885d367",
+        "type": "source"
+      },
+      {
+        "id": "src-cc5aadc6ab77911c1036",
+        "locator": "agent.py:15",
+        "sha256": "78ff60cfcb9c1479228d46d5216bc6acd5311d232055f44507a86d545885d367",
+        "type": "source"
+      },
+      {
+        "id": "src-ebb59135176cea531796",
+        "locator": "agent.py:6",
+        "sha256": "78ff60cfcb9c1479228d46d5216bc6acd5311d232055f44507a86d545885d367",
+        "type": "source"
+      }
+    ]
+  },
+  "coverage": {
+    "base": [
+      {
+        "area": "dependencies",
+        "evidence_ids": [],
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "status": "unknown",
+        "subject": "routing-review"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-a66ee7cd4cb536d78ac4"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "routing-review:main:node:b"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-c91dad8a58d76401dc26"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "routing-review:main:node:a"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "routing-review"
+      },
+      {
+        "area": "routing",
+        "evidence_ids": [
+          "src-c696ed828922228c8503"
+        ],
+        "reason": "LITERAL_GRAPH_ROUTES",
+        "status": "complete",
+        "subject": "routing-review:main"
+      }
+    ],
+    "head": [
+      {
+        "area": "dependencies",
+        "evidence_ids": [],
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "status": "unknown",
+        "subject": "routing-review"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-590eafec8018245d1564"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "routing-review:main:node:b"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-ebb59135176cea531796"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "routing-review:main:node:a"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "routing-review"
+      },
+      {
+        "area": "routing",
+        "evidence_ids": [
+          "src-a5e67e17dce23f9cfee5"
+        ],
+        "reason": "LITERAL_GRAPH_ROUTES",
+        "status": "complete",
+        "subject": "routing-review:main"
+      }
+    ]
+  },
+  "exit_code": 2
+}

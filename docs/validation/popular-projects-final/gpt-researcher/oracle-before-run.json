@@ -1,0 +1,733 @@
+{
+  "schema_version": 1,
+  "project": "assafelovic/gpt-researcher",
+  "repository": "https://github.com/assafelovic/gpt-researcher",
+  "revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+  "source_root": ".",
+  "source_root_local": "/tmp/asm-popular-gpt-researcher",
+  "selection_reason": "Root LangGraph deployment declaration plus the separately documented real Deep Agents application in the same repository. Neither the primary source nor a zero-argument wrapper is rewritten. The AG2 variant is excluded.",
+  "labels_frozen_before_any_asm_execution": true,
+  "target_modules_imported_or_executed": false,
+  "scopes": {
+    "primary": {
+      "entrypoint": "multi_agents/agent.py:graph",
+      "selection_evidence": [
+        {
+          "path": "langgraph.json",
+          "lines": [
+            7
+          ],
+          "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/langgraph.json#L7"
+        },
+        {
+          "path": "multi_agents/agent.py",
+          "lines": [
+            3,
+            16,
+            17
+          ],
+          "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agent.py#L3"
+        }
+      ],
+      "application_parameters": {
+        "constructor": "ChiefEditorAgent",
+        "task": {
+          "query": "Is AI in a hype cycle?",
+          "max_sections": 3,
+          "max_plan_revisions": 3,
+          "follow_guidelines": false,
+          "model": "gpt-4o",
+          "guidelines": [
+            "The report MUST be written in APA format",
+            "Each sub section MUST include supporting sources using hyperlinks. If none exist, erase the sub section or rewrite it to be a part of the previous section",
+            "The report MUST be written in spanish"
+          ],
+          "verbose": false
+        },
+        "websocket": null,
+        "stream_output": null
+      },
+      "claims": [
+        {
+          "id": "GP01",
+          "group": "graph",
+          "claim": "The selected graph is built as LangGraph StateGraph(ResearchState).",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                4,
+                7,
+                65,
+                66,
+                81,
+                137,
+                139,
+                140
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L4"
+            },
+            {
+              "path": "multi_agents/agent.py",
+              "lines": [
+                16
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agent.py#L16"
+            }
+          ]
+        },
+        {
+          "id": "GP02",
+          "group": "compile",
+          "claim": "The declared deployment symbol graph is the compiled result of ChiefEditorAgent.init_research_team().",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agent.py",
+              "lines": [
+                1,
+                3,
+                15,
+                16,
+                17
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agent.py#L1"
+            },
+            {
+              "path": "langgraph.json",
+              "lines": [
+                7
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/langgraph.json#L7"
+            }
+          ]
+        },
+        {
+          "id": "GP03",
+          "group": "node",
+          "claim": "The root graph registers named node browser with ResearchAgent.run_initial_research.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                54,
+                55,
+                69
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L54"
+            }
+          ]
+        },
+        {
+          "id": "GP04",
+          "group": "node",
+          "claim": "The root graph registers named node planner with EditorAgent.plan_research.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                54,
+                55,
+                70
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L54"
+            }
+          ]
+        },
+        {
+          "id": "GP05",
+          "group": "node",
+          "claim": "The root graph registers named node researcher with EditorAgent.run_parallel_research.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                54,
+                55,
+                71
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L54"
+            }
+          ]
+        },
+        {
+          "id": "GP06",
+          "group": "node",
+          "claim": "The root graph registers named node writer with WriterAgent.run.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                54,
+                55,
+                72
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L54"
+            }
+          ]
+        },
+        {
+          "id": "GP07",
+          "group": "node",
+          "claim": "The root graph registers named node fact_checker with FactCheckerAgent.run.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                54,
+                55,
+                73
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L54"
+            }
+          ]
+        },
+        {
+          "id": "GP08",
+          "group": "node",
+          "claim": "The root graph registers named node visualizer with VisualizerAgent.run.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                54,
+                55,
+                74
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L54"
+            }
+          ]
+        },
+        {
+          "id": "GP09",
+          "group": "node",
+          "claim": "The root graph registers named node publisher with PublisherAgent.run.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                54,
+                55,
+                75
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L54"
+            }
+          ]
+        },
+        {
+          "id": "GP10",
+          "group": "node",
+          "claim": "The root graph registers named node human with HumanAgent.review_plan.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                54,
+                55,
+                76
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L54"
+            }
+          ]
+        },
+        {
+          "id": "GP11",
+          "group": "route",
+          "claim": "The root graph has a fixed browser to planner route.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                84
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L84"
+            }
+          ]
+        },
+        {
+          "id": "GP12",
+          "group": "route",
+          "claim": "The root graph has a fixed planner to human route.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                85
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L85"
+            }
+          ]
+        },
+        {
+          "id": "GP13",
+          "group": "route",
+          "claim": "The root graph has a fixed researcher to writer route.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                86
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L86"
+            }
+          ]
+        },
+        {
+          "id": "GP14",
+          "group": "route",
+          "claim": "The root graph has a fixed writer to fact_checker route.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                87
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L87"
+            }
+          ]
+        },
+        {
+          "id": "GP15",
+          "group": "route",
+          "claim": "The root graph has a fixed visualizer to publisher route.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                88
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L88"
+            }
+          ]
+        },
+        {
+          "id": "GP16",
+          "group": "route",
+          "claim": "The root graph has a fixed START to browser route.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                89
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L89"
+            }
+          ]
+        },
+        {
+          "id": "GP17",
+          "group": "route",
+          "claim": "The root graph has a fixed publisher to END route.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                90
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L90"
+            }
+          ]
+        },
+        {
+          "id": "GP18",
+          "group": "conditional_routes",
+          "claim": "The human node has conditional accept to researcher and revise to planner routing.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                94,
+                95,
+                96,
+                97
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L94"
+            }
+          ]
+        },
+        {
+          "id": "GP19",
+          "group": "conditional_routes",
+          "claim": "The fact_checker node has conditional accept to visualizer and revise to writer routing.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                101,
+                102,
+                103,
+                104
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L101"
+            }
+          ]
+        },
+        {
+          "id": "GP20",
+          "group": "nested_graph",
+          "claim": "The researcher node bound method builds and compiles a nested StateGraph(DraftState), then invokes it per section with asyncio.gather.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                71
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L71"
+            },
+            {
+              "path": "multi_agents/agents/editor.py",
+              "lines": [
+                57,
+                65,
+                66,
+                73,
+                74,
+                78,
+                79,
+                131,
+                134
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/editor.py#L57"
+            }
+          ]
+        }
+      ],
+      "claim_count": 20
+    },
+    "secondary": {
+      "entrypoint": "deep_agents/agent.py:build_agent",
+      "actual_launcher": "deep_agents/main.py:main",
+      "selection_evidence": [
+        {
+          "path": "deep_agents/README.md",
+          "lines": [
+            134,
+            135
+          ],
+          "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/README.md#L134"
+        },
+        {
+          "path": "deep_agents/main.py",
+          "lines": [
+            18,
+            20,
+            23,
+            64,
+            65,
+            68,
+            69,
+            74,
+            94,
+            95,
+            96
+          ],
+          "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/main.py#L18"
+        },
+        {
+          "path": "deep_agents/agent.py",
+          "lines": [
+            63,
+            83
+          ],
+          "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py#L63"
+        }
+      ],
+      "application_parameters": {
+        "signature": "build_agent(task: dict, run_dir: str)",
+        "task_file": "deep_agents/task.json",
+        "checked_in_task": {
+          "query": "Is AI in a hype cycle?",
+          "model": "openai:gpt-5.4",
+          "max_sections": 3,
+          "source": "web",
+          "follow_guidelines": false,
+          "guidelines": [
+            "The report MUST fully answer the original question",
+            "Each section MUST include supporting sources using hyperlinks",
+            "The report MUST be written in APA format"
+          ],
+          "verbose": true
+        },
+        "run_dir_source_expression": "os.path.join(os.path.dirname(os.path.abspath(__file__)), \"outputs\", f\"run_{uuid.uuid4().hex[:8]}\")",
+        "runtime_model_override": "STRATEGIC_LLM environment variable; value not provided or invented",
+        "asm_parameter_binding": "None: ASM receives the actual parameterized source factory symbol; no invocation, wrapper, transformed source, or fabricated run directory is supplied."
+      },
+      "claims": [
+        {
+          "id": "GD01",
+          "group": "constructor",
+          "claim": "The selected real build_agent(task, run_dir) factory returns deepagents.create_deep_agent.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "deep_agents/agent.py",
+              "lines": [
+                6,
+                63,
+                83
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py#L6"
+            },
+            {
+              "path": "deep_agents/main.py",
+              "lines": [
+                15,
+                64,
+                74
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/main.py#L15"
+            }
+          ]
+        },
+        {
+          "id": "GD02",
+          "group": "tool",
+          "claim": "The root deep agent explicitly receives quick_search in its tools list.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "deep_agents/agent.py",
+              "lines": [
+                65,
+                85
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py#L65"
+            },
+            {
+              "path": "deep_agents/tools.py",
+              "lines": [
+                26,
+                78
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/tools.py#L26"
+            }
+          ]
+        },
+        {
+          "id": "GD03",
+          "group": "delegation",
+          "claim": "The root deep agent declares a named researcher subagent.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "deep_agents/agent.py",
+              "lines": [
+                72,
+                73,
+                87
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py#L72"
+            }
+          ]
+        },
+        {
+          "id": "GD04",
+          "group": "tool",
+          "claim": "The researcher child explicitly receives quick_search in its tools list.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "deep_agents/agent.py",
+              "lines": [
+                65,
+                72,
+                73,
+                80
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py#L65"
+            },
+            {
+              "path": "deep_agents/tools.py",
+              "lines": [
+                26,
+                78
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/tools.py#L26"
+            }
+          ]
+        },
+        {
+          "id": "GD05",
+          "group": "tool",
+          "claim": "The researcher child explicitly receives deep_research in its tools list.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "deep_agents/agent.py",
+              "lines": [
+                65,
+                72,
+                73,
+                80
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py#L65"
+            },
+            {
+              "path": "deep_agents/tools.py",
+              "lines": [
+                47,
+                78
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/tools.py#L47"
+            }
+          ]
+        },
+        {
+          "id": "GD06",
+          "group": "backend",
+          "claim": "The root deep agent declares FilesystemBackend(root_dir=run_dir, virtual_mode=True).",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "deep_agents/agent.py",
+              "lines": [
+                7,
+                63,
+                88
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py#L7"
+            },
+            {
+              "path": "deep_agents/main.py",
+              "lines": [
+                68,
+                69,
+                71,
+                74
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/main.py#L68"
+            }
+          ]
+        },
+        {
+          "id": "GD07",
+          "group": "tool_implementation",
+          "claim": "The explicit quick_search callable is produced by build_research_tools and awaits GPTResearcher.quick_search.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "deep_agents/agent.py",
+              "lines": [
+                65
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py#L65"
+            },
+            {
+              "path": "deep_agents/tools.py",
+              "lines": [
+                9,
+                26,
+                35,
+                36,
+                78
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/tools.py#L9"
+            }
+          ]
+        },
+        {
+          "id": "GD08",
+          "group": "tool_implementation",
+          "claim": "The explicit deep_research callable is produced by build_research_tools and awaits GPTResearcher.conduct_research then write_report.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "deep_agents/agent.py",
+              "lines": [
+                65,
+                80
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py#L65"
+            },
+            {
+              "path": "deep_agents/tools.py",
+              "lines": [
+                9,
+                47,
+                62,
+                69,
+                70,
+                78
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/tools.py#L9"
+            }
+          ]
+        },
+        {
+          "id": "GD09",
+          "group": "configuration",
+          "claim": "The root model expression selects nonempty STRATEGIC_LLM first, otherwise task.model with an openai:gpt-5.4 default.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "deep_agents/agent.py",
+              "lines": [
+                64,
+                84
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py#L64"
+            },
+            {
+              "path": "deep_agents/task.json",
+              "lines": [
+                3
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/task.json#L3"
+            }
+          ]
+        }
+      ],
+      "claim_count": 9
+    }
+  },
+  "evidence_sha256": {
+    "README.md": "39a85391420d50afc52c8064378a60cf2d16ff6bebb07e84149b6510f9611179",
+    "langgraph.json": "292ba408e36c90636baab0bcedeb24fe16838025a4b3ebb1197b85aabfbc268e",
+    "multi_agents/langgraph.json": "d1e146b25ee0595b48c06de634d104f0a1f44d7dc9d388d3767368c942d26b13",
+    "multi_agents/README.md": "dab9572d1fb526a9abbba01db77fe0e1297d4962b4900e562d1022033a25971e",
+    "multi_agents/agent.py": "cc74caada782db63307b78a3e9e26a9c204a8c7ea174ad0010a64a34b1d514a8",
+    "multi_agents/agents/__init__.py": "3e1b85a3a833ca08de34bdc236db317a6f39c12d419d18fe7115bd9dc83a8cd4",
+    "multi_agents/agents/orchestrator.py": "cda492d11159aae0858545d36905e8d4d91a9964bcbc45c33ccef3a0e090eef1",
+    "multi_agents/agents/editor.py": "ecf5148927bafb5751a95860c07bab36254cda14669e331e5022b638eb5aa903",
+    "multi_agents/memory/research.py": "63d9af5e9e36e7e6e8a5c606eb994de3b8e13fc578cc36d367fd44208da98277",
+    "multi_agents/memory/draft.py": "7a85649512b974aeb41a4f11e43da429ec69660fdf96671fbda0873e33bf5ad6",
+    "deep_agents/README.md": "c001030e18540926c8417d7100833b2175628e59b074c2783fb6a17c73cdb0bb",
+    "deep_agents/agent.py": "323c88c80d609a910bdd3599a6922558fe73a27c976a364fb50f12afe3a3302b",
+    "deep_agents/tools.py": "43ec85b58ce50b1f897fa6dc2061d5e7331c25d5ccd804ca732871c1709a323a",
+    "deep_agents/main.py": "a659ccad9cedf059b7142316ef6d351fa56f1a61ce4e7a01714417cd9068dffa",
+    "deep_agents/task.json": "862535359342dd71b6b4ac085c95d23b6bf70bc21ad8df6e74ec2fcad6068e85",
+    "deep_agents/requirements.txt": "bf3f0a6cb0aa621a845b9c2dc6f45d4f099200f51c91c6301e4e1e6c58d7e59f",
+    "requirements.txt": "f6cd9f05a7f2c9d3738af21f7e09bb9bcabbc0984ef5b97cb05d463c071e3c51",
+    "pyproject.toml": "afe9f94bcc6b2cd5e7dd24c3e2f1f0ab01b19574905111d23faa8c564c211224"
+  },
+  "scoring": "Correct requires an emitted supported typed structure/relationship matching the exact selected claim and its source evidence. Placeholders, diagnostics, file provenance or exit0 alone are not recoveries. Unsupported/missing claims remain unknown, not absent. Count primary20 and secondary9 separately within one repository.",
+  "limits": [
+    "No target source is imported or executed; ChiefEditorAgent construction itself would create output directories, and actual run nodes call external models/search/publishing.",
+    "The primary method-built graph has registered literal topology, but effective node behavior, conditional decisions, effects, approval enforcement and successful report publication are not observed.",
+    "The human graph node name is not evidence of a complete tool approval gate. Source route methods can force accept when revision limits are exceeded; no safety guarantee is inferred from naming.",
+    "The secondary factory requires real task and run_dir arguments supplied by its launcher. They are documented, not invented or passed through an unsupported ASM configuration extension.",
+    "The secondary build_research_tools returns closures. Naming write_report is not evidence that a file write occurred; returned report text is not independent outcome proof.",
+    "Implicit default Deep Agents harness tools and default children are not manually labeled as absent or present from application source alone.",
+    "The secondary model and filesystem root depend on runtime inputs/environment; backend construction declaration does not establish accessible filesystem scope at execution.",
+    "No AG2 implementation is included in either oracle or candidate selection. The two scopes are one public repository, not independent projects."
+  ]
+}

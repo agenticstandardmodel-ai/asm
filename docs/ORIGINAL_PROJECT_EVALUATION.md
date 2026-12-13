@@ -15,6 +15,14 @@ application. That did not establish that its new snapshot path worked on the
 two public projects that motivated the work. We froze a direct rc1 retest before
 changing the adapter, then evaluated rc2 against the same source claims.
 
+The later rc3 routing correction preserves these original-project claim counts,
+formulas and graph relationships. Its separate regression reports are
+[InternAgent rc3](validation/original-projects-rc3/internagent/summary.json) and
+[kagent rc3](validation/original-projects-rc3/kagent/result.json). Native action
+return-routing gaps are now explicit. See the
+[expanded public-application evaluation](POPULAR_PROJECT_EVALUATION.md) for the
+newly discovered defect, its correction and current merge limits.
+
 ## Theory remains the representation contract
 
 The original element inventory, formula AST, `Composite`, `StructuralIdentity`,

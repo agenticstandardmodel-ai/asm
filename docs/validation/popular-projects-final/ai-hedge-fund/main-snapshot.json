@@ -1,0 +1,98 @@
+{
+  "coverage": [
+    {
+      "area": "dependencies",
+      "evidence_ids": [],
+      "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+      "status": "unknown",
+      "subject": "ai-hedge-fund"
+    },
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-fb214bf9d644740045ce"
+      ],
+      "reason": "FACTORY_RETURN_NOT_UNCONDITIONAL",
+      "status": "unknown",
+      "subject": "ai-hedge-fund:main"
+    },
+    {
+      "area": "host",
+      "evidence_ids": [],
+      "reason": "NO_HOST_EVIDENCE",
+      "status": "unknown",
+      "subject": "ai-hedge-fund"
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "relation": "contains",
+      "source": "ai-hedge-fund",
+      "target": "ai-hedge-fund:main"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "src-fb214bf9d644740045ce",
+      "locator": "hedge_fund/run.py:91",
+      "sha256": "54e6ac162a5cc01782e93f534adb14d0408a29f3f1c7461a60e58800c5f927dc",
+      "type": "source"
+    }
+  ],
+  "facts": [],
+  "formula": {},
+  "nodes": [
+    {
+      "attributes": {
+        "resolution": "unknown"
+      },
+      "evidence_ids": [
+        "src-fb214bf9d644740045ce"
+      ],
+      "id": "ai-hedge-fund:main",
+      "kind": "agent",
+      "label": "main"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "id": "ai-hedge-fund",
+      "kind": "application",
+      "label": "ai-hedge-fund"
+    }
+  ],
+  "provenance": {
+    "dependencies": [
+      {
+        "path": "poetry.lock",
+        "sha256": "e4ecfb09e978f29363c611dab833ec2a6c749b6b47f414bd13589efb5b872be2"
+      },
+      {
+        "path": "pyproject.toml",
+        "sha256": "bb00c9572139962a6ea3c27420c02522181d3d76ea97f18c5d3927bbc907bfb5"
+      }
+    ],
+    "dependency_versions": "unknown; manifests are hashed, target packages are not imported",
+    "files": [
+      "hedge_fund/run.py"
+    ],
+    "source_digest_scope": "Python source tree, excluding environment and build directories"
+  },
+  "schema_version": "1",
+  "scope": {
+    "adapter_version": "langchain-family/0.3.0rc3",
+    "app": "ai-hedge-fund",
+    "config_digest": "066469f944c48c2d674cea856bb28719edabd50951cb9db33d194d4f79e6127e",
+    "dependency_digest": "a19485c7ab7bf5f6a84d249988d579794b43a1180796e5ce8905f6adefe5e0e1",
+    "entrypoints": [
+      "main"
+    ],
+    "frameworks": [],
+    "profile": "source",
+    "revision": "4b9a91e472baa05fe7c6fed0804fee8370b2fdb0",
+    "source_digest": "8c1af4f3aa674f479ce213a99d9d456c62062e69c77dee683458cfee72fbb36e"
+  },
+  "semantic_fingerprint": "fd40f3febcc8c79ba501711fc8251bc1117e73f16ac4334e0c956def1ce1d967"
+}

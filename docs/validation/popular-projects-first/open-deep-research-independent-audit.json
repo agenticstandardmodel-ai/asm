@@ -1,0 +1,118 @@
+{
+  "additional_findings": [
+    {
+      "affected_snapshot_assertions": [
+        {
+          "area": "routing",
+          "evidence_ids": [
+            "src-637428942f375ffbe57e"
+          ],
+          "reason": "LITERAL_GRAPH_ROUTES",
+          "status": "complete",
+          "subject": "open-deep-research:main"
+        },
+        {
+          "area": "routing",
+          "evidence_ids": [
+            "src-71fb6a2f266793c7d42f"
+          ],
+          "reason": "LITERAL_GRAPH_ROUTES",
+          "status": "complete",
+          "subject": "open-deep-research:main:node:research_supervisor"
+        }
+      ],
+      "concrete_probe": "/tmp/asm-routing-soundness-probe",
+      "expected": "The literal edge remains useful positive evidence in the base, but its missing row in the Command-based head is UNKNOWN, with drifted false and --fail-on-drift exit3.",
+      "mechanism": "Opaque node bodies have effects-only UNKNOWN gaps. compare._change_gaps maps routes_to changes to routing/framework gaps and therefore ignores these unresolved routing channels.",
+      "minimal_general_fix": "Mark unmodeled node-return routing and enclosing graph routing UNKNOWN for opaque functions, unknown callables, ToolNode Commands and compiled-child parent escapes. Retain known literal edges; do not add Command inference in this correction.",
+      "observed_exit_code": 2,
+      "observed_removed_edge": {
+        "attributes": {},
+        "determination": "confirmed",
+        "relation": "routes_to",
+        "source": "routing-review:main:node:a",
+        "target": "routing-review:main:node:b"
+      },
+      "probe_runner": "/tmp/probe_opaque_command_routing.py",
+      "severity": "release_blocker",
+      "title": "Native graph routing coverage is falsely closed despite unmodeled Command destinations"
+    }
+  ],
+  "analyzer": {
+    "module_sha256": {
+      "asm.cli": "034f87e01a1a12733cf6c7dfacadd22b779719792ca35e7fd7bcfca80c6c97fc",
+      "asm.extraction.references": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3",
+      "asm.snapshot.compare": "007d2a4c2f27a0373c88db8c990240b4f23573c3f0c3b87690cbabb85a0c4932",
+      "asm.snapshot.config": "989d6904bc77dbcf23221f063b740491f3e4d05c9c074be7dfb307e43fec52af",
+      "asm.snapshot.evidence": "5c99ad2943298c090c0f0d7c4cad165e42ac8933a4d358f35ad9773d57fcbd59",
+      "asm.snapshot.model": "69c346ca5e002c03a1ffc03289c7a14189ffb1a3aed621b8aa84a94899e2a8f7",
+      "asm.snapshot.source": "877480782f7ce6c536daea05f5c4bb98c17a58db4b7c021733b5b82d7811ecf0"
+    },
+    "version": "0.3.0rc2"
+  },
+  "checks": {
+    "actual_langgraph_json_entry_verified": true,
+    "all_11_edges_manually_grounded": true,
+    "all_11_nodes_manually_grounded": true,
+    "all_4_literal_routes_source_verified": true,
+    "formula_elements_source_consistent": true,
+    "git_tree_clean": true,
+    "raw_outputs_match_json_reports": true,
+    "source_hashes_verified": 5,
+    "unsupported_tool_approval_effect_inventory_runtime_facts": 0
+  },
+  "compile_provenance_note": "ODR02 remains UNKNOWN: compile-call evidence at line719 exists in the evidence pool but is not attached to the selected graph node; its frozen evidence_for criterion is not satisfied.",
+  "frozen_claims": {
+    "correct": [
+      "ODR01",
+      "ODR03",
+      "ODR04",
+      "ODR05",
+      "ODR06",
+      "ODR07",
+      "ODR08",
+      "ODR09",
+      "ODR10",
+      "ODR11",
+      "ODR12",
+      "ODR13"
+    ],
+    "counts": {
+      "correct": 12,
+      "unknown": 8,
+      "wrong": 0
+    },
+    "note": "These are 20 related source-structure claims on one application, not 20 independent applications or runtime trials.",
+    "unknown": [
+      "ODR02",
+      "ODR14",
+      "ODR15",
+      "ODR16",
+      "ODR17",
+      "ODR18",
+      "ODR19",
+      "ODR20"
+    ],
+    "wrong": []
+  },
+  "merge_recommendation": {
+    "corrected_candidate": "Suitable as an explicitly partial source/evidence foundation after a new immutable candidate passes the same unchanged oracles and general regression.",
+    "current_rc2": "Hold merge until routing coverage loss cannot become confirmed removal.",
+    "dna_readiness": "Not established: DeerFlow genuine factories recover0/12 source claims, ODR misses Command routes and dynamic researcher delegation, and runtime approval/effect evidence remains scenario-specific."
+  },
+  "oracle_sha256": "916b8803e1dea4bbb98f73a9c59a49f519ed50d4e3b6f5006c2261b8729c6ab2",
+  "original_artifacts_modified": false,
+  "project": "langchain-ai/open_deep_research",
+  "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+  "scorer_limitations": [
+    "The matching script emits only correct or unknown and cannot automatically detect wrong or extraneous assertions. The manual audit checked every emitted node, edge, fact and formula separately.",
+    "ODR19 selector does not name the delegation target; a future positive match needs manual target verification. Current output has no delegates_to edge, so its UNKNOWN result is unaffected."
+  ],
+  "self_comparison": {
+    "drifted": false,
+    "exit_code": 3,
+    "policy_status": "not_requested",
+    "status": "unknown"
+  },
+  "target_python_executed": false
+}

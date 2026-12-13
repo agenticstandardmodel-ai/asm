@@ -1,0 +1,51 @@
+[
+  {
+    "argv": [
+      "/tmp/asm-rc2-consumer/bin/python",
+      "-I",
+      "-c",
+      "import asm,importlib.metadata,json,hashlib; from pathlib import Path; p=Path(asm.__file__).parent; print(json.dumps({\"version\":importlib.metadata.version(\"agentic-structural-model\"),\"module\":str(p),\"source_sha256\":hashlib.sha256((p/\"snapshot/source.py\").read_bytes()).hexdigest()}))"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "candidate.json",
+    "stderr": "candidate.stderr.txt"
+  },
+  {
+    "argv": [
+      "/tmp/asm-rc2-consumer/bin/python",
+      "-I",
+      "-m",
+      "asm.cli",
+      "snapshot",
+      "--root",
+      "/tmp/asm-popular-open-swe/mda",
+      "--config",
+      "/tmp/asm-popular-open-swe-results/asm-config.json",
+      "--revision",
+      "4205507f27ad29e1f48ce4a4b89e84054b3d7bef"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "snapshot.json",
+    "stderr": "snapshot.stderr.txt"
+  },
+  {
+    "argv": [
+      "/tmp/asm-rc2-consumer/bin/python",
+      "-I",
+      "-m",
+      "asm.cli",
+      "compare",
+      "/tmp/asm-popular-open-swe-results/snapshot.json",
+      "/tmp/asm-popular-open-swe-results/snapshot.json",
+      "--fail-on-drift",
+      "--format",
+      "json"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 3,
+    "stdout": "self-comparison.json",
+    "stderr": "self-comparison.stderr.txt"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "oracle_sha256": "140d1cfda2dd4459efce1f1850c24f6080056089711d6bfd825ea7db0973a0e5",
+  "kind": "selection-citation-line-correction",
+  "affected_locator": "scopes.secondary.selection_evidence[0]",
+  "frozen_lines": [
+    134,
+    135
+  ],
+  "correct_lines": [
+    124,
+    125,
+    126,
+    127
+  ],
+  "path": "deep_agents/README.md",
+  "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/README.md#L124",
+  "note": "The frozen README locator points to task field documentation rather than the launcher command. The command is at line126. Actual launcher wiring is independently evidenced at deep_agents/main.py:74 in the frozen oracle. No claim, source hash, entry selection, score or raw candidate output changes."
+}

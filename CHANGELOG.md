@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.3.0rc3 (release candidate, December 13, 2026)
+
+Expand the public-application evaluation and fix a routing-coverage defect it
+exposed before merge. Preserve the original rc2 measurements and frozen labels.
+
+- Mark unmodeled native graph action return routes as unknown on both the action
+  and its enclosing graph. Literal edges remain recoverable, but missing edges
+  cannot establish absence while `Command` or nested parent routing is opaque.
+- Add four focused regressions and an installed-wheel routing probe to CI. A
+  literal edge replaced by the same `Command.goto` destination now yields an
+  unknown comparison, exit 3, rather than a falsely confirmed removal, exit 2.
+- Add pinned evaluations of Open Deep Research, Open SWE, DeerFlow and GPT
+  Researcher, plus a separately labeled AI Hedge Fund custom-orchestration
+  challenge. Record TradingAgents' current TypeScript/Vercel AI SDK exclusion
+  before analysis; do not substitute its historical Python implementation.
+- Add immutable source oracles, first and corrected reports, independent review,
+  a source-only reproduction runner, and an explicit coverage roadmap.
+- Advance the adapter identifier to `langchain-family/0.3.0rc3`. Regenerate both
+  sides of comparisons and any scoped evidence with the same adapter version.
+
+The existing 20 elements and theory/drawing code are unchanged. Installed-wheel
+regression tests pass (268 tests), and the original-project and held-out label
+counts remain unchanged. The new popular applications expose substantial
+unsupported factories and dynamic construction; this candidate does not
+establish broad LangChain-family application coverage. See the
+[expanded evaluation](docs/POPULAR_PROJECT_EVALUATION.md).
+
 ## 0.3.0rc2 (release candidate, December 13, 2026)
 
 Align application snapshots with the original ASM theory and retest the two

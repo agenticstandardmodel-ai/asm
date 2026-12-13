@@ -1,0 +1,17 @@
+{
+  "command": [
+    "<installed-python>",
+    "-I",
+    "-m",
+    "asm.cli",
+    "snapshot",
+    "--root",
+    "<evaluation>/base",
+    "--config",
+    "<evaluation>/graph-config.json",
+    "--revision",
+    "c9dd910ee46acfbd10e77f246fe4977f7d5146c6"
+  ],
+  "exit_code": 0,
+  "stderr": ""
+}

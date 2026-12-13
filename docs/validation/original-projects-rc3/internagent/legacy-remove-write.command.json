@@ -1,0 +1,16 @@
+{
+  "command": [
+    "<installed-python>",
+    "-I",
+    "-m",
+    "asm.cli",
+    "extract",
+    "<evaluation>/remove-write/backend/app/agents/orchestrator.py",
+    "--root",
+    "<evaluation>/remove-write/backend",
+    "--format",
+    "json"
+  ],
+  "exit_code": 0,
+  "stderr": ""
+}

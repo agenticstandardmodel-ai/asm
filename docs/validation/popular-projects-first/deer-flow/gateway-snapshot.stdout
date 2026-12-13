@@ -1,0 +1,94 @@
+{
+  "schema_version": "1",
+  "scope": {
+    "app": "deerflow",
+    "revision": "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5",
+    "profile": "pinned-source",
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "source_digest": "5fd0d0769cacc28df93a46723a382ccd57883a8bb5397aff7fc972e309f65470",
+    "config_digest": "a8d5ddf15c3ba4bf039ef59085c9ef75632f2b31a87c4ef1d49278a00b63f491",
+    "dependency_digest": "e15bbfd2f73bc38d3aed7875e7808da35f0446a4eca203e7d4d2b10f502dec9c",
+    "entrypoints": [
+      "lead_agent"
+    ],
+    "frameworks": []
+  },
+  "nodes": [
+    {
+      "id": "deerflow:lead_agent",
+      "kind": "agent",
+      "label": "lead_agent",
+      "attributes": {
+        "resolution": "unknown"
+      },
+      "evidence_ids": [
+        "src-29287d4b50a9005b2728"
+      ]
+    },
+    {
+      "id": "deerflow",
+      "kind": "application",
+      "label": "deerflow",
+      "attributes": {},
+      "evidence_ids": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "relation": "contains",
+      "source": "deerflow",
+      "target": "deerflow:lead_agent"
+    }
+  ],
+  "facts": [],
+  "evidence": [
+    {
+      "id": "src-29287d4b50a9005b2728",
+      "type": "source",
+      "locator": "deerflow/agents/lead_agent/agent.py:926",
+      "sha256": "a4f414bbe5556faffcf580e8929af38c956116f2ad0201f0cf15527a1cdc2265"
+    }
+  ],
+  "coverage": [
+    {
+      "subject": "deerflow",
+      "area": "dependencies",
+      "status": "unknown",
+      "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+      "evidence_ids": []
+    },
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-29287d4b50a9005b2728"
+      ],
+      "reason": "FACTORY_REQUIRES_ARGUMENTS",
+      "status": "unknown",
+      "subject": "deerflow:lead_agent"
+    },
+    {
+      "area": "host",
+      "evidence_ids": [],
+      "reason": "NO_HOST_EVIDENCE",
+      "status": "unknown",
+      "subject": "deerflow"
+    }
+  ],
+  "provenance": {
+    "files": [
+      "deerflow/agents/lead_agent/agent.py"
+    ],
+    "dependencies": [
+      {
+        "path": "pyproject.toml",
+        "sha256": "abc9e9af84fcf7ca285a8069651d9906bbe8697e1326a34e1a0d21346e10c435"
+      }
+    ],
+    "source_digest_scope": "Python source tree, excluding environment and build directories",
+    "dependency_versions": "unknown; manifests are hashed, target packages are not imported"
+  },
+  "formula": {},
+  "semantic_fingerprint": "bc28d4b19c9ed0c5e1a238e92006cf6afdfeabf2b85e889b6be7fbec0e562abc"
+}

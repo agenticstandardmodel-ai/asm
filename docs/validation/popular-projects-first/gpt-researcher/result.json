@@ -1,0 +1,848 @@
+{
+  "project": "assafelovic/gpt-researcher",
+  "repository": "https://github.com/assafelovic/gpt-researcher",
+  "revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+  "source_root": ".",
+  "candidate": {
+    "version": "0.3.0rc2",
+    "module": "/tmp/asm-rc2-consumer/lib/python3.12/site-packages/asm",
+    "source_sha256": "877480782f7ce6c536daea05f5c4bb98c17a58db4b7c021733b5b82d7811ecf0"
+  },
+  "adapter_version": "langchain-family/0.3.0rc2",
+  "oracle_sha256": "140d1cfda2dd4459efce1f1850c24f6080056089711d6bfd825ea7db0973a0e5",
+  "claims_frozen_before_run": true,
+  "distinct_repositories": 1,
+  "evaluation_kind": "First unchanged rc2 run on actual public source; primary deployment and separately documented secondary app, with separate denominators",
+  "scopes": {
+    "primary": {
+      "entrypoint": "multi_agents/agent.py:graph",
+      "claim_count": 20,
+      "metrics": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 20,
+        "recognized_selected_applications": 0,
+        "selected_applications": 1,
+        "snapshot_exit_code": 0,
+        "self_compare_status": "unknown",
+        "self_compare_exit_code": 3,
+        "policy_status": "not_requested"
+      },
+      "raw_output_inventory": {
+        "configured_application_nodes": 1,
+        "unresolved_entry_placeholders": 1,
+        "contains_edges": 1,
+        "facts": 0,
+        "frameworks": [],
+        "formula": {},
+        "tools": 0,
+        "delegation_edges": 0,
+        "routes": 0,
+        "approval_edges": 0,
+        "observed_runtime_claims": 0
+      },
+      "coverage_reasons": [
+        "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "UNSUPPORTED_COMPONENT",
+        "NO_HOST_EVIDENCE"
+      ],
+      "claims": [
+        {
+          "id": "GP01",
+          "group": "graph",
+          "claim": "The selected graph is built as LangGraph StateGraph(ResearchState).",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                4,
+                7,
+                65,
+                66,
+                81,
+                137,
+                139,
+                140
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L4"
+            },
+            {
+              "path": "multi_agents/agent.py",
+              "lines": [
+                16
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agent.py#L16"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at UNSUPPORTED_COMPONENT; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GP02",
+          "group": "compile",
+          "claim": "The declared deployment symbol graph is the compiled result of ChiefEditorAgent.init_research_team().",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agent.py",
+              "lines": [
+                1,
+                3,
+                15,
+                16,
+                17
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agent.py#L1"
+            },
+            {
+              "path": "langgraph.json",
+              "lines": [
+                7
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/langgraph.json#L7"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at UNSUPPORTED_COMPONENT; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GP03",
+          "group": "node",
+          "claim": "The root graph registers named node browser with ResearchAgent.run_initial_research.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                54,
+                55,
+                69
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L54"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at UNSUPPORTED_COMPONENT; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GP04",
+          "group": "node",
+          "claim": "The root graph registers named node planner with EditorAgent.plan_research.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                54,
+                55,
+                70
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L54"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at UNSUPPORTED_COMPONENT; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GP05",
+          "group": "node",
+          "claim": "The root graph registers named node researcher with EditorAgent.run_parallel_research.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                54,
+                55,
+                71
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L54"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at UNSUPPORTED_COMPONENT; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GP06",
+          "group": "node",
+          "claim": "The root graph registers named node writer with WriterAgent.run.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                54,
+                55,
+                72
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L54"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at UNSUPPORTED_COMPONENT; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GP07",
+          "group": "node",
+          "claim": "The root graph registers named node fact_checker with FactCheckerAgent.run.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                54,
+                55,
+                73
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L54"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at UNSUPPORTED_COMPONENT; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GP08",
+          "group": "node",
+          "claim": "The root graph registers named node visualizer with VisualizerAgent.run.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                54,
+                55,
+                74
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L54"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at UNSUPPORTED_COMPONENT; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GP09",
+          "group": "node",
+          "claim": "The root graph registers named node publisher with PublisherAgent.run.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                54,
+                55,
+                75
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L54"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at UNSUPPORTED_COMPONENT; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GP10",
+          "group": "node",
+          "claim": "The root graph registers named node human with HumanAgent.review_plan.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                54,
+                55,
+                76
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L54"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at UNSUPPORTED_COMPONENT; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GP11",
+          "group": "route",
+          "claim": "The root graph has a fixed browser to planner route.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                84
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L84"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at UNSUPPORTED_COMPONENT; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GP12",
+          "group": "route",
+          "claim": "The root graph has a fixed planner to human route.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                85
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L85"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at UNSUPPORTED_COMPONENT; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GP13",
+          "group": "route",
+          "claim": "The root graph has a fixed researcher to writer route.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                86
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L86"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at UNSUPPORTED_COMPONENT; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GP14",
+          "group": "route",
+          "claim": "The root graph has a fixed writer to fact_checker route.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                87
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L87"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at UNSUPPORTED_COMPONENT; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GP15",
+          "group": "route",
+          "claim": "The root graph has a fixed visualizer to publisher route.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                88
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L88"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at UNSUPPORTED_COMPONENT; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GP16",
+          "group": "route",
+          "claim": "The root graph has a fixed START to browser route.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                89
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L89"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at UNSUPPORTED_COMPONENT; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GP17",
+          "group": "route",
+          "claim": "The root graph has a fixed publisher to END route.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                90
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L90"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at UNSUPPORTED_COMPONENT; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GP18",
+          "group": "conditional_routes",
+          "claim": "The human node has conditional accept to researcher and revise to planner routing.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                94,
+                95,
+                96,
+                97
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L94"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at UNSUPPORTED_COMPONENT; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GP19",
+          "group": "conditional_routes",
+          "claim": "The fact_checker node has conditional accept to visualizer and revise to writer routing.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                101,
+                102,
+                103,
+                104
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L101"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at UNSUPPORTED_COMPONENT; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GP20",
+          "group": "nested_graph",
+          "claim": "The researcher node bound method builds and compiles a nested StateGraph(DraftState), then invokes it per section with asyncio.gather.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "multi_agents/agents/orchestrator.py",
+              "lines": [
+                71
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py#L71"
+            },
+            {
+              "path": "multi_agents/agents/editor.py",
+              "lines": [
+                57,
+                65,
+                66,
+                73,
+                74,
+                78,
+                79,
+                131,
+                134
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/editor.py#L57"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at UNSUPPORTED_COMPONENT; no supported typed structure recovers this claim."
+        }
+      ]
+    },
+    "secondary": {
+      "entrypoint": "deep_agents/agent.py:build_agent",
+      "claim_count": 9,
+      "metrics": {
+        "correct": 0,
+        "wrong": 0,
+        "unknown": 9,
+        "recognized_selected_applications": 0,
+        "selected_applications": 1,
+        "snapshot_exit_code": 0,
+        "self_compare_status": "unknown",
+        "self_compare_exit_code": 3,
+        "policy_status": "not_requested"
+      },
+      "raw_output_inventory": {
+        "configured_application_nodes": 1,
+        "unresolved_entry_placeholders": 1,
+        "contains_edges": 1,
+        "facts": 0,
+        "frameworks": [],
+        "formula": {},
+        "tools": 0,
+        "delegation_edges": 0,
+        "routes": 0,
+        "approval_edges": 0,
+        "observed_runtime_claims": 0
+      },
+      "coverage_reasons": [
+        "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "FACTORY_REQUIRES_ARGUMENTS",
+        "NO_HOST_EVIDENCE"
+      ],
+      "claims": [
+        {
+          "id": "GD01",
+          "group": "constructor",
+          "claim": "The selected real build_agent(task, run_dir) factory returns deepagents.create_deep_agent.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "deep_agents/agent.py",
+              "lines": [
+                6,
+                63,
+                83
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py#L6"
+            },
+            {
+              "path": "deep_agents/main.py",
+              "lines": [
+                15,
+                64,
+                74
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/main.py#L15"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at FACTORY_REQUIRES_ARGUMENTS; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GD02",
+          "group": "tool",
+          "claim": "The root deep agent explicitly receives quick_search in its tools list.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "deep_agents/agent.py",
+              "lines": [
+                65,
+                85
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py#L65"
+            },
+            {
+              "path": "deep_agents/tools.py",
+              "lines": [
+                26,
+                78
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/tools.py#L26"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at FACTORY_REQUIRES_ARGUMENTS; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GD03",
+          "group": "delegation",
+          "claim": "The root deep agent declares a named researcher subagent.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "deep_agents/agent.py",
+              "lines": [
+                72,
+                73,
+                87
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py#L72"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at FACTORY_REQUIRES_ARGUMENTS; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GD04",
+          "group": "tool",
+          "claim": "The researcher child explicitly receives quick_search in its tools list.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "deep_agents/agent.py",
+              "lines": [
+                65,
+                72,
+                73,
+                80
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py#L65"
+            },
+            {
+              "path": "deep_agents/tools.py",
+              "lines": [
+                26,
+                78
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/tools.py#L26"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at FACTORY_REQUIRES_ARGUMENTS; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GD05",
+          "group": "tool",
+          "claim": "The researcher child explicitly receives deep_research in its tools list.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "deep_agents/agent.py",
+              "lines": [
+                65,
+                72,
+                73,
+                80
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py#L65"
+            },
+            {
+              "path": "deep_agents/tools.py",
+              "lines": [
+                47,
+                78
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/tools.py#L47"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at FACTORY_REQUIRES_ARGUMENTS; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GD06",
+          "group": "backend",
+          "claim": "The root deep agent declares FilesystemBackend(root_dir=run_dir, virtual_mode=True).",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "deep_agents/agent.py",
+              "lines": [
+                7,
+                63,
+                88
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py#L7"
+            },
+            {
+              "path": "deep_agents/main.py",
+              "lines": [
+                68,
+                69,
+                71,
+                74
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/main.py#L68"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at FACTORY_REQUIRES_ARGUMENTS; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GD07",
+          "group": "tool_implementation",
+          "claim": "The explicit quick_search callable is produced by build_research_tools and awaits GPTResearcher.quick_search.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "deep_agents/agent.py",
+              "lines": [
+                65
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py#L65"
+            },
+            {
+              "path": "deep_agents/tools.py",
+              "lines": [
+                9,
+                26,
+                35,
+                36,
+                78
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/tools.py#L9"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at FACTORY_REQUIRES_ARGUMENTS; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GD08",
+          "group": "tool_implementation",
+          "claim": "The explicit deep_research callable is produced by build_research_tools and awaits GPTResearcher.conduct_research then write_report.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "deep_agents/agent.py",
+              "lines": [
+                65,
+                80
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py#L65"
+            },
+            {
+              "path": "deep_agents/tools.py",
+              "lines": [
+                9,
+                47,
+                62,
+                69,
+                70,
+                78
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/tools.py#L9"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at FACTORY_REQUIRES_ARGUMENTS; no supported typed structure recovers this claim."
+        },
+        {
+          "id": "GD09",
+          "group": "configuration",
+          "claim": "The root model expression selects nonempty STRATEGIC_LLM first, otherwise task.model with an openai:gpt-5.4 default.",
+          "expected": "present",
+          "evidence": [
+            {
+              "path": "deep_agents/agent.py",
+              "lines": [
+                64,
+                84
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py#L64"
+            },
+            {
+              "path": "deep_agents/task.json",
+              "lines": [
+                3
+              ],
+              "url": "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/task.json#L3"
+            }
+          ],
+          "result": "unknown",
+          "result_basis": "Entry resolution stops at FACTORY_REQUIRES_ARGUMENTS; no supported typed structure recovers this claim."
+        }
+      ]
+    }
+  },
+  "material_gaps": [
+    "Primary method-built StateGraph cannot be recovered through ChiefEditorAgent instance construction, init_research_team, and the selected graph.compile reassignment; output reports UNSUPPORTED_COMPONENT.",
+    "Secondary real Deep Agents factory requires task and run_dir arguments; output reports FACTORY_REQUIRES_ARGUMENTS instead of inspecting its conditional body, child declaration, closure tools or backend.",
+    "No zero-argument wrapper, transformed source, fabricated run directory, environment value, or unrecognized config argument was substituted for the real secondary app.",
+    "Both outputs contain only a selected-entry unknown placeholder and configured application identity; no recognized framework, structure or formula is emitted.",
+    "The secondary snapshot hashes root requirements.txt and pyproject.toml; its separate deep_agents/requirements.txt is in the manual evidence manifest but is not listed by candidate provenance. Resolved dependencies remain explicitly unknown."
+  ],
+  "crash_observed": false,
+  "contradictory_claims_observed": false,
+  "false_pass_observed": false,
+  "false_pass_interpretation": "Both self-comparisons correctly remain UNKNOWN. No policy or observed failing runtime requirement is present, so a runtime false-pass rate is not measured.",
+  "target_modules_imported_or_executed": false,
+  "sources_modified": false,
+  "git_worktree_clean_after_run": true,
+  "source_hashes_rechecked_after_run": true,
+  "scope_exclusions": [
+    "AG2 alternative",
+    "API keys or live model/search calls",
+    "actual report files/outcomes",
+    "framework default capabilities not explicit in application source"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/tmp/asm-rc2-consumer/bin/python",
+        "-I",
+        "-c",
+        "import asm,importlib.metadata,json,hashlib; from pathlib import Path; p=Path(asm.__file__).parent; print(json.dumps({\"version\":importlib.metadata.version(\"agentic-structural-model\"),\"module\":str(p),\"source_sha256\":hashlib.sha256((p/\"snapshot/source.py\").read_bytes()).hexdigest()}))"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "candidate.json",
+      "stderr": "candidate.stderr.txt"
+    },
+    {
+      "argv": [
+        "/tmp/asm-rc2-consumer/bin/python",
+        "-I",
+        "-m",
+        "asm.cli",
+        "snapshot",
+        "--root",
+        "/tmp/asm-popular-gpt-researcher",
+        "--config",
+        "/tmp/asm-popular-gpt-researcher-results/primary-config.json",
+        "--revision",
+        "38bfe6814ef48dd9b8787b5f851a3c18236848ef"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "primary-snapshot.json",
+      "stderr": "primary-snapshot.stderr.txt"
+    },
+    {
+      "argv": [
+        "/tmp/asm-rc2-consumer/bin/python",
+        "-I",
+        "-m",
+        "asm.cli",
+        "compare",
+        "/tmp/asm-popular-gpt-researcher-results/primary-snapshot.json",
+        "/tmp/asm-popular-gpt-researcher-results/primary-snapshot.json",
+        "--fail-on-drift",
+        "--format",
+        "json"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 3,
+      "stdout": "primary-self-comparison.json",
+      "stderr": "primary-self-comparison.stderr.txt"
+    },
+    {
+      "argv": [
+        "/tmp/asm-rc2-consumer/bin/python",
+        "-I",
+        "-m",
+        "asm.cli",
+        "snapshot",
+        "--root",
+        "/tmp/asm-popular-gpt-researcher",
+        "--config",
+        "/tmp/asm-popular-gpt-researcher-results/secondary-config.json",
+        "--revision",
+        "38bfe6814ef48dd9b8787b5f851a3c18236848ef"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "stdout": "secondary-snapshot.json",
+      "stderr": "secondary-snapshot.stderr.txt"
+    },
+    {
+      "argv": [
+        "/tmp/asm-rc2-consumer/bin/python",
+        "-I",
+        "-m",
+        "asm.cli",
+        "compare",
+        "/tmp/asm-popular-gpt-researcher-results/secondary-snapshot.json",
+        "/tmp/asm-popular-gpt-researcher-results/secondary-snapshot.json",
+        "--fail-on-drift",
+        "--format",
+        "json"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 3,
+      "stdout": "secondary-self-comparison.json",
+      "stderr": "secondary-self-comparison.stderr.txt"
+    }
+  ],
+  "primary_source_urls": [
+    "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/langgraph.json",
+    "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agent.py",
+    "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/multi_agents/agents/orchestrator.py",
+    "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/agent.py",
+    "https://github.com/assafelovic/gpt-researcher/blob/38bfe6814ef48dd9b8787b5f851a3c18236848ef/deep_agents/main.py"
+  ],
+  "result_interpretation": "Both selected applications are unsupported in this candidate. Report primary0/20 and secondary0/9 independently within one repository; do not turn CLI artifact emission into a pass or count the secondary as another repository."
+}

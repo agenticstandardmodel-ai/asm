@@ -1,0 +1,285 @@
+{
+  "schema_version": "1",
+  "scope": {
+    "app": "routing-review",
+    "revision": "base",
+    "profile": "default",
+    "adapter_version": "langchain-family/0.3.0rc3",
+    "source_digest": "da0f7f771b5bc01941225fc8ce6b1abd2a1cd035ecdec4497be7528f532d4236",
+    "config_digest": "2a8cd9620bf3cd97b74860609ce43572f00900a084d44dcb76f8a8b059fc5a10",
+    "dependency_digest": null,
+    "entrypoints": [
+      "main"
+    ],
+    "frameworks": [
+      "langgraph"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "routing-review:main",
+      "kind": "graph",
+      "label": "main",
+      "attributes": {
+        "framework": "langgraph",
+        "constructor": "StateGraph"
+      },
+      "evidence_ids": [
+        "src-c696ed828922228c8503"
+      ]
+    },
+    {
+      "id": "routing-review:main:node:b",
+      "kind": "agent",
+      "label": "b",
+      "attributes": {
+        "framework": "langgraph",
+        "role": "opaque_node"
+      },
+      "evidence_ids": [
+        "src-a66ee7cd4cb536d78ac4"
+      ]
+    },
+    {
+      "id": "routing-review:main:node:a",
+      "kind": "agent",
+      "label": "a",
+      "attributes": {
+        "framework": "langgraph",
+        "role": "opaque_node"
+      },
+      "evidence_ids": [
+        "src-c91dad8a58d76401dc26"
+      ]
+    },
+    {
+      "id": "routing-review:main:__end__",
+      "kind": "graph",
+      "label": "__end__",
+      "attributes": {
+        "role": "boundary"
+      },
+      "evidence_ids": []
+    },
+    {
+      "id": "routing-review:main:__start__",
+      "kind": "graph",
+      "label": "__start__",
+      "attributes": {
+        "role": "boundary"
+      },
+      "evidence_ids": []
+    },
+    {
+      "id": "routing-review",
+      "kind": "application",
+      "label": "routing-review",
+      "attributes": {},
+      "evidence_ids": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {},
+      "evidence_ids": [
+        "src-10f7a2c1312926cb4c0f"
+      ],
+      "relation": "contains",
+      "source": "routing-review:main",
+      "target": "routing-review:main:node:a"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [
+        "src-5b1c89f6923537c84e56"
+      ],
+      "relation": "routes_to",
+      "source": "routing-review:main:__start__",
+      "target": "routing-review:main:node:a"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [
+        "src-7145af0c14c5530f7d48"
+      ],
+      "relation": "routes_to",
+      "source": "routing-review:main:node:a",
+      "target": "routing-review:main:node:b"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [
+        "src-8c580618038293f739ac"
+      ],
+      "relation": "routes_to",
+      "source": "routing-review:main:node:b",
+      "target": "routing-review:main:__end__"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [
+        "src-bbd9d1806550d777105e"
+      ],
+      "relation": "contains",
+      "source": "routing-review:main",
+      "target": "routing-review:main:node:b"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "relation": "contains",
+      "source": "routing-review",
+      "target": "routing-review:main"
+    }
+  ],
+  "facts": [],
+  "evidence": [
+    {
+      "id": "src-10f7a2c1312926cb4c0f",
+      "type": "source",
+      "locator": "agent.py:11",
+      "sha256": "3fd56c6c29bc79a8bae18ae56612ace84db376a1c4a8731ec6fb08e10da35dba"
+    },
+    {
+      "id": "src-5b1c89f6923537c84e56",
+      "type": "source",
+      "locator": "agent.py:13",
+      "sha256": "3fd56c6c29bc79a8bae18ae56612ace84db376a1c4a8731ec6fb08e10da35dba"
+    },
+    {
+      "id": "src-7145af0c14c5530f7d48",
+      "type": "source",
+      "locator": "agent.py:14",
+      "sha256": "3fd56c6c29bc79a8bae18ae56612ace84db376a1c4a8731ec6fb08e10da35dba"
+    },
+    {
+      "id": "src-86eb2b952e415551801b",
+      "type": "source",
+      "locator": "agent.py:16",
+      "sha256": "3fd56c6c29bc79a8bae18ae56612ace84db376a1c4a8731ec6fb08e10da35dba"
+    },
+    {
+      "id": "src-8c580618038293f739ac",
+      "type": "source",
+      "locator": "agent.py:15",
+      "sha256": "3fd56c6c29bc79a8bae18ae56612ace84db376a1c4a8731ec6fb08e10da35dba"
+    },
+    {
+      "id": "src-a66ee7cd4cb536d78ac4",
+      "type": "source",
+      "locator": "agent.py:8",
+      "sha256": "3fd56c6c29bc79a8bae18ae56612ace84db376a1c4a8731ec6fb08e10da35dba"
+    },
+    {
+      "id": "src-bbd9d1806550d777105e",
+      "type": "source",
+      "locator": "agent.py:12",
+      "sha256": "3fd56c6c29bc79a8bae18ae56612ace84db376a1c4a8731ec6fb08e10da35dba"
+    },
+    {
+      "id": "src-c696ed828922228c8503",
+      "type": "source",
+      "locator": "agent.py:10",
+      "sha256": "3fd56c6c29bc79a8bae18ae56612ace84db376a1c4a8731ec6fb08e10da35dba"
+    },
+    {
+      "id": "src-c91dad8a58d76401dc26",
+      "type": "source",
+      "locator": "agent.py:6",
+      "sha256": "3fd56c6c29bc79a8bae18ae56612ace84db376a1c4a8731ec6fb08e10da35dba"
+    }
+  ],
+  "coverage": [
+    {
+      "subject": "routing-review",
+      "area": "dependencies",
+      "status": "unknown",
+      "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+      "evidence_ids": []
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-a66ee7cd4cb536d78ac4"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "routing-review:main:node:b"
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-c91dad8a58d76401dc26"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "routing-review:main:node:a"
+    },
+    {
+      "area": "host",
+      "evidence_ids": [],
+      "reason": "NO_HOST_EVIDENCE",
+      "status": "unknown",
+      "subject": "routing-review"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-a66ee7cd4cb536d78ac4"
+      ],
+      "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+      "status": "unknown",
+      "subject": "routing-review:main"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-a66ee7cd4cb536d78ac4"
+      ],
+      "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+      "status": "unknown",
+      "subject": "routing-review:main:node:b"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-c696ed828922228c8503"
+      ],
+      "reason": "PARTIAL_GRAPH_ROUTES",
+      "status": "unknown",
+      "subject": "routing-review:main"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-c91dad8a58d76401dc26"
+      ],
+      "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+      "status": "unknown",
+      "subject": "routing-review:main"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-c91dad8a58d76401dc26"
+      ],
+      "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+      "status": "unknown",
+      "subject": "routing-review:main:node:a"
+    }
+  ],
+  "provenance": {
+    "files": [
+      "agent.py"
+    ],
+    "dependencies": [],
+    "source_digest_scope": "Python source tree, excluding environment and build directories",
+    "dependency_versions": "unknown; manifests are hashed, target packages are not imported"
+  },
+  "formula": {
+    "routing-review:main": "E_s-W_s",
+    "routing-review:main:node:a": "E_s",
+    "routing-review:main:node:b": "E_s"
+  },
+  "semantic_fingerprint": "54de62385273fd26a6c6fab80c020d23144e708718af045ce353604b5cd160f8"
+}

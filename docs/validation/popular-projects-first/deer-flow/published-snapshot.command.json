@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/tmp/asm-rc2-consumer/bin/python",
+    "-I",
+    "-m",
+    "asm.cli",
+    "snapshot",
+    "--root",
+    "/tmp/asm-popular-deer-flow/backend/packages/harness",
+    "--config",
+    "/tmp/asm-popular-deer-flow-results/published-config.json",
+    "--revision",
+    "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5"
+  ],
+  "cwd": "/tmp",
+  "exit_code": 0,
+  "stderr_file": "published-snapshot.stderr",
+  "stdout_file": "published-snapshot.stdout"
+}

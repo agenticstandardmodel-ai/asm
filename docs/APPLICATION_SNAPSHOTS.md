@@ -247,7 +247,7 @@ An example controlled-test envelope:
     "source_digest": "<digest from the source snapshot>",
     "config_digest": "<configuration digest from the source snapshot>",
     "dependency_digest": null,
-    "adapter_version": "langchain-family/0.3.0rc2"
+    "adapter_version": "langchain-family/0.3.0rc3"
   },
   "facts": [{
     "subject": "application-tracker:tracker:tool:track_application",
@@ -311,12 +311,28 @@ model. Recognized patterns include `create_agent`, selected legacy
 builders with explicit nodes/routes, `ToolNode`, explicit Deep Agents subagents,
 and recognized backend kinds.
 
+Literal builder edges do not establish complete native-graph routing. A node,
+tool handler, or compiled child may return `Command` destinations, including
+`Command.PARENT`, outside those declarations. Until that result channel is
+modeled, rc3 marks routing unknown on the action and enclosing graph with
+`GRAPH_NODE_RETURN_ROUTING_NOT_MODELED`. Known literal edges remain in the
+snapshot. Replacing one with an opaque return route produces an unresolved
+change rather than a confirmed removal. See the
+[public-repository counterexample](POPULAR_PROJECT_EVALUATION.md#the-routing-defect-that-blocked-rc2).
+
 Dynamic registries, arbitrary wrapper factories, custom middleware, unknown
 profiles, default subagents, backend permissions, route-function behavior, and
 unmodeled call effects produce diagnostics. Recognition is not full framework
 coverage. See [the tested version matrix](framework-compatibility.md),
 [the held-out evaluation](heldout-evaluation.md), and
 [evidence baselines](evidence-baselines.md).
+
+The [expanded application evaluation](POPULAR_PROJECT_EVALUATION.md) records
+real deployment and factory entries that remain unresolved, including required
+factory arguments, instance methods, managed factory decorators and custom
+orchestration. A successful snapshot command is not successful application
+recognition. A model-client dependency alone does not make custom orchestration
+a recognized LangGraph or Deep Agents graph.
 
 The source-tree bound is 4,096 Python files / 64 MiB; graph resolution reuses the
 64-module / 32-reference-depth bounds. Analysis roots and resolved source paths

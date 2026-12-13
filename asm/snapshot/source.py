@@ -1076,6 +1076,15 @@ class _Builder:
             else:
                 self._component(action, mod, ident, name, depth + 1)
             self._edge(owner, ident, "contains", cev)
+            # Literal builder edges do not close the node-result routing
+            # channel. Functions, tools and compiled children may return
+            # Command routes, including Command.PARENT from a nested graph.
+            # That channel is not modeled here; propagate its uncertainty to
+            # the owner so a missing outer edge cannot establish absence.
+            action_ev = self._ev(origin, resolved) if resolved is not None else cev
+            self._gap(ident, "routing", "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED", action_ev)
+            self._gap(owner, "routing", "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED", action_ev)
+            complete = False
             if set(kw) - {"node", "action"}:
                 self._gap(ident, "routing", "GRAPH_NODE_OPTIONS_NOT_MODELED", cev)
                 complete = False

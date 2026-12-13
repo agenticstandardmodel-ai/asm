@@ -193,6 +193,23 @@ oracle is unchanged. The runner now explicitly asserts that the only structural
 gap in this control is `CHECKPOINTER_RETENTION_NOT_VERIFIED`; the coverage
 change is not a reason to relax the fingerprint or graph invariants.
 
+## Rc3 routing correction and expanded application evidence
+
+The installed rc3 candidate passes 268 regression tests and the unchanged
+F00-F05 expectations. The [rc3 acceptance summary](validation/rc3-acceptance-summary.json)
+retains 17 comparisons: two exit 0, three exit 2 and twelve exit 3, with zero
+false passes on 14 named negative comparisons. Original InternAgent, kagent and
+held-out source claim counts remain unchanged.
+
+The [expanded public-application report](POPULAR_PROJECT_EVALUATION.md) separately
+preserves five inspected repositories, seven selected scopes, frozen source
+oracles and an explicit TradingAgents language/framework exclusion. The first
+rc2 review found a false confirmed route removal caused by incomplete coverage
+of native node return values. The unchanged source control now returns unknown
+under rc3; literal nodes, routes and fingerprints are retained. Frozen positive
+claim counts do not include every output-level defect and must not be described
+as a universal accuracy or false-positive rate.
+
 ## Optional evidence input contract
 
 `asm snapshot --evidence path.json` reads a bounded, sanitized JSON object. It

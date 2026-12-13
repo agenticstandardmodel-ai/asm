@@ -1,0 +1,18 @@
+{
+  "README.md": "015dc3a6e5fc1fb53a50eb3428aa38b0e3587fe1145dbc602fc91dd90b21021b",
+  "candidate.json": "986ac2289a1e935a5d090d2b9663c8a90b52ef7d22f1e3196d3c51366a1ce044",
+  "candidate.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "commands.json": "977f425852e6b07a800e54dd7395d6ae13300a80385ad59f2ebc9bfb29f00647",
+  "oracle.json": "140d1cfda2dd4459efce1f1850c24f6080056089711d6bfd825ea7db0973a0e5",
+  "primary-config.json": "b3de4daa2f52d15b6490abe3447634b8c1edf25569f97ca8ba18a851252d31e0",
+  "primary-self-comparison.json": "2f332b62a91f4bc9c6cda8e601adf79b214b41df9f9df40866ab38f13d3b5ac8",
+  "primary-self-comparison.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "primary-snapshot.json": "2fb3a179e5b945fe15f6ef48f34313e3fe5e5bf79055b8d58eb1957fb1c45dff",
+  "primary-snapshot.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "result.json": "2c68a9fbd75e35aa12c351958a096b6ab61927572bacb323342c165ffa267d78",
+  "secondary-config.json": "a43c00a4e1c02677658044447a6fb149de1dd1e4d5dd5e3b10b15c26a79795db",
+  "secondary-self-comparison.json": "22a3a51b883ac81344229c01c2a9e52751248e4a71fd618ef7103784d8175f67",
+  "secondary-self-comparison.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "secondary-snapshot.json": "11ebac6f9a77a4b79cb9833b80d9fd82fdca6d132d3f4785c7797bb831b0a1b5",
+  "secondary-snapshot.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

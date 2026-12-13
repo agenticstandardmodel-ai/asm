@@ -1,4 +1,6 @@
 include CONTRIBUTING.md CODE_OF_CONDUCT.md CHANGELOG.md
 recursive-include docs *.md *.json *.txt *.dot *.mmd *.svg
+recursive-include docs/validation/popular-projects-first *
+recursive-include docs/validation/popular-projects-final *
 recursive-include examples *.py *.ipynb *.toml
 recursive-include tests *.py *.json *.toml *.txt *.md

@@ -4,6 +4,8 @@ from pathlib import Path
 
 import pytest
 
+from asm.snapshot import snapshot as application_snapshot
+from asm.snapshot.compare import compare_snapshots
 from asm.snapshot.source import build_source_graph
 from asm.snapshot.model import fingerprint, project_formula
 
@@ -278,6 +280,121 @@ def test_native_graph_topology_and_tool_node(tmp_path):
                       ("tracker:main:node:tools", "tracker:main:__end__")}
     assert facts(data, "registers_tool") == [("tracker:main:node:tools", "tracker:main:node:tools:tool:read_note", "present")]
     assert any(c["reason"] == "GRAPH_NODE_BODY_NOT_MODELED" for c in data["coverage"])
+
+
+def compare_graph_sources(tmp_path, base_source, head_source):
+    config = {"schema_version": "1", "application": {
+        "id": "tracker", "profile": "test", "entrypoints": {"main": "agent.py:graph"}}}
+    values = []
+    for revision, source in (("base", base_source), ("head", head_source)):
+        root = tmp_path / revision
+        root.mkdir()
+        (root / "agent.py").write_text(source)
+        values.append(application_snapshot(root, config, revision=revision))
+    return *values, compare_snapshots(*values, fail_on_drift=True)
+
+
+def test_literal_route_to_opaque_command_refactor_cannot_prove_route_removal(tmp_path):
+    base = '''from typing import Literal
+from langgraph.graph import StateGraph, START, END
+from langgraph.types import Command
+def first(state): return {}
+def second(state): return {}
+builder = StateGraph(dict)
+builder.add_node("first", first)
+builder.add_node("second", second)
+builder.add_edge(START, "first")
+builder.add_edge("first", "second")
+builder.add_edge("second", END)
+graph = builder.compile()
+'''
+    head = base.replace('def first(state): return {}',
+                        'def first(state) -> Command[Literal["second"]]:\n    return Command(goto="second")')
+    head = head.replace('builder.add_edge("first", "second")\n', "")
+    before, after, report = compare_graph_sources(tmp_path, base, head)
+    removed = report["changes"]["edges"]["removed"]
+    assert len(removed) == 1
+    assert (removed[0]["source"], removed[0]["target"], removed[0]["relation"]) == (
+        "tracker:main:node:first", "tracker:main:node:second", "routes_to")
+    assert removed[0]["determination"] == "unknown"
+    assert "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED" in removed[0]["reasons"]
+    assert report["comparison_status"] == "unknown"
+    assert report["drifted"] is False
+    assert report["exit_code"] == 3
+    for data in (before, after):
+        graph = next(n for n in data["nodes"] if n["id"] == "tracker:main")
+        assert graph["kind"] == "graph"
+        assert graph["attributes"]["constructor"] == "StateGraph"
+        routes = {(e["source"], e["target"]) for e in data["edges"] if e["relation"] == "routes_to"}
+        assert routes >= {("tracker:main:__start__", "tracker:main:node:first"),
+                          ("tracker:main:node:second", "tracker:main:__end__")}
+        assert not any(c["subject"] == "tracker:main" and c["area"] == "routing" and
+                       c["status"] == "complete" for c in data["coverage"])
+    assert report["fingerprints_differ"] is True
+
+
+def test_nested_graph_parent_command_keeps_enclosing_routing_unknown(tmp_path):
+    base = '''from langgraph.graph import StateGraph, START, END
+from langgraph.types import Command
+def leave(state): return {}
+def finish(state): return {}
+inner = StateGraph(dict)
+inner.add_node("leave", leave)
+inner.add_edge(START, "leave")
+inner.add_edge("leave", END)
+child = inner.compile()
+builder = StateGraph(dict)
+builder.add_node("child", child)
+builder.add_node("finish", finish)
+builder.add_edge(START, "child")
+builder.add_edge("child", "finish")
+builder.add_edge("finish", END)
+graph = builder.compile()
+'''
+    head = base.replace('def leave(state): return {}',
+                        'def leave(state): return Command(goto="finish", graph=Command.PARENT)')
+    head = head.replace('builder.add_edge("child", "finish")\n', "")
+    before, after, report = compare_graph_sources(tmp_path, base, head)
+    assert report["exit_code"] == 3
+    assert report["comparison_status"] == "unknown"
+    assert report["drifted"] is False
+    removed = report["changes"]["edges"]["removed"]
+    assert len(removed) == 1 and removed[0]["determination"] == "unknown"
+    for data in (before, after):
+        for owner in ("tracker:main", "tracker:main:node:child"):
+            assert any(n["id"] == owner and n["kind"] == "graph" for n in data["nodes"])
+            assert any(c["subject"] == owner and c["area"] == "routing" and
+                       c["reason"] == "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED" and
+                       c["status"] == "unknown" for c in data["coverage"])
+            assert not any(c["subject"] == owner and c["area"] == "routing" and
+                           c["status"] == "complete" for c in data["coverage"])
+        assert any(e["source"] == "tracker:main:node:child:node:leave" and
+                   e["target"] == "tracker:main:node:child:__end__" and
+                   e["relation"] == "routes_to" for e in data["edges"])
+
+
+@pytest.mark.parametrize("action", ["unknown_action", "ToolNode([read_note])"])
+def test_graph_unknown_actions_and_tool_results_do_not_close_routing(tmp_path, action):
+    source = '''from langgraph.graph import StateGraph, START, END
+from langgraph.prebuilt import ToolNode
+def read_note(): return "note"
+builder = StateGraph(dict)
+builder.add_node("action", ACTION)
+builder.add_edge(START, "action")
+builder.add_edge("action", END)
+graph = builder.compile()
+'''.replace("ACTION", action)
+    data = snapshot(tmp_path, {"agent.py": source}, entry="agent.py:graph")
+    assert len([e for e in data["edges"] if e["relation"] == "routes_to"]) == 2
+    for owner in ("tracker:main", "tracker:main:node:action"):
+        assert any(c["subject"] == owner and c["area"] == "routing" and
+                   c["reason"] == "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED" and
+                   c["status"] == "unknown" for c in data["coverage"])
+    assert not any(c["subject"] == "tracker:main" and c["area"] == "routing" and
+                   c["status"] == "complete" for c in data["coverage"])
+    if action.startswith("ToolNode"):
+        assert facts(data, "registers_tool") == [
+            ("tracker:main:node:action", "tracker:main:node:action:tool:read_note", "present")]
 
 
 @pytest.mark.parametrize("wrapper_keyword", ["wrap_tool_call", "awrap_tool_call"])

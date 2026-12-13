@@ -146,3 +146,13 @@ The final installed `0.3.0rc2` wheel reproduced **12 correct, 0 wrong, and
 blocking self-comparison remains unknown with exit 3. This was a regression
 check, not a newly selected holdout or an additional independent application.
 The [rc2 record](validation/heldout-rc2/result.json) preserves the measured report.
+
+## Rc3 regression on the frozen labels
+
+The installed `0.3.0rc3` wheel retains **12 correct, 0 wrong and 3 unknown**
+claims, the same formula and graph fingerprint, and blocking exit 3. It adds
+explicit uncertainty for each native action's unmodeled return-routing channel.
+The source and labels remain unchanged. The
+[rc3 record](validation/heldout-rc3/result.json) is a regression measurement;
+the [expanded public-repository report](POPULAR_PROJECT_EVALUATION.md) describes
+the separate application selection that exposed the routing-completeness defect.

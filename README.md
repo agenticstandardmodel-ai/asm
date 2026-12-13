@@ -12,7 +12,7 @@ An agent's tool list can describe read-only access while its harness also suppli
 
 ## Next release: application structural tests
 
-This branch prepares **0.3.0rc2**. Its new `asm snapshot` and `asm compare`
+This branch prepares **0.3.0rc3**. Its new `asm snapshot` and `asm compare`
 commands analyze explicitly configured applications across **LangChain,
 LangGraph, and Deep Agents**. They compare a versioned graph of tools, approval
 rules, delegation, routing, backends, and named state targets. The formula remains
@@ -27,6 +27,13 @@ Source facts, deployment inventory, and controlled-test observations remain
 separate. Required missing or mismatched evidence produces **UNKNOWN**, while a
 supported contradiction produces **FAIL**. A passing gate configuration cannot
 stand in for a functioning host or a successful record write.
+
+Current application coverage is limited. The expanded public-repository test
+recovers part of Open Deep Research, while the selected current Open SWE,
+DeerFlow, and GPT Researcher entrypoints remain unresolved. Rc3 also fixes a
+routing-completeness error found by that review. Read the
+[public-application results and next coverage work](docs/POPULAR_PROJECT_EVALUATION.md)
+before treating framework recognition as application support.
 
 Try the candidate from this checkout with no framework or model key:
 
@@ -43,6 +50,7 @@ pushes. The published 0.2 commands below retain their behavior.
 [Engineering decisions](docs/RELEASE_0_3_PLAN.md) ·
 [Tested framework versions](docs/framework-compatibility.md) ·
 [Original-project retest and theory](docs/ORIGINAL_PROJECT_EVALUATION.md) ·
+[Expanded public-repository evaluation](docs/POPULAR_PROJECT_EVALUATION.md) ·
 [Held-out evaluation](docs/heldout-evaluation.md)
 
 ## Install

@@ -1,0 +1,90 @@
+{
+  "schema_version": "1",
+  "repository": "TauricResearch/TradingAgents",
+  "revision": "1441337941cfca71085719daa1997cb3a4335694",
+  "branch": "main",
+  "selection": "popular public agent app candidate",
+  "excluded_before_asm_execution": true,
+  "reason": "Current main is a TypeScript application using Vercel AI SDK; not a Python LangChain-family agent application.",
+  "classification": "language_and_framework_scope_exclusion",
+  "asm_commands_executed": [],
+  "python_agent_entry": null,
+  "actual_cli_source": "src/cli/main.tsx:main",
+  "actual_composition_root": "src/engine/factory.ts:createEngine",
+  "tracked_python_files": [
+    ".github/site/build.py"
+  ],
+  "framework_dependencies": {
+    "@ai-sdk/anthropic": "4.0.110",
+    "@ai-sdk/deepseek": "3.0.91",
+    "@ai-sdk/google": "4.0.128",
+    "@ai-sdk/openai": "4.0.125",
+    "@ai-sdk/openai-compatible": "3.0.96",
+    "ai": "7.0.183"
+  },
+  "langchain_js_or_deep_agents_found": false,
+  "source_scan": "rg langchain|langgraph|deepagents|@langchain package.json src: no matches",
+  "evidence": [
+    {
+      "path": "README.md",
+      "sha256": "1ae11b5eaeae71acf7d6420c9df265daacaeb450a2ebad843adc033e05582554"
+    },
+    {
+      "path": "package.json",
+      "sha256": "db886d88bfae10682f1e24517a1a41c2e8c57d9d739105aa187609f509e348b8"
+    },
+    {
+      "path": "src/cli/main.tsx",
+      "sha256": "56b2c436c6fd4e09433ff21eb50e5660ac89629490138daf8ebae6ddf975ce0f"
+    },
+    {
+      "path": "src/engine/factory.ts",
+      "sha256": "0ece1e5f4106988556ed98472de5ea6f8e178c0413f7085ca74f1593b98d5ffc"
+    }
+  ],
+  "manual_observations": [
+    {
+      "path": "README.md",
+      "lines": [
+        47,
+        71
+      ],
+      "claim": "Current documented install/run is npm/Bun/Node-oriented tradingagents CLI."
+    },
+    {
+      "path": "package.json",
+      "lines": [
+        1,
+        13
+      ],
+      "claim": "ES module package; CLI bin is dist/cli/main.js."
+    },
+    {
+      "path": "src/cli/main.tsx",
+      "lines": [
+        73,
+        73,
+        256,
+        270,
+        474,
+        474
+      ],
+      "claim": "Actual CLI main wires createEngine and is invoked from process.argv."
+    },
+    {
+      "path": "src/engine/factory.ts",
+      "lines": [
+        134,
+        134
+      ],
+      "claim": "Actual composition root is exported TypeScript createEngine."
+    }
+  ],
+  "score": null,
+  "notes": [
+    "No historical Python tag substituted for current main.",
+    "Excluded before any ASM result was observed, not because of its score.",
+    "No target application code executed."
+  ],
+  "frozen_at_utc": "2026-12-13T13:33:27.888516+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "<installed-python>",
+    "-I",
+    "-m",
+    "asm.cli",
+    "compare",
+    "<evaluation>/main-snapshot.json",
+    "<evaluation>/main-snapshot.json",
+    "--fail-on-drift",
+    "--format",
+    "json"
+  ],
+  "exit_code": 3,
+  "stderr": ""
+}

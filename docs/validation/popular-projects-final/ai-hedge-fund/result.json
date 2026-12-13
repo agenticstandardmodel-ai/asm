@@ -1,0 +1,82 @@
+{
+  "analyzer": {
+    "adapter_version": "langchain-family/0.3.0rc3",
+    "analyzer_module_sha256": {
+      "asm.cli": "034f87e01a1a12733cf6c7dfacadd22b779719792ca35e7fd7bcfca80c6c97fc",
+      "asm.extraction.references": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3",
+      "asm.snapshot.compare": "007d2a4c2f27a0373c88db8c990240b4f23573c3f0c3b87690cbabb85a0c4932",
+      "asm.snapshot.config": "989d6904bc77dbcf23221f063b740491f3e4d05c9c074be7dfb307e43fec52af",
+      "asm.snapshot.evidence": "5c99ad2943298c090c0f0d7c4cad165e42ac8933a4d358f35ad9773d57fcbd59",
+      "asm.snapshot.model": "0a055b3458956e2fbb05a26d49474102fc64c555873a8df3a935e0d8ba313c19",
+      "asm.snapshot.source": "1a50360264dd5095660d4bd5c2423ca3052beec33f5497fcdfa060df0a639a4a"
+    },
+    "version": "0.3.0rc3"
+  },
+  "application_python_executed": false,
+  "framework_classification": "Custom Python orchestration using LangChain model clients; scope challenge, not native LangGraph",
+  "independent_review_required": false,
+  "limits": [
+    "Frozen positive source labels are not an ecosystem accuracy estimate",
+    "Exit 0 from snapshot means an artifact was generated, not application validation",
+    "Self-comparison UNKNOWN is not a behavioral test or a failing-policy detection rate",
+    "New assertions require independent review; unchanged labels are never retuned here"
+  ],
+  "oracle_sha256": "83dd6ea7198d32e47fa2bfbd5e1f1a36ae351bce82ddcc7f36def135d3f3be0e",
+  "project": "virattt/ai-hedge-fund",
+  "revision": "4b9a91e472baa05fe7c6fed0804fee8370b2fdb0",
+  "runtime_or_approval_negative_control_denominator": 0,
+  "schema_version": "1",
+  "scopes": [
+    {
+      "claim_counts": {
+        "correct": 0,
+        "unknown": 13,
+        "wrong": 0
+      },
+      "claims": null,
+      "coverage": [
+        {
+          "area": "dependencies",
+          "evidence_ids": [],
+          "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+          "status": "unknown",
+          "subject": "ai-hedge-fund"
+        },
+        {
+          "area": "framework",
+          "evidence_ids": [
+            "src-fb214bf9d644740045ce"
+          ],
+          "reason": "FACTORY_RETURN_NOT_UNCONDITIONAL",
+          "status": "unknown",
+          "subject": "ai-hedge-fund:main"
+        },
+        {
+          "area": "host",
+          "evidence_ids": [],
+          "reason": "NO_HOST_EVIDENCE",
+          "status": "unknown",
+          "subject": "ai-hedge-fund"
+        }
+      ],
+      "entrypoints": {
+        "main": "hedge_fund/run.py:main"
+      },
+      "first_reviewed_assertions_reproduced": true,
+      "formula": {},
+      "frameworks": [],
+      "included_in_primary_counts": true,
+      "scope": "main",
+      "scoring": "manual_score_for_identical_reviewed_assertions",
+      "self_comparison": {
+        "drifted": false,
+        "exit_code": 3,
+        "policy_status": "not_requested",
+        "status": "unknown"
+      },
+      "snapshot_exit_code": 0,
+      "unsupported_runtime_claims": []
+    }
+  ],
+  "target_dependencies_installed": false
+}

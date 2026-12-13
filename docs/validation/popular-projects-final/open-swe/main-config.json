@@ -1,0 +1,13 @@
+{
+  "application": {
+    "entrypoints": {
+      "agent": "agent.py:agent"
+    },
+    "id": "open-swe-current-mda",
+    "profile": "source-only"
+  },
+  "host": {
+    "id": "managed-deepagents"
+  },
+  "schema_version": "1"
+}

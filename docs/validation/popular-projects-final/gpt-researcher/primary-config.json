@@ -1,0 +1,10 @@
+{
+  "application": {
+    "entrypoints": {
+      "graph": "multi_agents/agent.py:graph"
+    },
+    "id": "gpt-researcher-primary",
+    "profile": "source-only"
+  },
+  "schema_version": "1"
+}

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/tmp/asm-rc2-consumer/bin/python",
+    "-I",
+    "-m",
+    "asm.cli",
+    "compare",
+    "/tmp/asm-routing-soundness-probe/base-snapshot.json",
+    "/tmp/asm-routing-soundness-probe/head-snapshot.json",
+    "--fail-on-drift",
+    "--format",
+    "json"
+  ],
+  "exit_code": 2,
+  "stderr": ""
+}

@@ -1,0 +1,15 @@
+{
+  "application": {
+    "entrypoints": {
+      "a2a": "python/packages/kagent-langgraph/src/kagent/langgraph/_a2a.py:KAgentApp",
+      "converter": "python/packages/kagent-langgraph/src/kagent/langgraph/_converters.py:_convert_langgraph_event_to_a2a",
+      "executor": "python/packages/kagent-langgraph/src/kagent/langgraph/_executor.py:LangGraphAgentExecutor"
+    },
+    "id": "kagent-host-components",
+    "profile": "source-only"
+  },
+  "host": {
+    "id": "kagent"
+  },
+  "schema_version": "1"
+}

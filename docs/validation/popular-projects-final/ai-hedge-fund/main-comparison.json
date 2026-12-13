@@ -1,0 +1,145 @@
+{
+  "base_scope": {
+    "adapter_version": "langchain-family/0.3.0rc3",
+    "app": "ai-hedge-fund",
+    "config_digest": "066469f944c48c2d674cea856bb28719edabd50951cb9db33d194d4f79e6127e",
+    "dependency_digest": "a19485c7ab7bf5f6a84d249988d579794b43a1180796e5ce8905f6adefe5e0e1",
+    "entrypoints": [
+      "main"
+    ],
+    "frameworks": [],
+    "profile": "source",
+    "revision": "4b9a91e472baa05fe7c6fed0804fee8370b2fdb0",
+    "source_digest": "8c1af4f3aa674f479ce213a99d9d456c62062e69c77dee683458cfee72fbb36e"
+  },
+  "changes": {
+    "edges": {
+      "added": [],
+      "removed": []
+    },
+    "nodes": {
+      "added": [],
+      "removed": []
+    }
+  },
+  "checks": [],
+  "comparison_gaps": [
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-fb214bf9d644740045ce"
+      ],
+      "reason": "FACTORY_RETURN_NOT_UNCONDITIONAL",
+      "snapshot": "base",
+      "status": "unknown",
+      "subject": "ai-hedge-fund:main"
+    },
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-fb214bf9d644740045ce"
+      ],
+      "reason": "FACTORY_RETURN_NOT_UNCONDITIONAL",
+      "snapshot": "head",
+      "status": "unknown",
+      "subject": "ai-hedge-fund:main"
+    }
+  ],
+  "comparison_status": "unknown",
+  "coverage": {
+    "base": [
+      {
+        "area": "dependencies",
+        "evidence_ids": [],
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "status": "unknown",
+        "subject": "ai-hedge-fund"
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-fb214bf9d644740045ce"
+        ],
+        "reason": "FACTORY_RETURN_NOT_UNCONDITIONAL",
+        "status": "unknown",
+        "subject": "ai-hedge-fund:main"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "ai-hedge-fund"
+      }
+    ],
+    "head": [
+      {
+        "area": "dependencies",
+        "evidence_ids": [],
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "status": "unknown",
+        "subject": "ai-hedge-fund"
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-fb214bf9d644740045ce"
+        ],
+        "reason": "FACTORY_RETURN_NOT_UNCONDITIONAL",
+        "status": "unknown",
+        "subject": "ai-hedge-fund:main"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "ai-hedge-fund"
+      }
+    ]
+  },
+  "drifted": false,
+  "evidence": {
+    "base": [
+      {
+        "id": "src-fb214bf9d644740045ce",
+        "locator": "hedge_fund/run.py:91",
+        "sha256": "54e6ac162a5cc01782e93f534adb14d0408a29f3f1c7461a60e58800c5f927dc",
+        "type": "source"
+      }
+    ],
+    "head": [
+      {
+        "id": "src-fb214bf9d644740045ce",
+        "locator": "hedge_fund/run.py:91",
+        "sha256": "54e6ac162a5cc01782e93f534adb14d0408a29f3f1c7461a60e58800c5f927dc",
+        "type": "source"
+      }
+    ]
+  },
+  "exit_code": 3,
+  "fact_changes": {
+    "added": [],
+    "removed": []
+  },
+  "fingerprints_differ": false,
+  "formula": {
+    "base": {},
+    "head": {}
+  },
+  "head_scope": {
+    "adapter_version": "langchain-family/0.3.0rc3",
+    "app": "ai-hedge-fund",
+    "config_digest": "066469f944c48c2d674cea856bb28719edabd50951cb9db33d194d4f79e6127e",
+    "dependency_digest": "a19485c7ab7bf5f6a84d249988d579794b43a1180796e5ce8905f6adefe5e0e1",
+    "entrypoints": [
+      "main"
+    ],
+    "frameworks": [],
+    "profile": "source",
+    "revision": "4b9a91e472baa05fe7c6fed0804fee8370b2fdb0",
+    "source_digest": "8c1af4f3aa674f479ce213a99d9d456c62062e69c77dee683458cfee72fbb36e"
+  },
+  "policy_status": "not_requested",
+  "schema_version": "1"
+}

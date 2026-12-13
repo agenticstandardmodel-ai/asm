@@ -1,0 +1,17 @@
+{
+  "command": [
+    "<installed-python>",
+    "-I",
+    "-m",
+    "asm.cli",
+    "snapshot",
+    "--root",
+    "<evaluation>/source/backend/packages/harness",
+    "--config",
+    "<evaluation>/gateway-config.json",
+    "--revision",
+    "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5"
+  ],
+  "exit_code": 0,
+  "stderr": ""
+}

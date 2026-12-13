@@ -72,6 +72,7 @@ jobs:
         run: |
           mkdir -p validation-results
           "$RUNNER_TEMP/asm-consumer/bin/python" -I tests/run_snapshot_acceptance.py --runtime-python "$RUNNER_TEMP/asm-frameworks/bin/python" --output validation-results/acceptance.json
+          "$RUNNER_TEMP/asm-consumer/bin/python" -I tests/run_routing_soundness_probe.py --asm-python "$RUNNER_TEMP/asm-consumer/bin/python" --output validation-results/routing-soundness
           "$RUNNER_TEMP/asm-frameworks/bin/python" tests/run_framework_pilot.py --output validation-results/framework-pilot.json
 
       - name: Preserve measured reports

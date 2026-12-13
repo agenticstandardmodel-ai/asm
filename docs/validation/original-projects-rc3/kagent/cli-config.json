@@ -1,0 +1,13 @@
+{
+  "application": {
+    "entrypoints": {
+      "main": "python/samples/langgraph/hitl-tools/hitl_tools/cli.py:main"
+    },
+    "id": "kagent-hitl-cli",
+    "profile": "source-only"
+  },
+  "host": {
+    "id": "kagent"
+  },
+  "schema_version": "1"
+}

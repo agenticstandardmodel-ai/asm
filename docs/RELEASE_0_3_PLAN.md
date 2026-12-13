@@ -69,7 +69,7 @@ Controlled fixtures and a separate held-out application do not establish support
 for these original development projects. The original-project report and its
 remaining unknowns are release evidence, even when the regression suite passes.
 
-The release candidate is `0.3.0rc2`. A release tag and PyPI upload are separate
+The release candidate is `0.3.0rc3`. A release tag and PyPI upload are separate
 publishing actions. The PR contains source, tests, docs and CI changes ready for
 review; it does not modify the website builder or production integration.
 
@@ -95,3 +95,31 @@ factories, every Deep Agents profile, or every LangGraph dynamic route. Addition
 patterns need specific fixtures, negative controls and a new adapter revision
 when interpretation changes. Wider accuracy claims need more independent whole
 projects; one held-out application is only one measurement.
+
+## Priorities established by the expanded public evaluation
+
+The [December 13 public-repository report](POPULAR_PROJECT_EVALUATION.md) replaces
+assumptions about popular repositories with pinned source measurements. The
+immediate routing-completeness defect is fixed in rc3. Further application
+coverage requires the following work, in this order:
+
+1. Recover real construction roots through bounded parameterized factories and
+   instance methods. Preserve argument/configuration provenance and unknown
+   values. Add negative controls for aliasing, mutation, alternate returns and
+   runtime-dependent branches; do not create an easier wrapper around the app.
+2. Define a versioned Managed Deep Agents construction contract and decorator
+   handling. Treat unavailable package source, context/catalog values and
+   external dependencies as explicit boundaries.
+3. Model native `Command`, `Send`, conditional returns and nested parent routing
+   with correct owner scope. Keep absence unknown until all relevant return
+   channels are covered. The rc3 guard must remain until this analysis exists.
+4. Add build-scoped inventory producers for dynamic tools, middleware, skills,
+   subagents and backends, with source provenance and profile/dependency binding.
+   Their observations must remain separate from source-derived structural theory.
+5. Require broad application coverage and labeled negative controls before
+   claiming a general LangChain-family DNA test. The newly inspected apps are
+   now development cases; choose fresh whole-project holdouts for later claims.
+
+AI Hedge Fund's custom orchestration and TradingAgents' TypeScript/Vercel AI SDK
+implementation are separately classified. They must not silently expand or
+distort the current Python framework adapter's support denominator.

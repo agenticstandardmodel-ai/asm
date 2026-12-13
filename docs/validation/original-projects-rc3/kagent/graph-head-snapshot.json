@@ -1,0 +1,333 @@
+{
+  "coverage": [
+    {
+      "area": "dependencies",
+      "evidence_ids": [],
+      "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+      "status": "unknown",
+      "subject": "kagent-hitl-tools"
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-0c26904c59d622315cf7"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "kagent-hitl-tools:graph:node:agent"
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-80fdec39b16c6f55616b"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "kagent-hitl-tools:graph:node:tools"
+    },
+    {
+      "area": "host",
+      "evidence_ids": [],
+      "reason": "NO_HOST_EVIDENCE",
+      "status": "unknown",
+      "subject": "kagent-hitl-tools"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-0c26904c59d622315cf7"
+      ],
+      "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+      "status": "unknown",
+      "subject": "kagent-hitl-tools:graph"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-0c26904c59d622315cf7"
+      ],
+      "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+      "status": "unknown",
+      "subject": "kagent-hitl-tools:graph:node:agent"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-49eaa1a91e6f123161c5"
+      ],
+      "reason": "ROUTE_DECISION_BODY_NOT_MODELED",
+      "status": "unknown",
+      "subject": "kagent-hitl-tools:graph"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-80fdec39b16c6f55616b"
+      ],
+      "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+      "status": "unknown",
+      "subject": "kagent-hitl-tools:graph"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-80fdec39b16c6f55616b"
+      ],
+      "reason": "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+      "status": "unknown",
+      "subject": "kagent-hitl-tools:graph:node:tools"
+    },
+    {
+      "area": "routing",
+      "evidence_ids": [
+        "src-af8d44dda8001e68f4b6"
+      ],
+      "reason": "PARTIAL_GRAPH_ROUTES",
+      "status": "unknown",
+      "subject": "kagent-hitl-tools:graph"
+    },
+    {
+      "area": "state",
+      "evidence_ids": [
+        "src-5b3815ed930cda97c993"
+      ],
+      "reason": "CHECKPOINTER_RETENTION_NOT_VERIFIED",
+      "status": "unknown",
+      "subject": "kagent-hitl-tools:graph"
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {
+        "condition": "__end__",
+        "routing": "conditional"
+      },
+      "evidence_ids": [
+        "src-49eaa1a91e6f123161c5"
+      ],
+      "relation": "routes_to",
+      "source": "kagent-hitl-tools:graph:node:agent",
+      "target": "kagent-hitl-tools:graph:__end__"
+    },
+    {
+      "attributes": {
+        "condition": "tools",
+        "routing": "conditional"
+      },
+      "evidence_ids": [
+        "src-49eaa1a91e6f123161c5"
+      ],
+      "relation": "routes_to",
+      "source": "kagent-hitl-tools:graph:node:agent",
+      "target": "kagent-hitl-tools:graph:node:tools"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [
+        "src-15eed702de0e40563ffc"
+      ],
+      "relation": "routes_to",
+      "source": "kagent-hitl-tools:graph:__start__",
+      "target": "kagent-hitl-tools:graph:node:agent"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [
+        "src-286285db4404343004d9"
+      ],
+      "relation": "contains",
+      "source": "kagent-hitl-tools:graph",
+      "target": "kagent-hitl-tools:graph:node:agent"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [
+        "src-361681b64265ad27bf4e"
+      ],
+      "relation": "routes_to",
+      "source": "kagent-hitl-tools:graph:node:tools",
+      "target": "kagent-hitl-tools:graph:node:agent"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [
+        "src-9095deee97090f624477"
+      ],
+      "relation": "contains",
+      "source": "kagent-hitl-tools:graph",
+      "target": "kagent-hitl-tools:graph:node:tools"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "relation": "contains",
+      "source": "kagent-hitl-tools",
+      "target": "kagent-hitl-tools:graph"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "relation": "contains",
+      "source": "kagent-hitl-tools",
+      "target": "kagent-hitl-tools:host:kagent"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "src-0c26904c59d622315cf7",
+      "locator": "python/samples/langgraph/hitl-tools/hitl_tools/agent.py:76",
+      "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+      "type": "source"
+    },
+    {
+      "id": "src-15eed702de0e40563ffc",
+      "locator": "python/samples/langgraph/hitl-tools/hitl_tools/agent.py:171",
+      "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+      "type": "source"
+    },
+    {
+      "id": "src-286285db4404343004d9",
+      "locator": "python/samples/langgraph/hitl-tools/hitl_tools/agent.py:168",
+      "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+      "type": "source"
+    },
+    {
+      "id": "src-361681b64265ad27bf4e",
+      "locator": "python/samples/langgraph/hitl-tools/hitl_tools/agent.py:173",
+      "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+      "type": "source"
+    },
+    {
+      "id": "src-49eaa1a91e6f123161c5",
+      "locator": "python/samples/langgraph/hitl-tools/hitl_tools/agent.py:172",
+      "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+      "type": "source"
+    },
+    {
+      "id": "src-5b3815ed930cda97c993",
+      "locator": "python/samples/langgraph/hitl-tools/hitl_tools/agent.py:175",
+      "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+      "type": "source"
+    },
+    {
+      "id": "src-80fdec39b16c6f55616b",
+      "locator": "python/samples/langgraph/hitl-tools/hitl_tools/agent.py:82",
+      "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+      "type": "source"
+    },
+    {
+      "id": "src-9095deee97090f624477",
+      "locator": "python/samples/langgraph/hitl-tools/hitl_tools/agent.py:169",
+      "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+      "type": "source"
+    },
+    {
+      "id": "src-af8d44dda8001e68f4b6",
+      "locator": "python/samples/langgraph/hitl-tools/hitl_tools/agent.py:167",
+      "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+      "type": "source"
+    }
+  ],
+  "facts": [],
+  "formula": {
+    "kagent-hitl-tools:graph": "E_s-W_s",
+    "kagent-hitl-tools:graph:node:agent": "E_s",
+    "kagent-hitl-tools:graph:node:tools": "E_s"
+  },
+  "nodes": [
+    {
+      "attributes": {
+        "checkpointer_supplied": true,
+        "constructor": "StateGraph",
+        "framework": "langgraph"
+      },
+      "evidence_ids": [
+        "src-af8d44dda8001e68f4b6"
+      ],
+      "id": "kagent-hitl-tools:graph",
+      "kind": "graph",
+      "label": "graph"
+    },
+    {
+      "attributes": {
+        "framework": "langgraph",
+        "role": "opaque_node"
+      },
+      "evidence_ids": [
+        "src-0c26904c59d622315cf7"
+      ],
+      "id": "kagent-hitl-tools:graph:node:agent",
+      "kind": "agent",
+      "label": "agent"
+    },
+    {
+      "attributes": {
+        "framework": "langgraph",
+        "role": "opaque_node"
+      },
+      "evidence_ids": [
+        "src-80fdec39b16c6f55616b"
+      ],
+      "id": "kagent-hitl-tools:graph:node:tools",
+      "kind": "agent",
+      "label": "tools"
+    },
+    {
+      "attributes": {
+        "role": "boundary"
+      },
+      "evidence_ids": [],
+      "id": "kagent-hitl-tools:graph:__end__",
+      "kind": "graph",
+      "label": "__end__"
+    },
+    {
+      "attributes": {
+        "role": "boundary"
+      },
+      "evidence_ids": [],
+      "id": "kagent-hitl-tools:graph:__start__",
+      "kind": "graph",
+      "label": "__start__"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "id": "kagent-hitl-tools",
+      "kind": "application",
+      "label": "kagent-hitl-tools"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "id": "kagent-hitl-tools:host:kagent",
+      "kind": "host",
+      "label": "kagent"
+    }
+  ],
+  "provenance": {
+    "dependencies": [],
+    "dependency_versions": "unknown; manifests are hashed, target packages are not imported",
+    "files": [
+      "python/samples/langgraph/hitl-tools/hitl_tools/agent.py"
+    ],
+    "source_digest_scope": "Python source tree, excluding environment and build directories"
+  },
+  "schema_version": "1",
+  "scope": {
+    "adapter_version": "langchain-family/0.3.0rc3",
+    "app": "kagent-hitl-tools",
+    "config_digest": "8dce1a15f0bcfc6ea5a01c3e09c129492584ac6001db0c49c3f9120d8b702258",
+    "dependency_digest": null,
+    "entrypoints": [
+      "graph"
+    ],
+    "frameworks": [
+      "langgraph"
+    ],
+    "profile": "source-only",
+    "revision": "872e745269ff53717c0811b9cb9b19b9dc469a2f",
+    "source_digest": "4ce65c3ed7fec79b3f64b9bccc06bb97b856b4b9c9a208e6e057166de75de721"
+  },
+  "semantic_fingerprint": "570fae76c5fd5f1731b28d43940bfc5a79a3f9c5c33c68d0bd86857288642529"
+}

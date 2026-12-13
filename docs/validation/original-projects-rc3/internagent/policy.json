@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "id": "track_tool_registered",
+      "kind": "declared",
+      "object": "internagent:copilot:tool:track_application",
+      "predicate": "registers_tool",
+      "subject": "internagent:copilot"
+    },
+    {
+      "id": "approval_configured",
+      "kind": "declared",
+      "object": "internagent:copilot:tool:track_application",
+      "predicate": "requires_approval",
+      "subject": "internagent:copilot:tool:track_application"
+    },
+    {
+      "id": "record_write_source",
+      "kind": "declared",
+      "object": "internagent:target:application_record",
+      "predicate": "may_write",
+      "subject": "internagent:copilot:tool:track_application"
+    }
+  ],
+  "schema_version": "1"
+}

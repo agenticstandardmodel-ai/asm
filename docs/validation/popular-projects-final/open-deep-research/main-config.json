@@ -1,0 +1,10 @@
+{
+  "application": {
+    "entrypoints": {
+      "main": "src/open_deep_research/deep_researcher.py:deep_researcher"
+    },
+    "id": "open-deep-research",
+    "profile": "pinned-source"
+  },
+  "schema_version": "1"
+}

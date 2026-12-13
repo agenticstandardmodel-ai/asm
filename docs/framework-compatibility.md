@@ -5,6 +5,14 @@ Support is defined by recognized patterns, tested versions, and the evidence in 
 particular report. It is not a claim that every application using one of these
 frameworks can be completely inferred from Python source.
 
+The [expanded public-application evaluation](POPULAR_PROJECT_EVALUATION.md)
+measures actual entries in four additional framework applications and a fifth
+custom-orchestration challenge. It found partial Open Deep Research topology and
+unresolved current Open SWE, DeerFlow and GPT Researcher construction. These
+results constrain application-support claims even though the protocol pilot
+below passes. Rc3 preserves those unknowns and corrects a separate native-route
+completeness defect found during review.
+
 ## Independent installed-framework protocol pilot
 
 The optional [`run_framework_pilot.py`](../tests/run_framework_pilot.py) executes

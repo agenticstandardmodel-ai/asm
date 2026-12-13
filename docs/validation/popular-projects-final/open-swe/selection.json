@@ -1,0 +1,47 @@
+{
+  "framework_classification": "Managed Deep Agents; current Robin deployment",
+  "id": "open-swe",
+  "included_in_framework_application_summary": true,
+  "oracle": {
+    "path": "docs/validation/popular-projects-first/open-swe/frozen-oracle.json",
+    "sha256": "3197f5d2d2dd1da97616ae751f99ab65b28c198a66aa957d9cbf7a5c815d3546"
+  },
+  "repository": "langchain-ai/open-swe",
+  "revision": "4205507f27ad29e1f48ce4a4b89e84054b3d7bef",
+  "scopes": [
+    {
+      "config": "docs/validation/popular-projects-first/open-swe/asm-config.json",
+      "first_comparison": "docs/validation/popular-projects-first/open-swe/self-comparison.json",
+      "first_snapshot": "docs/validation/popular-projects-first/open-swe/snapshot.json",
+      "id": "main",
+      "included_in_primary_counts": true,
+      "reviewed_claim_counts": {
+        "correct": 0,
+        "unknown": 15,
+        "wrong": 0
+      },
+      "selector_claims": false
+    }
+  ],
+  "source_root": "mda",
+  "source_sha256": {
+    "AGENTS.md": "31fd84923c16ebb363e050c443edb93b7f6710e8bef2f8005840cfac38485a4f",
+    "README.md": "87d0da246c80a3126b01a50a6ae0dd0820db0d02e1f9f0a4513eae03c79203e2",
+    "docs/INSTALLATION.md": "5eb262c1dd28d512baffa3dea0ac0fb08de64be6a2b5987609246f3b16c48569",
+    "langgraph.json": "9bb28e582df7334d1fb0b9e4818215c335f2eb98dc80d6193962feaecc8d9558",
+    "mda/README.md": "d4ce5d564c5f4f2e890a7efea0c8cc7e3f97141002b2f8592fb7d63dfdfb1716",
+    "mda/agent.py": "c64e1c1959b96ba40d929eeaebb972d0ac05bf4a9b4f4a3873ee8d40ed663e15",
+    "mda/pyproject.toml": "a281c3b4e431d78bb53763f7276d11a10385135510d5ff987cb8ed985c496c89",
+    "mda/rt/backend.py": "90e6ac80f1297c53bb3feaccd31310a307cc6d0b74e9aa9bb4cb03a1d289d114",
+    "mda/rt/file_tools.py": "d3608386ada28e3d9ecd3bf4251fe1493f172294603894f9bf672263cf7e19dc",
+    "mda/rt/kinds.py": "0cb2044e40204965ef7fb59c582847e8c9b09a410d6137cf1997e951053b8b78",
+    "mda/rt/managed_sandbox.py": "65cdfea57ebf2d7a46462ca0392eb42aba005d0405846ef9070d0fc99f2c0b6c",
+    "mda/rt/middleware.py": "86e476b9595fce029b2e334d9cbeaca821bcc72de8351ceeaf2a6b1c32871d45",
+    "mda/rt/run_tools.py": "e760de28529f6919c84b24a1a740b7f4c5f77c934e6ffe8f8cb60024c774b2d1",
+    "mda/uv.lock": "beebe6ea06bbe964192dcaa984bb0a660b6eeeb6cd27a27e647533476244cb56",
+    "openswe/graphs/agent.py": "3c0190e35454e6c1a3c605353452b30ad4c020d164fe17fd2feada5f6417ceda",
+    "openswe/graphs/read_only.py": "9920d79c5ca6d28092fe93887170c04247ea935e1688818a6c0e9d69807ba17b"
+  },
+  "stars_observed": 11309,
+  "stars_observed_on": "2026-12-13"
+}

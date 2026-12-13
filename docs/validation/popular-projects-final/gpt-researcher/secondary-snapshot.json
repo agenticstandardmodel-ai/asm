@@ -1,0 +1,98 @@
+{
+  "coverage": [
+    {
+      "area": "dependencies",
+      "evidence_ids": [],
+      "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+      "status": "unknown",
+      "subject": "gpt-researcher-secondary"
+    },
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-27748b5b9e5d3fdc1a43"
+      ],
+      "reason": "FACTORY_REQUIRES_ARGUMENTS",
+      "status": "unknown",
+      "subject": "gpt-researcher-secondary:agent"
+    },
+    {
+      "area": "host",
+      "evidence_ids": [],
+      "reason": "NO_HOST_EVIDENCE",
+      "status": "unknown",
+      "subject": "gpt-researcher-secondary"
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "relation": "contains",
+      "source": "gpt-researcher-secondary",
+      "target": "gpt-researcher-secondary:agent"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "src-27748b5b9e5d3fdc1a43",
+      "locator": "deep_agents/agent.py:63",
+      "sha256": "323c88c80d609a910bdd3599a6922558fe73a27c976a364fb50f12afe3a3302b",
+      "type": "source"
+    }
+  ],
+  "facts": [],
+  "formula": {},
+  "nodes": [
+    {
+      "attributes": {
+        "resolution": "unknown"
+      },
+      "evidence_ids": [
+        "src-27748b5b9e5d3fdc1a43"
+      ],
+      "id": "gpt-researcher-secondary:agent",
+      "kind": "agent",
+      "label": "agent"
+    },
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "id": "gpt-researcher-secondary",
+      "kind": "application",
+      "label": "gpt-researcher-secondary"
+    }
+  ],
+  "provenance": {
+    "dependencies": [
+      {
+        "path": "requirements.txt",
+        "sha256": "f6cd9f05a7f2c9d3738af21f7e09bb9bcabbc0984ef5b97cb05d463c071e3c51"
+      },
+      {
+        "path": "pyproject.toml",
+        "sha256": "afe9f94bcc6b2cd5e7dd24c3e2f1f0ab01b19574905111d23faa8c564c211224"
+      }
+    ],
+    "dependency_versions": "unknown; manifests are hashed, target packages are not imported",
+    "files": [
+      "deep_agents/agent.py"
+    ],
+    "source_digest_scope": "Python source tree, excluding environment and build directories"
+  },
+  "schema_version": "1",
+  "scope": {
+    "adapter_version": "langchain-family/0.3.0rc3",
+    "app": "gpt-researcher-secondary",
+    "config_digest": "3cdeec4e7c4e1fa4cefc798edd32047dec9e4412183ca8083986de37fe82625e",
+    "dependency_digest": "fcd9fce88a946cb23200c99b48c539e362e1369dd227467ef47b94e4229c0880",
+    "entrypoints": [
+      "agent"
+    ],
+    "frameworks": [],
+    "profile": "source-only",
+    "revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+    "source_digest": "22cb3e53c8c9363d6d7d46bb246e6904d39a9674d5552c1e2411e02b30d31223"
+  },
+  "semantic_fingerprint": "e64cd4250e08b13e8b180fae8fa83f5b1bd84b2c08757d4b46a1ff051b730f41"
+}

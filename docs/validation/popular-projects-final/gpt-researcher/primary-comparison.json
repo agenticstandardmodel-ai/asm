@@ -1,0 +1,145 @@
+{
+  "base_scope": {
+    "adapter_version": "langchain-family/0.3.0rc3",
+    "app": "gpt-researcher-primary",
+    "config_digest": "30d98375d6ae4819d632a5ddf96d5294350636f8a0ed3f10140d6f086b4919d2",
+    "dependency_digest": "fcd9fce88a946cb23200c99b48c539e362e1369dd227467ef47b94e4229c0880",
+    "entrypoints": [
+      "graph"
+    ],
+    "frameworks": [],
+    "profile": "source-only",
+    "revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+    "source_digest": "22cb3e53c8c9363d6d7d46bb246e6904d39a9674d5552c1e2411e02b30d31223"
+  },
+  "changes": {
+    "edges": {
+      "added": [],
+      "removed": []
+    },
+    "nodes": {
+      "added": [],
+      "removed": []
+    }
+  },
+  "checks": [],
+  "comparison_gaps": [
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-9264475a304744b6e509"
+      ],
+      "reason": "UNSUPPORTED_COMPONENT",
+      "snapshot": "base",
+      "status": "unknown",
+      "subject": "gpt-researcher-primary:graph"
+    },
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-9264475a304744b6e509"
+      ],
+      "reason": "UNSUPPORTED_COMPONENT",
+      "snapshot": "head",
+      "status": "unknown",
+      "subject": "gpt-researcher-primary:graph"
+    }
+  ],
+  "comparison_status": "unknown",
+  "coverage": {
+    "base": [
+      {
+        "area": "dependencies",
+        "evidence_ids": [],
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "status": "unknown",
+        "subject": "gpt-researcher-primary"
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-9264475a304744b6e509"
+        ],
+        "reason": "UNSUPPORTED_COMPONENT",
+        "status": "unknown",
+        "subject": "gpt-researcher-primary:graph"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "gpt-researcher-primary"
+      }
+    ],
+    "head": [
+      {
+        "area": "dependencies",
+        "evidence_ids": [],
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "status": "unknown",
+        "subject": "gpt-researcher-primary"
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-9264475a304744b6e509"
+        ],
+        "reason": "UNSUPPORTED_COMPONENT",
+        "status": "unknown",
+        "subject": "gpt-researcher-primary:graph"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "gpt-researcher-primary"
+      }
+    ]
+  },
+  "drifted": false,
+  "evidence": {
+    "base": [
+      {
+        "id": "src-9264475a304744b6e509",
+        "locator": "multi_agents/agent.py:17",
+        "sha256": "cc74caada782db63307b78a3e9e26a9c204a8c7ea174ad0010a64a34b1d514a8",
+        "type": "source"
+      }
+    ],
+    "head": [
+      {
+        "id": "src-9264475a304744b6e509",
+        "locator": "multi_agents/agent.py:17",
+        "sha256": "cc74caada782db63307b78a3e9e26a9c204a8c7ea174ad0010a64a34b1d514a8",
+        "type": "source"
+      }
+    ]
+  },
+  "exit_code": 3,
+  "fact_changes": {
+    "added": [],
+    "removed": []
+  },
+  "fingerprints_differ": false,
+  "formula": {
+    "base": {},
+    "head": {}
+  },
+  "head_scope": {
+    "adapter_version": "langchain-family/0.3.0rc3",
+    "app": "gpt-researcher-primary",
+    "config_digest": "30d98375d6ae4819d632a5ddf96d5294350636f8a0ed3f10140d6f086b4919d2",
+    "dependency_digest": "fcd9fce88a946cb23200c99b48c539e362e1369dd227467ef47b94e4229c0880",
+    "entrypoints": [
+      "graph"
+    ],
+    "frameworks": [],
+    "profile": "source-only",
+    "revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+    "source_digest": "22cb3e53c8c9363d6d7d46bb246e6904d39a9674d5552c1e2411e02b30d31223"
+  },
+  "policy_status": "not_requested",
+  "schema_version": "1"
+}

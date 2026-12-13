@@ -1,0 +1,76 @@
+{
+  "candidate": {
+    "adapter_version": "langchain-family/0.3.0rc3",
+    "analyzer_module_sha256": {
+      "asm.cli": "034f87e01a1a12733cf6c7dfacadd22b779719792ca35e7fd7bcfca80c6c97fc",
+      "asm.extraction.references": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3",
+      "asm.snapshot.compare": "007d2a4c2f27a0373c88db8c990240b4f23573c3f0c3b87690cbabb85a0c4932",
+      "asm.snapshot.config": "989d6904bc77dbcf23221f063b740491f3e4d05c9c074be7dfb307e43fec52af",
+      "asm.snapshot.evidence": "5c99ad2943298c090c0f0d7c4cad165e42ac8933a4d358f35ad9773d57fcbd59",
+      "asm.snapshot.model": "0a055b3458956e2fbb05a26d49474102fc64c555873a8df3a935e0d8ba313c19",
+      "asm.snapshot.source": "1a50360264dd5095660d4bd5c2423ca3052beec33f5497fcdfa060df0a639a4a"
+    },
+    "version": "0.3.0rc3"
+  },
+  "checks": {
+    "ODR_8_unknown_claims_still_unknown": true,
+    "ODR_all_12_previously_reviewed_positive_claims_retained": true,
+    "ODR_both_owners_have_routing_unknown": true,
+    "ODR_compile_provenance_claim_not_promoted": true,
+    "ODR_no_owner_routing_complete": true,
+    "ODR_nodes_edges_facts_formulas_and_semantic_fingerprint_unchanged": true,
+    "ODR_self_comparison_unknown_exit3": true,
+    "no_added_runtime_approval_effect_or_absence_facts": true,
+    "original_frozen_oracle_bytes_preserved": true,
+    "routing_control_raw_semantic_graphs_preserved": true,
+    "routing_control_sources_byte_identical_to_original_probe": true,
+    "same_installed_rc3_source_hash_in_both_evaluations": true
+  },
+  "earlier_measurements_modified": false,
+  "merge_condition_conclusion": "The independently identified routing blocker is resolved in installed 0.3.0rc3. I support merging this candidate as an explicitly partial source/evidence foundation if root remaining release gates pass. These results do not support broad DNA-test readiness claims.",
+  "open_deep_research": {
+    "claim_counts": {
+      "correct": 12,
+      "unknown": 8,
+      "wrong": 0
+    },
+    "edges": 11,
+    "false_completeness_declarations_remaining": 0,
+    "literal_routes": 4,
+    "nodes": 11,
+    "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+    "self_comparison": {
+      "drifted": false,
+      "exit_code": 3,
+      "policy_status": "not_requested",
+      "status": "unknown"
+    }
+  },
+  "remaining_limits": [
+    "Command route bodies and researcher delegation remain unmodeled.",
+    "Routing coverage is deliberately conservative; recognized literal edges are positive evidence without a complete route inventory.",
+    "The earlier DeerFlow original-entry evaluation recovered 0/12 source features; this routing-only fix does not establish broad config-taking factory support.",
+    "Source and attested scenario evidence remain distinct from universal runtime safety or behavioral equivalence."
+  ],
+  "review_scope": "Independent replay of the concrete routing regression with the installed wheel, plus all concrete ODR snapshot assertions and unchanged frozen claim outcomes; no new broad test campaign or target execution.",
+  "routing_control": {
+    "after": {
+      "candidate": "0.3.0rc3",
+      "drifted": false,
+      "exit_code": 3,
+      "reasons": [
+        "GRAPH_NODE_RETURN_ROUTING_NOT_MODELED",
+        "PARTIAL_GRAPH_ROUTES"
+      ],
+      "removed_route_determination": "unknown"
+    },
+    "before": {
+      "candidate": "0.3.0rc2",
+      "drifted": true,
+      "exit_code": 2,
+      "removed_route_determination": "confirmed"
+    },
+    "runner": "tests/run_routing_soundness_probe.py"
+  },
+  "target_python_executed": false
+}

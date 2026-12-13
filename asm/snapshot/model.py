@@ -21,7 +21,7 @@ if TYPE_CHECKING:
     from asm.graph import StructuralGraph
 
 SCHEMA_VERSION = "1"
-ADAPTER_VERSION = "langchain-family/0.3.0rc2"
+ADAPTER_VERSION = "langchain-family/0.3.0rc3"
 NODE_KINDS = {"application", "agent", "graph", "tool", "approval_rule", "host", "state_target", "backend"}
 RELATIONS = {"contains", "registers_tool", "delegates_to", "routes_to", "requires_approval", "may_write", "uses_backend"}
 FACT_KINDS = {"declared", "inventory", "observed"}

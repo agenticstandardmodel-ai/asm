@@ -1,0 +1,34 @@
+{
+  "adapter_version": "langchain-family/0.3.0rc2",
+  "modules": {
+    "asm.cli": {
+      "path": "/tmp/asm-rc2-consumer/lib/python3.12/site-packages/asm/cli.py",
+      "sha256": "034f87e01a1a12733cf6c7dfacadd22b779719792ca35e7fd7bcfca80c6c97fc"
+    },
+    "asm.extraction.references": {
+      "path": "/tmp/asm-rc2-consumer/lib/python3.12/site-packages/asm/extraction/references.py",
+      "sha256": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3"
+    },
+    "asm.snapshot.compare": {
+      "path": "/tmp/asm-rc2-consumer/lib/python3.12/site-packages/asm/snapshot/compare.py",
+      "sha256": "007d2a4c2f27a0373c88db8c990240b4f23573c3f0c3b87690cbabb85a0c4932"
+    },
+    "asm.snapshot.config": {
+      "path": "/tmp/asm-rc2-consumer/lib/python3.12/site-packages/asm/snapshot/config.py",
+      "sha256": "989d6904bc77dbcf23221f063b740491f3e4d05c9c074be7dfb307e43fec52af"
+    },
+    "asm.snapshot.evidence": {
+      "path": "/tmp/asm-rc2-consumer/lib/python3.12/site-packages/asm/snapshot/evidence.py",
+      "sha256": "5c99ad2943298c090c0f0d7c4cad165e42ac8933a4d358f35ad9773d57fcbd59"
+    },
+    "asm.snapshot.model": {
+      "path": "/tmp/asm-rc2-consumer/lib/python3.12/site-packages/asm/snapshot/model.py",
+      "sha256": "69c346ca5e002c03a1ffc03289c7a14189ffb1a3aed621b8aa84a94899e2a8f7"
+    },
+    "asm.snapshot.source": {
+      "path": "/tmp/asm-rc2-consumer/lib/python3.12/site-packages/asm/snapshot/source.py",
+      "sha256": "877480782f7ce6c536daea05f5c4bb98c17a58db4b7c021733b5b82d7811ecf0"
+    }
+  },
+  "version": "0.3.0rc2"
+}

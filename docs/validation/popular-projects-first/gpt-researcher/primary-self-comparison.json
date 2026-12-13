@@ -1,0 +1,145 @@
+{
+  "schema_version": "1",
+  "base_scope": {
+    "app": "gpt-researcher-primary",
+    "revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+    "profile": "source-only",
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "source_digest": "22cb3e53c8c9363d6d7d46bb246e6904d39a9674d5552c1e2411e02b30d31223",
+    "config_digest": "30d98375d6ae4819d632a5ddf96d5294350636f8a0ed3f10140d6f086b4919d2",
+    "dependency_digest": "fcd9fce88a946cb23200c99b48c539e362e1369dd227467ef47b94e4229c0880",
+    "entrypoints": [
+      "graph"
+    ],
+    "frameworks": []
+  },
+  "head_scope": {
+    "app": "gpt-researcher-primary",
+    "revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+    "profile": "source-only",
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "source_digest": "22cb3e53c8c9363d6d7d46bb246e6904d39a9674d5552c1e2411e02b30d31223",
+    "config_digest": "30d98375d6ae4819d632a5ddf96d5294350636f8a0ed3f10140d6f086b4919d2",
+    "dependency_digest": "fcd9fce88a946cb23200c99b48c539e362e1369dd227467ef47b94e4229c0880",
+    "entrypoints": [
+      "graph"
+    ],
+    "frameworks": []
+  },
+  "drifted": false,
+  "fingerprints_differ": false,
+  "comparison_status": "unknown",
+  "comparison_gaps": [
+    {
+      "snapshot": "base",
+      "area": "framework",
+      "evidence_ids": [
+        "src-9264475a304744b6e509"
+      ],
+      "reason": "UNSUPPORTED_COMPONENT",
+      "status": "unknown",
+      "subject": "gpt-researcher-primary:graph"
+    },
+    {
+      "snapshot": "head",
+      "area": "framework",
+      "evidence_ids": [
+        "src-9264475a304744b6e509"
+      ],
+      "reason": "UNSUPPORTED_COMPONENT",
+      "status": "unknown",
+      "subject": "gpt-researcher-primary:graph"
+    }
+  ],
+  "changes": {
+    "nodes": {
+      "added": [],
+      "removed": []
+    },
+    "edges": {
+      "added": [],
+      "removed": []
+    }
+  },
+  "fact_changes": {
+    "added": [],
+    "removed": []
+  },
+  "formula": {
+    "base": {},
+    "head": {}
+  },
+  "policy_status": "not_requested",
+  "checks": [],
+  "evidence": {
+    "base": [
+      {
+        "id": "src-9264475a304744b6e509",
+        "type": "source",
+        "locator": "multi_agents/agent.py:17",
+        "sha256": "cc74caada782db63307b78a3e9e26a9c204a8c7ea174ad0010a64a34b1d514a8"
+      }
+    ],
+    "head": [
+      {
+        "id": "src-9264475a304744b6e509",
+        "type": "source",
+        "locator": "multi_agents/agent.py:17",
+        "sha256": "cc74caada782db63307b78a3e9e26a9c204a8c7ea174ad0010a64a34b1d514a8"
+      }
+    ]
+  },
+  "coverage": {
+    "base": [
+      {
+        "subject": "gpt-researcher-primary",
+        "area": "dependencies",
+        "status": "unknown",
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "evidence_ids": []
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-9264475a304744b6e509"
+        ],
+        "reason": "UNSUPPORTED_COMPONENT",
+        "status": "unknown",
+        "subject": "gpt-researcher-primary:graph"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "gpt-researcher-primary"
+      }
+    ],
+    "head": [
+      {
+        "subject": "gpt-researcher-primary",
+        "area": "dependencies",
+        "status": "unknown",
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "evidence_ids": []
+      },
+      {
+        "area": "framework",
+        "evidence_ids": [
+          "src-9264475a304744b6e509"
+        ],
+        "reason": "UNSUPPORTED_COMPONENT",
+        "status": "unknown",
+        "subject": "gpt-researcher-primary:graph"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "gpt-researcher-primary"
+      }
+    ]
+  },
+  "exit_code": 3
+}

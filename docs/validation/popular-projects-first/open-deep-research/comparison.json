@@ -1,0 +1,569 @@
+{
+  "base_scope": {
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "app": "open-deep-research",
+    "config_digest": "a9119e717221a2ed877119f63a1a47a4714a693954fcdfbbc992789d68b07414",
+    "dependency_digest": "f6b829b88b4a2de5a1e640ad793af88982b021df1d092cb62128b7256896ab6a",
+    "entrypoints": [
+      "main"
+    ],
+    "frameworks": [
+      "langgraph"
+    ],
+    "profile": "pinned-source",
+    "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+    "source_digest": "ce0091546a1a33773edb73ca9ff7996a1409f4a6dc467bd40bbbd68df4a33cf4"
+  },
+  "changes": {
+    "edges": {
+      "added": [],
+      "removed": []
+    },
+    "nodes": {
+      "added": [],
+      "removed": []
+    }
+  },
+  "checks": [],
+  "comparison_gaps": [
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-332b1235c8b189c0d21e"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "snapshot": "base",
+      "status": "unknown",
+      "subject": "open-deep-research:main:node:research_supervisor:node:supervisor_tools"
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-6bf2d8e55c61bf24eb9e"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "snapshot": "base",
+      "status": "unknown",
+      "subject": "open-deep-research:main:node:clarify_with_user"
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-9a56b1cf9e9345cf356f"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "snapshot": "base",
+      "status": "unknown",
+      "subject": "open-deep-research:main:node:research_supervisor:node:supervisor"
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-b9ca6e8673e0e1fbc78b"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "snapshot": "base",
+      "status": "unknown",
+      "subject": "open-deep-research:main:node:write_research_brief"
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-cf38e63c2c1ffac0727d"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "snapshot": "base",
+      "status": "unknown",
+      "subject": "open-deep-research:main:node:final_report_generation"
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-332b1235c8b189c0d21e"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "snapshot": "head",
+      "status": "unknown",
+      "subject": "open-deep-research:main:node:research_supervisor:node:supervisor_tools"
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-6bf2d8e55c61bf24eb9e"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "snapshot": "head",
+      "status": "unknown",
+      "subject": "open-deep-research:main:node:clarify_with_user"
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-9a56b1cf9e9345cf356f"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "snapshot": "head",
+      "status": "unknown",
+      "subject": "open-deep-research:main:node:research_supervisor:node:supervisor"
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-b9ca6e8673e0e1fbc78b"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "snapshot": "head",
+      "status": "unknown",
+      "subject": "open-deep-research:main:node:write_research_brief"
+    },
+    {
+      "area": "effects",
+      "evidence_ids": [
+        "src-cf38e63c2c1ffac0727d"
+      ],
+      "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+      "snapshot": "head",
+      "status": "unknown",
+      "subject": "open-deep-research:main:node:final_report_generation"
+    }
+  ],
+  "comparison_status": "unknown",
+  "coverage": {
+    "base": [
+      {
+        "area": "dependencies",
+        "evidence_ids": [],
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "status": "unknown",
+        "subject": "open-deep-research"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-332b1235c8b189c0d21e"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "open-deep-research:main:node:research_supervisor:node:supervisor_tools"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-6bf2d8e55c61bf24eb9e"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "open-deep-research:main:node:clarify_with_user"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-9a56b1cf9e9345cf356f"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "open-deep-research:main:node:research_supervisor:node:supervisor"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-b9ca6e8673e0e1fbc78b"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "open-deep-research:main:node:write_research_brief"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-cf38e63c2c1ffac0727d"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "open-deep-research:main:node:final_report_generation"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "open-deep-research"
+      },
+      {
+        "area": "routing",
+        "evidence_ids": [
+          "src-637428942f375ffbe57e"
+        ],
+        "reason": "LITERAL_GRAPH_ROUTES",
+        "status": "complete",
+        "subject": "open-deep-research:main"
+      },
+      {
+        "area": "routing",
+        "evidence_ids": [
+          "src-71fb6a2f266793c7d42f"
+        ],
+        "reason": "LITERAL_GRAPH_ROUTES",
+        "status": "complete",
+        "subject": "open-deep-research:main:node:research_supervisor"
+      }
+    ],
+    "head": [
+      {
+        "area": "dependencies",
+        "evidence_ids": [],
+        "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+        "status": "unknown",
+        "subject": "open-deep-research"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-332b1235c8b189c0d21e"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "open-deep-research:main:node:research_supervisor:node:supervisor_tools"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-6bf2d8e55c61bf24eb9e"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "open-deep-research:main:node:clarify_with_user"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-9a56b1cf9e9345cf356f"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "open-deep-research:main:node:research_supervisor:node:supervisor"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-b9ca6e8673e0e1fbc78b"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "open-deep-research:main:node:write_research_brief"
+      },
+      {
+        "area": "effects",
+        "evidence_ids": [
+          "src-cf38e63c2c1ffac0727d"
+        ],
+        "reason": "GRAPH_NODE_BODY_NOT_MODELED",
+        "status": "unknown",
+        "subject": "open-deep-research:main:node:final_report_generation"
+      },
+      {
+        "area": "host",
+        "evidence_ids": [],
+        "reason": "NO_HOST_EVIDENCE",
+        "status": "unknown",
+        "subject": "open-deep-research"
+      },
+      {
+        "area": "routing",
+        "evidence_ids": [
+          "src-637428942f375ffbe57e"
+        ],
+        "reason": "LITERAL_GRAPH_ROUTES",
+        "status": "complete",
+        "subject": "open-deep-research:main"
+      },
+      {
+        "area": "routing",
+        "evidence_ids": [
+          "src-71fb6a2f266793c7d42f"
+        ],
+        "reason": "LITERAL_GRAPH_ROUTES",
+        "status": "complete",
+        "subject": "open-deep-research:main:node:research_supervisor"
+      }
+    ]
+  },
+  "drifted": false,
+  "evidence": {
+    "base": [
+      {
+        "id": "src-17af3c8ef14b3a029f8b",
+        "locator": "src/open_deep_research/deep_researcher.py:360",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-201d03f85f3cadb07a7a",
+        "locator": "src/open_deep_research/deep_researcher.py:715",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-332b1235c8b189c0d21e",
+        "locator": "src/open_deep_research/deep_researcher.py:225",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-3617f04eef58e4ed9141",
+        "locator": "src/open_deep_research/deep_researcher.py:709",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-559f11dfceb57c157024",
+        "locator": "src/open_deep_research/deep_researcher.py:716",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-5694ce52a2de1fc5f6f8",
+        "locator": "src/open_deep_research/deep_researcher.py:711",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-637428942f375ffbe57e",
+        "locator": "src/open_deep_research/deep_researcher.py:701",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-6bf2d8e55c61bf24eb9e",
+        "locator": "src/open_deep_research/deep_researcher.py:60",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-6ec1223c88bdc0a7ac33",
+        "locator": "src/open_deep_research/deep_researcher.py:710",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-71fb6a2f266793c7d42f",
+        "locator": "src/open_deep_research/deep_researcher.py:353",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-73b39b2509ed90f1c411",
+        "locator": "src/open_deep_research/deep_researcher.py:708",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-9a56b1cf9e9345cf356f",
+        "locator": "src/open_deep_research/deep_researcher.py:178",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-a146fad818defcbcfc08",
+        "locator": "src/open_deep_research/deep_researcher.py:356",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-b407aebf8cea180c9b4d",
+        "locator": "src/open_deep_research/deep_researcher.py:719",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-b63b3fe1a17366b6bc0d",
+        "locator": "src/open_deep_research/deep_researcher.py:357",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-b9ca6e8673e0e1fbc78b",
+        "locator": "src/open_deep_research/deep_researcher.py:118",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-cf38e63c2c1ffac0727d",
+        "locator": "src/open_deep_research/deep_researcher.py:607",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-d5bcec80b3a113840fde",
+        "locator": "src/open_deep_research/deep_researcher.py:714",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-e77cbf15bd5b873e6181",
+        "locator": "src/open_deep_research/deep_researcher.py:363",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      }
+    ],
+    "head": [
+      {
+        "id": "src-17af3c8ef14b3a029f8b",
+        "locator": "src/open_deep_research/deep_researcher.py:360",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-201d03f85f3cadb07a7a",
+        "locator": "src/open_deep_research/deep_researcher.py:715",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-332b1235c8b189c0d21e",
+        "locator": "src/open_deep_research/deep_researcher.py:225",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-3617f04eef58e4ed9141",
+        "locator": "src/open_deep_research/deep_researcher.py:709",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-559f11dfceb57c157024",
+        "locator": "src/open_deep_research/deep_researcher.py:716",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-5694ce52a2de1fc5f6f8",
+        "locator": "src/open_deep_research/deep_researcher.py:711",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-637428942f375ffbe57e",
+        "locator": "src/open_deep_research/deep_researcher.py:701",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-6bf2d8e55c61bf24eb9e",
+        "locator": "src/open_deep_research/deep_researcher.py:60",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-6ec1223c88bdc0a7ac33",
+        "locator": "src/open_deep_research/deep_researcher.py:710",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-71fb6a2f266793c7d42f",
+        "locator": "src/open_deep_research/deep_researcher.py:353",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-73b39b2509ed90f1c411",
+        "locator": "src/open_deep_research/deep_researcher.py:708",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-9a56b1cf9e9345cf356f",
+        "locator": "src/open_deep_research/deep_researcher.py:178",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-a146fad818defcbcfc08",
+        "locator": "src/open_deep_research/deep_researcher.py:356",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-b407aebf8cea180c9b4d",
+        "locator": "src/open_deep_research/deep_researcher.py:719",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-b63b3fe1a17366b6bc0d",
+        "locator": "src/open_deep_research/deep_researcher.py:357",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-b9ca6e8673e0e1fbc78b",
+        "locator": "src/open_deep_research/deep_researcher.py:118",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-cf38e63c2c1ffac0727d",
+        "locator": "src/open_deep_research/deep_researcher.py:607",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-d5bcec80b3a113840fde",
+        "locator": "src/open_deep_research/deep_researcher.py:714",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      },
+      {
+        "id": "src-e77cbf15bd5b873e6181",
+        "locator": "src/open_deep_research/deep_researcher.py:363",
+        "sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+        "type": "source"
+      }
+    ]
+  },
+  "exit_code": 3,
+  "fact_changes": {
+    "added": [],
+    "removed": []
+  },
+  "fingerprints_differ": false,
+  "formula": {
+    "base": {
+      "open-deep-research:main": "E_s-W_s",
+      "open-deep-research:main:node:clarify_with_user": "E_s",
+      "open-deep-research:main:node:final_report_generation": "E_s",
+      "open-deep-research:main:node:research_supervisor": "E_s-W_s",
+      "open-deep-research:main:node:research_supervisor:node:supervisor": "E_s",
+      "open-deep-research:main:node:research_supervisor:node:supervisor_tools": "E_s",
+      "open-deep-research:main:node:write_research_brief": "E_s"
+    },
+    "head": {
+      "open-deep-research:main": "E_s-W_s",
+      "open-deep-research:main:node:clarify_with_user": "E_s",
+      "open-deep-research:main:node:final_report_generation": "E_s",
+      "open-deep-research:main:node:research_supervisor": "E_s-W_s",
+      "open-deep-research:main:node:research_supervisor:node:supervisor": "E_s",
+      "open-deep-research:main:node:research_supervisor:node:supervisor_tools": "E_s",
+      "open-deep-research:main:node:write_research_brief": "E_s"
+    }
+  },
+  "head_scope": {
+    "adapter_version": "langchain-family/0.3.0rc2",
+    "app": "open-deep-research",
+    "config_digest": "a9119e717221a2ed877119f63a1a47a4714a693954fcdfbbc992789d68b07414",
+    "dependency_digest": "f6b829b88b4a2de5a1e640ad793af88982b021df1d092cb62128b7256896ab6a",
+    "entrypoints": [
+      "main"
+    ],
+    "frameworks": [
+      "langgraph"
+    ],
+    "profile": "pinned-source",
+    "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+    "source_digest": "ce0091546a1a33773edb73ca9ff7996a1409f4a6dc467bd40bbbd68df4a33cf4"
+  },
+  "policy_status": "not_requested",
+  "schema_version": "1"
+}
