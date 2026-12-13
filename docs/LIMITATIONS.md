@@ -1,5 +1,12 @@
 # Framework coverage and limitations
 
+The `extract` and `diff` limitations below describe the legacy path, which is
+retained unchanged. The 0.3 candidate's new configured-application path has its
+own [snapshot guide](APPLICATION_SNAPSHOTS.md),
+[tested pattern/version matrix](framework-compatibility.md), and
+[held-out evaluation](heldout-evaluation.md). Native graph recognition and
+cross-revision comparison apply to that new path, not the old commands.
+
 This guide describes the v0.2.0 implementation. Multi-file resolution and coverage diagnostics were added in 0.2.0 (see the [changelog](../CHANGELOG.md)); v0.1.1 analyzes one file and does not report coverage. ASM is a research prototype using Python AST inspection and heuristics. It is not a sound or complete static analyzer, a runtime monitor, a permission engine, or a security certification.
 
 ## Recognized patterns

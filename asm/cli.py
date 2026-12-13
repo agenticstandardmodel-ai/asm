@@ -131,6 +131,43 @@ def _cmd_diff(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_snapshot(args: argparse.Namespace) -> int:
+    from asm.snapshot import snapshot
+    try:
+        result = snapshot(args.root, args.config, revision=args.revision, evidence=args.evidence)
+        if args.format == "json":
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+        else:
+            scope = result["scope"]
+            print(f"ASM application snapshot: {scope['app']} ({scope['profile']})")
+            print(f"  revision: {scope['revision']}")
+            print(f"  semantic fingerprint: {result['semantic_fingerprint']}")
+            for owner, formula in result["formula"].items():
+                print(f"  {owner}: {formula}")
+            for gap in result["coverage"]:
+                if gap["status"] == "unknown":
+                    print(f"  UNKNOWN {gap.get('subject', scope['app'])}: {gap['area']} / {gap['reason']}")
+        if args.fail_on_incomplete and any(c["status"] == "unknown" for c in result["coverage"]):
+            return EXIT_INCOMPLETE
+        return 0
+    except (ValueError, OSError, TypeError, KeyError, RecursionError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+
+def _cmd_compare(args: argparse.Namespace) -> int:
+    from asm.snapshot import compare_snapshots, load_policy, read_snapshot, render_comparison
+    try:
+        base, head = read_snapshot(args.base), read_snapshot(args.head)
+        policy = load_policy(args.policy) if args.policy else None
+        result = compare_snapshots(base, head, policy, fail_on_drift=args.fail_on_drift)
+        print(json.dumps(result, indent=2, ensure_ascii=False) if args.format == "json" else render_comparison(result))
+        return result["exit_code"]
+    except (ValueError, OSError, TypeError, KeyError, RecursionError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="asm", description="Agentic Structural Model — extract structural identity from agent code.")
     sub = p.add_subparsers(dest="command", required=True)
@@ -154,6 +191,23 @@ def build_parser() -> argparse.ArgumentParser:
     pd.add_argument("--format", choices=["text", "json"], default="text")
     pd.add_argument("--root", help=ROOT_HELP)
     pd.set_defaults(func=_cmd_diff)
+
+    ps = sub.add_parser("snapshot", help="snapshot one explicitly configured LangChain-family application")
+    ps.add_argument("--root", required=True, help="project source root (read only; target Python is never imported)")
+    ps.add_argument("--config", required=True, help="application configuration in TOML or JSON")
+    ps.add_argument("--revision", help="revision label; a verified Python-source digest is always recorded")
+    ps.add_argument("--evidence", action="append", default=[], help="optional scoped inventory/test evidence JSON (repeatable)")
+    ps.add_argument("--format", choices=["json", "text"], default="json")
+    ps.add_argument("--fail-on-incomplete", action="store_true", help="exit 3 if any coverage area is unknown")
+    ps.set_defaults(func=_cmd_snapshot)
+
+    pc = sub.add_parser("compare", help="compare versioned application snapshots and evaluate policy on the head")
+    pc.add_argument("base", help="baseline snapshot JSON")
+    pc.add_argument("head", help="candidate snapshot JSON")
+    pc.add_argument("--policy", help="trusted policy TOML or JSON, evaluated independently on the head")
+    pc.add_argument("--format", choices=["text", "json"], default="text")
+    pc.add_argument("--fail-on-drift", action="store_true", help="exit 2 for known structural drift, 3 for unresolved comparison")
+    pc.set_defaults(func=_cmd_compare)
 
     return p
 

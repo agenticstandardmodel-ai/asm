@@ -1,0 +1,23 @@
+schema_version = "1"
+
+[[checks]]
+id = "approval-configured"
+subject = "application-tracker:tracker:tool:track_application"
+predicate = "requires_approval"
+object = "application-tracker:tracker:tool:track_application"
+kind = "declared"
+
+[[checks]]
+id = "record-write-in-source"
+subject = "application-tracker:tracker:tool:track_application"
+predicate = "may_write"
+object = "application-tracker:target:application_record"
+kind = "declared"
+
+[[checks]]
+id = "host-matched-decision"
+subject = "application-tracker:host:local"
+predicate = "host_returns_decision"
+object = "application-tracker:tracker:tool:track_application"
+kind = "observed"
+scenario_id = "approval-demo"

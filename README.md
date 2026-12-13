@@ -10,6 +10,35 @@
 
 An agent's tool list can describe read-only access while its harness also supplies filesystem writes, code execution, or delegation. ASM makes the recognized structure inspectable. It does not execute the target agent, import its framework, or call a model. No model API key is needed for analysis.
 
+## Next release: application structural tests
+
+This branch prepares **0.3.0rc1**. Its new `asm snapshot` and `asm compare`
+commands analyze explicitly configured applications across **LangChain,
+LangGraph, and Deep Agents**. They compare a versioned graph of tools, approval
+rules, delegation, routing, backends, and named state targets. The formula remains
+the readable summary; graph relationships can change even when it does not.
+
+Source facts, deployment inventory, and controlled-test observations remain
+separate. Required missing or mismatched evidence produces **UNKNOWN**, while a
+supported contradiction produces **FAIL**. A passing gate configuration cannot
+stand in for a functioning host or a successful record write.
+
+Try the candidate from this checkout with no framework or model key:
+
+```bash
+python -m pip install .
+python examples/snapshot_demo.py
+```
+
+The demo keeps the tool and gate, removes one record write, and shows the three
+independent findings. The candidate is not published to PyPI by ordinary PRs or
+pushes. The published 0.2 commands below retain their behavior.
+
+[Application snapshot guide](docs/APPLICATION_SNAPSHOTS.md) ·
+[Engineering decisions](docs/RELEASE_0_3_PLAN.md) ·
+[Tested framework versions](docs/framework-compatibility.md) ·
+[Held-out evaluation](docs/heldout-evaluation.md)
+
 ## Install
 
 Use Python **3.10 or later** in a virtual environment:

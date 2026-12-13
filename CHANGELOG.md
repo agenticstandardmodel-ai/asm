@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.3.0rc1 (release candidate, December 13, 2026)
+
+Add application snapshots and cross-revision graph comparison for Python
+LangChain-family applications. Existing `extract`, `diff` and their legacy
+Python APIs retain their behavior.
+
+- Select explicit application entry symbols and stable component IDs through
+  data-only TOML/JSON configuration, rather than taking the first constructor.
+- Add a versioned graph with typed tool registration, approval, routing,
+  delegation, backend and exact configured-target write relationships. Reuse
+  the static loader, classifier and ASM formula vocabulary.
+- Add qualified-import recognition for selected LangChain, native LangGraph
+  and Deep Agents patterns; report dynamic construction, middleware, opaque
+  effects and implicit harness defaults as unknown.
+- Preserve canonical structural identity across source moves and import aliases.
+  Formula projection and graph identity exclude evidence locations and runtime
+  observations; control-path attributes retain meaningful ordering.
+- Import strictly typed inventory/test attestations bound to application,
+  revision, profile, source, configuration, dependency manifests and adapter.
+  Stale evidence contributes no determined facts; matching conflicts are unknown.
+- Add `asm snapshot` and `asm compare`, independent head-policy evaluation,
+  per-check pass/fail/unknown, and exits 0/1/2/3. Distinguish confirmed structural
+  changes from apparent differences caused by lost coverage.
+- Add frozen F00-F05 controls, an installed-wheel acceptance runner using a real
+  local LangChain fixture, a pinned three-framework approval pilot, an independent
+  held-out public application evaluation, and a one-command source-only demo.
+- Add `tomli` only on Python 3.10 for TOML configuration. Framework dependencies
+  remain optional and are not required for static analysis.
+
+This candidate does not claim arbitrary Python effect inference, comprehensive
+framework coverage, runtime permission enforcement, or security certification.
+See [the application guide](docs/APPLICATION_SNAPSHOTS.md) and
+[release plan](docs/RELEASE_0_3_PLAN.md).
+
 ## 0.2.0 (December 11, 2026)
 
 Multi-file LangChain support with explicit coverage reporting. Formulas for

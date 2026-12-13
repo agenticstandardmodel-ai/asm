@@ -1,5 +1,9 @@
 # CLI reference
 
+For the new 0.3 release-candidate `asm snapshot` and `asm compare` commands, see
+[Application snapshots and revision comparison](APPLICATION_SNAPSHOTS.md).
+The `extract` and `diff` commands documented below keep their existing behavior.
+
 The `asm` command is installed by `python -m pip install agentic-structural-model`. These commands describe v0.2.0. `--root`, `--fail-on-incomplete`, and `diff --format json` were added in 0.2.0 and are not in v0.1.1. `python -m asm.cli` is an alternative using the active Python interpreter.
 
 ```text

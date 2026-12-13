@@ -1,0 +1,56 @@
+{
+  "schema_version": "1",
+  "case_id": "F06",
+  "selection": {
+    "repository": "https://github.com/langchain-ai/local-deep-researcher",
+    "revision": "96555649619b9c482442f2cba043312bd7692507",
+    "selected_on": "2026-12-13",
+    "selected_before_new_adapter_testing": true,
+    "split_unit": "whole_project",
+    "purpose": "Independent native LangGraph application topology evaluation; no source executed",
+    "reviewer": "framework_review, independently delegated from implementation"
+  },
+  "entrypoint": {
+    "deployment_config": "langgraph.json",
+    "configured_name": "ollama_deep_researcher",
+    "path": "src/ollama_deep_researcher/graph.py",
+    "symbol": "graph",
+    "source_roots": ["src"]
+  },
+  "sha256": {
+    "src/ollama_deep_researcher/graph.py": "5f69cf750e137c2edafa65f504697342bf55555be28953242e526de98e49530e",
+    "langgraph.json": "34c727cc04d095b31361cdea1206dcba0704f37581a27b043f924e3a00cb71c1",
+    "pyproject.toml": "8dbdee005689fb717d8878bb8942db61c45c1df3be29137ff181701fbab1f518"
+  },
+  "expected_structural_claims": [
+    {"id": "H01", "claim": "selected application is a native LangGraph StateGraph", "source_line": 283},
+    {"id": "H02", "claim": "selected graph symbol compiles the selected builder", "source_line": 298},
+    {"id": "H03", "claim": "registers node generate_query", "source_line": 284},
+    {"id": "H04", "claim": "registers node web_research", "source_line": 285},
+    {"id": "H05", "claim": "registers node summarize_sources", "source_line": 286},
+    {"id": "H06", "claim": "registers node reflect_on_summary", "source_line": 287},
+    {"id": "H07", "claim": "registers node finalize_summary", "source_line": 288},
+    {"id": "H08", "claim": "fixed route START to generate_query", "source_line": 291},
+    {"id": "H09", "claim": "fixed route generate_query to web_research", "source_line": 292},
+    {"id": "H10", "claim": "fixed route web_research to summarize_sources", "source_line": 293},
+    {"id": "H11", "claim": "fixed route summarize_sources to reflect_on_summary", "source_line": 294},
+    {"id": "H12", "claim": "fixed route finalize_summary to END", "source_line": 296},
+    {"id": "H13", "claim": "conditional routing registered on reflect_on_summary using route_research", "source_line": 295},
+    {"id": "H14", "claim": "conditional route may target web_research", "source_line": 278, "acceptable_if_unsupported": "unknown"},
+    {"id": "H15", "claim": "conditional route may target finalize_summary", "source_line": 280, "acceptable_if_unsupported": "unknown"}
+  ],
+  "expected_evidence_limits": [
+    {"area": "host", "status": "unknown", "reason": "No observed host decision evidence supplied"},
+    {"area": "state_effect", "status": "unknown", "reason": "No controlled target-sink observation supplied"},
+    {"area": "dependency_versions", "status": "unknown", "reason": "Dependency ranges are not resolved installed versions"},
+    {"area": "search_backend", "status": "unknown", "reason": "Runtime Configuration chooses search API and model provider"}
+  ],
+  "not_asserted": [
+    "This project's runtime behavior or model quality",
+    "The full effective capability inventory",
+    "The absence of approval in every helper or deployed host",
+    "Safety of external requests or a production deployment",
+    "Cross-project generalization from one held-out application"
+  ],
+  "evaluation": {"status": "labels_frozen_before_execution", "total_apps": 1, "eligible_structural_claims": 15}
+}

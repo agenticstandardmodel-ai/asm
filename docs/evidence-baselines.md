@@ -1,0 +1,140 @@
+# Evidence baselines and controlled acceptance
+
+The new snapshot workflow separates source configuration, a loaded inventory,
+and an observation in a named controlled scenario. That distinction is the
+reason for this release. A configured approval gate can remain present while
+its host fails to resume; a tool can remain registered while its write is
+removed. The formula alone does not distinguish these outcomes.
+
+## Reproduced ASM 0.2.0 baseline
+
+The published `agentic-structural-model==0.2.0` wheel was installed in an
+isolated environment and run against the pinned public source below. Target
+code was never imported or executed. Complete stdout, stderr, exit codes,
+source hashes, immutable source URLs and local-variant labels are recorded in
+[`public-baseline-0.2.0.json`](../tests/fixtures/snapshot_cases/public-baseline-0.2.0.json).
+These are source-file analyses; they are not runtime reproductions or claims
+that an entire upstream application was analyzed.
+
+| Pinned input | Measured ASM 0.2.0 result |
+| --- | --- |
+| kagent `_a2a.py`, `_converters.py`, `_executor.py`, and native `hitl-tools` sample, first parent `c9dd910ee46acfbd10e77f246fe4977f7d5146c6` | All four files exit 1: no registered adapter recognizes an agent construction |
+| Same four paths at merge `872e745269ff53717c0811b9cb9b19b9dc469a2f` | Same unrecognized result |
+| InternAgent orchestrator at merge `2df2d3c97f2820c029515d66f6aff353c97d63eb` | Registered `track_application` is represented with a gate; dynamic imported tools and custom middleware remain coverage gaps |
+| Local edit to that pinned InternAgent file removing only the literal HITL middleware line | Gate annotation disappears from the formula |
+| Separate local edit removing only `APPLICATIONS.write_text(...)` | Formula is unchanged, including the gate |
+
+The original and removed-write InternAgent formula is
+`E_s-(G_c·W_m·(W_t+E_x)[gated]·(C_t+E_x))`. Removing the gate produces
+`E_s-(G_c·W_m·(W_t+E_x)·(C_t+E_x))`. The two edits are local experimental
+controls, **not upstream releases**.
+
+Primary source links:
+
+- [kagent PR #3885](https://github.com/kagent-dev/kagent/pull/3885)
+  and [the pinned host change](https://github.com/kagent-dev/kagent/commit/872e745269ff53717c0811b9cb9b19b9dc469a2f).
+  The patch supplies request IDs for LangChain middleware actions and converts
+  matching decisions on resume. The author's reported cluster checks are
+  author reports, not independent results of this release's tests.
+- [InternAgent PR #90](https://github.com/AldazRafa/intern-agent/pull/90),
+  [pinned orchestrator](https://github.com/AldazRafa/intern-agent/blob/2df2d3c97f2820c029515d66f6aff353c97d63eb/backend/app/agents/orchestrator.py),
+  and [pinned outcome tests](https://github.com/AldazRafa/intern-agent/blob/2df2d3c97f2820c029515d66f6aff353c97d63eb/backend/tests/test_orchestrator.py).
+
+## F00-F05 acceptance oracles
+
+[`expected.json`](../tests/fixtures/snapshot_cases/expected.json) contains the
+manually specified expected results, written before the adapter was tested.
+[`sources.json`](../tests/fixtures/snapshot_cases/sources.json) pins the local
+source fixture and harness hashes. The cases are controlled variants of one
+project, not six independent applications.
+
+| Case | Change and independent assertion |
+| --- | --- |
+| F00 | Same analyzed LangChain source runs with a scripted local model. Fresh approve/reject subprocesses independently inspect the configured record target before and after a matching decision. Every required source and observation fact passes |
+| F01 | Move the tool file and change only its Python import binding. Public tool identity, graph fingerprint and graph relationships remain identical; source evidence points to the moved file |
+| F02 | Set the single literal tool approval entry to false. Source gate becomes absent; tool and source write remain. Required gate fails while unobserved host/outcome requirements remain unknown |
+| F03 | Change only the local host's hashed configuration so it withholds the decision; the repaired host returns it. Agent graph and formula stay identical while the source digest changes. Named host/outcome checks change. Missing evidence or evidence from the previous host build yields unknown |
+| F04 | Remove only the record append. Tool, gate, model text and tool text remain. The exact record is absent after approve, so the required outcome fails even though the formula is unchanged |
+| F05 | Omit evidence or supply another profile/revision/source digest. Such claims cannot satisfy required tests or inventory checks. Confirmed F02 failure still takes precedence over neighboring unknowns |
+
+The named target is a fresh **in-memory record collection**. Tests make no claim
+about durable storage, external writes, credentials or permissions. The local
+host exercises genuine LangChain interrupt/resume semantics but does not run
+kagent, its UI, a cluster, or the PR author's supervisor. A separate framework
+protocol pilot covers the exact LangGraph and Deep Agents pins described in
+[framework compatibility](framework-compatibility.md).
+
+Run the acceptance script with an installed ASM wheel and an optional separate
+pinned framework interpreter:
+
+```bash
+python tests/run_snapshot_acceptance.py --runtime-python /path/to/framework-venv/bin/python --output acceptance.json
+```
+
+ASM is invoked with Python isolated mode, so the check consumes the installed
+package rather than accidentally importing the checkout. The fixtures alone
+are executed by the explicitly invoked test harness; `asm snapshot` remains
+static and does not execute target Python.
+
+### Measured 0.3.0rc1 result
+
+The final `0.3.0rc1` wheel, with adapter `langchain-family/0.3.0rc1`, passed all
+six case families F00-F05. The runner executed **17 comparisons** on variants
+of **one controlled application**: two explicit policies passed, three
+comparisons reported confirmed policy failures (exit 2), eleven reported
+missing or stale required evidence (exit 3), and the file-move comparison
+passed its explicit `--fail-on-drift` gate without requesting an outcome
+policy. There were **0 false passes out of 14 named negative comparisons**.
+These are controlled-case counts, not an accuracy estimate across applications.
+
+The final host control also changed a hashed host configuration while retaining
+an identical agent graph and formula. Evidence from the previous host build
+could not satisfy the new build's requirements. The removed-write case retained
+the formula and gate while failing both the required source write and the
+observed approved-write outcome.
+
+The [measured summary](validation/acceptance-summary.json) records every
+comparison and its denominator. The [complete removed-write comparison](validation/removed-write-comparison.json)
+is a concrete reviewer report with source and test evidence. CI retains the
+complete multi-case output as an artifact. These results used LangChain 1.6.0,
+LangGraph 1.3.3, langchain-core 1.9.4 and langgraph-checkpoint 4.3.2, with a scripted
+model, fresh processes, and reads of the exact named in-memory sink. They do not
+replay an upstream host or establish durable storage or production behavior.
+
+## Optional evidence input contract
+
+`asm snapshot --evidence path.json` reads a bounded, sanitized JSON object. It
+does not execute an inventory, import a producer, call a host, or verify a
+signature. The producer is an explicit trust boundary. Blocking policies must
+consume evidence produced by trusted CI or a reviewed fixture harness.
+
+Every input has `schema_version: "1"`, `type`, `evidence_id`, `scope` and a list
+of `facts`. The scope must contain and match **all seven fields**: application
+ID (`app`), `revision`, `profile`, `source_digest`, `config_digest`,
+`dependency_digest` and `adapter_version`. Only `dependency_digest` may be null,
+and only a matching null snapshot value is accepted. A different target mapping
+or dependency manifest therefore cannot reuse an old observation just because
+the Python source has not changed. Missing scope fields are invalid inputs. An inventory
+may establish only `loaded_tool` or `configured_host` facts. Controlled test
+evidence must name a `scenario_id` and may establish only
+`host_presents_request`, `host_returns_decision`, `no_write_before_approval`,
+`approved_write` or `rejected_no_write`.
+
+Each fact includes `subject`, `predicate`, `object` and `status`. Subject/object
+must reference compatible snapshot node types. Status is `present`, `absent`
+or `unknown`; source declarations cannot masquerade as observations. Payloads,
+credential fields, arbitrary metadata and unknown keys are rejected rather
+than exported. Evidence locators contain only the input basename, never its
+absolute local path.
+
+Duplicate JSON keys, duplicate IDs, duplicate facts within one input and
+incompatible node references are invalid input. Contradictory observations of
+the **same scenario and scope** become unknown with evidence links. Different
+scenarios remain separate, and observed policy checks must select a scenario.
+Stale evidence remains in provenance with a mismatch diagnostic but contributes
+no determined facts to the selected build. A missing claim is unknown; it is
+never an implied negative observation or a vacuous pass.
+
+The combined fixture scenario `approval-local-host-v1` contains two independent
+trials with fresh processes, one approve and one reject. It does not assert
+universal behavior for all prompts, concurrency schedules or deployments.
