@@ -16,7 +16,7 @@ provides:
 * :mod:`asm.elements` — the twenty-element candidate inventory (symbol,
   name, period/dependency-depth, group).
 * :mod:`asm.formula` — a structural-formula AST (bonds, operation/substrate
-  couplings, containment scopes, gates) plus a notation serializer matching
+  couplings, containment scopes, coupling motifs) plus a notation serializer matching
   the paper's condensed notation, e.g.::
 
       E_s-(G_c·W_m·(R_t+E_x)·(C_t+E_x))
@@ -52,6 +52,7 @@ from asm.formula import (
     Formula,
     Bond,
     Coupling,
+    Motifs,
     Containment,
     Gated,
     Leaf,
@@ -69,6 +70,7 @@ __all__ = [
     "Formula",
     "Bond",
     "Coupling",
+    "Motifs",
     "Containment",
     "Gated",
     "Leaf",
@@ -80,8 +82,12 @@ __all__ = [
     "StructuralGraph",
 ]
 
-__version__ = "0.3.0rc4"
+__version__ = "0.3.0rc5"
 
 from asm.agents import AgentAnalysis, AgentDefinition, analyze_agents
 
 __all__ += ["AgentAnalysis", "AgentDefinition", "analyze_agents"]
+
+from asm.equivalence import StructuralComparison, compare_agent_structures
+
+__all__ += ["StructuralComparison", "compare_agent_structures"]

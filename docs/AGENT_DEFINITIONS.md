@@ -5,7 +5,7 @@ substrates, retention, boundaries and delegation. An application can contain
 several agents, several alternative definitions of the same role, and ordinary
 software that is not an agent.
 
-The **0.3.0rc4 candidate** adds `asm agents` and `analyze_agents()` to analyze
+The **0.3.0rc5 candidate** extends `asm agents` and `analyze_agents()` to analyze
 agent definitions directly. A factory's required configuration, a missing UI,
 or an unconfigured host does not erase a recognized agent core. Formula coverage
 still records unresolved tool bindings, middleware and other structural fields.
@@ -33,9 +33,11 @@ asm agents path/to/agent.py --root path/to/source --select build_agent
 Qualified constructors currently recognized are LangChain `create_agent`,
 LangGraph `create_react_agent`, and standard Deep Agents `create_deep_agent`,
 including their supported factory-module exports. A similarly named local
-function does not establish a framework contract. Native `StateGraph` actions
-and Managed Deep Agents `define_deep_agent` need separate agent-core analysis;
-this command does not infer cognition from an `Agent` class name or a graph node.
+function does not establish a framework contract. Native `StateGraph` recognition
+requires import-verified chat-model tool binding, a message-state round trip and
+a model/tool feedback route. A workflow or utility model call alone does not
+qualify. Managed Deep Agents `define_deep_agent` remains unsupported; this command
+does not infer cognition from an `Agent` class name or a graph node.
 
 ## Definitions, alternatives and children
 
@@ -79,6 +81,21 @@ that core. Unknown fields stay in diagnostics rather than being represented as
 empty inventories. Standard framework response conventions are not observations
 of runtime communication. A configured gate is not evidence of enforcement.
 
+One resolved callable can own several supported effects. `capability_basis`
+contains one row per operation/substrate pair for that callable, with separate
+source sites and branch conditions. `invocation_group` ties them to the same
+tool registration; two effects do not become two model actions. Exact imported
+`pathlib` receivers support `read_text`, `read_bytes`, `write_text`, `write_bytes`
+and `unlink`. Loops, generators, exceptions, opaque calls, custom path types and
+other operations retain explicit gaps. A literal no-op has no external-effect
+coupling. A descriptive formatted response does not prove the write its text
+describes; possible formatting behavior remains unknown.
+
+The [closure contract](TOOL_BINDINGS.md) covers bounded returned callables and
+tuple unpacking. `tool_references[].binding` records factory, return, callable,
+capture and configuration witnesses. Resolved callable ownership does not prove
+that the callable's opaque dependencies implement a read or write.
+
 The new identities use `kind="declared"`. They include explicit configured
 gates and the documented constructor-model convention for parent response.
 Default Deep Agents workflow state and operation inventories require supported
@@ -91,6 +108,48 @@ Deep Agents' effective defaults can depend on its version, model profile and
 middleware. A backend kind alone does not establish that every default read,
 write or execution tool is exposed. The new analysis preserves those gaps rather
 than copying the legacy extractor's blanket default-tool assumptions.
+
+## Select a literal configuration
+
+Pass a JSON object mapping parameter names to values for one selected lexical
+factory or method. ASM follows supported constant conditions and literal
+dictionary lookup without executing any configuration code, reading environment
+variables or supplying runtime services.
+
+```bash
+asm agents examples/configurable_agent.py --select build_agent --bindings examples/agent_config_read.json
+asm agents examples/configurable_agent.py --select build_agent --bindings examples/agent_config_write.json --format json
+```
+
+```python
+analysis = analyze_agents("examples/configurable_agent.py", select="build_agent",
+                          bindings={"config": {"write": True, "approval": True}})
+```
+
+`configuration` records the supplied values and hashed evidence. Missing keys
+remain unknown. With no bindings, parameters and defaults remain unbound; source
+alternatives are not combined into an invented union of capabilities. A supplied
+configuration is a source-analysis scenario, not a claim about a deployed host.
+The input is limited to 64 KiB of finite JSON values. Do not supply credentials;
+values are included in the report. This slice does not expand version/model
+profiles, permissions, middleware-added capabilities or external config loaders.
+
+## Compare supported structure
+
+```python
+from asm.equivalence import compare_agent_structures
+
+comparison = compare_agent_structures(before.definitions[0], after.definitions[0])
+print(comparison.to_dict())
+```
+
+Comparison uses exact attributed graph isomorphism independently of file paths,
+definition names, tool names and independent declaration ordering. It retains
+operation/substrate pairs, multiplicity, same-tool effect grouping, boundaries,
+gates and delegation. `known_structure_equal` describes the supported projection.
+`status` remains `unknown` when coverage, conditions, configuration or applicable
+motifs are unresolved, even if the projection matches. Provenance IDs still
+locate evidence; they are not canonical architecture identities.
 
 ## Python API
 
@@ -159,4 +218,5 @@ The legacy commands retain their behavior for compatibility. Application
 snapshots retain strict entrypoint semantics. The agent command supplies a
 different analysis scope, so application host evidence is not a prerequisite
 for an agent formula. See the [agent-level evaluation](AGENT_FORMULA_EVALUATION.md)
-for measured coverage and remaining capability-resolution work.
+for the preserved rc4 baseline, and the [milestone report](AGENT_FORMULA_MILESTONE.md)
+for current measurements and remaining capability-resolution work.

@@ -28,7 +28,7 @@ from typing import Optional
 
 import networkx as nx
 
-from asm.formula import Node, Leaf, Coupling, Gated, Containment, Bond
+from asm.formula import Node, Leaf, Coupling, Motifs, Gated, Containment, Bond
 from asm.identity import StructuralIdentity, Composite
 
 
@@ -90,14 +90,23 @@ class StructuralGraph:
                 substrate=node.substrate,
                 composite=composite,
                 is_root=False,
+                # Compatibility marker: False means no positive annotation,
+                # not a proved absence of a gate. The nullable motif carries
+                # that distinction explicitly in the JSON graph.
                 gated=False,
+                motifs={"propagation": None, "gating": None, "reversibility": None},
             )
             return nid
 
-        if isinstance(node, Gated):
+        if isinstance(node, Motifs):
             inner_id = self._walk(node.child, composite, node_id)
-            self.g.nodes[inner_id]["gated"] = True
+            self.g.nodes[inner_id]["motifs"] = node.to_dict()
+            self.g.nodes[inner_id]["gated"] = node.gating == "gated"
             return inner_id
+
+        if isinstance(node, Gated):
+            member_ids = self._walk_all(node, composite, node_id)
+            return member_ids[0] if member_ids else node_id("gate")
 
         if isinstance(node, Containment):
             # A Containment doesn't introduce its own graph node; each of
@@ -132,6 +141,12 @@ class StructuralGraph:
         edge from E_s at all: present in the export, but visually and
         structurally disconnected from the identity it belongs to.
         """
+        if isinstance(node, Gated):
+            ids = self._walk_all(node.child, composite, node_id)
+            for mid in ids:
+                self.g.nodes[mid]["gated"] = True
+                self.g.nodes[mid].setdefault("motifs", {})["gating"] = "gated"
+            return ids
         if isinstance(node, Containment):
             ids: list[str] = []
             for child in node.children:

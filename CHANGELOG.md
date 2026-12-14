@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.3.0rc5 (release candidate, December 14, 2026)
+
+Recover more of each underlying agent while preserving the distinction between
+source witnesses, configuration, heuristic suggestions and unresolved behavior.
+
+- Recover multiple supported filesystem effects from one callable. Preserve
+  per-site conditions, source witnesses, owner and shared invocation/gate scope.
+  InternAgent's conditional tracker read and write are separate couplings.
+- Resolve bounded scalar and tuple-returned tool closures, including GPT
+  Researcher's two callable definitions registered at three ownership sites.
+  Opaque research effects and captured configuration remain explicit unknowns.
+- Recognize bounded native LangGraph model/tool feedback cores from verified
+  model binding, message-state updates, routing and dispatch evidence. A graph
+  class or ordinary model call alone does not establish an agent.
+- Add literal `bindings=` / `asm agents --bindings` for one selected factory or
+  method, with supplied-configuration evidence and branch-dependent inventories.
+- Reconcile structural motifs with the manuscript. Add explicit propagation,
+  gating and write-reversibility notation without treating omitted tags as
+  defaults. Gate requirements distinguish unknown from explicitly ungated.
+- Add structural comparison independent of source names and ordering, retaining
+  ownership, multiplicity and delegation. Open coverage prevents an equivalence
+  certificate even when the supported projections match.
+- Preserve the twenty-element provisional inventory and the legacy extract,
+  diff, snapshot and compare source-adapter contracts. Add a conformance matrix,
+  focused negative/refactor controls and pinned public results including failures.
+
+This candidate does not publish a package or prove runtime effects. Managed
+Deep Agents, arbitrary dynamic tool factories, profile-specific harness defaults,
+native late-bound delegation and automatic propagation/reversal derivation
+remain unresolved. See [the milestone report](docs/AGENT_FORMULA_MILESTONE.md).
+
 ## 0.3.0rc4 (release candidate, December 13, 2026)
 
 Make formulas for the underlying agents the primary analysis unit. Preserve the

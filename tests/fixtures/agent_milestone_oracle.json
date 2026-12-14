@@ -1,0 +1,35 @@
+{
+  "schema_version": "1",
+  "basis": "manual source review of pinned development cases before final installed-wheel replay",
+  "held_out": false,
+  "manifest": "tests/fixtures/agent_projects_manifest.json",
+  "rules": [
+    "Only source_effect capability rows count as recovered operation/substrate effects.",
+    "Resolving a callable is separate from resolving its architectural effects.",
+    "Unknown motif, inventory or configuration coverage cannot support an absence claim.",
+    "The source definition is the denominator; unsupported scopes do not imply zero agents."
+  ],
+  "scopes": [
+    {"project": "internagent", "scope": "copilot", "standard_sites": 1, "native_sites": 0, "definitions": 1,
+     "expected_exact_effects": [{"tool": "track_application", "operation": "R_t", "substrate": "F_s", "conditional": true, "configured_gate": true}, {"tool": "track_application", "operation": "W_t", "substrate": "F_s", "conditional": true, "configured_gate": true}],
+     "expect_complete": false, "unresolved": ["dynamic MCP inventory", "middleware", "checkpointer retention", "mkdir and opaque effects", "propagation and reversal"]},
+    {"project": "deer-flow", "scope": "lead", "standard_sites": 2, "native_sites": 0, "definitions": 2, "expected_exact_effects": [], "expect_complete": false,
+     "unresolved": ["dynamic conditional tool inventory", "middleware", "runtime configuration"]},
+    {"project": "deer-flow", "scope": "subagent", "standard_sites": 1, "native_sites": 0, "definitions": 1, "expected_exact_effects": [], "expect_complete": false,
+     "unresolved": ["dynamic child tools", "runtime configuration"]},
+    {"project": "deer-flow", "scope": "sdk_factory", "standard_sites": 1, "native_sites": 0, "definitions": 1, "expected_exact_effects": [], "expect_complete": false,
+     "unresolved": ["factory parameters", "dynamic inventory"]},
+    {"project": "deer-flow", "scope": "embedded_client", "standard_sites": 1, "native_sites": 0, "definitions": 1, "expected_exact_effects": [], "expect_complete": false,
+     "unresolved": ["instance configuration", "dynamic inventory"]},
+    {"project": "gpt-researcher", "scope": "deep-agent", "standard_sites": 1, "native_sites": 0, "definitions": 1, "expected_exact_effects": [], "resolved_tool_occurrences": 3, "resolved_distinct_callables": 2,
+     "expect_complete": false, "unresolved": ["opaque research effects", "closure task source and cost tracker", "Deep Agents version and model profiles"]},
+    {"project": "gpt-researcher", "scope": "native-chief-editor", "standard_sites": 0, "native_sites": 0, "definitions": 0, "expected_exact_effects": [], "expect_complete": false,
+     "unresolved": ["method-based agent and workflow ownership"]},
+    {"project": "open-swe", "scope": "managed-agent", "standard_sites": 0, "native_sites": 0, "definitions": 0, "expected_exact_effects": [], "expect_complete": false,
+     "unresolved": ["managed define_deep_agent contract"]},
+    {"project": "kagent", "scope": "hitl-agent", "standard_sites": 0, "native_sites": 1, "native_lines": [167], "definitions": 1, "expected_exact_effects": [], "expect_complete": false,
+     "unresolved": ["custom approval enforcement", "datetime effects", "formatted no-op return", "checkpointer retention"], "forbid_source_proven_write": true},
+    {"project": "open-deep-research", "scope": "native-research-agents", "standard_sites": 0, "native_sites": 2, "native_lines": [353, 589], "definitions": 2, "expected_exact_effects": [], "expect_complete": false,
+     "unresolved": ["dynamic tool and schema dispatch", "late-bound native delegation", "model configuration", "runtime routes"], "excluded_workflow_line": 701}
+  ]
+}

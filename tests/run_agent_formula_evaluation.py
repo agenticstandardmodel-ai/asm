@@ -25,11 +25,13 @@ MANIFEST = PROJECT_ROOT / "tests/fixtures/agent_projects_manifest.json"
 
 def probe(python):
     script = """
-import hashlib,importlib,importlib.metadata,json,pathlib
+import hashlib,importlib,importlib.util,importlib.metadata,json,pathlib
 names=['asm.agents','asm.cli','asm.snapshot.source','asm.snapshot.model',
        'asm.extraction.references','asm.extraction.adapters.common',
        'asm.extraction.capability','asm.formula','asm.elements','asm.identity',
-       'asm.boundary','asm.graph']
+       'asm.boundary','asm.graph','asm.source_effects','asm.tool_bindings',
+       'asm.configuration','asm.native','asm.equivalence']
+names=[name for name in names if importlib.util.find_spec(name) is not None]
 hashes={name:hashlib.sha256(pathlib.Path(importlib.import_module(name).__file__).read_bytes()).hexdigest()
         for name in names}
 print(json.dumps({'version':importlib.metadata.version('agentic-structural-model'),

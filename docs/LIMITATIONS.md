@@ -1,14 +1,15 @@
 # Framework coverage and limitations
 
-The **0.3.0rc4 candidate** adds a distinct [agent-definition path](AGENT_DEFINITIONS.md).
+The **0.3.0rc5 candidate** provides a distinct [agent-definition path](AGENT_DEFINITIONS.md).
 It enumerates import-verified standard constructors in one selected Python file,
 including parameterized factories and methods. It preserves source alternatives,
 supported child composition, partial formulas and unresolved references. It does
-not discover every agent in a repository, establish runtime reachability or
-derive native custom LangGraph and Managed Deep Agents cores. Source declarations
+not discover every agent in a repository or establish runtime reachability.
+Bounded native LangGraph model/tool feedback cores are recognized; arbitrary
+custom graphs and Managed Deep Agents cores remain unresolved. Source declarations
 use `kind="declared"`; heuristic capability classifications retain review
 metadata, and profile-dependent defaults remain unresolved. The
-[per-agent evaluation](AGENT_FORMULA_EVALUATION.md) reports formula content and
+[per-agent evaluation](AGENT_FORMULA_MILESTONE.md) reports formula content and
 completeness separately.
 
 The `extract` and `diff` limitations below describe the legacy path, which is
@@ -88,6 +89,13 @@ Delegations, input boundaries, metadata, service identity, and credentials are n
 
 A formula says what the adapter represents, not what happened in a run. A sandbox label is not evidence of isolation. A gate is not evidence that approval was required or obtained. Requirements can pass because a relevant coupling is absent from the model; `Gate` and `Contained` also pass when there are no matching couplings at all.
 
-The model does not encode the sensitivity of data, the reversibility or consequences of an action, authority, provenance verification, or a bill of materials. These need deployment semantics and evidence outside the current structural layer.
+The model does not establish data sensitivity, authority, provenance verification,
+observed consequences, or a bill of materials. Section 4's propagation, gating
+and write-reversibility motifs are structural and now have explicit
+[`Motifs` notation](NOTATION.md#coupling-motifs), graph attributes and renderers.
+Source analysis does not automatically derive propagation or reversibility.
+Omitted annotations remain unexamined, and a configured gate does not establish
+runtime enforcement. The [conformance matrix](THEORY_CONFORMANCE.md) distinguishes
+representation support from extraction evidence and unresolved theory questions.
 
 Report a discrepancy with minimal source, ASM/framework versions, expected structure with reasoning, and actual output including diagnostics. See [contribution guidance](../CONTRIBUTING.md).
