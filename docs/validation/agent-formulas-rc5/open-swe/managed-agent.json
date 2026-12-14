@@ -1,0 +1,29 @@
+{
+  "coverage": {
+    "complete": false,
+    "diagnostics": [
+      {
+        "composite": "agent",
+        "expression": "define_deep_agent",
+        "file": "agent.py",
+        "kind": "unmodeled",
+        "line": 402,
+        "reason": "UNSUPPORTED_AGENT_CONSTRUCTION",
+        "subject": "constructor"
+      },
+      {
+        "composite": "<module>",
+        "expression": "agent.py",
+        "file": "agent.py",
+        "kind": "unresolved",
+        "line": 1,
+        "reason": "NO_IMPORT_VERIFIED_AGENT_DEFINITIONS",
+        "subject": "constructor"
+      }
+    ]
+  },
+  "definitions": [],
+  "schema_version": "1",
+  "scope": "agent_definitions",
+  "source": "agent.py"
+}

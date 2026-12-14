@@ -1,0 +1,13 @@
+
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/test_native_audit.py __________________
+ImportError while importing test module '/workspace/scratch/d673a92a231e/asm/tests/test_native_audit.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests/test_native_audit.py:5: in <module>
+    from test_native_agents import SOURCE, composite, native, report
+E   ModuleNotFoundError: No module named 'test_native_agents'
+=========================== short test summary info ============================
+ERROR tests/test_native_audit.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.87s

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "<installed-python>",
+    "-I",
+    "-m",
+    "asm.cli",
+    "agents",
+    "<evaluation>/source/multi_agents/agents/orchestrator.py",
+    "--root",
+    "<evaluation>/source",
+    "--format",
+    "json",
+    "--fail-on-incomplete"
+  ],
+  "exit_code": 1,
+  "stderr": ""
+}

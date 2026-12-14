@@ -1,0 +1,38 @@
+{
+  "coverage": {
+    "complete": false,
+    "diagnostics": [
+      {
+        "composite": "ChiefEditorAgent._create_workflow",
+        "expression": "StateGraph",
+        "file": "multi_agents/agents/orchestrator.py",
+        "kind": "unmodeled",
+        "line": 66,
+        "reason": "UNSUPPORTED_AGENT_CONSTRUCTION",
+        "subject": "constructor"
+      },
+      {
+        "composite": "ChiefEditorAgent.run_research_task",
+        "expression": "ainvoke",
+        "file": "multi_agents/agents/orchestrator.py",
+        "kind": "unmodeled",
+        "line": 171,
+        "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+        "subject": "constructor"
+      },
+      {
+        "composite": "<module>",
+        "expression": "multi_agents/agents/orchestrator.py",
+        "file": "multi_agents/agents/orchestrator.py",
+        "kind": "unresolved",
+        "line": 1,
+        "reason": "NO_IMPORT_VERIFIED_AGENT_DEFINITIONS",
+        "subject": "constructor"
+      }
+    ]
+  },
+  "definitions": [],
+  "schema_version": "1",
+  "scope": "agent_definitions",
+  "source": "multi_agents/agents/orchestrator.py"
+}

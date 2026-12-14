@@ -1,0 +1,128 @@
+running egg_info
+writing agentic_structural_model.egg-info/PKG-INFO
+writing dependency_links to agentic_structural_model.egg-info/dependency_links.txt
+writing entry points to agentic_structural_model.egg-info/entry_points.txt
+writing requirements to agentic_structural_model.egg-info/requires.txt
+writing top-level names to agentic_structural_model.egg-info/top_level.txt
+reading manifest file 'agentic_structural_model.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+writing manifest file 'agentic_structural_model.egg-info/SOURCES.txt'
+running bdist_wheel
+running build
+running build_py
+copying asm/equivalence.py -> build/lib/asm
+copying asm/native.py -> build/lib/asm
+copying asm/configuration.py -> build/lib/asm
+copying asm/agents.py -> build/lib/asm
+running egg_info
+writing agentic_structural_model.egg-info/PKG-INFO
+writing dependency_links to agentic_structural_model.egg-info/dependency_links.txt
+writing entry points to agentic_structural_model.egg-info/entry_points.txt
+writing requirements to agentic_structural_model.egg-info/requires.txt
+writing top-level names to agentic_structural_model.egg-info/top_level.txt
+reading manifest file 'agentic_structural_model.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+writing manifest file 'agentic_structural_model.egg-info/SOURCES.txt'
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/asm
+copying build/lib/asm/requirements.py -> build/bdist.linux-x86_64/wheel/./asm
+copying build/lib/asm/elements.py -> build/bdist.linux-x86_64/wheel/./asm
+copying build/lib/asm/equivalence.py -> build/bdist.linux-x86_64/wheel/./asm
+copying build/lib/asm/__init__.py -> build/bdist.linux-x86_64/wheel/./asm
+copying build/lib/asm/identity.py -> build/bdist.linux-x86_64/wheel/./asm
+copying build/lib/asm/native.py -> build/bdist.linux-x86_64/wheel/./asm
+copying build/lib/asm/formula.py -> build/bdist.linux-x86_64/wheel/./asm
+copying build/lib/asm/configuration.py -> build/bdist.linux-x86_64/wheel/./asm
+copying build/lib/asm/cli.py -> build/bdist.linux-x86_64/wheel/./asm
+copying build/lib/asm/agents.py -> build/bdist.linux-x86_64/wheel/./asm
+copying build/lib/asm/tool_bindings.py -> build/bdist.linux-x86_64/wheel/./asm
+copying build/lib/asm/boundary.py -> build/bdist.linux-x86_64/wheel/./asm
+copying build/lib/asm/coverage.py -> build/bdist.linux-x86_64/wheel/./asm
+copying build/lib/asm/graph.py -> build/bdist.linux-x86_64/wheel/./asm
+creating build/bdist.linux-x86_64/wheel/asm/render
+copying build/lib/asm/render/__init__.py -> build/bdist.linux-x86_64/wheel/./asm/render
+copying build/lib/asm/render/mermaid.py -> build/bdist.linux-x86_64/wheel/./asm/render
+copying build/lib/asm/render/dot.py -> build/bdist.linux-x86_64/wheel/./asm/render
+creating build/bdist.linux-x86_64/wheel/asm/snapshot
+copying build/lib/asm/snapshot/model.py -> build/bdist.linux-x86_64/wheel/./asm/snapshot
+copying build/lib/asm/snapshot/__init__.py -> build/bdist.linux-x86_64/wheel/./asm/snapshot
+copying build/lib/asm/snapshot/compare.py -> build/bdist.linux-x86_64/wheel/./asm/snapshot
+copying build/lib/asm/snapshot/source.py -> build/bdist.linux-x86_64/wheel/./asm/snapshot
+copying build/lib/asm/snapshot/config.py -> build/bdist.linux-x86_64/wheel/./asm/snapshot
+copying build/lib/asm/snapshot/evidence.py -> build/bdist.linux-x86_64/wheel/./asm/snapshot
+creating build/bdist.linux-x86_64/wheel/asm/extraction
+copying build/lib/asm/extraction/__init__.py -> build/bdist.linux-x86_64/wheel/./asm/extraction
+copying build/lib/asm/extraction/capability.py -> build/bdist.linux-x86_64/wheel/./asm/extraction
+copying build/lib/asm/extraction/resolver.py -> build/bdist.linux-x86_64/wheel/./asm/extraction
+copying build/lib/asm/extraction/references.py -> build/bdist.linux-x86_64/wheel/./asm/extraction
+copying build/lib/asm/extraction/classify.py -> build/bdist.linux-x86_64/wheel/./asm/extraction
+creating build/bdist.linux-x86_64/wheel/asm/extraction/adapters
+copying build/lib/asm/extraction/adapters/__init__.py -> build/bdist.linux-x86_64/wheel/./asm/extraction/adapters
+copying build/lib/asm/extraction/adapters/deepagents.py -> build/bdist.linux-x86_64/wheel/./asm/extraction/adapters
+copying build/lib/asm/extraction/adapters/common.py -> build/bdist.linux-x86_64/wheel/./asm/extraction/adapters
+copying build/lib/asm/extraction/adapters/langchain_generic.py -> build/bdist.linux-x86_64/wheel/./asm/extraction/adapters
+copying build/lib/asm/extraction/adapters/base.py -> build/bdist.linux-x86_64/wheel/./asm/extraction/adapters
+copying build/lib/asm/extraction/ast_utils.py -> build/bdist.linux-x86_64/wheel/./asm/extraction
+copying build/lib/asm/source_effects.py -> build/bdist.linux-x86_64/wheel/./asm
+running install_egg_info
+Copying agentic_structural_model.egg-info to build/bdist.linux-x86_64/wheel/./agentic_structural_model-0.3.0rc5-py3.12.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/agentic_structural_model-0.3.0rc5.dist-info/WHEEL
+creating '/workspace/scratch/d673a92a231e/milestone-dist/.tmp-o65yc70t/agentic_structural_model-0.3.0rc5-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'agentic_structural_model-0.3.0rc5.dist-info/licenses/LICENSE'
+adding 'asm/__init__.py'
+adding 'asm/agents.py'
+adding 'asm/boundary.py'
+adding 'asm/cli.py'
+adding 'asm/configuration.py'
+adding 'asm/coverage.py'
+adding 'asm/elements.py'
+adding 'asm/equivalence.py'
+adding 'asm/formula.py'
+adding 'asm/graph.py'
+adding 'asm/identity.py'
+adding 'asm/native.py'
+adding 'asm/requirements.py'
+adding 'asm/source_effects.py'
+adding 'asm/tool_bindings.py'
+adding 'asm/extraction/__init__.py'
+adding 'asm/extraction/ast_utils.py'
+adding 'asm/extraction/capability.py'
+adding 'asm/extraction/classify.py'
+adding 'asm/extraction/references.py'
+adding 'asm/extraction/resolver.py'
+adding 'asm/extraction/adapters/__init__.py'
+adding 'asm/extraction/adapters/base.py'
+adding 'asm/extraction/adapters/common.py'
+adding 'asm/extraction/adapters/deepagents.py'
+adding 'asm/extraction/adapters/langchain_generic.py'
+adding 'asm/render/__init__.py'
+adding 'asm/render/dot.py'
+adding 'asm/render/mermaid.py'
+adding 'asm/snapshot/__init__.py'
+adding 'asm/snapshot/compare.py'
+adding 'asm/snapshot/config.py'
+adding 'asm/snapshot/evidence.py'
+adding 'asm/snapshot/model.py'
+adding 'asm/snapshot/source.py'
+adding 'agentic_structural_model-0.3.0rc5.dist-info/METADATA'
+adding 'agentic_structural_model-0.3.0rc5.dist-info/WHEEL'
+adding 'agentic_structural_model-0.3.0rc5.dist-info/entry_points.txt'
+adding 'agentic_structural_model-0.3.0rc5.dist-info/top_level.txt'
+adding 'agentic_structural_model-0.3.0rc5.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+Successfully built agentic_structural_model-0.3.0rc5-py3-none-any.whl
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=77.0.3
+  - wheel
+* Getting build dependencies for wheel...
+* Installed build dependency versions:
+  - setuptools==84.2.1
+  - wheel==0.48.0
+* Building wheel...

@@ -1,0 +1,608 @@
+{
+  "coverage": {
+    "complete": false,
+    "diagnostics": [
+      {
+        "composite": "<module>",
+        "expression": "bind_tools",
+        "file": "hitl_tools/agent.py",
+        "kind": "unmodeled",
+        "line": 73,
+        "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+        "subject": "constructor"
+      },
+      {
+        "composite": "call_model",
+        "expression": "ainvoke",
+        "file": "hitl_tools/agent.py",
+        "kind": "unmodeled",
+        "line": 78,
+        "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+        "subject": "constructor"
+      },
+      {
+        "composite": "run_tools",
+        "expression": "ainvoke",
+        "file": "hitl_tools/agent.py",
+        "kind": "unmodeled",
+        "line": 142,
+        "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+        "subject": "constructor"
+      }
+    ]
+  },
+  "definitions": [
+    {
+      "complete": false,
+      "conditional": false,
+      "configuration": {
+        "parameters": {},
+        "runtime_reachability": "not_assessed",
+        "status": "unbound"
+      },
+      "constructor": "langgraph.graph.StateGraph",
+      "context": [],
+      "coverage": [
+        {
+          "area": "native_core",
+          "evidence_ids": [
+            "src-052f3ec9ca2d17453109",
+            "src-782c290cd391b72a48d5",
+            "src-94bb41ae323953897bbf",
+            "src-9f2832ef2ddc95b7665a",
+            "src-cb5aa3fa4542dade9665"
+          ],
+          "reason": "VERIFIED_MODEL_TOOL_STATE_FEEDBACK",
+          "status": "complete",
+          "subject": "hitl_tools/agent.py:<module>#native1"
+        },
+        {
+          "area": "routing",
+          "evidence_ids": [
+            "src-052f3ec9ca2d17453109",
+            "src-782c290cd391b72a48d5",
+            "src-94bb41ae323953897bbf",
+            "src-9f2832ef2ddc95b7665a",
+            "src-cb5aa3fa4542dade9665"
+          ],
+          "reason": "NATIVE_RUNTIME_ROUTE_REACHABILITY_NOT_ASSESSED",
+          "status": "unknown",
+          "subject": "hitl_tools/agent.py:<module>#native1"
+        },
+        {
+          "area": "approval",
+          "evidence_ids": [
+            "src-052f3ec9ca2d17453109",
+            "src-782c290cd391b72a48d5",
+            "src-94bb41ae323953897bbf",
+            "src-9f2832ef2ddc95b7665a",
+            "src-cb5aa3fa4542dade9665"
+          ],
+          "reason": "NATIVE_HANDLER_APPROVAL_NOT_PROVEN",
+          "status": "unknown",
+          "subject": "hitl_tools/agent.py:<module>#native1"
+        },
+        {
+          "area": "state",
+          "evidence_ids": [
+            "src-052f3ec9ca2d17453109"
+          ],
+          "reason": "CHECKPOINTER_RETENTION_NOT_VERIFIED",
+          "status": "unknown",
+          "subject": "hitl_tools/agent.py:<module>#native1"
+        },
+        {
+          "area": "approval",
+          "evidence_ids": [
+            "src-7efec6cc41854f60faf8"
+          ],
+          "reason": "NATIVE_INTERRUPT_NOT_TOOL_APPROVAL_PROOF",
+          "status": "unknown",
+          "subject": "hitl_tools/agent.py:<module>#native1"
+        },
+        {
+          "area": "routing",
+          "evidence_ids": [
+            "src-b561747ec1be761ecb74"
+          ],
+          "reason": "NATIVE_ROUTE_DECISION_NOT_EVALUATED",
+          "status": "unknown",
+          "subject": "hitl_tools/agent.py:<module>#native1"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-0c9066f09a01a10c5522"
+          ],
+          "reason": "UNRESOLVED_EFFECTS_REMAIN",
+          "status": "unknown",
+          "subject": "hitl_tools/agent.py:<module>#native1:tool:get_time"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-0c9066f09a01a10c5522"
+          ],
+          "reason": "UNRESOLVED_CALL_EFFECTS",
+          "status": "unknown",
+          "subject": "hitl_tools/agent.py:<module>#native1:tool:get_time"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-0c9066f09a01a10c5522"
+          ],
+          "reason": "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+          "status": "unknown",
+          "subject": "hitl_tools/agent.py:<module>#native1:tool:get_time"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-04d33732319d6a896bc3"
+          ],
+          "reason": "UNRESOLVED_EFFECTS_REMAIN",
+          "status": "unknown",
+          "subject": "hitl_tools/agent.py:<module>#native1:tool:delete_file"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-04d33732319d6a896bc3"
+          ],
+          "reason": "UNRESOLVED_EXPRESSION_EFFECTS",
+          "status": "unknown",
+          "subject": "hitl_tools/agent.py:<module>#native1:tool:delete_file"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-04d33732319d6a896bc3"
+          ],
+          "reason": "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+          "status": "unknown",
+          "subject": "hitl_tools/agent.py:<module>#native1:tool:delete_file"
+        },
+        {
+          "area": "tools",
+          "evidence_ids": [
+            "src-052f3ec9ca2d17453109",
+            "src-0cab1f1d957032aa1ae6",
+            "src-782c290cd391b72a48d5",
+            "src-8a02e05fe2d098443277",
+            "src-94bb41ae323953897bbf",
+            "src-9f2832ef2ddc95b7665a",
+            "src-cb5aa3fa4542dade9665",
+            "src-e872a58173f6ebbfedb2"
+          ],
+          "reason": "LITERAL_TOOL_INVENTORY",
+          "status": "complete",
+          "subject": "hitl_tools/agent.py:<module>#native1"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "src-04d33732319d6a896bc3",
+          "locator": "hitl_tools/agent.py:50",
+          "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+          "type": "source"
+        },
+        {
+          "id": "src-052f3ec9ca2d17453109",
+          "locator": "hitl_tools/agent.py:175",
+          "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+          "type": "source"
+        },
+        {
+          "id": "src-0c9066f09a01a10c5522",
+          "locator": "hitl_tools/agent.py:44",
+          "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+          "type": "source"
+        },
+        {
+          "id": "src-0cab1f1d957032aa1ae6",
+          "locator": "hitl_tools/agent.py:142",
+          "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+          "type": "source"
+        },
+        {
+          "id": "src-5a08de509a1c8c6b4780",
+          "locator": "hitl_tools/agent.py:61",
+          "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+          "type": "source"
+        },
+        {
+          "id": "src-782c290cd391b72a48d5",
+          "locator": "hitl_tools/agent.py:73",
+          "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+          "type": "source"
+        },
+        {
+          "id": "src-7efec6cc41854f60faf8",
+          "locator": "hitl_tools/agent.py:107",
+          "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+          "type": "source"
+        },
+        {
+          "id": "src-8a02e05fe2d098443277",
+          "locator": "hitl_tools/agent.py:98",
+          "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+          "type": "source"
+        },
+        {
+          "id": "src-94bb41ae323953897bbf",
+          "locator": "hitl_tools/agent.py:167",
+          "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+          "type": "source"
+        },
+        {
+          "id": "src-9f2832ef2ddc95b7665a",
+          "locator": "hitl_tools/agent.py:78",
+          "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+          "type": "source"
+        },
+        {
+          "id": "src-b561747ec1be761ecb74",
+          "locator": "hitl_tools/agent.py:172",
+          "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+          "type": "source"
+        },
+        {
+          "id": "src-cb5aa3fa4542dade9665",
+          "locator": "hitl_tools/agent.py:79",
+          "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+          "type": "source"
+        },
+        {
+          "id": "src-e872a58173f6ebbfedb2",
+          "locator": "hitl_tools/agent.py:62",
+          "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+          "type": "source"
+        },
+        {
+          "id": "src-1a247e1f830d9bcb4c31",
+          "locator": "hitl_tools/agent.py:173",
+          "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+          "type": "source"
+        },
+        {
+          "id": "src-1c0445ef6db5d06309c3",
+          "locator": "hitl_tools/agent.py:171",
+          "sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+          "type": "source"
+        }
+      ],
+      "formula_status": "partial",
+      "framework": "langgraph",
+      "id": "hitl_tools/agent.py:<module>#native1",
+      "identity": {
+        "composites": {
+          "hitl_tools/agent.py:<module>#native1": {
+            "elements": [
+              "C_t",
+              "E_s",
+              "E_x",
+              "G_c",
+              "R_t",
+              "W_m"
+            ],
+            "formula": "E_s-(G_c\u00b7W_m\u00b7(R_t+E_x)\u00b7(C_t+E_x))",
+            "input_boundaries": [
+              "I_ext\u2192E_s"
+            ],
+            "metadata": {
+              "basis": "source_native_agent_definition",
+              "capability_basis": [
+                {
+                  "confidence": "low",
+                  "evidence_ids": [
+                    "src-0c9066f09a01a10c5522"
+                  ],
+                  "gate": {
+                    "evidence_ids": [],
+                    "runtime_enforcement": "not_assessed",
+                    "scope": "tool_invocation",
+                    "status": "unknown"
+                  },
+                  "invocation_group": "hitl_tools/agent.py:<module>#native1:tool:get_time",
+                  "motifs": {
+                    "gating": null,
+                    "propagation": null,
+                    "reversibility": null
+                  },
+                  "needs_review": true,
+                  "operation": "R_t",
+                  "operation_basis": "heuristic",
+                  "owner": "hitl_tools/agent.py:<module>#native1",
+                  "reason": "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+                  "substrate": "E_x",
+                  "substrate_basis": "heuristic",
+                  "tool": "get_time",
+                  "tool_id": "hitl_tools/agent.py:<module>#native1:tool:get_time"
+                }
+              ],
+              "configuration": {
+                "parameters": {},
+                "runtime_reachability": "not_assessed",
+                "status": "unbound"
+              },
+              "constructor": "StateGraph.native_agent",
+              "core_basis": "import-verified model binding, message-state update and tool-feedback routes",
+              "framework": "langgraph",
+              "input_boundary_basis": "agent_definition_interface; not a running host",
+              "native_graph": {
+                "approval_candidates": [
+                  {
+                    "conditions": [
+                      "loop:body@98",
+                      "if:body@103"
+                    ],
+                    "evidence_ids": [
+                      "src-7efec6cc41854f60faf8"
+                    ],
+                    "handler": "tools",
+                    "mechanism": "interrupt",
+                    "status": "gate_coverage_unresolved"
+                  }
+                ],
+                "compile_evidence_ids": [
+                  "src-052f3ec9ca2d17453109"
+                ],
+                "constructor_evidence_ids": [
+                  "src-94bb41ae323953897bbf"
+                ],
+                "delegation_candidates": [],
+                "handler_nodes": [
+                  "tools"
+                ],
+                "message_state_field": "messages",
+                "model_contract": "langchain_openai.ChatOpenAI",
+                "model_evidence_ids": [
+                  "src-9f2832ef2ddc95b7665a"
+                ],
+                "model_node": "agent",
+                "model_tool_expression": "ALL_TOOLS",
+                "model_tool_references": [
+                  {
+                    "evidence_ids": [
+                      "src-5a08de509a1c8c6b4780"
+                    ],
+                    "expression": "get_time",
+                    "status": "declared_model_binding"
+                  },
+                  {
+                    "evidence_ids": [
+                      "src-5a08de509a1c8c6b4780"
+                    ],
+                    "expression": "delete_file",
+                    "status": "declared_model_binding"
+                  }
+                ],
+                "routes": [
+                  {
+                    "basis": "literal_edge",
+                    "conditions": [],
+                    "evidence_ids": [
+                      "src-1c0445ef6db5d06309c3"
+                    ],
+                    "source": "__start__",
+                    "target": "agent"
+                  },
+                  {
+                    "basis": "conditional_path_map",
+                    "conditions": [],
+                    "evidence_ids": [
+                      "src-b561747ec1be761ecb74"
+                    ],
+                    "source": "agent",
+                    "target": "tools"
+                  },
+                  {
+                    "basis": "conditional_path_map",
+                    "conditions": [],
+                    "evidence_ids": [
+                      "src-b561747ec1be761ecb74"
+                    ],
+                    "source": "agent",
+                    "target": "__end__"
+                  },
+                  {
+                    "basis": "literal_edge",
+                    "conditions": [],
+                    "evidence_ids": [
+                      "src-1a247e1f830d9bcb4c31"
+                    ],
+                    "source": "tools",
+                    "target": "agent"
+                  }
+                ],
+                "state_update_evidence_ids": [
+                  "src-cb5aa3fa4542dade9665"
+                ],
+                "tool_dispatch": "resolved_literal_inventory",
+                "tool_dispatch_evidence_ids": [
+                  "src-0cab1f1d957032aa1ae6",
+                  "src-8a02e05fe2d098443277",
+                  "src-e872a58173f6ebbfedb2"
+                ]
+              },
+              "response_channel_basis": "compiled graph definition return interface; deployment boundary not assessed",
+              "review": [
+                {
+                  "confidence": "low",
+                  "element": "R_t+E_x",
+                  "reason": "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+                  "tool": "get_time"
+                }
+              ],
+              "runtime_reachability": "not_assessed",
+              "tool_effect_coverage": [
+                {
+                  "closed_no_external_effects": false,
+                  "complete": false,
+                  "owner": "hitl_tools/agent.py:<module>#native1",
+                  "supported_effect_sites": 0,
+                  "tool": "delete_file",
+                  "tool_id": "hitl_tools/agent.py:<module>#native1:tool:delete_file",
+                  "unknowns": [
+                    "UNRESOLVED_EXPRESSION_EFFECTS"
+                  ]
+                },
+                {
+                  "closed_no_external_effects": false,
+                  "complete": false,
+                  "owner": "hitl_tools/agent.py:<module>#native1",
+                  "supported_effect_sites": 0,
+                  "tool": "get_time",
+                  "tool_id": "hitl_tools/agent.py:<module>#native1:tool:get_time",
+                  "unknowns": [
+                    "UNRESOLVED_CALL_EFFECTS"
+                  ]
+                }
+              ],
+              "tool_references": [
+                {
+                  "basis": "source_argument",
+                  "evidence_ids": [
+                    "src-5a08de509a1c8c6b4780"
+                  ],
+                  "name": "get_time",
+                  "public_name": "get_time",
+                  "status": "resolved"
+                },
+                {
+                  "basis": "source_argument",
+                  "evidence_ids": [
+                    "src-5a08de509a1c8c6b4780"
+                  ],
+                  "name": "delete_file",
+                  "public_name": "delete_file",
+                  "status": "resolved"
+                }
+              ],
+              "tools": [
+                "delete_file",
+                "get_time"
+              ]
+            },
+            "name": "hitl_tools/agent.py:<module>#native1"
+          }
+        },
+        "coverage": {
+          "complete": false,
+          "diagnostics": [
+            {
+              "composite": "hitl_tools/agent.py:<module>#native1",
+              "expression": "hitl_tools/agent.py:<module>#native1",
+              "file": "hitl_tools/agent.py",
+              "kind": "unmodeled",
+              "line": 175,
+              "reason": "NATIVE_RUNTIME_ROUTE_REACHABILITY_NOT_ASSESSED",
+              "subject": "routing"
+            },
+            {
+              "composite": "hitl_tools/agent.py:<module>#native1",
+              "expression": "hitl_tools/agent.py:<module>#native1",
+              "file": "hitl_tools/agent.py",
+              "kind": "unmodeled",
+              "line": 175,
+              "reason": "NATIVE_HANDLER_APPROVAL_NOT_PROVEN",
+              "subject": "approval"
+            },
+            {
+              "composite": "hitl_tools/agent.py:<module>#native1",
+              "expression": "hitl_tools/agent.py:<module>#native1",
+              "file": "hitl_tools/agent.py",
+              "kind": "unmodeled",
+              "line": 175,
+              "reason": "CHECKPOINTER_RETENTION_NOT_VERIFIED",
+              "subject": "state"
+            },
+            {
+              "composite": "hitl_tools/agent.py:<module>#native1",
+              "expression": "hitl_tools/agent.py:<module>#native1",
+              "file": "hitl_tools/agent.py",
+              "kind": "unmodeled",
+              "line": 107,
+              "reason": "NATIVE_INTERRUPT_NOT_TOOL_APPROVAL_PROOF",
+              "subject": "approval"
+            },
+            {
+              "composite": "hitl_tools/agent.py:<module>#native1",
+              "expression": "hitl_tools/agent.py:<module>#native1",
+              "file": "hitl_tools/agent.py",
+              "kind": "unmodeled",
+              "line": 172,
+              "reason": "NATIVE_ROUTE_DECISION_NOT_EVALUATED",
+              "subject": "routing"
+            },
+            {
+              "composite": "hitl_tools/agent.py:<module>#native1",
+              "expression": "hitl_tools/agent.py:<module>#native1:tool:get_time",
+              "file": "hitl_tools/agent.py",
+              "kind": "unresolved",
+              "line": 44,
+              "reason": "UNRESOLVED_EFFECTS_REMAIN",
+              "subject": "effects"
+            },
+            {
+              "composite": "hitl_tools/agent.py:<module>#native1",
+              "expression": "hitl_tools/agent.py:<module>#native1:tool:get_time",
+              "file": "hitl_tools/agent.py",
+              "kind": "unresolved",
+              "line": 44,
+              "reason": "UNRESOLVED_CALL_EFFECTS",
+              "subject": "effects"
+            },
+            {
+              "composite": "hitl_tools/agent.py:<module>#native1",
+              "expression": "hitl_tools/agent.py:<module>#native1:tool:get_time",
+              "file": "hitl_tools/agent.py",
+              "kind": "unmodeled",
+              "line": 44,
+              "reason": "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+              "subject": "effects"
+            },
+            {
+              "composite": "hitl_tools/agent.py:<module>#native1",
+              "expression": "hitl_tools/agent.py:<module>#native1:tool:delete_file",
+              "file": "hitl_tools/agent.py",
+              "kind": "unresolved",
+              "line": 50,
+              "reason": "UNRESOLVED_EFFECTS_REMAIN",
+              "subject": "effects"
+            },
+            {
+              "composite": "hitl_tools/agent.py:<module>#native1",
+              "expression": "hitl_tools/agent.py:<module>#native1:tool:delete_file",
+              "file": "hitl_tools/agent.py",
+              "kind": "unresolved",
+              "line": 50,
+              "reason": "UNRESOLVED_EXPRESSION_EFFECTS",
+              "subject": "effects"
+            },
+            {
+              "composite": "hitl_tools/agent.py:<module>#native1",
+              "expression": "hitl_tools/agent.py:<module>#native1:tool:delete_file",
+              "file": "hitl_tools/agent.py",
+              "kind": "unmodeled",
+              "line": 50,
+              "reason": "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+              "subject": "effects"
+            }
+          ]
+        },
+        "delegations": [],
+        "kind": "declared",
+        "source": "hitl_tools/agent.py:167 (agent definition; runtime reachability not assessed)"
+      },
+      "line": 167,
+      "path": "hitl_tools/agent.py",
+      "qualname": "<module>",
+      "runtime_reachability": "not_assessed"
+    }
+  ],
+  "schema_version": "1",
+  "scope": "agent_definitions",
+  "source": "hitl_tools/agent.py"
+}

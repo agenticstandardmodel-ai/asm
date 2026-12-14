@@ -1,0 +1,454 @@
+{
+  "checks_passed": false,
+  "held_out": false,
+  "manifest_sha256": "3f39aec9b523031a240e3c9e05a361d2c9dcd4adb037eb15bd35a5184a35350f",
+  "model_calls": 0,
+  "oracle_sha256": "aab3eb24ecb851610d32efd62cc3e119ba8bde381076e1d3a80cff99d9b243d7",
+  "rows": [
+    {
+      "checks": {
+        "definition_count": true,
+        "native_count": true,
+        "no_unjustified_completeness": true,
+        "source_effects": false,
+        "source_witness_integrity": true
+      },
+      "complete_definitions": 0,
+      "composites": 1,
+      "definitions": 1,
+      "distinct_closures": 0,
+      "evidence_errors": [],
+      "exact_effects": [
+        {
+          "conditional": true,
+          "confidence": "high",
+          "evidence_ids": [
+            "src-78c5f44426a3dee485ad",
+            "src-902be8cf71e95f00364e",
+            "src-96bce4e6956e83c38ced"
+          ],
+          "gate": {
+            "evidence_ids": [
+              "src-5b86359cf94432aa364e",
+              "src-e5d1a56ac3e9ef062666"
+            ],
+            "runtime_enforcement": "not_assessed",
+            "scope": "tool_invocation",
+            "status": "configured"
+          },
+          "independently_callable": false,
+          "invocation_group": "app/agents/orchestrator.py:build_agent#1:tool:track_application",
+          "motifs": {
+            "gating": "gated",
+            "propagation": null,
+            "reversibility": null
+          },
+          "needs_review": false,
+          "operation": "R_t",
+          "operation_basis": "source_effect",
+          "owner": "app/agents/orchestrator.py:build_agent#1",
+          "reason": "EXACT_PATH_SOURCE_EVIDENCE",
+          "sites": [
+            {
+              "basis": "exact_path_receiver",
+              "conditional": true,
+              "conditions": [
+                {
+                  "evidence_ids": [
+                    "src-96bce4e6956e83c38ced"
+                  ],
+                  "expression": "status not in allowed",
+                  "kind": "fallthrough",
+                  "outcome": false
+                },
+                {
+                  "evidence_ids": [
+                    "src-902be8cf71e95f00364e"
+                  ],
+                  "expression": "APPLICATIONS.exists()",
+                  "kind": "branch",
+                  "outcome": true
+                }
+              ],
+              "evidence_ids": [
+                "src-78c5f44426a3dee485ad",
+                "src-902be8cf71e95f00364e"
+              ],
+              "method": "read_text",
+              "operation": "R_t",
+              "reachability": "may_execute",
+              "substrate": "F_s"
+            }
+          ],
+          "substrate": "F_s",
+          "substrate_basis": "source_effect",
+          "tool": "track_application",
+          "tool_id": "app/agents/orchestrator.py:build_agent#1:tool:track_application"
+        }
+      ],
+      "formulas": [
+        {
+          "formula": "E_s-(G_c\u00b7W_m\u00b7(R_t+F_s)[gated]\u00b7(C_t+E_x))",
+          "owner": "app/agents/orchestrator.py:build_agent#1"
+        }
+      ],
+      "heuristic_capability_rows": 0,
+      "native_definitions": 0,
+      "project": "internagent",
+      "remaining_coverage": [
+        "dynamic MCP inventory",
+        "middleware",
+        "checkpointer retention",
+        "mkdir and opaque effects",
+        "propagation and reversal"
+      ],
+      "repository": "AldazRafa/intern-agent",
+      "resolved_tool_occurrences": 1,
+      "revision": "2df2d3c97f2820c029515d66f6aff353c97d63eb",
+      "scope": "copilot",
+      "source": "app/agents/orchestrator.py",
+      "source_proven_effects": 1,
+      "source_sha256": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f",
+      "status": "failed"
+    },
+    {
+      "checks": {
+        "definition_count": true,
+        "native_count": true,
+        "no_unjustified_completeness": true,
+        "source_effects": true,
+        "source_witness_integrity": true
+      },
+      "complete_definitions": 0,
+      "composites": 2,
+      "definitions": 2,
+      "distinct_closures": 0,
+      "evidence_errors": [],
+      "exact_effects": [],
+      "formulas": [
+        {
+          "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+          "owner": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#1"
+        },
+        {
+          "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+          "owner": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#2"
+        }
+      ],
+      "heuristic_capability_rows": 0,
+      "native_definitions": 0,
+      "project": "deer-flow",
+      "remaining_coverage": [
+        "dynamic conditional tool inventory",
+        "middleware",
+        "runtime configuration"
+      ],
+      "repository": "bytedance/deer-flow",
+      "resolved_tool_occurrences": 0,
+      "revision": "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5",
+      "scope": "lead",
+      "source": "deerflow/agents/lead_agent/agent.py",
+      "source_proven_effects": 0,
+      "source_sha256": "a4f414bbe5556faffcf580e8929af38c956116f2ad0201f0cf15527a1cdc2265",
+      "status": "pass_with_unresolved_coverage"
+    },
+    {
+      "checks": {
+        "definition_count": true,
+        "native_count": true,
+        "no_unjustified_completeness": true,
+        "source_effects": true,
+        "source_witness_integrity": true
+      },
+      "complete_definitions": 0,
+      "composites": 1,
+      "definitions": 1,
+      "distinct_closures": 0,
+      "evidence_errors": [],
+      "exact_effects": [],
+      "formulas": [
+        {
+          "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+          "owner": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1"
+        }
+      ],
+      "heuristic_capability_rows": 0,
+      "native_definitions": 0,
+      "project": "deer-flow",
+      "remaining_coverage": [
+        "dynamic child tools",
+        "runtime configuration"
+      ],
+      "repository": "bytedance/deer-flow",
+      "resolved_tool_occurrences": 0,
+      "revision": "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5",
+      "scope": "subagent",
+      "source": "deerflow/subagents/executor.py",
+      "source_proven_effects": 0,
+      "source_sha256": "dfdb661a10147e64d78eaa70deca0390a45eef439b340efe31637ec258a68c83",
+      "status": "pass_with_unresolved_coverage"
+    },
+    {
+      "checks": {
+        "definition_count": true,
+        "native_count": true,
+        "no_unjustified_completeness": true,
+        "source_effects": true,
+        "source_witness_integrity": true
+      },
+      "complete_definitions": 0,
+      "composites": 1,
+      "definitions": 1,
+      "distinct_closures": 0,
+      "evidence_errors": [],
+      "exact_effects": [],
+      "formulas": [
+        {
+          "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+          "owner": "deerflow/agents/factory.py:create_deerflow_agent#1"
+        }
+      ],
+      "heuristic_capability_rows": 0,
+      "native_definitions": 0,
+      "project": "deer-flow",
+      "remaining_coverage": [
+        "factory parameters",
+        "dynamic inventory"
+      ],
+      "repository": "bytedance/deer-flow",
+      "resolved_tool_occurrences": 0,
+      "revision": "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5",
+      "scope": "sdk_factory",
+      "source": "deerflow/agents/factory.py",
+      "source_proven_effects": 0,
+      "source_sha256": "80ba72ba805d3dc2a00bbeb11d8737b5a365ee746e2fbcf402e801e0f5bd3047",
+      "status": "pass_with_unresolved_coverage"
+    },
+    {
+      "checks": {
+        "definition_count": true,
+        "native_count": true,
+        "no_unjustified_completeness": true,
+        "source_effects": true,
+        "source_witness_integrity": true
+      },
+      "complete_definitions": 0,
+      "composites": 1,
+      "definitions": 1,
+      "distinct_closures": 0,
+      "evidence_errors": [],
+      "exact_effects": [],
+      "formulas": [
+        {
+          "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+          "owner": "deerflow/client.py:DeerFlowClient._ensure_agent#1"
+        }
+      ],
+      "heuristic_capability_rows": 0,
+      "native_definitions": 0,
+      "project": "deer-flow",
+      "remaining_coverage": [
+        "instance configuration",
+        "dynamic inventory"
+      ],
+      "repository": "bytedance/deer-flow",
+      "resolved_tool_occurrences": 0,
+      "revision": "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5",
+      "scope": "embedded_client",
+      "source": "deerflow/client.py",
+      "source_proven_effects": 0,
+      "source_sha256": "4e2b0e458b60479e4ea2aa33428deec6ad3055634a23f3d4fbdf71e824b4bc43",
+      "status": "pass_with_unresolved_coverage"
+    },
+    {
+      "checks": {
+        "definition_count": true,
+        "native_count": true,
+        "no_unjustified_completeness": true,
+        "resolved_distinct_closures": true,
+        "resolved_tool_occurrences": true,
+        "source_effects": true,
+        "source_witness_integrity": true
+      },
+      "complete_definitions": 0,
+      "composites": 2,
+      "definitions": 1,
+      "distinct_closures": 2,
+      "evidence_errors": [],
+      "exact_effects": [],
+      "formulas": [
+        {
+          "formula": "E_s-(G_c\u00b7W_m\u00b7(R_t+E_x)\u00b7(C_t+E_x))",
+          "owner": "deep_agents/agent.py:build_agent#1"
+        },
+        {
+          "formula": "E_s-(G_c\u00b7W_m\u00b7(L_t+E_x)\u00b7(R_t+E_x))",
+          "owner": "deep_agents/agent.py:build_agent#1:researcher"
+        }
+      ],
+      "heuristic_capability_rows": 3,
+      "native_definitions": 0,
+      "project": "gpt-researcher",
+      "remaining_coverage": [
+        "opaque research effects",
+        "closure task source and cost tracker",
+        "Deep Agents version and model profiles"
+      ],
+      "repository": "assafelovic/gpt-researcher",
+      "resolved_tool_occurrences": 3,
+      "revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+      "scope": "deep-agent",
+      "source": "deep_agents/agent.py",
+      "source_proven_effects": 0,
+      "source_sha256": "323c88c80d609a910bdd3599a6922558fe73a27c976a364fb50f12afe3a3302b",
+      "status": "pass_with_unresolved_coverage"
+    },
+    {
+      "checks": {
+        "definition_count": true,
+        "native_count": true,
+        "no_unjustified_completeness": true,
+        "source_effects": true,
+        "source_witness_integrity": true
+      },
+      "complete_definitions": 0,
+      "composites": 0,
+      "definitions": 0,
+      "distinct_closures": 0,
+      "evidence_errors": [],
+      "exact_effects": [],
+      "formulas": [],
+      "heuristic_capability_rows": 0,
+      "native_definitions": 0,
+      "project": "gpt-researcher",
+      "remaining_coverage": [
+        "method-based agent and workflow ownership"
+      ],
+      "repository": "assafelovic/gpt-researcher",
+      "resolved_tool_occurrences": 0,
+      "revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+      "scope": "native-chief-editor",
+      "source": "multi_agents/agents/orchestrator.py",
+      "source_proven_effects": 0,
+      "source_sha256": "cda492d11159aae0858545d36905e8d4d91a9964bcbc45c33ccef3a0e090eef1",
+      "status": "unsupported"
+    },
+    {
+      "checks": {
+        "definition_count": true,
+        "native_count": true,
+        "no_unjustified_completeness": true,
+        "source_effects": true,
+        "source_witness_integrity": true
+      },
+      "complete_definitions": 0,
+      "composites": 0,
+      "definitions": 0,
+      "distinct_closures": 0,
+      "evidence_errors": [],
+      "exact_effects": [],
+      "formulas": [],
+      "heuristic_capability_rows": 0,
+      "native_definitions": 0,
+      "project": "open-swe",
+      "remaining_coverage": [
+        "managed define_deep_agent contract"
+      ],
+      "repository": "langchain-ai/open-swe",
+      "resolved_tool_occurrences": 0,
+      "revision": "4205507f27ad29e1f48ce4a4b89e84054b3d7bef",
+      "scope": "managed-agent",
+      "source": "agent.py",
+      "source_proven_effects": 0,
+      "source_sha256": "c64e1c1959b96ba40d929eeaebb972d0ac05bf4a9b4f4a3873ee8d40ed663e15",
+      "status": "unsupported"
+    },
+    {
+      "checks": {
+        "definition_count": true,
+        "native_count": true,
+        "native_sites": true,
+        "no_fabricated_write": true,
+        "no_unjustified_completeness": true,
+        "source_effects": true,
+        "source_witness_integrity": true
+      },
+      "complete_definitions": 0,
+      "composites": 1,
+      "definitions": 1,
+      "distinct_closures": 0,
+      "evidence_errors": [],
+      "exact_effects": [],
+      "formulas": [
+        {
+          "formula": "E_s-(G_c\u00b7W_m\u00b7(R_t+E_x)\u00b7(C_t+E_x))",
+          "owner": "hitl_tools/agent.py:<module>#native1"
+        }
+      ],
+      "heuristic_capability_rows": 1,
+      "native_definitions": 1,
+      "project": "kagent",
+      "remaining_coverage": [
+        "custom approval enforcement",
+        "datetime effects",
+        "formatted no-op return",
+        "checkpointer retention"
+      ],
+      "repository": "kagent-dev/kagent",
+      "resolved_tool_occurrences": 2,
+      "revision": "872e745269ff53717c0811b9cb9b19b9dc469a2f",
+      "scope": "hitl-agent",
+      "source": "hitl_tools/agent.py",
+      "source_proven_effects": 0,
+      "source_sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d",
+      "status": "pass_with_unresolved_coverage"
+    },
+    {
+      "checks": {
+        "definition_count": true,
+        "native_count": true,
+        "native_sites": true,
+        "no_unjustified_completeness": true,
+        "ordinary_workflow_not_agent": true,
+        "source_effects": true,
+        "source_witness_integrity": true
+      },
+      "complete_definitions": 0,
+      "composites": 2,
+      "definitions": 2,
+      "distinct_closures": 0,
+      "evidence_errors": [],
+      "exact_effects": [],
+      "formulas": [
+        {
+          "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+          "owner": "open_deep_research/deep_researcher.py:<module>#native1"
+        },
+        {
+          "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+          "owner": "open_deep_research/deep_researcher.py:<module>#native2"
+        }
+      ],
+      "heuristic_capability_rows": 0,
+      "native_definitions": 2,
+      "project": "open-deep-research",
+      "remaining_coverage": [
+        "dynamic tool and schema dispatch",
+        "late-bound native delegation",
+        "model configuration",
+        "runtime routes"
+      ],
+      "repository": "langchain-ai/open_deep_research",
+      "resolved_tool_occurrences": 0,
+      "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+      "scope": "native-research-agents",
+      "source": "open_deep_research/deep_researcher.py",
+      "source_proven_effects": 0,
+      "source_sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+      "status": "pass_with_unresolved_coverage"
+    }
+  ],
+  "schema_version": "1",
+  "scope": "underlying_agents",
+  "target_python_executed": false
+}
