@@ -10,9 +10,9 @@
 
 An agent's tool list can describe read-only access while its harness also supplies filesystem writes, code execution, or delegation. ASM makes the recognized structure inspectable. It does not execute the target agent, import its framework, or call a model. No model API key is needed for analysis.
 
-## Next release: formulas for the underlying agents
+## Try the 0.3.0rc5 release candidate
 
-This branch prepares **0.3.0rc5**. Its primary new command, `asm agents`, finds
+The new `asm agents` command finds
 supported agent definitions in a Python file and derives a formula for each.
 It recognizes qualified LangChain `create_agent`, LangGraph `create_react_agent`
 and standard Deep Agents `create_deep_agent` construction, including definitions
@@ -22,8 +22,16 @@ Bounded native LangGraph recognition requires a verified model/tool feedback
 loop and message-state round trip. Multiple supported effects of one tool keep
 their common owner, independent conditions and source witnesses.
 
+Use Python 3.10 or later in a virtual environment. Install the candidate explicitly and point it at a Python file that defines an agent.
+
 ```bash
-python -m pip install .
+python -m pip install "agentic-structural-model==0.3.0rc5"
+asm agents path/to/agent.py --format json
+```
+
+Replace `path/to/agent.py` with your file. To try the examples below, run them from the root of the [v0.3.0rc5 source tree](https://github.com/agenticstandardmodel-ai/asm/tree/v0.3.0rc5). The example files are included in the source distribution.
+
+```bash
 asm agents examples/agent_definitions.py
 asm agents examples/agent_definitions.py --select build_writer --format mermaid
 asm agents examples/configurable_agent.py --select build_agent --bindings examples/agent_config_write.json
@@ -40,32 +48,31 @@ all three manuscript motif pairs explicitly; omitted annotations remain unknown.
 Supported scalar and tuple-returned closures resolve without running factories.
 Structural comparison ignores provenance names and independent declaration order,
 but incomplete coverage prevents a full equivalence claim. See the
-[conformance matrix](docs/THEORY_CONFORMANCE.md).
+[conformance matrix](https://github.com/agenticstandardmodel-ai/asm/blob/v0.3.0rc5/docs/THEORY_CONFORMANCE.md).
 
 Managed Deep Agents contracts, arbitrary dynamic factories, model-selected harness
 profiles, native late-bound delegation and automatic propagation/reversal
 derivation still require more coverage. Read the
-[current milestone results](docs/AGENT_FORMULA_MILESTONE.md),
-[preserved rc4 measurements](docs/AGENT_FORMULA_EVALUATION.md) and
-[command/API guide](docs/AGENT_DEFINITIONS.md).
+[current milestone results](https://github.com/agenticstandardmodel-ai/asm/blob/v0.3.0rc5/docs/AGENT_FORMULA_MILESTONE.md),
+[preserved rc4 measurements](https://github.com/agenticstandardmodel-ai/asm/blob/v0.3.0rc5/docs/AGENT_FORMULA_EVALUATION.md) and
+[command/API guide](https://github.com/agenticstandardmodel-ai/asm/blob/v0.3.0rc5/docs/AGENT_DEFINITIONS.md).
 
 The separate `asm snapshot` and `asm compare` commands retain application-level
 relationship and evidence checks. Their earlier all-unknown application-entry
 results do not mean that no underlying agent formula was possible. Snapshot
 fingerprints are distinct from theoretical ASM identity, and configured approval
-is distinct from runtime enforcement. The [application report](docs/POPULAR_PROJECT_EVALUATION.md)
+is distinct from runtime enforcement. The [application report](https://github.com/agenticstandardmodel-ai/asm/blob/v0.3.0rc5/docs/POPULAR_PROJECT_EVALUATION.md)
 preserves those measurements and the routing correction made in rc3.
 
-The candidate is not published to PyPI by ordinary PRs or pushes. The published
-0.2 commands below retain their behavior.
+The candidate retains the stable `extract` and `diff` commands. The standard install below selects the latest stable release.
 
-[Agent definitions](docs/AGENT_DEFINITIONS.md) ·
-[Agent formula results](docs/AGENT_FORMULA_MILESTONE.md) ·
-[Application snapshots](docs/APPLICATION_SNAPSHOTS.md) ·
-[Engineering decisions](docs/RELEASE_0_3_PLAN.md) ·
-[Tested framework versions](docs/framework-compatibility.md)
+[Agent definitions](https://github.com/agenticstandardmodel-ai/asm/blob/v0.3.0rc5/docs/AGENT_DEFINITIONS.md) ·
+[Agent formula results](https://github.com/agenticstandardmodel-ai/asm/blob/v0.3.0rc5/docs/AGENT_FORMULA_MILESTONE.md) ·
+[Application snapshots](https://github.com/agenticstandardmodel-ai/asm/blob/v0.3.0rc5/docs/APPLICATION_SNAPSHOTS.md) ·
+[Engineering decisions](https://github.com/agenticstandardmodel-ai/asm/blob/v0.3.0rc5/docs/RELEASE_0_3_PLAN.md) ·
+[Tested framework versions](https://github.com/agenticstandardmodel-ai/asm/blob/v0.3.0rc5/docs/framework-compatibility.md)
 
-## Install
+## Install the stable release
 
 Use Python **3.10 or later** in a virtual environment:
 
@@ -76,7 +83,7 @@ asm --help
 
 [Get the latest release on PyPI](https://pypi.org/project/agentic-structural-model/). The distribution name is `agentic-structural-model`; the import and command are `asm`. Do not use `pip install asm`, which names a different project. The core runtime dependency is NetworkX; LangChain, Deep Agents, Graphviz, and notebook tools are not required for static extraction.
 
-For a reproducible installation, use `python -m pip install "agentic-structural-model==0.2.0"`. See [environment setup and troubleshooting](https://github.com/agenticstandardmodel-ai/asm/blob/master/docs/GETTING_STARTED.md#install-in-a-clean-environment).
+To reproduce the stable 0.2.0 examples, use `python -m pip install "agentic-structural-model==0.2.0"`. See [environment setup and troubleshooting](https://github.com/agenticstandardmodel-ai/asm/blob/master/docs/GETTING_STARTED.md#install-in-a-clean-environment).
 
 ## Your first analysis
 
@@ -196,7 +203,7 @@ structural identity. Representation does not establish extraction coverage or
 runtime behavior: propagation and reversibility remain unexamined by source
 analysis, and a configured gate is not proof of enforcement. Authority, data
 sensitivity and observed consequences require separate evidence. The
-[theory conformance matrix](docs/THEORY_CONFORMANCE.md) records supported notation
+[theory conformance matrix](https://github.com/agenticstandardmodel-ai/asm/blob/v0.3.0rc5/docs/THEORY_CONFORMANCE.md) records supported notation
 and remaining gaps against the manuscript.
 
 Andrew Hinton, PhD. *A Periodic Table for Agentic Systems: Structural Identity as a Foundation for Functional Prediction.* August 2026. [Paper](https://agenticstandardmodel.ai/paper/).
