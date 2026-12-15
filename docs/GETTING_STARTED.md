@@ -1,12 +1,13 @@
 # Getting started with ASM
 
-These examples work with the published `agentic-structural-model==0.2.0` and the current `master` API. ASM analyzes Python source without importing or executing it. You need neither model credentials nor the target framework for these commands.
+ASM analyzes Python source without importing or executing it. These commands work without model credentials or the target framework.
 
-For the **0.3.0rc4 candidate**, install its checkout and start with the underlying
-agent definitions:
+## Try the 0.3.0rc5 release candidate
+
+In a clean Python 3.10+ virtual environment, install the candidate explicitly and replace `path/to/agent.py` with the file containing your agent.
 
 ```bash
-python -m pip install .
+python -m pip install "agentic-structural-model==0.3.0rc5"
 asm agents path/to/agent.py
 ```
 
@@ -16,6 +17,8 @@ formulas](AGENT_DEFINITIONS.md) for a bundled example, selection and JSON/drawin
 output. The candidate command is not part of the published 0.2.0 package.
 
 ## Install in a clean environment
+
+The unpinned commands below install the stable release. Use a separate environment to compare it with the candidate.
 
 Select a Python interpreter version 3.10 or later. On macOS/Linux:
 
