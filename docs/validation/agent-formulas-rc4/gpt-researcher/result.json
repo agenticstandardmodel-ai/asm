@@ -1,0 +1,307 @@
+{
+  "analyzer": {
+    "analyzer_module_sha256": {
+      "asm.agents": "93ce15b8f04b36318dd49c642cc9447755c138ff52a9edc2a15d8a97aab41478",
+      "asm.boundary": "2872158edd348c75fcfed7f39991240a7c79a612d165ca46976a64b97b044a47",
+      "asm.cli": "e7ada1b394a4ce6cfda700ec95f4f8ae0f6175e09ec0f9fdb8ffebb7f9a7381e",
+      "asm.elements": "e6e45c8f534a35f6edab30d18181a8028b4f2d0b1f9594453f306e2e7a21a864",
+      "asm.extraction.adapters.common": "bd9c4ce9cbc96e411ff81c446f25439c24df8a8d32b32b032a51cb340200e0a7",
+      "asm.extraction.capability": "2ccc9c9515ba0f54791a6e8f0c925fef7f5875214f518f76a66ff8923df7c17b",
+      "asm.extraction.references": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3",
+      "asm.formula": "eb518d72c45f09e1afed2f79fb58d310aca00fa0d1c7eafb2218f15136add6fc",
+      "asm.graph": "bf177efb8498f9bdf0b525fcb1eab1eb331d51419115a108072865742efcea84",
+      "asm.identity": "1ff67640c6ed54f047399038562f613b5f28e832bddcd34d4d71ed1f9ed96daf",
+      "asm.snapshot.model": "0a055b3458956e2fbb05a26d49474102fc64c555873a8df3a935e0d8ba313c19",
+      "asm.snapshot.source": "1a50360264dd5095660d4bd5c2423ca3052beec33f5497fcdfa060df0a639a4a"
+    },
+    "version": "0.3.0rc4"
+  },
+  "independent_capability_review_required": true,
+  "limitations": [
+    "Known cognitive core is not full capability recovery.",
+    "Missing formulas are unknown coverage, not absence of agents.",
+    "Formula completeness and structural richness are separate.",
+    "No runtime target Python is imported or executed.",
+    "Native and managed contracts are reported as coverage gaps, not assigned a zero-agent oracle.",
+    "Any new emitted capabilities require manual review against frozen source; no automatic correctness score from formula count."
+  ],
+  "manifest_sha256": "3f39aec9b523031a240e3c9e05a361d2c9dcd4adb037eb15bd35a5184a35350f",
+  "repository": "assafelovic/gpt-researcher",
+  "revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+  "runtime_reachability": "not_assessed",
+  "schema_version": "1",
+  "scope": "source_agent_definitions",
+  "scopes": [
+    {
+      "capability_correctness": "requires_source_review",
+      "complete_definitions": 0,
+      "composite_formulas": 2,
+      "core_only_definitions": 0,
+      "coverage": {
+        "complete": false,
+        "diagnostics": []
+      },
+      "definitions": [
+        {
+          "complete": false,
+          "composites": {
+            "deep_agents/agent.py:build_agent#1": {
+              "elements": [
+                "C_t",
+                "E_s",
+                "E_x",
+                "G_c",
+                "W_m"
+              ],
+              "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+              "input_boundaries": [
+                "I_ext\u2192E_s"
+              ],
+              "metadata": {
+                "basis": "source_constructor_definition",
+                "capability_basis": [],
+                "constructor": "create_deep_agent",
+                "core_basis": "import-verified constructor contract",
+                "framework": "deepagents",
+                "input_boundary_basis": "agent_definition_interface; not a running host",
+                "runtime_reachability": "not_assessed",
+                "tool_references": [
+                  {
+                    "basis": "source_argument",
+                    "evidence_ids": [
+                      "src-6628662b4de749b1610b"
+                    ],
+                    "name": "quick_search",
+                    "status": "unresolved"
+                  }
+                ],
+                "tools": []
+              },
+              "name": "deep_agents/agent.py:build_agent#1"
+            },
+            "deep_agents/agent.py:build_agent#1:researcher": {
+              "elements": [
+                "E_s",
+                "G_c",
+                "W_m"
+              ],
+              "formula": "E_s-(G_c\u00b7W_m)",
+              "input_boundaries": [],
+              "metadata": {
+                "basis": "source_constructor_definition",
+                "capability_basis": [],
+                "constructor": null,
+                "core_basis": "import-verified constructor contract",
+                "framework": "deepagents",
+                "runtime_reachability": "not_assessed",
+                "tool_references": [
+                  {
+                    "basis": "source_argument",
+                    "evidence_ids": [
+                      "src-7eca2f11ae9972fb6de7"
+                    ],
+                    "name": "quick_search",
+                    "status": "unresolved"
+                  },
+                  {
+                    "basis": "source_argument",
+                    "evidence_ids": [
+                      "src-7eca2f11ae9972fb6de7"
+                    ],
+                    "name": "deep_research",
+                    "status": "unresolved"
+                  }
+                ],
+                "tools": []
+              },
+              "name": "deep_agents/agent.py:build_agent#1:researcher"
+            }
+          },
+          "conditional": false,
+          "constructor": "deepagents.create_deep_agent",
+          "context": [],
+          "delegations": [
+            "deep_agents/agent.py:build_agent#1\u2500A_2\u2192deep_agents/agent.py:build_agent#1:researcher"
+          ],
+          "diagnostics": [
+            {
+              "composite": "deep_agents/agent.py:build_agent#1",
+              "expression": "deep_agents/agent.py:build_agent#1",
+              "file": "deep_agents/agent.py",
+              "kind": "unresolved",
+              "line": 85,
+              "reason": "UNRESOLVED_TOOL",
+              "subject": "tools"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1",
+              "expression": "deep_agents/agent.py:build_agent#1",
+              "file": "deep_agents/agent.py",
+              "kind": "unresolved",
+              "line": 83,
+              "reason": "UNRESOLVED_TOOL_INVENTORY",
+              "subject": "tools"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1",
+              "expression": "deep_agents/agent.py:build_agent#1",
+              "file": "deep_agents/agent.py",
+              "kind": "unmodeled",
+              "line": 83,
+              "reason": "DEEPAGENTS_IMPLICIT_HARNESS_NOT_EXPANDED",
+              "subject": "framework"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1",
+              "expression": "deep_agents/agent.py:build_agent#1:backend",
+              "file": "deep_agents/agent.py",
+              "kind": "unmodeled",
+              "line": 88,
+              "reason": "BACKEND_PERMISSIONS_NOT_VERIFIED",
+              "subject": "effects"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1:researcher",
+              "expression": "deep_agents/agent.py:build_agent#1:researcher",
+              "file": "deep_agents/agent.py",
+              "kind": "unresolved",
+              "line": 80,
+              "reason": "UNRESOLVED_TOOL",
+              "subject": "tools"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1:researcher",
+              "expression": "deep_agents/agent.py:build_agent#1:researcher",
+              "file": "deep_agents/agent.py",
+              "kind": "unresolved",
+              "line": 72,
+              "reason": "UNRESOLVED_TOOL_INVENTORY",
+              "subject": "tools"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1:researcher",
+              "expression": "deep_agents/agent.py:build_agent#1:researcher",
+              "file": "deep_agents/agent.py",
+              "kind": "unmodeled",
+              "line": 72,
+              "reason": "DEEPAGENTS_SUBAGENT_DEFAULTS_NOT_EXPANDED",
+              "subject": "framework"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1",
+              "expression": "deep_agents/agent.py:build_agent#1",
+              "file": "deep_agents/agent.py",
+              "kind": "unmodeled",
+              "line": 87,
+              "reason": "DEFAULT_SUBAGENT_NOT_RESOLVED",
+              "subject": "routing"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1",
+              "expression": "deep_agents/agent.py:build_agent#1",
+              "file": "deep_agents/agent.py",
+              "kind": "unmodeled",
+              "line": 83,
+              "reason": "INITIALIZATION_EFFECTS_NOT_MODELED",
+              "subject": "initialization"
+            }
+          ],
+          "formula_status": "partial",
+          "formulas": {
+            "deep_agents/agent.py:build_agent#1": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+            "deep_agents/agent.py:build_agent#1:researcher": "E_s-(G_c\u00b7W_m)"
+          },
+          "id": "deep_agents/agent.py:build_agent#1",
+          "line": 83,
+          "qualname": "build_agent",
+          "runtime_reachability": "not_assessed"
+        }
+      ],
+      "definitions_with_additional_structure": 1,
+      "delegation_relations": 1,
+      "exit_code": 3,
+      "expected_child_names": [
+        "researcher"
+      ],
+      "explicit_child_spec_sites": 1,
+      "explicit_registrations_by_owner": {
+        "parent": [
+          "quick_search"
+        ],
+        "researcher": [
+          "quick_search",
+          "deep_research"
+        ]
+      },
+      "interpretation": "One parent constructor plus a literal researcher child; runtime model/profile and closure effects unresolved.",
+      "manual_agent_count": null,
+      "missing_standard_sites": [],
+      "scope": "deep-agent",
+      "source": "deep_agents/agent.py",
+      "source_constructor_sites_expected": 1,
+      "source_constructor_sites_found": 1,
+      "source_sha256": "323c88c80d609a910bdd3599a6922558fe73a27c976a364fb50f12afe3a3302b",
+      "top_level_definitions": 1,
+      "unreviewed_extra_sites": [],
+      "unsupported_managed_root_sites": []
+    },
+    {
+      "capability_correctness": "requires_source_review",
+      "complete_definitions": 0,
+      "composite_formulas": 0,
+      "core_only_definitions": 0,
+      "coverage": {
+        "complete": false,
+        "diagnostics": [
+          {
+            "composite": "ChiefEditorAgent._create_workflow",
+            "expression": "StateGraph",
+            "file": "multi_agents/agents/orchestrator.py",
+            "kind": "unmodeled",
+            "line": 66,
+            "reason": "UNSUPPORTED_AGENT_CONSTRUCTION",
+            "subject": "constructor"
+          },
+          {
+            "composite": "ChiefEditorAgent.run_research_task",
+            "expression": "ainvoke",
+            "file": "multi_agents/agents/orchestrator.py",
+            "kind": "unmodeled",
+            "line": 171,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "<module>",
+            "expression": "multi_agents/agents/orchestrator.py",
+            "file": "multi_agents/agents/orchestrator.py",
+            "kind": "unresolved",
+            "line": 1,
+            "reason": "NO_IMPORT_VERIFIED_AGENT_DEFINITIONS",
+            "subject": "constructor"
+          }
+        ]
+      },
+      "definitions": [],
+      "definitions_with_additional_structure": 0,
+      "delegation_relations": 0,
+      "exit_code": 1,
+      "expected_child_names": [],
+      "explicit_child_spec_sites": null,
+      "explicit_registrations_by_owner": null,
+      "interpretation": "Native StateGraph workflow and method-based composition; standard constructor discovery is not a native agent-core detector.",
+      "manual_agent_count": null,
+      "missing_standard_sites": [],
+      "scope": "native-chief-editor",
+      "source": "multi_agents/agents/orchestrator.py",
+      "source_constructor_sites_expected": 0,
+      "source_constructor_sites_found": 0,
+      "source_sha256": "cda492d11159aae0858545d36905e8d4d91a9964bcbc45c33ccef3a0e090eef1",
+      "top_level_definitions": 0,
+      "unreviewed_extra_sites": [],
+      "unsupported_managed_root_sites": []
+    }
+  ],
+  "target_dependencies_installed": false,
+  "target_python_executed": false
+}

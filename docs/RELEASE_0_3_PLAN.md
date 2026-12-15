@@ -2,10 +2,43 @@
 
 ## Goal
 
-Make ASM useful as a structural test for an explicitly configured Python agent
-application. Given two source revisions, report supported architectural changes,
-their evidence, and the boundaries of what could be determined. LangChain,
-LangGraph and Deep Agents are the release's framework family.
+Make ASM useful as a structural test of the underlying Python agents. Find each
+supported agent definition, derive its formula with source evidence, and keep
+unresolved capabilities visible. LangChain, LangGraph and Deep Agents are the
+target framework family. Application relationships and cross-revision checks
+remain a separate layer, rather than a prerequisite for an agent formula.
+
+## Agent-first correction in rc4
+
+The public-application evaluation exposed a scope mistake: requiring a whole
+application factory to resolve concealed usable formulas for agents inside it.
+The legacy extractor can already emit some formulas, but it selects only its
+first constructor, misses local child specifications and cannot distinguish
+alternative construction sites. Those are agent-formula problems.
+
+The new `asm.agents` path inspects source definitions directly and reuses the
+original formula and drawing objects. It does not relax the application
+snapshot's stricter entrypoint-resolution contract. Qualified constructors are
+enumerated in lexical scope; parameters remain unknown; bindings are interpreted
+as of the call site; conditional alternatives are separate definitions. Known
+fields survive unresolved neighboring fields. Supported child specifications
+become composites and `A_2` relationships, while ordinary software nodes remain
+outside the agent formula unless an agent contract is established.
+
+Acceptance is measured per definition and composite: source sites found,
+formulas emitted, generic cores versus additional structural detail, registered
+tools and capabilities resolved, children/delegations recovered, and remaining
+unknown fields. Completeness and formula content are independent. Host outcomes
+and full application coverage do not belong in this denominator. See
+[Agent definitions](AGENT_DEFINITIONS.md) and the
+[agent formula evaluation](AGENT_FORMULA_EVALUATION.md).
+
+The next priorities are bounded tool-factory and closure binding, explicit
+version/profile-aware harness contributions, and a supported cognition contract
+for native LangGraph agents and Managed Deep Agents. Generic core formulas are
+a useful intermediate result; they do not satisfy the full agent-DNA ambition.
+
+## Earlier application-evidence work
 
 The December 2026 engineering blueprint supplies the first acceptance slice:
 an approval rule, a host returning its corresponding decision, and an application
@@ -69,7 +102,7 @@ Controlled fixtures and a separate held-out application do not establish support
 for these original development projects. The original-project report and its
 remaining unknowns are release evidence, even when the regression suite passes.
 
-The release candidate is `0.3.0rc3`. A release tag and PyPI upload are separate
+The release candidate is `0.3.0rc4`. A release tag and PyPI upload are separate
 publishing actions. The PR contains source, tests, docs and CI changes ready for
 review; it does not modify the website builder or production integration.
 

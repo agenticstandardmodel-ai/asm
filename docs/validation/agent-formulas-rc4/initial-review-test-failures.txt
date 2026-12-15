@@ -1,0 +1,50 @@
+.............F..........F.......                                         [100%]
+=================================== FAILURES ===================================
+___ test_replaced_framework_module_attribute_cannot_define_a_langchain_agent ___
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-59/test_replaced_framework_module0')
+
+    def test_replaced_framework_module_attribute_cannot_define_a_langchain_agent(tmp_path):
+        path = write_source(tmp_path, '''import langchain.agents as agents
+    def make(config):
+        return agents.create_agent(config["model"], tools=[])
+    agents.create_agent = lambda *args, **kwargs: None
+    ''')
+        report = analyze_agents(path, root=tmp_path)
+>       assert report.definitions == []
+E       AssertionError: assert [AgentDefinit...ot_assessed')] == []
+E         
+E         Left contains one more item: AgentDefinition(id='agent.py:make#1', path='agent.py', line=3, qualname='make', constructor='langchain.agents.create_a... 'LITERAL_APPROVAL_CONFIGURATION', 'evidence_ids': ['src-f5ff6e805dd276ec5a2f']}], runtime_reachability='not_assessed')
+E         Use -v to get more diff
+
+tests/test_agent_definitions.py:237: AssertionError
+_______ test_replaced_path_write_method_cannot_prove_filesystem_coupling _______
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-59/test_replaced_path_write_metho0')
+
+    def test_replaced_path_write_method_cannot_prove_filesystem_coupling(tmp_path):
+        _, definition = one_definition(tmp_path, '''from pathlib import Path
+    from langchain.agents import create_agent
+    from langchain_core.tools import tool
+    Path.write_text = lambda *args, **kwargs: None
+    RECORDS = Path("notes.json")
+    @tool
+    def save_note(value: str):
+        RECORDS.write_text(value)
+        return "done"
+    agent = create_agent("fake", tools=[save_note])
+    ''')
+        composite = assert_core(definition)
+>       assert Coupling("W_t", "F_s") not in list(formula_nodes(composite.formula.root))
+E       AssertionError: assert Coupling(operation='W_t', substrate='F_s') not in [Bond(parent=Leaf(symbol='E_s'), children=(Leaf(symbol='G_c'), Leaf(symbol='W_m'), Coupling(operation='W_t', substrate...bol='G_c'), Leaf(symbol='W_m'), Coupling(operation='W_t', substrate='F_s'), Coupling(operation='C_t', substrate='E_x')]
+E        +  where Coupling(operation='W_t', substrate='F_s') = Coupling('W_t', 'F_s')
+E        +  and   [Bond(parent=Leaf(symbol='E_s'), children=(Leaf(symbol='G_c'), Leaf(symbol='W_m'), Coupling(operation='W_t', substrate...bol='G_c'), Leaf(symbol='W_m'), Coupling(operation='W_t', substrate='F_s'), Coupling(operation='C_t', substrate='E_x')] = list(<generator object formula_nodes at 0x7fb7b9773680>)
+E        +    where <generator object formula_nodes at 0x7fb7b9773680> = formula_nodes(Bond(parent=Leaf(symbol='E_s'), children=(Leaf(symbol='G_c'), Leaf(symbol='W_m'), Coupling(operation='W_t', substrate='F_s'), Coupling(operation='C_t', substrate='E_x'))))
+E        +      where Bond(parent=Leaf(symbol='E_s'), children=(Leaf(symbol='G_c'), Leaf(symbol='W_m'), Coupling(operation='W_t', substrate='F_s'), Coupling(operation='C_t', substrate='E_x'))) = Formula(root=Bond(parent=Leaf(symbol='E_s'), children=(Leaf(symbol='G_c'), Leaf(symbol='W_m'), Coupling(operation='W_t', substrate='F_s'), Coupling(operation='C_t', substrate='E_x')))).root
+E        +        where Formula(root=Bond(parent=Leaf(symbol='E_s'), children=(Leaf(symbol='G_c'), Leaf(symbol='W_m'), Coupling(operation='W_t', substrate='F_s'), Coupling(operation='C_t', substrate='E_x')))) = Composite(name='agent.py:<module>#1', formula=Formula(root=Bond(parent=Leaf(symbol='E_s'), children=(Leaf(symbol='G_c'...e'], 'runtime_reachability': 'not_assessed', 'input_boundary_basis': 'agent_definition_interface; not a running host'}).formula
+
+tests/test_agent_definitions.py:372: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_agent_definitions.py::test_replaced_framework_module_attribute_cannot_define_a_langchain_agent
+FAILED tests/test_agent_definitions.py::test_replaced_path_write_method_cannot_prove_filesystem_coupling
+2 failed, 30 passed in 0.27s

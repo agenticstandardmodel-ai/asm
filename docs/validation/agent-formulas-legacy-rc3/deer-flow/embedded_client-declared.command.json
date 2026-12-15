@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/tmp/asm-rc3-consumer/bin/python",
+    "-I",
+    "-m",
+    "asm.cli",
+    "extract",
+    "/tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/client.py",
+    "--root",
+    "/tmp/asm-popular-deer-flow/backend/packages/harness",
+    "--format",
+    "json",
+    "--declared"
+  ],
+  "cwd": "/tmp",
+  "exit_code": 0
+}

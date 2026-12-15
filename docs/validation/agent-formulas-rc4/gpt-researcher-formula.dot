@@ -1,0 +1,25 @@
+digraph structural_identity {
+  rankdir=LR;
+  node [fontname="Helvetica"];
+  subgraph "cluster_deep_agents/agent.py:build_agent#1" {
+    label="deep_agents/agent.py:build_agent#1"; style=dashed; color="#999999";
+    "deep_agents/agent.py:build_agent#1:E_s" [shape=ellipse, style=filled, fillcolor="#5F55C422", color="#5F55C4", peripheries=1, label="E_s"];
+    "deep_agents/agent.py:build_agent#1:G_c" [shape=ellipse, style=filled, fillcolor="#B5501C22", color="#B5501C", peripheries=1, label="G_c"];
+    "deep_agents/agent.py:build_agent#1:W_m" [shape=ellipse, style=filled, fillcolor="#178A6322", color="#178A63", peripheries=1, label="W_m"];
+    "deep_agents/agent.py:build_agent#1:C_t+E_x" [shape=box, style=filled, fillcolor="#B23A6322", color="#B23A63", peripheries=1, label="C_t+E_x"];
+    "deep_agents/agent.py:build_agent#1:I_ext" [shape=cds, style=filled, fillcolor="#B8860B22", color="#B8860B", label="I_ext"];
+  }
+  subgraph "cluster_deep_agents/agent.py:build_agent#1:researcher" {
+    label="deep_agents/agent.py:build_agent#1:researcher"; style=dashed; color="#999999";
+    "deep_agents/agent.py:build_agent#1:researcher:E_s" [shape=ellipse, style=filled, fillcolor="#5F55C422", color="#5F55C4", peripheries=1, label="E_s"];
+    "deep_agents/agent.py:build_agent#1:researcher:G_c" [shape=ellipse, style=filled, fillcolor="#B5501C22", color="#B5501C", peripheries=1, label="G_c"];
+    "deep_agents/agent.py:build_agent#1:researcher:W_m" [shape=ellipse, style=filled, fillcolor="#178A6322", color="#178A63", peripheries=1, label="W_m"];
+  }
+  "deep_agents/agent.py:build_agent#1:E_s" -> "deep_agents/agent.py:build_agent#1:G_c" [style="solid", color="#555555"];
+  "deep_agents/agent.py:build_agent#1:E_s" -> "deep_agents/agent.py:build_agent#1:W_m" [style="solid", color="#555555"];
+  "deep_agents/agent.py:build_agent#1:E_s" -> "deep_agents/agent.py:build_agent#1:C_t+E_x" [style="solid", color="#555555"];
+  "deep_agents/agent.py:build_agent#1:E_s" -> "deep_agents/agent.py:build_agent#1:researcher:E_s" [style="dashed", color="#B8860B", penwidth="1.6", label="A_2"];
+  "deep_agents/agent.py:build_agent#1:I_ext" -> "deep_agents/agent.py:build_agent#1:E_s" [style="dashed", color="#B8860B", label="I_ext"];
+  "deep_agents/agent.py:build_agent#1:researcher:E_s" -> "deep_agents/agent.py:build_agent#1:researcher:G_c" [style="solid", color="#555555"];
+  "deep_agents/agent.py:build_agent#1:researcher:E_s" -> "deep_agents/agent.py:build_agent#1:researcher:W_m" [style="solid", color="#555555"];
+}

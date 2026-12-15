@@ -1,0 +1,41 @@
+{
+  "modules": {
+    "asm.cli": {
+      "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/cli.py",
+      "sha256": "034f87e01a1a12733cf6c7dfacadd22b779719792ca35e7fd7bcfca80c6c97fc"
+    },
+    "asm.extraction.adapters.common": {
+      "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/adapters/common.py",
+      "sha256": "bd9c4ce9cbc96e411ff81c446f25439c24df8a8d32b32b032a51cb340200e0a7"
+    },
+    "asm.extraction.adapters.langchain_generic": {
+      "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/adapters/langchain_generic.py",
+      "sha256": "c8cbd8062dbed7afdab9148d897addf970c37b1b2ac4cce1fb12ad59fab68bbb"
+    },
+    "asm.extraction.ast_utils": {
+      "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/ast_utils.py",
+      "sha256": "1f4086db78af3a998a12c2a0314cfc0b7da44fe65059cbd951f571643c28b1e5"
+    },
+    "asm.extraction.classify": {
+      "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/classify.py",
+      "sha256": "5e0b382f7840d1af87765cab03684195e098855734ceec6d4086447b0f399920"
+    },
+    "asm.extraction.references": {
+      "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/references.py",
+      "sha256": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3"
+    },
+    "asm.extraction.resolver": {
+      "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/resolver.py",
+      "sha256": "7dfbd042e3c44266d9861c8ce5d82b981a10899ad080c32e1f39d424c44e7598"
+    },
+    "asm.formula": {
+      "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/formula.py",
+      "sha256": "eb518d72c45f09e1afed2f79fb58d310aca00fa0d1c7eafb2218f15136add6fc"
+    },
+    "asm.identity": {
+      "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/identity.py",
+      "sha256": "1ff67640c6ed54f047399038562f613b5f28e832bddcd34d4d71ed1f9ed96daf"
+    }
+  },
+  "version": "0.3.0rc3"
+}

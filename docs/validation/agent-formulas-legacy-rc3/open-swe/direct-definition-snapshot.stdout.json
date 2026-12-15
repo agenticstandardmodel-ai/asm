@@ -1,0 +1,98 @@
+{
+  "schema_version": "1",
+  "scope": {
+    "app": "open-swe-agent-baseline",
+    "revision": "4205507f27ad29e1f48ce4a4b89e84054b3d7bef",
+    "profile": "actual-agent-definition",
+    "adapter_version": "langchain-family/0.3.0rc3",
+    "source_digest": "fca3d9cec64e9b4866a942bfa4cc187b7be296fd40aea7af2e8a072b7397e965",
+    "config_digest": "43bd105bdae2d69a8295b43918f16c3e07f3e4cf8bd3fbf11c56d2efb70c5d2d",
+    "dependency_digest": "fbfa4d1b554734b0e07b09e4b262a5894fb53797678035d37540e86e711da0a7",
+    "entrypoints": [
+      "agent"
+    ],
+    "frameworks": []
+  },
+  "nodes": [
+    {
+      "id": "open-swe-agent-baseline:agent",
+      "kind": "agent",
+      "label": "agent",
+      "attributes": {
+        "resolution": "unknown"
+      },
+      "evidence_ids": [
+        "src-64406bcf2712e7846a66"
+      ]
+    },
+    {
+      "id": "open-swe-agent-baseline",
+      "kind": "application",
+      "label": "open-swe-agent-baseline",
+      "attributes": {},
+      "evidence_ids": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {},
+      "evidence_ids": [],
+      "relation": "contains",
+      "source": "open-swe-agent-baseline",
+      "target": "open-swe-agent-baseline:agent"
+    }
+  ],
+  "facts": [],
+  "evidence": [
+    {
+      "id": "src-64406bcf2712e7846a66",
+      "type": "source",
+      "locator": "agent.py:387",
+      "sha256": "c64e1c1959b96ba40d929eeaebb972d0ac05bf4a9b4f4a3873ee8d40ed663e15"
+    }
+  ],
+  "coverage": [
+    {
+      "subject": "open-swe-agent-baseline",
+      "area": "dependencies",
+      "status": "unknown",
+      "reason": "RESOLVED_FRAMEWORK_VERSIONS_NOT_OBSERVED",
+      "evidence_ids": []
+    },
+    {
+      "area": "framework",
+      "evidence_ids": [
+        "src-64406bcf2712e7846a66"
+      ],
+      "reason": "UNRESOLVED_FACTORY_DECORATOR",
+      "status": "unknown",
+      "subject": "open-swe-agent-baseline:agent"
+    },
+    {
+      "area": "host",
+      "evidence_ids": [],
+      "reason": "NO_HOST_EVIDENCE",
+      "status": "unknown",
+      "subject": "open-swe-agent-baseline"
+    }
+  ],
+  "provenance": {
+    "files": [
+      "agent.py"
+    ],
+    "dependencies": [
+      {
+        "path": "uv.lock",
+        "sha256": "beebe6ea06bbe964192dcaa984bb0a660b6eeeb6cd27a27e647533476244cb56"
+      },
+      {
+        "path": "pyproject.toml",
+        "sha256": "a281c3b4e431d78bb53763f7276d11a10385135510d5ff987cb8ed985c496c89"
+      }
+    ],
+    "source_digest_scope": "Python source tree, excluding environment and build directories",
+    "dependency_versions": "unknown; manifests are hashed, target packages are not imported"
+  },
+  "formula": {},
+  "semantic_fingerprint": "6f6735887ef98e9504a8e2cd7eba1d8af5c041bfbc2ef9f8a1bbe5239c687709"
+}

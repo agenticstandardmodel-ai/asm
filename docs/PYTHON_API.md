@@ -1,5 +1,11 @@
 # Python API guide
 
+The **0.3.0rc4 candidate** adds `from asm import analyze_agents`. It returns an
+`AgentAnalysis` with separate `AgentDefinition` entries, each containing an
+ordinary ASM `StructuralIdentity`. Required factory arguments remain unresolved
+source inputs while supported core, tools and literal children can still be
+represented. See [the agent-definition API](AGENT_DEFINITIONS.md#python-api).
+
 The 0.3 candidate additionally exposes `snapshot`, `project_identity`, and
 `project_graph` from `asm.snapshot`. The first returns a versioned application
 report; the other two project its supported source findings through the existing

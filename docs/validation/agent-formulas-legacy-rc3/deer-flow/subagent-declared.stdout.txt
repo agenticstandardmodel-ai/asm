@@ -1,0 +1,40 @@
+{
+  "kind": "declared",
+  "source": "/tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/subagents/executor.py",
+  "composites": {
+    "agent": {
+      "name": "agent",
+      "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+      "elements": [
+        "C_t",
+        "E_s",
+        "E_x",
+        "G_c",
+        "W_m"
+      ],
+      "input_boundaries": [
+        "I_ext\u2192E_s"
+      ],
+      "metadata": {
+        "framework": "langchain",
+        "constructor": "create_agent",
+        "tools": []
+      }
+    }
+  },
+  "delegations": [],
+  "coverage": {
+    "complete": false,
+    "diagnostics": [
+      {
+        "kind": "unresolved",
+        "composite": "agent",
+        "subject": "tools",
+        "expression": "bound_tools",
+        "reason": "no binding for bound_tools found in /tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/subagents/executor.py",
+        "file": "/tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/subagents/executor.py",
+        "line": 1400
+      }
+    ]
+  }
+}

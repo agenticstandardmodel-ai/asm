@@ -1,0 +1,181 @@
+{
+  "schema_version": "1",
+  "scope": "agent_definitions",
+  "source": "closure_tool_receiver_rebound_later.py",
+  "definitions": [
+    {
+      "id": "closure_tool_receiver_rebound_later.py:make#1",
+      "path": "closure_tool_receiver_rebound_later.py",
+      "line": 12,
+      "qualname": "make",
+      "constructor": "langchain.agents.create_agent",
+      "framework": "langchain",
+      "conditional": false,
+      "context": [],
+      "runtime_reachability": "not_assessed",
+      "formula_status": "partial",
+      "complete": false,
+      "identity": {
+        "kind": "declared",
+        "source": "closure_tool_receiver_rebound_later.py:12 (agent definition; runtime reachability not assessed)",
+        "composites": {
+          "closure_tool_receiver_rebound_later.py:make#1": {
+            "name": "closure_tool_receiver_rebound_later.py:make#1",
+            "formula": "E_s-(G_c\u00b7W_m\u00b7(W_t+E_x)\u00b7(C_t+E_x))",
+            "elements": [
+              "C_t",
+              "E_s",
+              "E_x",
+              "G_c",
+              "W_m",
+              "W_t"
+            ],
+            "input_boundaries": [
+              "I_ext\u2192E_s"
+            ],
+            "metadata": {
+              "basis": "source_constructor_definition",
+              "framework": "langchain",
+              "constructor": "create_agent",
+              "tools": [
+                "save_note"
+              ],
+              "tool_references": [
+                {
+                  "name": "save_note",
+                  "status": "resolved",
+                  "basis": "source_argument",
+                  "evidence_ids": [
+                    "src-90b73b63c64c5a381113"
+                  ]
+                }
+              ],
+              "capability_basis": [
+                {
+                  "tool": "save_note",
+                  "operation": "W_t",
+                  "substrate": "E_x",
+                  "operation_basis": "heuristic",
+                  "substrate_basis": "heuristic",
+                  "confidence": "low",
+                  "needs_review": true,
+                  "reason": "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+                  "evidence_ids": []
+                }
+              ],
+              "core_basis": "import-verified constructor contract",
+              "runtime_reachability": "not_assessed",
+              "review": [
+                {
+                  "tool": "save_note",
+                  "element": "W_t+E_x",
+                  "confidence": "low",
+                  "reason": "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW"
+                }
+              ],
+              "input_boundary_basis": "agent_definition_interface; not a running host"
+            }
+          }
+        },
+        "delegations": [],
+        "coverage": {
+          "complete": false,
+          "diagnostics": [
+            {
+              "kind": "unresolved",
+              "composite": "closure_tool_receiver_rebound_later.py:make#1",
+              "subject": "effects",
+              "expression": "closure_tool_receiver_rebound_later.py:make#1:tool:save_note",
+              "reason": "UNRESOLVED_CALL_EFFECTS",
+              "file": "closure_tool_receiver_rebound_later.py",
+              "line": 9
+            },
+            {
+              "kind": "unmodeled",
+              "composite": "closure_tool_receiver_rebound_later.py:make#1",
+              "subject": "effects",
+              "expression": "closure_tool_receiver_rebound_later.py:make#1:tool:save_note",
+              "reason": "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+              "file": "closure_tool_receiver_rebound_later.py",
+              "line": 9
+            },
+            {
+              "kind": "unmodeled",
+              "composite": "closure_tool_receiver_rebound_later.py:make#1",
+              "subject": "initialization",
+              "expression": "closure_tool_receiver_rebound_later.py:make#1",
+              "reason": "INITIALIZATION_EFFECTS_NOT_MODELED",
+              "file": "closure_tool_receiver_rebound_later.py",
+              "line": 12
+            }
+          ]
+        }
+      },
+      "evidence": [
+        {
+          "id": "src-90b73b63c64c5a381113",
+          "type": "source",
+          "locator": "closure_tool_receiver_rebound_later.py:12",
+          "sha256": "92253f4421422a9dca3822c6b079afc5abdc6fadbfc3f9b49c92ff08bc8b70c8"
+        },
+        {
+          "id": "src-9320a828d9ba6fc53c34",
+          "type": "source",
+          "locator": "closure_tool_receiver_rebound_later.py:9",
+          "sha256": "92253f4421422a9dca3822c6b079afc5abdc6fadbfc3f9b49c92ff08bc8b70c8"
+        }
+      ],
+      "coverage": [
+        {
+          "subject": "closure_tool_receiver_rebound_later.py:make#1:tool:save_note",
+          "area": "effects",
+          "status": "unknown",
+          "reason": "UNRESOLVED_CALL_EFFECTS",
+          "evidence_ids": [
+            "src-9320a828d9ba6fc53c34"
+          ]
+        },
+        {
+          "subject": "closure_tool_receiver_rebound_later.py:make#1:tool:save_note",
+          "area": "effects",
+          "status": "unknown",
+          "reason": "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+          "evidence_ids": [
+            "src-9320a828d9ba6fc53c34"
+          ]
+        },
+        {
+          "subject": "closure_tool_receiver_rebound_later.py:make#1",
+          "area": "tools",
+          "status": "complete",
+          "reason": "LITERAL_TOOL_INVENTORY",
+          "evidence_ids": [
+            "src-90b73b63c64c5a381113"
+          ]
+        },
+        {
+          "subject": "closure_tool_receiver_rebound_later.py:make#1",
+          "area": "approval",
+          "status": "complete",
+          "reason": "LITERAL_APPROVAL_CONFIGURATION",
+          "evidence_ids": [
+            "src-90b73b63c64c5a381113"
+          ]
+        },
+        {
+          "subject": "closure_tool_receiver_rebound_later.py:make#1",
+          "area": "initialization",
+          "status": "unknown",
+          "reason": "INITIALIZATION_EFFECTS_NOT_MODELED",
+          "evidence_ids": [
+            "src-90b73b63c64c5a381113"
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "complete": false,
+    "diagnostics": []
+  }
+}

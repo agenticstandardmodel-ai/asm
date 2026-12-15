@@ -1,0 +1,193 @@
+{
+  "analyzer": {
+    "analyzer_module_sha256": {
+      "asm.agents": "93ce15b8f04b36318dd49c642cc9447755c138ff52a9edc2a15d8a97aab41478",
+      "asm.boundary": "2872158edd348c75fcfed7f39991240a7c79a612d165ca46976a64b97b044a47",
+      "asm.cli": "e7ada1b394a4ce6cfda700ec95f4f8ae0f6175e09ec0f9fdb8ffebb7f9a7381e",
+      "asm.elements": "e6e45c8f534a35f6edab30d18181a8028b4f2d0b1f9594453f306e2e7a21a864",
+      "asm.extraction.adapters.common": "bd9c4ce9cbc96e411ff81c446f25439c24df8a8d32b32b032a51cb340200e0a7",
+      "asm.extraction.capability": "2ccc9c9515ba0f54791a6e8f0c925fef7f5875214f518f76a66ff8923df7c17b",
+      "asm.extraction.references": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3",
+      "asm.formula": "eb518d72c45f09e1afed2f79fb58d310aca00fa0d1c7eafb2218f15136add6fc",
+      "asm.graph": "bf177efb8498f9bdf0b525fcb1eab1eb331d51419115a108072865742efcea84",
+      "asm.identity": "1ff67640c6ed54f047399038562f613b5f28e832bddcd34d4d71ed1f9ed96daf",
+      "asm.snapshot.model": "0a055b3458956e2fbb05a26d49474102fc64c555873a8df3a935e0d8ba313c19",
+      "asm.snapshot.source": "1a50360264dd5095660d4bd5c2423ca3052beec33f5497fcdfa060df0a639a4a"
+    },
+    "version": "0.3.0rc4"
+  },
+  "independent_capability_review_required": true,
+  "limitations": [
+    "Known cognitive core is not full capability recovery.",
+    "Missing formulas are unknown coverage, not absence of agents.",
+    "Formula completeness and structural richness are separate.",
+    "No runtime target Python is imported or executed.",
+    "Native and managed contracts are reported as coverage gaps, not assigned a zero-agent oracle.",
+    "Any new emitted capabilities require manual review against frozen source; no automatic correctness score from formula count."
+  ],
+  "manifest_sha256": "3f39aec9b523031a240e3c9e05a361d2c9dcd4adb037eb15bd35a5184a35350f",
+  "repository": "langchain-ai/open_deep_research",
+  "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+  "runtime_reachability": "not_assessed",
+  "schema_version": "1",
+  "scope": "source_agent_definitions",
+  "scopes": [
+    {
+      "capability_correctness": "requires_source_review",
+      "complete_definitions": 0,
+      "composite_formulas": 0,
+      "core_only_definitions": 0,
+      "coverage": {
+        "complete": false,
+        "diagnostics": [
+          {
+            "composite": "clarify_with_user",
+            "expression": "ainvoke",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 101,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "write_research_brief",
+            "expression": "ainvoke",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 154,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "supervisor",
+            "expression": "bind_tools",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 206,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "supervisor",
+            "expression": "ainvoke",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 214,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "supervisor_tools",
+            "expression": "ainvoke",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 296,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "<module>",
+            "expression": "StateGraph",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 353,
+            "reason": "UNSUPPORTED_AGENT_CONSTRUCTION",
+            "subject": "constructor"
+          },
+          {
+            "composite": "researcher",
+            "expression": "bind_tools",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 407,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "researcher",
+            "expression": "ainvoke",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 415,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "execute_tool_safely",
+            "expression": "ainvoke",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 430,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "compress_research",
+            "expression": "ainvoke",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 551,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "<module>",
+            "expression": "StateGraph",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 589,
+            "reason": "UNSUPPORTED_AGENT_CONSTRUCTION",
+            "subject": "constructor"
+          },
+          {
+            "composite": "final_report_generation",
+            "expression": "ainvoke",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 650,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "<module>",
+            "expression": "StateGraph",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 701,
+            "reason": "UNSUPPORTED_AGENT_CONSTRUCTION",
+            "subject": "constructor"
+          },
+          {
+            "composite": "<module>",
+            "expression": "open_deep_research/deep_researcher.py",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unresolved",
+            "line": 1,
+            "reason": "NO_IMPORT_VERIFIED_AGENT_DEFINITIONS",
+            "subject": "constructor"
+          }
+        ]
+      },
+      "definitions": [],
+      "definitions_with_additional_structure": 0,
+      "delegation_relations": 0,
+      "exit_code": 1,
+      "expected_child_names": [],
+      "explicit_child_spec_sites": null,
+      "explicit_registrations_by_owner": null,
+      "interpretation": "Native supervisor/researcher graph construction; action count is not an agent count and standard factory recognition is insufficient.",
+      "manual_agent_count": null,
+      "missing_standard_sites": [],
+      "scope": "native-research-agents",
+      "source": "open_deep_research/deep_researcher.py",
+      "source_constructor_sites_expected": 0,
+      "source_constructor_sites_found": 0,
+      "source_sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+      "top_level_definitions": 0,
+      "unreviewed_extra_sites": [],
+      "unsupported_managed_root_sites": []
+    }
+  ],
+  "target_dependencies_installed": false,
+  "target_python_executed": false
+}

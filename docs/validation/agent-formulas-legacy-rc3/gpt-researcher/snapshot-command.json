@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/tmp/asm-rc3-consumer/bin/python",
+    "-I",
+    "-m",
+    "asm.cli",
+    "snapshot",
+    "--root",
+    "/tmp/asm-popular-gpt-researcher",
+    "--config",
+    "/tmp/asm-agent-level-baseline/gpt-researcher/snapshot-config.json",
+    "--revision",
+    "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+    "--format",
+    "json",
+    "--fail-on-incomplete"
+  ],
+  "exit_code": 3,
+  "config_sha256": "a5ae49acfd1eeb2449b585a51c59b54102d2c9fd6198e89ff77183221e7f8305",
+  "stdout": "direct-definition-snapshot.stdout.json",
+  "stderr": "direct-definition-snapshot.stderr.txt"
+}

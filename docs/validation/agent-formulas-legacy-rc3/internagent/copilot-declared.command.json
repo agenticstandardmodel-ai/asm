@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/tmp/asm-rc3-consumer/bin/python",
+    "-I",
+    "-m",
+    "asm.cli",
+    "extract",
+    "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py",
+    "--root",
+    "/tmp/asm-internagent-validation/backend",
+    "--format",
+    "json",
+    "--declared"
+  ],
+  "cwd": "/tmp",
+  "exit_code": 0
+}

@@ -1,5 +1,13 @@
 # Expanded public-application evaluation and merge decision
 
+**Scope clarification after the agent-level review:** this report measures
+configured application entrypoints and relationships. Its zero-recovery rows
+are not measurements of whether ASM can derive formulas for underlying agent
+definitions. The legacy extractor already emits some parent formulas in those
+repositories, with substantial gaps. The [agent formula evaluation](AGENT_FORMULA_EVALUATION.md)
+uses that more appropriate primary unit and preserves the baseline failures.
+The application results below remain unchanged as a separate layer of evidence.
+
 ## Decision
 
 The corrected **0.3.0rc3** candidate is suitable for merging as a partial source

@@ -2,6 +2,8 @@
 
 ::
 
+    asm agents agent.py                      # formulas for every recognized agent definition
+    asm agents agent.py --select build_agent --format mermaid
     asm extract agent.py                     # print the effective formula(s)
     asm extract agent.py --declared          # print the declared-only formula(s)
     asm extract agent.py --format json
@@ -98,6 +100,45 @@ def _cmd_extract(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_agents(args: argparse.Namespace) -> int:
+    from asm.agents import analyze_agents
+
+    try:
+        result = analyze_agents(args.source, root=args.root, select=args.select)
+        if args.format == "json":
+            print(json.dumps(result.to_dict(), indent=2, ensure_ascii=False))
+        elif args.format in {"mermaid", "dot"}:
+            if len(result.definitions) != 1:
+                raise ValueError("drawing output needs one agent definition; use --select with an ID from text or JSON output")
+            definition = result.definitions[0]
+            graph = StructuralGraph.from_identity(definition.identity)
+            print(graph.to_mermaid() if args.format == "mermaid" else graph.to_dot())
+            _print_coverage(definition.identity.diagnostics)
+        else:
+            print(f"Agent definitions: {len(result.definitions)}")
+            print("Scope: source definitions; runtime reachability is not assessed")
+            for definition in result.definitions:
+                data = definition.to_dict()
+                print(f"\n{definition.id}")
+                print(f"  {definition.constructor} at {definition.path}:{definition.line}")
+                print(f"  Formula status: {data['formula_status']}")
+                if definition.conditional:
+                    print("  Conditional definition; alternatives are analyzed separately")
+                for composite in definition.identity:
+                    print(f"  {composite.name}: {composite.notation()}")
+                for delegation in definition.identity.delegations:
+                    print(f"  {delegation.notation()}")
+                _print_review(definition.identity)
+                _print_coverage(definition.identity.diagnostics)
+            _print_coverage(result.diagnostics)
+        if not result.definitions:
+            return 1
+        return EXIT_INCOMPLETE if args.fail_on_incomplete and not result.complete else 0
+    except (ValueError, OSError, TypeError, KeyError, RecursionError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+
 def _cmd_diff(args: argparse.Namespace) -> int:
     try:
         declared = extract_declared(args.source, root=args.root)
@@ -176,6 +217,14 @@ def _cmd_compare(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="asm", description="Agentic Structural Model — extract structural identity from agent code.")
     sub = p.add_subparsers(dest="command", required=True)
+
+    pa = sub.add_parser("agents", help="derive formulas for recognized agent definitions without resolving the full application")
+    pa.add_argument("source", help="Python file containing agent definitions")
+    pa.add_argument("--root", help=ROOT_HELP)
+    pa.add_argument("--select", help="lexical function/class name or exact definition ID; omitted means all recognized definitions in the file")
+    pa.add_argument("--format", choices=["text", "json", "mermaid", "dot"], default="text")
+    pa.add_argument("--fail-on-incomplete", action="store_true", help="exit 3 when the selected agent formulas retain unresolved source structure")
+    pa.set_defaults(func=_cmd_agents)
 
     pe = sub.add_parser("extract", help="derive structural identity from an agent source file")
     pe.add_argument("source", help="path to a Python source file")

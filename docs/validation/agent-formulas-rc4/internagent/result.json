@@ -1,0 +1,212 @@
+{
+  "analyzer": {
+    "analyzer_module_sha256": {
+      "asm.agents": "93ce15b8f04b36318dd49c642cc9447755c138ff52a9edc2a15d8a97aab41478",
+      "asm.boundary": "2872158edd348c75fcfed7f39991240a7c79a612d165ca46976a64b97b044a47",
+      "asm.cli": "e7ada1b394a4ce6cfda700ec95f4f8ae0f6175e09ec0f9fdb8ffebb7f9a7381e",
+      "asm.elements": "e6e45c8f534a35f6edab30d18181a8028b4f2d0b1f9594453f306e2e7a21a864",
+      "asm.extraction.adapters.common": "bd9c4ce9cbc96e411ff81c446f25439c24df8a8d32b32b032a51cb340200e0a7",
+      "asm.extraction.capability": "2ccc9c9515ba0f54791a6e8f0c925fef7f5875214f518f76a66ff8923df7c17b",
+      "asm.extraction.references": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3",
+      "asm.formula": "eb518d72c45f09e1afed2f79fb58d310aca00fa0d1c7eafb2218f15136add6fc",
+      "asm.graph": "bf177efb8498f9bdf0b525fcb1eab1eb331d51419115a108072865742efcea84",
+      "asm.identity": "1ff67640c6ed54f047399038562f613b5f28e832bddcd34d4d71ed1f9ed96daf",
+      "asm.snapshot.model": "0a055b3458956e2fbb05a26d49474102fc64c555873a8df3a935e0d8ba313c19",
+      "asm.snapshot.source": "1a50360264dd5095660d4bd5c2423ca3052beec33f5497fcdfa060df0a639a4a"
+    },
+    "version": "0.3.0rc4"
+  },
+  "independent_capability_review_required": true,
+  "limitations": [
+    "Known cognitive core is not full capability recovery.",
+    "Missing formulas are unknown coverage, not absence of agents.",
+    "Formula completeness and structural richness are separate.",
+    "No runtime target Python is imported or executed.",
+    "Native and managed contracts are reported as coverage gaps, not assigned a zero-agent oracle.",
+    "Any new emitted capabilities require manual review against frozen source; no automatic correctness score from formula count."
+  ],
+  "manifest_sha256": "3f39aec9b523031a240e3c9e05a361d2c9dcd4adb037eb15bd35a5184a35350f",
+  "repository": "AldazRafa/intern-agent",
+  "revision": "2df2d3c97f2820c029515d66f6aff353c97d63eb",
+  "runtime_reachability": "not_assessed",
+  "schema_version": "1",
+  "scope": "source_agent_definitions",
+  "scopes": [
+    {
+      "capability_correctness": "requires_source_review",
+      "complete_definitions": 0,
+      "composite_formulas": 1,
+      "core_only_definitions": 0,
+      "coverage": {
+        "complete": false,
+        "diagnostics": [
+          {
+            "composite": "_invoke",
+            "expression": "invoke",
+            "file": "app/agents/orchestrator.py",
+            "kind": "unmodeled",
+            "line": 122,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          }
+        ]
+      },
+      "definitions": [
+        {
+          "complete": false,
+          "composites": {
+            "app/agents/orchestrator.py:build_agent#1": {
+              "elements": [
+                "C_t",
+                "E_s",
+                "E_x",
+                "F_s",
+                "G_c",
+                "W_m",
+                "W_t"
+              ],
+              "formula": "E_s-(G_c\u00b7W_m\u00b7(W_t+F_s)[gated]\u00b7(C_t+E_x))",
+              "input_boundaries": [
+                "I_ext\u2192E_s"
+              ],
+              "metadata": {
+                "basis": "source_constructor_definition",
+                "capability_basis": [
+                  {
+                    "confidence": "high",
+                    "evidence_ids": [
+                      "src-7f63d095f6ef2606cf1b"
+                    ],
+                    "needs_review": false,
+                    "operation": "W_t",
+                    "operation_basis": "source_effect",
+                    "reason": "EXACT_PATH_WRITE_SOURCE_EVIDENCE",
+                    "substrate": "F_s",
+                    "substrate_basis": "source_effect",
+                    "tool": "track_application"
+                  }
+                ],
+                "constructor": "create_agent",
+                "core_basis": "import-verified constructor contract",
+                "framework": "langchain",
+                "input_boundary_basis": "agent_definition_interface; not a running host",
+                "runtime_reachability": "not_assessed",
+                "tool_references": [
+                  {
+                    "basis": "source_argument",
+                    "evidence_ids": [
+                      "src-a1f03d6ea64ae3fbf92e"
+                    ],
+                    "name": "track_application",
+                    "public_name": "track_application",
+                    "status": "resolved"
+                  }
+                ],
+                "tools": [
+                  "track_application"
+                ]
+              },
+              "name": "app/agents/orchestrator.py:build_agent#1"
+            }
+          },
+          "conditional": false,
+          "constructor": "langchain.agents.create_agent",
+          "context": [],
+          "delegations": [],
+          "diagnostics": [
+            {
+              "composite": "app/agents/orchestrator.py:build_agent#1",
+              "expression": "app/agents/orchestrator.py:build_agent#1",
+              "file": "app/agents/orchestrator.py",
+              "kind": "unmodeled",
+              "line": 91,
+              "reason": "CHECKPOINTER_RETENTION_NOT_VERIFIED",
+              "subject": "state"
+            },
+            {
+              "composite": "app/agents/orchestrator.py:build_agent#1",
+              "expression": "app/agents/orchestrator.py:build_agent#1",
+              "file": "app/agents/orchestrator.py",
+              "kind": "unmodeled",
+              "line": 87,
+              "reason": "UNMODELED_MIDDLEWARE",
+              "subject": "framework"
+            },
+            {
+              "composite": "app/agents/orchestrator.py:build_agent#1",
+              "expression": "app/agents/orchestrator.py:build_agent#1",
+              "file": "app/agents/orchestrator.py",
+              "kind": "unmodeled",
+              "line": 89,
+              "reason": "UNMODELED_MIDDLEWARE",
+              "subject": "framework"
+            },
+            {
+              "composite": "app/agents/orchestrator.py:build_agent#1",
+              "expression": "app/agents/orchestrator.py:build_agent#1:tool:track_application",
+              "file": "app/agents/orchestrator.py",
+              "kind": "unresolved",
+              "line": 55,
+              "reason": "UNRESOLVED_CALL_EFFECTS",
+              "subject": "effects"
+            },
+            {
+              "composite": "app/agents/orchestrator.py:build_agent#1",
+              "expression": "app/agents/orchestrator.py:build_agent#1",
+              "file": "app/agents/orchestrator.py",
+              "kind": "unresolved",
+              "line": 88,
+              "reason": "UNRESOLVED_TOOL_INVENTORY",
+              "subject": "tools"
+            },
+            {
+              "composite": "app/agents/orchestrator.py:build_agent#1",
+              "expression": "app/agents/orchestrator.py:build_agent#1",
+              "file": "app/agents/orchestrator.py",
+              "kind": "unresolved",
+              "line": 82,
+              "reason": "UNRESOLVED_APPROVAL_CONFIGURATION",
+              "subject": "approval"
+            },
+            {
+              "composite": "app/agents/orchestrator.py:build_agent#1",
+              "expression": "app/agents/orchestrator.py:build_agent#1",
+              "file": "app/agents/orchestrator.py",
+              "kind": "unmodeled",
+              "line": 82,
+              "reason": "INITIALIZATION_EFFECTS_NOT_MODELED",
+              "subject": "initialization"
+            }
+          ],
+          "formula_status": "partial",
+          "formulas": {
+            "app/agents/orchestrator.py:build_agent#1": "E_s-(G_c\u00b7W_m\u00b7(W_t+F_s)[gated]\u00b7(C_t+E_x))"
+          },
+          "id": "app/agents/orchestrator.py:build_agent#1",
+          "line": 82,
+          "qualname": "build_agent",
+          "runtime_reachability": "not_assessed"
+        }
+      ],
+      "definitions_with_additional_structure": 1,
+      "delegation_relations": 0,
+      "exit_code": 3,
+      "expected_child_names": [],
+      "explicit_child_spec_sites": 0,
+      "explicit_registrations_by_owner": null,
+      "interpretation": "Actual cached agent() delegates to build_agent(); one create_agent call",
+      "manual_agent_count": null,
+      "missing_standard_sites": [],
+      "scope": "copilot",
+      "source": "app/agents/orchestrator.py",
+      "source_constructor_sites_expected": 1,
+      "source_constructor_sites_found": 1,
+      "source_sha256": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f",
+      "top_level_definitions": 1,
+      "unreviewed_extra_sites": [],
+      "unsupported_managed_root_sites": []
+    }
+  ],
+  "target_dependencies_installed": false,
+  "target_python_executed": false
+}

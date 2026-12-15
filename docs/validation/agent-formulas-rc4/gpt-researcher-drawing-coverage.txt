@@ -1,0 +1,20 @@
+
+INCOMPLETE ANALYSIS. These references were recognized but not resolved or not modeled, so results cover the analyzed portion only.
+  deep_agents/agent.py:build_agent#1: unresolved tools deep_agents/agent.py:build_agent#1 at deep_agents/agent.py:85
+      UNRESOLVED_TOOL
+  deep_agents/agent.py:build_agent#1: unresolved tools deep_agents/agent.py:build_agent#1 at deep_agents/agent.py:83
+      UNRESOLVED_TOOL_INVENTORY
+  deep_agents/agent.py:build_agent#1: unmodeled framework deep_agents/agent.py:build_agent#1 at deep_agents/agent.py:83
+      DEEPAGENTS_IMPLICIT_HARNESS_NOT_EXPANDED
+  deep_agents/agent.py:build_agent#1: unmodeled effects deep_agents/agent.py:build_agent#1:backend at deep_agents/agent.py:88
+      BACKEND_PERMISSIONS_NOT_VERIFIED
+  deep_agents/agent.py:build_agent#1:researcher: unresolved tools deep_agents/agent.py:build_agent#1:researcher at deep_agents/agent.py:80
+      UNRESOLVED_TOOL
+  deep_agents/agent.py:build_agent#1:researcher: unresolved tools deep_agents/agent.py:build_agent#1:researcher at deep_agents/agent.py:72
+      UNRESOLVED_TOOL_INVENTORY
+  deep_agents/agent.py:build_agent#1:researcher: unmodeled framework deep_agents/agent.py:build_agent#1:researcher at deep_agents/agent.py:72
+      DEEPAGENTS_SUBAGENT_DEFAULTS_NOT_EXPANDED
+  deep_agents/agent.py:build_agent#1: unmodeled routing deep_agents/agent.py:build_agent#1 at deep_agents/agent.py:87
+      DEFAULT_SUBAGENT_NOT_RESOLVED
+  deep_agents/agent.py:build_agent#1: unmodeled initialization deep_agents/agent.py:build_agent#1 at deep_agents/agent.py:83
+      INITIALIZATION_EFFECTS_NOT_MODELED

@@ -1,0 +1,49 @@
+{
+  "composites": {
+    "agent": {
+      "elements": [
+        "C_t",
+        "E_s",
+        "E_x",
+        "G_c",
+        "W_m"
+      ],
+      "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+      "input_boundaries": [
+        "I_ext\u2192E_s"
+      ],
+      "metadata": {
+        "constructor": "create_agent",
+        "framework": "langchain",
+        "tools": []
+      },
+      "name": "agent"
+    }
+  },
+  "coverage": {
+    "complete": false,
+    "diagnostics": [
+      {
+        "composite": "agent",
+        "expression": "final_tools",
+        "file": "/tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/agents/lead_agent/agent.py",
+        "kind": "unresolved",
+        "line": 1541,
+        "reason": "no binding for final_tools found in /tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/agents/lead_agent/agent.py",
+        "subject": "tools"
+      },
+      {
+        "composite": "agent",
+        "expression": "bound_middlewares",
+        "file": "/tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/agents/lead_agent/agent.py",
+        "kind": "unmodeled",
+        "line": 1542,
+        "reason": "middleware list is not a literal list",
+        "subject": "middleware"
+      }
+    ]
+  },
+  "delegations": [],
+  "kind": "effective",
+  "source": "/tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/agents/lead_agent/agent.py"
+}

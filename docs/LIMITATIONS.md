@@ -1,5 +1,16 @@
 # Framework coverage and limitations
 
+The **0.3.0rc4 candidate** adds a distinct [agent-definition path](AGENT_DEFINITIONS.md).
+It enumerates import-verified standard constructors in one selected Python file,
+including parameterized factories and methods. It preserves source alternatives,
+supported child composition, partial formulas and unresolved references. It does
+not discover every agent in a repository, establish runtime reachability or
+derive native custom LangGraph and Managed Deep Agents cores. Source declarations
+use `kind="declared"`; heuristic capability classifications retain review
+metadata, and profile-dependent defaults remain unresolved. The
+[per-agent evaluation](AGENT_FORMULA_EVALUATION.md) reports formula content and
+completeness separately.
+
 The `extract` and `diff` limitations below describe the legacy path, which is
 retained unchanged. The 0.3 candidate's new configured-application path has its
 own [snapshot guide](APPLICATION_SNAPSHOTS.md),

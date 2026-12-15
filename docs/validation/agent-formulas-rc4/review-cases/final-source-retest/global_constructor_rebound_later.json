@@ -1,0 +1,29 @@
+{
+  "schema_version": "1",
+  "scope": "agent_definitions",
+  "source": "global_constructor_rebound_later.py",
+  "definitions": [],
+  "coverage": {
+    "complete": false,
+    "diagnostics": [
+      {
+        "kind": "unmodeled",
+        "composite": "make",
+        "subject": "constructor",
+        "expression": "create_agent",
+        "reason": "CONSTRUCTOR_NOT_IMPORT_VERIFIED",
+        "file": "global_constructor_rebound_later.py",
+        "line": 3
+      },
+      {
+        "kind": "unresolved",
+        "composite": "<module>",
+        "subject": "constructor",
+        "expression": "global_constructor_rebound_later.py",
+        "reason": "NO_IMPORT_VERIFIED_AGENT_DEFINITIONS",
+        "file": "global_constructor_rebound_later.py",
+        "line": 1
+      }
+    ]
+  }
+}

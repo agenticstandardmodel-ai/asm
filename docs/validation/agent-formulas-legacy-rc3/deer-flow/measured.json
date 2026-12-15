@@ -1,0 +1,484 @@
+{
+  "analyzer": {
+    "modules": {
+      "asm.cli": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/cli.py",
+        "sha256": "034f87e01a1a12733cf6c7dfacadd22b779719792ca35e7fd7bcfca80c6c97fc"
+      },
+      "asm.extraction.adapters.common": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/adapters/common.py",
+        "sha256": "bd9c4ce9cbc96e411ff81c446f25439c24df8a8d32b32b032a51cb340200e0a7"
+      },
+      "asm.extraction.adapters.langchain_generic": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/adapters/langchain_generic.py",
+        "sha256": "c8cbd8062dbed7afdab9148d897addf970c37b1b2ac4cce1fb12ad59fab68bbb"
+      },
+      "asm.extraction.ast_utils": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/ast_utils.py",
+        "sha256": "1f4086db78af3a998a12c2a0314cfc0b7da44fe65059cbd951f571643c28b1e5"
+      },
+      "asm.extraction.classify": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/classify.py",
+        "sha256": "5e0b382f7840d1af87765cab03684195e098855734ceec6d4086447b0f399920"
+      },
+      "asm.extraction.references": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/references.py",
+        "sha256": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3"
+      },
+      "asm.extraction.resolver": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/resolver.py",
+        "sha256": "7dfbd042e3c44266d9861c8ce5d82b981a10899ad080c32e1f39d424c44e7598"
+      },
+      "asm.formula": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/formula.py",
+        "sha256": "eb518d72c45f09e1afed2f79fb58d310aca00fa0d1c7eafb2218f15136add6fc"
+      },
+      "asm.identity": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/identity.py",
+        "sha256": "1ff67640c6ed54f047399038562f613b5f28e832bddcd34d4d71ed1f9ed96daf"
+      }
+    },
+    "version": "0.3.0rc3"
+  },
+  "cases": [
+    {
+      "case": "lead",
+      "constructor_sites": [
+        {
+          "arguments_source": "create_agent(model=chat_model, tools=final_tools, middleware=bound_middlewares, system_prompt=system_prompt, state_schema=get_thread_state_schema(mode), context_schema=dict)",
+          "line": 1539,
+          "owner": "_assemble_lead_agent",
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L1539"
+        },
+        {
+          "arguments_source": "create_agent(model=chat_model, tools=final_tools, middleware=bound_middlewares, system_prompt=system_prompt, state_schema=get_thread_state_schema(mode), context_schema=dict)",
+          "line": 1371,
+          "owner": "_assemble_lead_agent",
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/lead_agent/agent.py#L1371"
+        }
+      ],
+      "measurements": {
+        "declared": {
+          "composites": {
+            "agent": {
+              "elements": [
+                "C_t",
+                "E_s",
+                "E_x",
+                "G_c",
+                "W_m"
+              ],
+              "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+              "input_boundaries": [
+                "I_ext\u2192E_s"
+              ],
+              "metadata": {
+                "constructor": "create_agent",
+                "framework": "langchain",
+                "tools": []
+              },
+              "name": "agent"
+            }
+          },
+          "coverage": {
+            "complete": false,
+            "diagnostics": [
+              {
+                "composite": "agent",
+                "expression": "final_tools",
+                "file": "/tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/agents/lead_agent/agent.py",
+                "kind": "unresolved",
+                "line": 1541,
+                "reason": "no binding for final_tools found in /tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/agents/lead_agent/agent.py",
+                "subject": "tools"
+              }
+            ]
+          },
+          "exit_code": 0,
+          "formulas": {
+            "agent": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))"
+          },
+          "valid_json": true
+        },
+        "effective": {
+          "composites": {
+            "agent": {
+              "elements": [
+                "C_t",
+                "E_s",
+                "E_x",
+                "G_c",
+                "W_m"
+              ],
+              "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+              "input_boundaries": [
+                "I_ext\u2192E_s"
+              ],
+              "metadata": {
+                "constructor": "create_agent",
+                "framework": "langchain",
+                "tools": []
+              },
+              "name": "agent"
+            }
+          },
+          "coverage": {
+            "complete": false,
+            "diagnostics": [
+              {
+                "composite": "agent",
+                "expression": "final_tools",
+                "file": "/tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/agents/lead_agent/agent.py",
+                "kind": "unresolved",
+                "line": 1541,
+                "reason": "no binding for final_tools found in /tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/agents/lead_agent/agent.py",
+                "subject": "tools"
+              },
+              {
+                "composite": "agent",
+                "expression": "bound_middlewares",
+                "file": "/tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/agents/lead_agent/agent.py",
+                "kind": "unmodeled",
+                "line": 1542,
+                "reason": "middleware list is not a literal list",
+                "subject": "middleware"
+              }
+            ]
+          },
+          "exit_code": 0,
+          "formulas": {
+            "agent": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))"
+          },
+          "valid_json": true
+        }
+      },
+      "source": "deerflow/agents/lead_agent/agent.py"
+    },
+    {
+      "case": "subagent",
+      "constructor_sites": [
+        {
+          "arguments_source": "create_agent(model=model, tools=bound_tools, middleware=middlewares, system_prompt=None, state_schema=state_schema, checkpointer=None if history_runtime is not None else False)",
+          "line": 1398,
+          "owner": "SubagentExecutor._create_agent",
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/subagents/executor.py#L1398"
+        }
+      ],
+      "measurements": {
+        "declared": {
+          "composites": {
+            "agent": {
+              "elements": [
+                "C_t",
+                "E_s",
+                "E_x",
+                "G_c",
+                "W_m"
+              ],
+              "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+              "input_boundaries": [
+                "I_ext\u2192E_s"
+              ],
+              "metadata": {
+                "constructor": "create_agent",
+                "framework": "langchain",
+                "tools": []
+              },
+              "name": "agent"
+            }
+          },
+          "coverage": {
+            "complete": false,
+            "diagnostics": [
+              {
+                "composite": "agent",
+                "expression": "bound_tools",
+                "file": "/tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/subagents/executor.py",
+                "kind": "unresolved",
+                "line": 1400,
+                "reason": "no binding for bound_tools found in /tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/subagents/executor.py",
+                "subject": "tools"
+              }
+            ]
+          },
+          "exit_code": 0,
+          "formulas": {
+            "agent": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))"
+          },
+          "valid_json": true
+        },
+        "effective": {
+          "composites": {
+            "agent": {
+              "elements": [
+                "C_t",
+                "E_s",
+                "E_x",
+                "G_c",
+                "W_m"
+              ],
+              "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+              "input_boundaries": [
+                "I_ext\u2192E_s"
+              ],
+              "metadata": {
+                "constructor": "create_agent",
+                "framework": "langchain",
+                "tools": []
+              },
+              "name": "agent"
+            }
+          },
+          "coverage": {
+            "complete": false,
+            "diagnostics": [
+              {
+                "composite": "agent",
+                "expression": "bound_tools",
+                "file": "/tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/subagents/executor.py",
+                "kind": "unresolved",
+                "line": 1400,
+                "reason": "no binding for bound_tools found in /tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/subagents/executor.py",
+                "subject": "tools"
+              },
+              {
+                "composite": "agent",
+                "expression": "middlewares",
+                "file": "/tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/subagents/executor.py",
+                "kind": "unmodeled",
+                "line": 1401,
+                "reason": "middleware list is not a literal list",
+                "subject": "middleware"
+              }
+            ]
+          },
+          "exit_code": 0,
+          "formulas": {
+            "agent": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))"
+          },
+          "valid_json": true
+        }
+      },
+      "source": "deerflow/subagents/executor.py"
+    },
+    {
+      "case": "sdk_factory",
+      "constructor_sites": [
+        {
+          "arguments_source": "create_agent(model=model, tools=effective_tools or None, middleware=effective_middleware, system_prompt=system_prompt, state_schema=effective_state, checkpointer=checkpointer, name=name)",
+          "line": 195,
+          "owner": "create_deerflow_agent",
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/agents/factory.py#L195"
+        }
+      ],
+      "measurements": {
+        "declared": {
+          "composites": {
+            "agent": {
+              "elements": [
+                "C_t",
+                "E_s",
+                "E_x",
+                "G_c",
+                "W_m"
+              ],
+              "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+              "input_boundaries": [
+                "I_ext\u2192E_s"
+              ],
+              "metadata": {
+                "constructor": "create_agent",
+                "framework": "langchain",
+                "tools": []
+              },
+              "name": "agent"
+            }
+          },
+          "coverage": {
+            "complete": false,
+            "diagnostics": [
+              {
+                "composite": "agent",
+                "expression": "effective_tools or None",
+                "file": "/tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/agents/factory.py",
+                "kind": "unresolved",
+                "line": 197,
+                "reason": "tool list is not a literal list or tuple",
+                "subject": "tools"
+              }
+            ]
+          },
+          "exit_code": 0,
+          "formulas": {
+            "agent": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))"
+          },
+          "valid_json": true
+        },
+        "effective": {
+          "composites": {
+            "agent": {
+              "elements": [
+                "C_t",
+                "E_s",
+                "E_x",
+                "G_c",
+                "W_m"
+              ],
+              "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+              "input_boundaries": [
+                "I_ext\u2192E_s"
+              ],
+              "metadata": {
+                "constructor": "create_agent",
+                "framework": "langchain",
+                "tools": []
+              },
+              "name": "agent"
+            }
+          },
+          "coverage": {
+            "complete": false,
+            "diagnostics": [
+              {
+                "composite": "agent",
+                "expression": "effective_tools or None",
+                "file": "/tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/agents/factory.py",
+                "kind": "unresolved",
+                "line": 197,
+                "reason": "tool list is not a literal list or tuple",
+                "subject": "tools"
+              },
+              {
+                "composite": "agent",
+                "expression": "effective_middleware",
+                "file": "/tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/agents/factory.py",
+                "kind": "unmodeled",
+                "line": 198,
+                "reason": "middleware list is not a literal list",
+                "subject": "middleware"
+              }
+            ]
+          },
+          "exit_code": 0,
+          "formulas": {
+            "agent": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))"
+          },
+          "valid_json": true
+        }
+      },
+      "source": "deerflow/agents/factory.py"
+    },
+    {
+      "case": "embedded_client",
+      "constructor_sites": [
+        {
+          "arguments_source": "create_agent(**kwargs)",
+          "line": 613,
+          "owner": "DeerFlowClient._ensure_agent",
+          "url": "https://github.com/bytedance/deer-flow/blob/b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5/backend/packages/harness/deerflow/client.py#L613"
+        }
+      ],
+      "measurements": {
+        "declared": {
+          "composites": {
+            "agent": {
+              "elements": [
+                "C_t",
+                "E_s",
+                "E_x",
+                "G_c",
+                "W_m"
+              ],
+              "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+              "input_boundaries": [
+                "I_ext\u2192E_s"
+              ],
+              "metadata": {
+                "constructor": "create_agent",
+                "framework": "langchain",
+                "tools": []
+              },
+              "name": "agent"
+            }
+          },
+          "coverage": {
+            "complete": false,
+            "diagnostics": [
+              {
+                "composite": "agent",
+                "expression": "kwargs",
+                "file": "/tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/client.py",
+                "kind": "unresolved",
+                "line": 613,
+                "reason": "tools may be supplied through a ** keyword spread",
+                "subject": "tools"
+              }
+            ]
+          },
+          "exit_code": 0,
+          "formulas": {
+            "agent": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))"
+          },
+          "valid_json": true
+        },
+        "effective": {
+          "composites": {
+            "agent": {
+              "elements": [
+                "C_t",
+                "E_s",
+                "E_x",
+                "G_c",
+                "W_m"
+              ],
+              "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+              "input_boundaries": [
+                "I_ext\u2192E_s"
+              ],
+              "metadata": {
+                "constructor": "create_agent",
+                "framework": "langchain",
+                "tools": []
+              },
+              "name": "agent"
+            }
+          },
+          "coverage": {
+            "complete": false,
+            "diagnostics": [
+              {
+                "composite": "agent",
+                "expression": "kwargs",
+                "file": "/tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/client.py",
+                "kind": "unresolved",
+                "line": 613,
+                "reason": "tools may be supplied through a ** keyword spread",
+                "subject": "tools"
+              },
+              {
+                "composite": "agent",
+                "expression": "kwargs",
+                "file": "/tmp/asm-popular-deer-flow/backend/packages/harness/deerflow/client.py",
+                "kind": "unmodeled",
+                "line": 613,
+                "reason": "middleware may be supplied through a ** keyword spread",
+                "subject": "middleware"
+              }
+            ]
+          },
+          "exit_code": 0,
+          "formulas": {
+            "agent": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))"
+          },
+          "valid_json": true
+        }
+      },
+      "source": "deerflow/client.py"
+    }
+  ],
+  "oracle_sha256": "837733ac7bea2d91a00dc129a3b53324b47ae7a852ae1f93225762d6bd2ce1b8",
+  "project": "bytedance/deer-flow",
+  "revision": "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5",
+  "target_python_executed": false,
+  "target_sources_modified": false
+}

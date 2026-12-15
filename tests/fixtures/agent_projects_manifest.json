@@ -1,0 +1,205 @@
+{
+  "evaluation_rules": [
+    "Known cognitive core is not full capability recovery.",
+    "Missing formulas are unknown coverage, not absence of agents.",
+    "Formula completeness and structural richness are separate.",
+    "No runtime target Python is imported or executed.",
+    "Native and managed contracts are reported as coverage gaps, not assigned a zero-agent oracle.",
+    "Any new emitted capabilities require manual review against frozen source; no automatic correctness score from formula count."
+  ],
+  "frozen_before_first_new_command_run": true,
+  "projects": [
+    {
+      "id": "internagent",
+      "legacy_oracle": "docs/validation/agent-formulas-legacy-rc3/internagent/oracle-before-run.json",
+      "repository": "AldazRafa/intern-agent",
+      "revision": "2df2d3c97f2820c029515d66f6aff353c97d63eb",
+      "scopes": [
+        {
+          "declared_standard_constructor_sites": [
+            {
+              "line": 82,
+              "qualname": "build_agent"
+            }
+          ],
+          "explicit_child_spec_sites": 0,
+          "id": "copilot",
+          "interpretation": "Actual cached agent() delegates to build_agent(); one create_agent call",
+          "manual_agent_count": null,
+          "source": "app/agents/orchestrator.py",
+          "source_sha256": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f"
+        }
+      ],
+      "source_root": "backend"
+    },
+    {
+      "id": "deer-flow",
+      "legacy_oracle": "docs/validation/agent-formulas-legacy-rc3/deer-flow/oracle-before-run.json",
+      "repository": "bytedance/deer-flow",
+      "revision": "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5",
+      "scopes": [
+        {
+          "declared_standard_constructor_sites": [
+            {
+              "line": 1539,
+              "qualname": "_assemble_lead_agent"
+            },
+            {
+              "line": 1371,
+              "qualname": "_assemble_lead_agent"
+            }
+          ],
+          "explicit_child_spec_sites": 0,
+          "id": "lead",
+          "interpretation": "Actual application lead agent, with alternative normal and bootstrap construction paths",
+          "manual_agent_count": null,
+          "source": "deerflow/agents/lead_agent/agent.py",
+          "source_sha256": "a4f414bbe5556faffcf580e8929af38c956116f2ad0201f0cf15527a1cdc2265"
+        },
+        {
+          "declared_standard_constructor_sites": [
+            {
+              "line": 1398,
+              "qualname": "SubagentExecutor._create_agent"
+            }
+          ],
+          "explicit_child_spec_sites": 0,
+          "id": "subagent",
+          "interpretation": "Underlying native child agent constructed by SubagentExecutor._create_agent",
+          "manual_agent_count": null,
+          "source": "deerflow/subagents/executor.py",
+          "source_sha256": "dfdb661a10147e64d78eaa70deca0390a45eef439b340efe31637ec258a68c83"
+        },
+        {
+          "declared_standard_constructor_sites": [
+            {
+              "line": 195,
+              "qualname": "create_deerflow_agent"
+            }
+          ],
+          "explicit_child_spec_sites": 0,
+          "id": "sdk_factory",
+          "interpretation": "Public SDK construction alternative; not an additional concurrently deployed agent",
+          "manual_agent_count": null,
+          "source": "deerflow/agents/factory.py",
+          "source_sha256": "80ba72ba805d3dc2a00bbeb11d8737b5a365ee746e2fbcf402e801e0f5bd3047"
+        },
+        {
+          "declared_standard_constructor_sites": [
+            {
+              "line": 613,
+              "qualname": "DeerFlowClient._ensure_agent"
+            }
+          ],
+          "explicit_child_spec_sites": 0,
+          "id": "embedded_client",
+          "interpretation": "Embedded client construction alternative; not an additional concurrently deployed agent",
+          "manual_agent_count": null,
+          "source": "deerflow/client.py",
+          "source_sha256": "4e2b0e458b60479e4ea2aa33428deec6ad3055634a23f3d4fbdf71e824b4bc43"
+        }
+      ],
+      "source_root": "backend/packages/harness"
+    },
+    {
+      "id": "gpt-researcher",
+      "repository": "assafelovic/gpt-researcher",
+      "revision": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+      "scopes": [
+        {
+          "declared_standard_constructor_sites": [
+            {
+              "line": 83,
+              "qualname": "build_agent"
+            }
+          ],
+          "expected_child_names": [
+            "researcher"
+          ],
+          "explicit_child_spec_sites": 1,
+          "explicit_registrations_by_owner": {
+            "parent": [
+              "quick_search"
+            ],
+            "researcher": [
+              "quick_search",
+              "deep_research"
+            ]
+          },
+          "id": "deep-agent",
+          "interpretation": "One parent constructor plus a literal researcher child; runtime model/profile and closure effects unresolved.",
+          "manual_agent_count": null,
+          "source": "deep_agents/agent.py",
+          "source_sha256": "323c88c80d609a910bdd3599a6922558fe73a27c976a364fb50f12afe3a3302b"
+        },
+        {
+          "declared_standard_constructor_sites": [],
+          "explicit_child_spec_sites": null,
+          "id": "native-chief-editor",
+          "interpretation": "Native StateGraph workflow and method-based composition; standard constructor discovery is not a native agent-core detector.",
+          "manual_agent_count": null,
+          "source": "multi_agents/agents/orchestrator.py",
+          "source_sha256": "cda492d11159aae0858545d36905e8d4d91a9964bcbc45c33ccef3a0e090eef1"
+        }
+      ],
+      "source_root": "."
+    },
+    {
+      "id": "open-swe",
+      "repository": "langchain-ai/open-swe",
+      "revision": "4205507f27ad29e1f48ce4a4b89e84054b3d7bef",
+      "scopes": [
+        {
+          "declared_standard_constructor_sites": [],
+          "explicit_child_spec_sites": 2,
+          "id": "managed-agent",
+          "interpretation": "Managed define_deep_agent root and two child spec sites need an actual managed SDK contract; not equivalent to standard create_deep_agent.",
+          "manual_agent_count": null,
+          "source": "agent.py",
+          "source_sha256": "c64e1c1959b96ba40d929eeaebb972d0ac05bf4a9b4f4a3873ee8d40ed663e15",
+          "unsupported_managed_root_sites": [
+            402
+          ]
+        }
+      ],
+      "source_root": "mda"
+    },
+    {
+      "id": "kagent",
+      "repository": "kagent-dev/kagent",
+      "revision": "872e745269ff53717c0811b9cb9b19b9dc469a2f",
+      "scopes": [
+        {
+          "declared_standard_constructor_sites": [],
+          "explicit_child_spec_sites": null,
+          "id": "hitl-agent",
+          "interpretation": "Native model/tool StateGraph loop; a separate cognition and ownership contract is needed to derive an agent formula.",
+          "manual_agent_count": null,
+          "source": "hitl_tools/agent.py",
+          "source_sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d"
+        }
+      ],
+      "source_root": "python/samples/langgraph/hitl-tools"
+    },
+    {
+      "id": "open-deep-research",
+      "repository": "langchain-ai/open_deep_research",
+      "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+      "scopes": [
+        {
+          "declared_standard_constructor_sites": [],
+          "explicit_child_spec_sites": null,
+          "id": "native-research-agents",
+          "interpretation": "Native supervisor/researcher graph construction; action count is not an agent count and standard factory recognition is insufficient.",
+          "manual_agent_count": null,
+          "source": "open_deep_research/deep_researcher.py",
+          "source_sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0"
+        }
+      ],
+      "source_root": "src"
+    }
+  ],
+  "schema_version": "1",
+  "scope": "source_agent_definitions",
+  "selection_note": "Same pinned public sources; selected underlying construction files, not application entrypoint closure. Counts describe source sites, not deployed agent instances."
+}

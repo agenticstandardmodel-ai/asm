@@ -38,6 +38,8 @@ provides:
   harness (``create_deep_agent``, ``subagents``, ``interrupt_on``,
   sandbox backends).
 * :mod:`asm.render` — notation, Mermaid, and Graphviz DOT renderers.
+* :mod:`asm.agents` — source definitions and per-agent formulas, without
+  requiring full-application construction or host evidence.
 
 The goal is framework independence: any LangChain-family agent
 implementation (or, via the extension points in :mod:`asm.extraction`,
@@ -78,4 +80,8 @@ __all__ = [
     "StructuralGraph",
 ]
 
-__version__ = "0.3.0rc3"
+__version__ = "0.3.0rc4"
+
+from asm.agents import AgentAnalysis, AgentDefinition, analyze_agents
+
+__all__ += ["AgentAnalysis", "AgentDefinition", "analyze_agents"]

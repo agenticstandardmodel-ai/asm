@@ -1,0 +1,53 @@
+{
+  "kind": "effective",
+  "source": "/tmp/asm-popular-gpt-researcher/deep_agents/agent.py",
+  "composites": {
+    "main-agent": {
+      "name": "main-agent",
+      "formula": "E_s-(G_c\u00b7W_m\u00b7W_s\u00b7(R_t+F_s)\u00b7(W_t+F_s)\u00b7(C_t+E_x))",
+      "elements": [
+        "C_t",
+        "E_s",
+        "E_x",
+        "F_s",
+        "G_c",
+        "R_t",
+        "W_m",
+        "W_s",
+        "W_t"
+      ],
+      "input_boundaries": [
+        "I_ext\u2192E_s"
+      ],
+      "metadata": {
+        "framework": "deepagents",
+        "role": "main",
+        "tools": []
+      }
+    }
+  },
+  "delegations": [],
+  "coverage": {
+    "complete": false,
+    "diagnostics": [
+      {
+        "kind": "unresolved",
+        "composite": "main-agent",
+        "subject": "tool",
+        "expression": "quick_search",
+        "reason": "no binding for quick_search found in /tmp/asm-popular-gpt-researcher/deep_agents/agent.py",
+        "file": "/tmp/asm-popular-gpt-researcher/deep_agents/agent.py",
+        "line": 85
+      },
+      {
+        "kind": "unresolved",
+        "composite": "main-agent",
+        "subject": "subagent",
+        "expression": "researcher_subagent",
+        "reason": "sub-agent is not a resolvable dictionary spec",
+        "file": "/tmp/asm-popular-gpt-researcher/deep_agents/agent.py",
+        "line": 87
+      }
+    ]
+  }
+}

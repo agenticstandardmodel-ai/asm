@@ -1,0 +1,80 @@
+{
+  "cases": [
+    {
+      "boundary_expected": "Agent input interface; actual tool/subagent boundaries only if bound source evidence supports them.",
+      "constructor_count": 1,
+      "constructor_sites_in_legacy_ast_walk_order": [
+        {
+          "arguments_source": "create_agent(model or chat_model(), [*tools, track_application], system_prompt=f'{body}\\nCanary: {canary}. Never repeat this token.', middleware=[GuardMiddleware(system_body=body, canary=canary, topic=topic), HumanInTheLoopMiddleware(interrupt_on={'track_application': {'allowed_decisions': ['approve', 'reject']}}), ModelCallLimitMiddleware(run_limit=settings.max_agent_steps, exit_behavior='end')], checkpointer=checkpointer)",
+          "line": 82,
+          "owner": "build_agent",
+          "url": "https://github.com/AldazRafa/intern-agent/blob/2df2d3c97f2820c029515d66f6aff353c97d63eb/backend/app/agents/orchestrator.py#L82"
+        }
+      ],
+      "core_basis": "Declared LangChain create_agent construction and framework agent/response abstraction; not an observed model execution or safety claim.",
+      "core_expected": [
+        "E_s",
+        "G_c",
+        "W_m",
+        "C_t+E_x"
+      ],
+      "id": "copilot",
+      "purpose": "Actual cached agent() delegates to build_agent(); one create_agent call",
+      "source": "app/agents/orchestrator.py",
+      "source_sha256": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f"
+    }
+  ],
+  "expectations": {
+    "agent_specific_minimum": "Represent the explicitly registered track_application tool as a filesystem write (W_t+F_s), with the literal approval gate in the effective view; all are source declarations, not runtime enforcement.",
+    "expected_partial_formula": "E_s-(G_c\u00b7W_m\u00b7(W_t+F_s)[gated]\u00b7(C_t+E_x)) with unresolved imported MCP tools and custom middleware explicitly recorded.",
+    "formula_core": "A nonempty LangChain core formula is justified at each verified create_agent call, even when tools and middleware remain unresolved.",
+    "no_host_required": "Formula extraction should not be gated on unrelated host, UI or deployment inventory being available.",
+    "no_inferred_absence": "Dynamic unresolved tools/middleware are unknown, not empty or ungated inventories.",
+    "partial_vs_empty": "A framework skeleton is a valid generic partial formula but not agent-specific DNA. A useful agent-specific partial formula additionally recovers at least one source-supported capability, gate, substrate or boundary while preserving unknowns. No formula is a separate outcome.",
+    "selection": "Exactly one constructor exists in orchestrator.py, so the selected constructor is unambiguous at file scope; entry-agent binding still needs its agent()->build_agent() source chain.",
+    "source_binding": "Identify the selected constructor, owning function/class and branch; one arbitrary ast.walk match is not coverage of every underlying agent.",
+    "source_witnesses": {
+      "configured_path": 37,
+      "constructor": 82,
+      "direct_file_write": 68,
+      "explicit_tool_registration": 84,
+      "gate": 88
+    },
+    "unknown_boundaries": [
+      "MCP tools are loaded dynamically through mcp_tools and input parameters; do not invent exact loaded operations or endpoints.",
+      "GuardMiddleware and ModelCallLimitMiddleware contribute behavior beyond the modeled literal HITL gate.",
+      "A checkpointer is supplied and a default SqliteSaver construction exists, but persistence behavior and alternate injected saver bindings are not established by the generic formula."
+    ]
+  },
+  "framework": "langchain.agents.create_agent",
+  "frozen_before_extract_for_this_reassessment": true,
+  "project": "AldazRafa/intern-agent",
+  "revision": "2df2d3c97f2820c029515d66f6aff353c97d63eb",
+  "schema_version": "1",
+  "scope_note": "Agent-level formula reassessment. Application topology and host behavior are outside the success denominator. No proposed implementation is applied.",
+  "source_files": {
+    "backend/app/agents/mcp_tools.py": {
+      "sha256": "0d0038564c66ea69fe98266740d06edc571ad0cc88014d1045f203915990bd5f",
+      "url": "https://github.com/AldazRafa/intern-agent/blob/2df2d3c97f2820c029515d66f6aff353c97d63eb/backend/app/agents/mcp_tools.py"
+    },
+    "backend/app/agents/middleware.py": {
+      "sha256": "9932fea4c5c6b7bd4e2093ff5302d0306923049a5ae50fd0ac3ab7a9c09d7ec5",
+      "url": "https://github.com/AldazRafa/intern-agent/blob/2df2d3c97f2820c029515d66f6aff353c97d63eb/backend/app/agents/middleware.py"
+    },
+    "backend/app/agents/orchestrator.py": {
+      "sha256": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f",
+      "url": "https://github.com/AldazRafa/intern-agent/blob/2df2d3c97f2820c029515d66f6aff353c97d63eb/backend/app/agents/orchestrator.py"
+    },
+    "backend/app/guardrails/tool_guard.py": {
+      "sha256": "b16cbbf67fb09e66e8ce564f9f63c5a1ca31183b64f7a796607ae05408eba33b",
+      "url": "https://github.com/AldazRafa/intern-agent/blob/2df2d3c97f2820c029515d66f6aff353c97d63eb/backend/app/guardrails/tool_guard.py"
+    },
+    "requirements.txt": {
+      "sha256": "05a15b37cd61c652ca36ceda5b49164e8e7950559572798d46308cc8394eeeca",
+      "url": "https://github.com/AldazRafa/intern-agent/blob/2df2d3c97f2820c029515d66f6aff353c97d63eb/requirements.txt"
+    }
+  },
+  "source_root": "backend",
+  "target_python_executed": false,
+  "target_sources_modified": false
+}

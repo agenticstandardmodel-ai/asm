@@ -1,0 +1,202 @@
+{
+  "analyzer": {
+    "modules": {
+      "asm.cli": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/cli.py",
+        "sha256": "034f87e01a1a12733cf6c7dfacadd22b779719792ca35e7fd7bcfca80c6c97fc"
+      },
+      "asm.extraction.adapters.common": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/adapters/common.py",
+        "sha256": "bd9c4ce9cbc96e411ff81c446f25439c24df8a8d32b32b032a51cb340200e0a7"
+      },
+      "asm.extraction.adapters.langchain_generic": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/adapters/langchain_generic.py",
+        "sha256": "c8cbd8062dbed7afdab9148d897addf970c37b1b2ac4cce1fb12ad59fab68bbb"
+      },
+      "asm.extraction.ast_utils": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/ast_utils.py",
+        "sha256": "1f4086db78af3a998a12c2a0314cfc0b7da44fe65059cbd951f571643c28b1e5"
+      },
+      "asm.extraction.classify": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/classify.py",
+        "sha256": "5e0b382f7840d1af87765cab03684195e098855734ceec6d4086447b0f399920"
+      },
+      "asm.extraction.references": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/references.py",
+        "sha256": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3"
+      },
+      "asm.extraction.resolver": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/extraction/resolver.py",
+        "sha256": "7dfbd042e3c44266d9861c8ce5d82b981a10899ad080c32e1f39d424c44e7598"
+      },
+      "asm.formula": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/formula.py",
+        "sha256": "eb518d72c45f09e1afed2f79fb58d310aca00fa0d1c7eafb2218f15136add6fc"
+      },
+      "asm.identity": {
+        "path": "/tmp/asm-rc3-consumer/lib/python3.12/site-packages/asm/identity.py",
+        "sha256": "1ff67640c6ed54f047399038562f613b5f28e832bddcd34d4d71ed1f9ed96daf"
+      }
+    },
+    "version": "0.3.0rc3"
+  },
+  "cases": [
+    {
+      "case": "copilot",
+      "constructor_sites": [
+        {
+          "arguments_source": "create_agent(model or chat_model(), [*tools, track_application], system_prompt=f'{body}\\nCanary: {canary}. Never repeat this token.', middleware=[GuardMiddleware(system_body=body, canary=canary, topic=topic), HumanInTheLoopMiddleware(interrupt_on={'track_application': {'allowed_decisions': ['approve', 'reject']}}), ModelCallLimitMiddleware(run_limit=settings.max_agent_steps, exit_behavior='end')], checkpointer=checkpointer)",
+          "line": 82,
+          "owner": "build_agent",
+          "url": "https://github.com/AldazRafa/intern-agent/blob/2df2d3c97f2820c029515d66f6aff353c97d63eb/backend/app/agents/orchestrator.py#L82"
+        }
+      ],
+      "measurements": {
+        "declared": {
+          "composites": {
+            "agent": {
+              "elements": [
+                "C_t",
+                "E_s",
+                "E_x",
+                "G_c",
+                "W_m",
+                "W_t"
+              ],
+              "formula": "E_s-(G_c\u00b7W_m\u00b7(W_t+E_x)\u00b7(C_t+E_x))",
+              "input_boundaries": [
+                "I_ext\u2192E_s"
+              ],
+              "metadata": {
+                "constructor": "create_agent",
+                "framework": "langchain",
+                "review": [
+                  {
+                    "confidence": "low",
+                    "element": "W_t+E_x",
+                    "reason": "docstring starts with write verb 'save'",
+                    "tool": "track_application"
+                  }
+                ],
+                "tools": [
+                  {
+                    "binding": "track_application",
+                    "call_site": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py:84",
+                    "definition": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py:55",
+                    "function": "track_application",
+                    "name": "track_application",
+                    "reference": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py:84"
+                  }
+                ]
+              },
+              "name": "agent"
+            }
+          },
+          "coverage": {
+            "complete": false,
+            "diagnostics": [
+              {
+                "composite": "agent",
+                "expression": "*tools",
+                "file": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py",
+                "kind": "unresolved",
+                "line": 84,
+                "reason": "no binding for tools found in /tmp/asm-internagent-validation/backend/app/agents/orchestrator.py",
+                "subject": "tools"
+              }
+            ]
+          },
+          "exit_code": 0,
+          "formulas": {
+            "agent": "E_s-(G_c\u00b7W_m\u00b7(W_t+E_x)\u00b7(C_t+E_x))"
+          },
+          "valid_json": true
+        },
+        "effective": {
+          "composites": {
+            "agent": {
+              "elements": [
+                "C_t",
+                "E_s",
+                "E_x",
+                "G_c",
+                "W_m",
+                "W_t"
+              ],
+              "formula": "E_s-(G_c\u00b7W_m\u00b7(W_t+E_x)[gated]\u00b7(C_t+E_x))",
+              "input_boundaries": [
+                "I_ext\u2192E_s"
+              ],
+              "metadata": {
+                "constructor": "create_agent",
+                "framework": "langchain",
+                "review": [
+                  {
+                    "confidence": "low",
+                    "element": "W_t+E_x",
+                    "reason": "docstring starts with write verb 'save'",
+                    "tool": "track_application"
+                  }
+                ],
+                "tools": [
+                  {
+                    "binding": "track_application",
+                    "call_site": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py:84",
+                    "definition": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py:55",
+                    "function": "track_application",
+                    "name": "track_application",
+                    "reference": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py:84"
+                  }
+                ]
+              },
+              "name": "agent"
+            }
+          },
+          "coverage": {
+            "complete": false,
+            "diagnostics": [
+              {
+                "composite": "agent",
+                "expression": "*tools",
+                "file": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py",
+                "kind": "unresolved",
+                "line": 84,
+                "reason": "no binding for tools found in /tmp/asm-internagent-validation/backend/app/agents/orchestrator.py",
+                "subject": "tools"
+              },
+              {
+                "composite": "agent",
+                "expression": "GuardMiddleware(system_body=body, canary=canary, topic=topic)",
+                "file": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py",
+                "kind": "unmodeled",
+                "line": 87,
+                "reason": "middleware effect is not modeled; it may add capability or gates",
+                "subject": "middleware"
+              },
+              {
+                "composite": "agent",
+                "expression": "ModelCallLimitMiddleware(run_limit=settings.max_agent_steps, exit_behavior='e...",
+                "file": "/tmp/asm-internagent-validation/backend/app/agents/orchestrator.py",
+                "kind": "unmodeled",
+                "line": 89,
+                "reason": "middleware effect is not modeled; it may add capability or gates",
+                "subject": "middleware"
+              }
+            ]
+          },
+          "exit_code": 0,
+          "formulas": {
+            "agent": "E_s-(G_c\u00b7W_m\u00b7(W_t+E_x)[gated]\u00b7(C_t+E_x))"
+          },
+          "valid_json": true
+        }
+      },
+      "source": "app/agents/orchestrator.py"
+    }
+  ],
+  "oracle_sha256": "ac931559ea53edd2bc19480dd5e8e9cbd775361b777c4a829c651c407e69b811",
+  "project": "AldazRafa/intern-agent",
+  "revision": "2df2d3c97f2820c029515d66f6aff353c97d63eb",
+  "target_python_executed": false,
+  "target_sources_modified": false
+}

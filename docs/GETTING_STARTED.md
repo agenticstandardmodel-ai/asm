@@ -2,6 +2,19 @@
 
 These examples work with the published `agentic-structural-model==0.2.0` and the current `master` API. ASM analyzes Python source without importing or executing it. You need neither model credentials nor the target framework for these commands.
 
+For the **0.3.0rc4 candidate**, install its checkout and start with the underlying
+agent definitions:
+
+```bash
+python -m pip install .
+asm agents path/to/agent.py
+```
+
+This command can derive partial formulas inside factories with required arguments.
+It does not require an application configuration. See [Agent definitions and
+formulas](AGENT_DEFINITIONS.md) for a bundled example, selection and JSON/drawing
+output. The candidate command is not part of the published 0.2.0 package.
+
 ## Install in a clean environment
 
 Select a Python interpreter version 3.10 or later. On macOS/Linux:
