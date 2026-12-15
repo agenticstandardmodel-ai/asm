@@ -104,7 +104,14 @@ def _cmd_agents(args: argparse.Namespace) -> int:
     from asm.agents import analyze_agents
 
     try:
-        result = analyze_agents(args.source, root=args.root, select=args.select)
+        bindings = None
+        if args.bindings is not None:
+            from pathlib import Path
+            config_path = Path(args.bindings)
+            if config_path.stat().st_size > 65536:
+                raise ValueError("bindings file exceeds the 64 KiB bound")
+            bindings = json.loads(config_path.read_text(encoding="utf-8"))
+        result = analyze_agents(args.source, root=args.root, select=args.select, bindings=bindings)
         if args.format == "json":
             print(json.dumps(result.to_dict(), indent=2, ensure_ascii=False))
         elif args.format in {"mermaid", "dot"}:
@@ -222,6 +229,7 @@ def build_parser() -> argparse.ArgumentParser:
     pa.add_argument("source", help="Python file containing agent definitions")
     pa.add_argument("--root", help=ROOT_HELP)
     pa.add_argument("--select", help="lexical function/class name or exact definition ID; omitted means all recognized definitions in the file")
+    pa.add_argument("--bindings", help="JSON object of literal parameter values for one --select factory/method; does not execute configuration code")
     pa.add_argument("--format", choices=["text", "json", "mermaid", "dot"], default="text")
     pa.add_argument("--fail-on-incomplete", action="store_true", help="exit 3 when the selected agent formulas retain unresolved source structure")
     pa.set_defaults(func=_cmd_agents)

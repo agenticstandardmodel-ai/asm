@@ -11,6 +11,8 @@ and the *required relationships* among them:
 * ``⟨...⟩_scope`` a containment scope in which one or more couplings resolve
 * ``[gated]``    a gate is structurally present before the annotated
                   operation can execute
+* ``[terminal, gated, reversible]`` explicit coupling motifs; omitted
+                  dimensions are unexamined, not negative assertions
 
 This module intentionally keeps the AST small and literal: it mirrors the
 notation table rather than trying to be a general graph-rewriting system.
@@ -85,16 +87,81 @@ class Coupling(Node):
 
 
 @dataclass(frozen=True)
+class Motifs(Node):
+    """The manuscript's structural motifs for one operation/substrate pair.
+
+    ``None`` means the dimension is unexamined. In particular, a bare
+    coupling does not mean ungated, terminal, or irreversible. Reversibility
+    is meaningful only for writes. This node records supplied structural
+    annotations; constructing it does not establish source or runtime proof.
+    """
+
+    child: Coupling
+    propagation: str | None = None
+    gating: str | None = None
+    reversibility: str | None = None
+
+    def __post_init__(self):
+        if not isinstance(self.child, Coupling):
+            raise TypeError("Motifs must annotate one Coupling")
+        for dimension, allowed in (
+            ("propagation", (None, "terminal", "propagating")),
+            ("gating", (None, "gated", "ungated")),
+            ("reversibility", (None, "reversible", "irreversible")),
+        ):
+            value = getattr(self, dimension)
+            if value not in allowed:
+                raise ValueError(f"Invalid {dimension} motif: {value!r}")
+        if self.reversibility is not None and self.child.operation != "W_t":
+            raise ValueError("Reversibility is defined only for W_t couplings")
+
+    def to_dict(self) -> dict[str, str | None]:
+        return {
+            "propagation": self.propagation,
+            "gating": self.gating,
+            "reversibility": self.reversibility,
+        }
+
+    def _annotation(self) -> str:
+        tags = [value for value in self.to_dict().values() if value is not None]
+        return f"[{', '.join(tags)}]" if tags else ""
+
+    def notation(self) -> str:
+        return self.child.notation() + self._annotation()
+
+    def as_item(self) -> str:
+        return self.child.as_item() + self._annotation()
+
+    def elements(self) -> Iterable[Element]:
+        yield from self.child.elements()
+
+
+@dataclass(frozen=True)
 class Gated(Node):
-    """A coupling (or leaf) preceded by an enforceable gate: ``(W_t+E_x)[gated]``."""
+    """A structurally recorded gate: ``(W_t+E_x)[gated]``.
+
+    The annotation does not prove that a configured gate was enforced at
+    runtime. Prefer :class:`Motifs` when recording other coupling motifs too.
+    """
 
     child: Node
 
+    def __post_init__(self):
+        if isinstance(self.child, Motifs) and self.child.gating == "ungated":
+            raise ValueError("A coupling cannot be both gated and ungated")
+
     def notation(self) -> str:
+        if isinstance(self.child, Motifs):
+            return self._motifs().notation()
         return f"{self.child.notation()}[gated]"
 
     def as_item(self) -> str:
+        if isinstance(self.child, Motifs):
+            return self._motifs().as_item()
         return f"{self.child.as_item()}[gated]"
+
+    def _motifs(self) -> Motifs:
+        return Motifs(self.child.child, self.child.propagation, "gated", self.child.reversibility)
 
     def elements(self) -> Iterable[Element]:
         yield from self.child.elements()
@@ -165,4 +232,4 @@ class Formula:
         return self.notation()
 
 
-AnyNode = Union[Leaf, Coupling, Gated, Containment, Bond]
+AnyNode = Union[Leaf, Coupling, Motifs, Gated, Containment, Bond]

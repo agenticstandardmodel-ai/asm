@@ -1,0 +1,22 @@
+{
+  "analyzer_module_sha256": {
+    "asm.agents": "ae78d9f1b5805c54d658dd7e8b9985a75da9b163531182f8d30a9f0ee1185ba6",
+    "asm.boundary": "2872158edd348c75fcfed7f39991240a7c79a612d165ca46976a64b97b044a47",
+    "asm.cli": "7667426ef145cf76a737803d14e36c84558af9373703f6bb3ae32b755c7cdb5d",
+    "asm.configuration": "548644e06a7d84ea9a878c0f703edf556c093f020c2ceec7ad3c1b9f39d7743f",
+    "asm.elements": "e6e45c8f534a35f6edab30d18181a8028b4f2d0b1f9594453f306e2e7a21a864",
+    "asm.equivalence": "4ec14638b1ad585b4b68b0db76c992b7b206a1302c90ac63282c54faa421b184",
+    "asm.extraction.adapters.common": "bd9c4ce9cbc96e411ff81c446f25439c24df8a8d32b32b032a51cb340200e0a7",
+    "asm.extraction.capability": "2ccc9c9515ba0f54791a6e8f0c925fef7f5875214f518f76a66ff8923df7c17b",
+    "asm.extraction.references": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3",
+    "asm.formula": "36416752bded276155ef0cd244d7ab2d97db0acb7b4c20a8d22c2acee0f6f67b",
+    "asm.graph": "778c5e2fae7cc3b4da0437a7135a7dc30f782d0ce19316bc3002c97020a151e6",
+    "asm.identity": "1ff67640c6ed54f047399038562f613b5f28e832bddcd34d4d71ed1f9ed96daf",
+    "asm.native": "2d1c77ee9ca3ccf3feb813c5c161f3e607bd381535b56ca3fc85cc5ce721bec7",
+    "asm.snapshot.model": "0a055b3458956e2fbb05a26d49474102fc64c555873a8df3a935e0d8ba313c19",
+    "asm.snapshot.source": "1a50360264dd5095660d4bd5c2423ca3052beec33f5497fcdfa060df0a639a4a",
+    "asm.source_effects": "a12b072e0b3bc160c68e9c8e0d14c3e817076b139e3f52a57a137e9ed7a2ff1e",
+    "asm.tool_bindings": "772280c64c366073cb4f849ea276e345f5ea9a6f667629711b05fb4103f34a25"
+  },
+  "version": "0.3.0rc5"
+}

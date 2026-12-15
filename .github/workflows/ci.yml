@@ -45,6 +45,8 @@ jobs:
           "$RUNNER_TEMP/asm-consumer/bin/asm" extract tests/fixtures/copilotkit_starter/main.py --format json > /dev/null
           "$RUNNER_TEMP/asm-consumer/bin/asm" agents examples/agent_definitions.py --format json > /dev/null
           "$RUNNER_TEMP/asm-consumer/bin/asm" agents examples/agent_definitions.py --select build_writer --format mermaid > /dev/null
+          "$RUNNER_TEMP/asm-consumer/bin/asm" agents examples/configurable_agent.py --select build_agent --bindings examples/agent_config_read.json --format json > /dev/null
+          "$RUNNER_TEMP/asm-consumer/bin/asm" agents examples/configurable_agent.py --select build_agent --bindings examples/agent_config_write.json --format json > /dev/null
           "$RUNNER_TEMP/asm-consumer/bin/python" -I examples/snapshot_demo.py
           "$RUNNER_TEMP/asm-consumer/bin/python" -I -m pytest --import-mode=importlib -q tests
 

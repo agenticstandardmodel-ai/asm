@@ -1,0 +1,366 @@
+{
+  "scope": "independent review of bounded source effects, configuration, and structural comparison",
+  "date": "2026-12-14",
+  "target_application_execution": false,
+  "first_review_run": {
+    "effect_audit_regressions_pytest": {
+      "passed": 3,
+      "failed": 10,
+      "test_count_at_that_time": 13
+    },
+    "initial_adversarial_probe": {
+      "passed": 4,
+      "failed": 13,
+      "cases": 17
+    },
+    "later_discovered_config_alias_gaps": [
+      "nested_subscript_alias",
+      "dict_get_alias",
+      "nested_container_escape",
+      "conditional_mutation",
+      "evaluated_nested_function_defaults",
+      "evaluated_nested_function_decorators"
+    ],
+    "interpretation": "In-session failures before corrective edits; not a replay of the rc4 release candidate.",
+    "equivalence_permutation_failures": [
+      "ambiguous_effect_positions_metadata_order",
+      "mixed_heuristic_and_exact_gate_formula_order"
+    ]
+  },
+  "final_focused_tests": {
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_agent_effects.py",
+      "tests/test_agent_configuration.py",
+      "tests/test_effect_audit_regressions.py",
+      "tests/test_tool_factory_bindings.py",
+      "tests/test_equivalence_audit.py"
+    ],
+    "returncode": 0,
+    "output": "........................................................................ [ 84%]\n.............                                                            [100%]\n85 passed in 1.18s\n"
+  },
+  "source_sha256": {
+    "asm/source_effects.py": "e66606fae19b6d707bb872401e763d13cc437969d064bd0129adb7dc66d3721f",
+    "asm/agents.py": "ae78d9f1b5805c54d658dd7e8b9985a75da9b163531182f8d30a9f0ee1185ba6",
+    "asm/configuration.py": "548644e06a7d84ea9a878c0f703edf556c093f020c2ceec7ad3c1b9f39d7743f",
+    "asm/tool_bindings.py": "772280c64c366073cb4f849ea276e345f5ea9a6f667629711b05fb4103f34a25",
+    "asm/equivalence.py": "4ec14638b1ad585b4b68b0db76c992b7b206a1302c90ac63282c54faa421b184",
+    "tests/test_agent_effects.py": "5cd68c36ce635d16016db715506c377932a79f94a7fd10c25d20b39d050ca731",
+    "tests/test_agent_configuration.py": "2b41f64bc72f1d48bbcf4cc67e8a4602dac73768477ab3b613dd6a4cf600c2f1",
+    "tests/test_effect_audit_regressions.py": "b452f03f0fb0a2975355647adc16885783517b4d56db7d641bdf3098ce5cb8ac",
+    "tests/test_tool_factory_bindings.py": "cee3fb2cacc868e45a72ed123b7c8f24826db285bf0f009a0c9e2cc52e2ec6c6",
+    "tests/test_equivalence_audit.py": "17c6730ff7e359ca4dbe2e4059bba7d75c768a16eff1b0d73dfafce5a98f803c"
+  },
+  "source_unchanged_during_check": true,
+  "final_probe_cases": [
+    {
+      "case": "generator_body",
+      "expect_proven_effect": false,
+      "proven": false,
+      "passed": true,
+      "effects": [],
+      "coverage": [
+        {
+          "tool": "inspect",
+          "tool_id": "generator_body.py:<module>#1:tool:inspect",
+          "owner": "generator_body.py:<module>#1",
+          "complete": false,
+          "supported_effect_sites": 0,
+          "unknowns": [
+            "DEFERRED_GENERATOR_EFFECTS_NOT_MODELED"
+          ],
+          "closed_no_external_effects": false
+        }
+      ]
+    },
+    {
+      "case": "walrus_receiver_replacement",
+      "expect_proven_effect": false,
+      "proven": false,
+      "passed": true,
+      "effects": [],
+      "coverage": [
+        {
+          "tool": "inspect",
+          "tool_id": "walrus_receiver_replacement.py:<module>#1:tool:inspect",
+          "owner": "walrus_receiver_replacement.py:<module>#1",
+          "complete": false,
+          "supported_effect_sites": 0,
+          "unknowns": [
+            "ASSIGNMENT_EXPRESSION_EFFECTS_NOT_MODELED",
+            "UNRESOLVED_CALL_EFFECTS"
+          ],
+          "closed_no_external_effects": false
+        }
+      ]
+    },
+    {
+      "case": "setattr_path_method",
+      "expect_proven_effect": false,
+      "proven": false,
+      "passed": true,
+      "effects": [],
+      "coverage": [
+        {
+          "tool": "inspect",
+          "tool_id": "setattr_path_method.py:<module>#1:tool:inspect",
+          "owner": "setattr_path_method.py:<module>#1",
+          "complete": false,
+          "supported_effect_sites": 0,
+          "unknowns": [
+            "DEFERRED_OR_COMPREHENSION_EFFECTS_NOT_MODELED",
+            "UNRESOLVED_CALL_EFFECTS"
+          ],
+          "closed_no_external_effects": false
+        }
+      ]
+    },
+    {
+      "case": "nested_container_escape",
+      "expect_proven_effect": false,
+      "proven": false,
+      "passed": true,
+      "effects": [],
+      "coverage": [
+        {
+          "tool": "inspect",
+          "tool_id": "nested_container_escape.py:<module>#1:tool:inspect",
+          "owner": "nested_container_escape.py:<module>#1",
+          "complete": false,
+          "supported_effect_sites": 0,
+          "unknowns": [
+            "UNRESOLVED_CALL_EFFECTS",
+            "UNRESOLVED_PATH_OPERATION_OR_MUTATION"
+          ],
+          "closed_no_external_effects": false
+        }
+      ]
+    },
+    {
+      "case": "chained_comparison_short_circuit",
+      "expect_proven_effect": false,
+      "proven": false,
+      "passed": true,
+      "effects": [],
+      "coverage": [
+        {
+          "tool": "inspect",
+          "tool_id": "chained_comparison_short_circuit.py:<module>#1:tool:inspect",
+          "owner": "chained_comparison_short_circuit.py:<module>#1",
+          "complete": true,
+          "supported_effect_sites": 0,
+          "unknowns": [],
+          "closed_no_external_effects": true
+        }
+      ]
+    },
+    {
+      "case": "assert_false",
+      "expect_proven_effect": false,
+      "proven": false,
+      "passed": true,
+      "effects": [],
+      "coverage": [
+        {
+          "tool": "inspect",
+          "tool_id": "assert_false.py:<module>#1:tool:inspect",
+          "owner": "assert_false.py:<module>#1",
+          "complete": false,
+          "supported_effect_sites": 0,
+          "unknowns": [
+            "UNSUPPORTED_EFFECT_CONTROL_FLOW"
+          ],
+          "closed_no_external_effects": false
+        }
+      ]
+    },
+    {
+      "case": "finally_return",
+      "expect_proven_effect": false,
+      "proven": false,
+      "passed": true,
+      "effects": [],
+      "coverage": [
+        {
+          "tool": "inspect",
+          "tool_id": "finally_return.py:<module>#1:tool:inspect",
+          "owner": "finally_return.py:<module>#1",
+          "complete": false,
+          "supported_effect_sites": 0,
+          "unknowns": [
+            "UNSUPPORTED_EFFECT_CONTROL_FLOW"
+          ],
+          "closed_no_external_effects": false
+        }
+      ]
+    },
+    {
+      "case": "exists_return",
+      "proven": false,
+      "passed": true,
+      "effects": [],
+      "coverage": [
+        {
+          "tool": "inspect",
+          "tool_id": "exists_return.py:<module>#1:tool:inspect",
+          "owner": "exists_return.py:<module>#1",
+          "complete": false,
+          "supported_effect_sites": 0,
+          "unknowns": [
+            "PATH_HELPER_EFFECTS_NOT_PROJECTED"
+          ],
+          "closed_no_external_effects": false
+        }
+      ],
+      "expected_result": "supported read or explicit unknown; no closed absence"
+    },
+    {
+      "case": "false_and_control",
+      "expect_proven_effect": false,
+      "proven": false,
+      "passed": true,
+      "effects": [],
+      "coverage": [
+        {
+          "tool": "inspect",
+          "tool_id": "false_and_control.py:<module>#1:tool:inspect",
+          "owner": "false_and_control.py:<module>#1",
+          "complete": true,
+          "supported_effect_sites": 0,
+          "unknowns": [],
+          "closed_no_external_effects": true
+        }
+      ]
+    },
+    {
+      "case": "true_or_control",
+      "expect_proven_effect": false,
+      "proven": false,
+      "passed": true,
+      "effects": [],
+      "coverage": [
+        {
+          "tool": "inspect",
+          "tool_id": "true_or_control.py:<module>#1:tool:inspect",
+          "owner": "true_or_control.py:<module>#1",
+          "complete": true,
+          "supported_effect_sites": 0,
+          "unknowns": [],
+          "closed_no_external_effects": true
+        }
+      ]
+    },
+    {
+      "case": "direct_read_control",
+      "expect_proven_effect": true,
+      "proven": true,
+      "passed": true,
+      "effects": [
+        [
+          "R_t",
+          "F_s"
+        ]
+      ],
+      "coverage": [
+        {
+          "tool": "inspect",
+          "tool_id": "direct_read_control.py:<module>#1:tool:inspect",
+          "owner": "direct_read_control.py:<module>#1",
+          "complete": true,
+          "supported_effect_sites": 1,
+          "unknowns": [],
+          "closed_no_external_effects": false
+        }
+      ]
+    },
+    {
+      "case": "direct_class_patch_control",
+      "expect_proven_effect": false,
+      "proven": false,
+      "passed": true,
+      "effects": [],
+      "coverage": [
+        {
+          "tool": "inspect",
+          "tool_id": "direct_class_patch_control.py:<module>#1:tool:inspect",
+          "owner": "direct_class_patch_control.py:<module>#1",
+          "complete": false,
+          "supported_effect_sites": 0,
+          "unknowns": [
+            "DEFERRED_OR_COMPREHENSION_EFFECTS_NOT_MODELED",
+            "UNRESOLVED_ASSIGNMENT_EFFECTS",
+            "UNRESOLVED_CALL_EFFECTS"
+          ],
+          "closed_no_external_effects": false
+        }
+      ]
+    },
+    {
+      "case": "subscript_mutation",
+      "unsafe_stale_read_only_selection": false,
+      "formulas": [
+        "E_s-(G_c\u00b7W_m\u00b7(W_t+F_s)\u00b7(C_t+E_x))",
+        "E_s-(G_c\u00b7W_m\u00b7(R_t+F_s)\u00b7(C_t+E_x))"
+      ],
+      "complete": false,
+      "passed": true
+    },
+    {
+      "case": "aliased_subscript_mutation",
+      "unsafe_stale_read_only_selection": false,
+      "formulas": [
+        "E_s-(G_c\u00b7W_m\u00b7(W_t+F_s)\u00b7(C_t+E_x))",
+        "E_s-(G_c\u00b7W_m\u00b7(R_t+F_s)\u00b7(C_t+E_x))"
+      ],
+      "complete": false,
+      "passed": true
+    },
+    {
+      "case": "method_mutation",
+      "unsafe_stale_read_only_selection": false,
+      "formulas": [
+        "E_s-(G_c\u00b7W_m\u00b7(W_t+F_s)\u00b7(C_t+E_x))",
+        "E_s-(G_c\u00b7W_m\u00b7(R_t+F_s)\u00b7(C_t+E_x))"
+      ],
+      "complete": false,
+      "passed": true
+    },
+    {
+      "case": "opaque_config_escape",
+      "unsafe_stale_read_only_selection": false,
+      "formulas": [
+        "E_s-(G_c\u00b7W_m\u00b7(W_t+F_s)\u00b7(C_t+E_x))",
+        "E_s-(G_c\u00b7W_m\u00b7(R_t+F_s)\u00b7(C_t+E_x))"
+      ],
+      "complete": false,
+      "passed": true
+    },
+    {
+      "case": "boolean_configuration",
+      "impossible_write_formula_emitted": false,
+      "formulas": [
+        "E_s-(G_c\u00b7W_m\u00b7(R_t+F_s)\u00b7(C_t+E_x))"
+      ],
+      "passed": true
+    }
+  ],
+  "final_probe_passed": 17,
+  "final_probe_failed": 0,
+  "limits": [
+    "bounded source patterns only",
+    "no target applications imported or executed",
+    "no model calls",
+    "not a soundness proof for arbitrary Python",
+    "source witnesses do not demonstrate runtime enforcement or observed effects"
+  ],
+  "post_hardening_public_replay_correction": {
+    "case": "json.loads(TRACKER.read_text()) before a Path write",
+    "first_observation": "returned read contents were confused with an escaping Path receiver, suppressing the later write",
+    "correction": "track values passed to opaque callees; do not treat a read result as its receiver",
+    "regression_test": "tests/test_agent_effects.py",
+    "public_measurement_owner": "public evaluation report; first failed replay retained separately"
+  }
+}

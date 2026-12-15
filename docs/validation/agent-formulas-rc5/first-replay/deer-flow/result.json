@@ -1,0 +1,591 @@
+{
+  "analyzer": {
+    "analyzer_module_sha256": {
+      "asm.agents": "ae78d9f1b5805c54d658dd7e8b9985a75da9b163531182f8d30a9f0ee1185ba6",
+      "asm.boundary": "2872158edd348c75fcfed7f39991240a7c79a612d165ca46976a64b97b044a47",
+      "asm.cli": "7667426ef145cf76a737803d14e36c84558af9373703f6bb3ae32b755c7cdb5d",
+      "asm.configuration": "548644e06a7d84ea9a878c0f703edf556c093f020c2ceec7ad3c1b9f39d7743f",
+      "asm.elements": "e6e45c8f534a35f6edab30d18181a8028b4f2d0b1f9594453f306e2e7a21a864",
+      "asm.equivalence": "4ec14638b1ad585b4b68b0db76c992b7b206a1302c90ac63282c54faa421b184",
+      "asm.extraction.adapters.common": "bd9c4ce9cbc96e411ff81c446f25439c24df8a8d32b32b032a51cb340200e0a7",
+      "asm.extraction.capability": "2ccc9c9515ba0f54791a6e8f0c925fef7f5875214f518f76a66ff8923df7c17b",
+      "asm.extraction.references": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3",
+      "asm.formula": "36416752bded276155ef0cd244d7ab2d97db0acb7b4c20a8d22c2acee0f6f67b",
+      "asm.graph": "778c5e2fae7cc3b4da0437a7135a7dc30f782d0ce19316bc3002c97020a151e6",
+      "asm.identity": "1ff67640c6ed54f047399038562f613b5f28e832bddcd34d4d71ed1f9ed96daf",
+      "asm.native": "2d1c77ee9ca3ccf3feb813c5c161f3e607bd381535b56ca3fc85cc5ce721bec7",
+      "asm.snapshot.model": "0a055b3458956e2fbb05a26d49474102fc64c555873a8df3a935e0d8ba313c19",
+      "asm.snapshot.source": "1a50360264dd5095660d4bd5c2423ca3052beec33f5497fcdfa060df0a639a4a",
+      "asm.source_effects": "a12b072e0b3bc160c68e9c8e0d14c3e817076b139e3f52a57a137e9ed7a2ff1e",
+      "asm.tool_bindings": "772280c64c366073cb4f849ea276e345f5ea9a6f667629711b05fb4103f34a25"
+    },
+    "version": "0.3.0rc5"
+  },
+  "independent_capability_review_required": true,
+  "limitations": [
+    "Known cognitive core is not full capability recovery.",
+    "Missing formulas are unknown coverage, not absence of agents.",
+    "Formula completeness and structural richness are separate.",
+    "No runtime target Python is imported or executed.",
+    "Native and managed contracts are reported as coverage gaps, not assigned a zero-agent oracle.",
+    "Any new emitted capabilities require manual review against frozen source; no automatic correctness score from formula count."
+  ],
+  "manifest_sha256": "3f39aec9b523031a240e3c9e05a361d2c9dcd4adb037eb15bd35a5184a35350f",
+  "repository": "bytedance/deer-flow",
+  "revision": "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5",
+  "runtime_reachability": "not_assessed",
+  "schema_version": "1",
+  "scope": "source_agent_definitions",
+  "scopes": [
+    {
+      "capability_correctness": "requires_source_review",
+      "complete_definitions": 0,
+      "composite_formulas": 2,
+      "core_only_definitions": 2,
+      "coverage": {
+        "complete": false,
+        "diagnostics": []
+      },
+      "definitions": [
+        {
+          "complete": false,
+          "composites": {
+            "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#1": {
+              "elements": [
+                "C_t",
+                "E_s",
+                "E_x",
+                "G_c",
+                "W_m"
+              ],
+              "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+              "input_boundaries": [
+                "I_ext\u2192E_s"
+              ],
+              "metadata": {
+                "basis": "source_constructor_definition",
+                "capability_basis": [],
+                "configuration": {
+                  "parameters": {},
+                  "runtime_reachability": "not_assessed",
+                  "status": "unbound"
+                },
+                "constructor": "create_agent",
+                "core_basis": "import-verified constructor contract",
+                "framework": "langchain",
+                "input_boundary_basis": "agent_definition_interface; not a running host",
+                "runtime_reachability": "not_assessed",
+                "tool_effect_coverage": [],
+                "tool_references": [],
+                "tools": []
+              },
+              "name": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#1"
+            }
+          },
+          "conditional": true,
+          "constructor": "langchain.agents.create_agent",
+          "context": [
+            "if:fallthrough@1103",
+            "if:fallthrough@1181",
+            "if:fallthrough@1194",
+            "if:body@1277"
+          ],
+          "delegations": [],
+          "diagnostics": [
+            {
+              "composite": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#1",
+              "expression": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#1",
+              "file": "deerflow/agents/lead_agent/agent.py",
+              "kind": "unresolved",
+              "line": 1371,
+              "reason": "UNRESOLVED_TOOL_INVENTORY",
+              "subject": "tools"
+            },
+            {
+              "composite": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#1",
+              "expression": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#1",
+              "file": "deerflow/agents/lead_agent/agent.py",
+              "kind": "unresolved",
+              "line": 1371,
+              "reason": "UNRESOLVED_APPROVAL_CONFIGURATION",
+              "subject": "approval"
+            },
+            {
+              "composite": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#1",
+              "expression": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#1",
+              "file": "deerflow/agents/lead_agent/agent.py",
+              "kind": "unmodeled",
+              "line": 1371,
+              "reason": "INITIALIZATION_EFFECTS_NOT_MODELED",
+              "subject": "initialization"
+            }
+          ],
+          "formula_status": "core_only",
+          "formulas": {
+            "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#1": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))"
+          },
+          "id": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#1",
+          "line": 1371,
+          "qualname": "_assemble_lead_agent",
+          "runtime_reachability": "not_assessed"
+        },
+        {
+          "complete": false,
+          "composites": {
+            "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#2": {
+              "elements": [
+                "C_t",
+                "E_s",
+                "E_x",
+                "G_c",
+                "W_m"
+              ],
+              "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+              "input_boundaries": [
+                "I_ext\u2192E_s"
+              ],
+              "metadata": {
+                "basis": "source_constructor_definition",
+                "capability_basis": [],
+                "configuration": {
+                  "parameters": {},
+                  "runtime_reachability": "not_assessed",
+                  "status": "unbound"
+                },
+                "constructor": "create_agent",
+                "core_basis": "import-verified constructor contract",
+                "framework": "langchain",
+                "input_boundary_basis": "agent_definition_interface; not a running host",
+                "runtime_reachability": "not_assessed",
+                "tool_effect_coverage": [],
+                "tool_references": [],
+                "tools": []
+              },
+              "name": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#2"
+            }
+          },
+          "conditional": true,
+          "constructor": "langchain.agents.create_agent",
+          "context": [
+            "if:fallthrough@1103",
+            "if:fallthrough@1181",
+            "if:fallthrough@1194",
+            "if:fallthrough@1277",
+            "if:fallthrough@1456"
+          ],
+          "delegations": [],
+          "diagnostics": [
+            {
+              "composite": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#2",
+              "expression": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#2",
+              "file": "deerflow/agents/lead_agent/agent.py",
+              "kind": "unresolved",
+              "line": 1539,
+              "reason": "UNRESOLVED_TOOL_INVENTORY",
+              "subject": "tools"
+            },
+            {
+              "composite": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#2",
+              "expression": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#2",
+              "file": "deerflow/agents/lead_agent/agent.py",
+              "kind": "unresolved",
+              "line": 1539,
+              "reason": "UNRESOLVED_APPROVAL_CONFIGURATION",
+              "subject": "approval"
+            },
+            {
+              "composite": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#2",
+              "expression": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#2",
+              "file": "deerflow/agents/lead_agent/agent.py",
+              "kind": "unmodeled",
+              "line": 1539,
+              "reason": "INITIALIZATION_EFFECTS_NOT_MODELED",
+              "subject": "initialization"
+            }
+          ],
+          "formula_status": "core_only",
+          "formulas": {
+            "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#2": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))"
+          },
+          "id": "deerflow/agents/lead_agent/agent.py:_assemble_lead_agent#2",
+          "line": 1539,
+          "qualname": "_assemble_lead_agent",
+          "runtime_reachability": "not_assessed"
+        }
+      ],
+      "definitions_with_additional_structure": 0,
+      "delegation_relations": 0,
+      "exit_code": 3,
+      "expected_child_names": [],
+      "explicit_child_spec_sites": 0,
+      "explicit_registrations_by_owner": null,
+      "interpretation": "Actual application lead agent, with alternative normal and bootstrap construction paths",
+      "manual_agent_count": null,
+      "missing_standard_sites": [],
+      "scope": "lead",
+      "source": "deerflow/agents/lead_agent/agent.py",
+      "source_constructor_sites_expected": 2,
+      "source_constructor_sites_found": 2,
+      "source_sha256": "a4f414bbe5556faffcf580e8929af38c956116f2ad0201f0cf15527a1cdc2265",
+      "top_level_definitions": 2,
+      "unreviewed_extra_sites": [],
+      "unsupported_managed_root_sites": []
+    },
+    {
+      "capability_correctness": "requires_source_review",
+      "complete_definitions": 0,
+      "composite_formulas": 1,
+      "core_only_definitions": 1,
+      "coverage": {
+        "complete": false,
+        "diagnostics": []
+      },
+      "definitions": [
+        {
+          "complete": false,
+          "composites": {
+            "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1": {
+              "elements": [
+                "C_t",
+                "E_s",
+                "E_x",
+                "G_c",
+                "W_m"
+              ],
+              "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+              "input_boundaries": [
+                "I_ext\u2192E_s"
+              ],
+              "metadata": {
+                "basis": "source_constructor_definition",
+                "capability_basis": [],
+                "configuration": {
+                  "parameters": {},
+                  "runtime_reachability": "not_assessed",
+                  "status": "unbound"
+                },
+                "constructor": "create_agent",
+                "core_basis": "import-verified constructor contract",
+                "framework": "langchain",
+                "input_boundary_basis": "agent_definition_interface; not a running host",
+                "runtime_reachability": "not_assessed",
+                "tool_effect_coverage": [],
+                "tool_references": [],
+                "tools": []
+              },
+              "name": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1"
+            }
+          },
+          "conditional": false,
+          "constructor": "langchain.agents.create_agent",
+          "context": [],
+          "delegations": [],
+          "diagnostics": [
+            {
+              "composite": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1",
+              "expression": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1",
+              "file": "deerflow/subagents/executor.py",
+              "kind": "unmodeled",
+              "line": 1407,
+              "reason": "CHECKPOINTER_RETENTION_NOT_VERIFIED",
+              "subject": "state"
+            },
+            {
+              "composite": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1",
+              "expression": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1",
+              "file": "deerflow/subagents/executor.py",
+              "kind": "unresolved",
+              "line": 1398,
+              "reason": "UNRESOLVED_TOOL_INVENTORY",
+              "subject": "tools"
+            },
+            {
+              "composite": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1",
+              "expression": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1",
+              "file": "deerflow/subagents/executor.py",
+              "kind": "unresolved",
+              "line": 1398,
+              "reason": "UNRESOLVED_APPROVAL_CONFIGURATION",
+              "subject": "approval"
+            },
+            {
+              "composite": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1",
+              "expression": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1",
+              "file": "deerflow/subagents/executor.py",
+              "kind": "unmodeled",
+              "line": 1398,
+              "reason": "INITIALIZATION_EFFECTS_NOT_MODELED",
+              "subject": "initialization"
+            }
+          ],
+          "formula_status": "core_only",
+          "formulas": {
+            "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))"
+          },
+          "id": "deerflow/subagents/executor.py:SubagentExecutor._create_agent#1",
+          "line": 1398,
+          "qualname": "SubagentExecutor._create_agent",
+          "runtime_reachability": "not_assessed"
+        }
+      ],
+      "definitions_with_additional_structure": 0,
+      "delegation_relations": 0,
+      "exit_code": 3,
+      "expected_child_names": [],
+      "explicit_child_spec_sites": 0,
+      "explicit_registrations_by_owner": null,
+      "interpretation": "Underlying native child agent constructed by SubagentExecutor._create_agent",
+      "manual_agent_count": null,
+      "missing_standard_sites": [],
+      "scope": "subagent",
+      "source": "deerflow/subagents/executor.py",
+      "source_constructor_sites_expected": 1,
+      "source_constructor_sites_found": 1,
+      "source_sha256": "dfdb661a10147e64d78eaa70deca0390a45eef439b340efe31637ec258a68c83",
+      "top_level_definitions": 1,
+      "unreviewed_extra_sites": [],
+      "unsupported_managed_root_sites": []
+    },
+    {
+      "capability_correctness": "requires_source_review",
+      "complete_definitions": 0,
+      "composite_formulas": 1,
+      "core_only_definitions": 1,
+      "coverage": {
+        "complete": false,
+        "diagnostics": []
+      },
+      "definitions": [
+        {
+          "complete": false,
+          "composites": {
+            "deerflow/agents/factory.py:create_deerflow_agent#1": {
+              "elements": [
+                "C_t",
+                "E_s",
+                "E_x",
+                "G_c",
+                "W_m"
+              ],
+              "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+              "input_boundaries": [
+                "I_ext\u2192E_s"
+              ],
+              "metadata": {
+                "basis": "source_constructor_definition",
+                "capability_basis": [],
+                "configuration": {
+                  "parameters": {},
+                  "runtime_reachability": "not_assessed",
+                  "status": "unbound"
+                },
+                "constructor": "create_agent",
+                "core_basis": "import-verified constructor contract",
+                "framework": "langchain",
+                "input_boundary_basis": "agent_definition_interface; not a running host",
+                "runtime_reachability": "not_assessed",
+                "tool_effect_coverage": [],
+                "tool_references": [],
+                "tools": []
+              },
+              "name": "deerflow/agents/factory.py:create_deerflow_agent#1"
+            }
+          },
+          "conditional": true,
+          "constructor": "langchain.agents.create_agent",
+          "context": [
+            "if:fallthrough@146",
+            "if:fallthrough@148",
+            "if:fallthrough@156",
+            "if:fallthrough@158",
+            "if:fallthrough@160",
+            "if:fallthrough@162"
+          ],
+          "delegations": [],
+          "diagnostics": [
+            {
+              "composite": "deerflow/agents/factory.py:create_deerflow_agent#1",
+              "expression": "deerflow/agents/factory.py:create_deerflow_agent#1",
+              "file": "deerflow/agents/factory.py",
+              "kind": "unmodeled",
+              "line": 201,
+              "reason": "CHECKPOINTER_RETENTION_NOT_VERIFIED",
+              "subject": "state"
+            },
+            {
+              "composite": "deerflow/agents/factory.py:create_deerflow_agent#1",
+              "expression": "deerflow/agents/factory.py:create_deerflow_agent#1",
+              "file": "deerflow/agents/factory.py",
+              "kind": "unresolved",
+              "line": 195,
+              "reason": "UNRESOLVED_TOOL_INVENTORY",
+              "subject": "tools"
+            },
+            {
+              "composite": "deerflow/agents/factory.py:create_deerflow_agent#1",
+              "expression": "deerflow/agents/factory.py:create_deerflow_agent#1",
+              "file": "deerflow/agents/factory.py",
+              "kind": "unresolved",
+              "line": 195,
+              "reason": "UNRESOLVED_APPROVAL_CONFIGURATION",
+              "subject": "approval"
+            },
+            {
+              "composite": "deerflow/agents/factory.py:create_deerflow_agent#1",
+              "expression": "deerflow/agents/factory.py:create_deerflow_agent#1",
+              "file": "deerflow/agents/factory.py",
+              "kind": "unmodeled",
+              "line": 195,
+              "reason": "INITIALIZATION_EFFECTS_NOT_MODELED",
+              "subject": "initialization"
+            }
+          ],
+          "formula_status": "core_only",
+          "formulas": {
+            "deerflow/agents/factory.py:create_deerflow_agent#1": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))"
+          },
+          "id": "deerflow/agents/factory.py:create_deerflow_agent#1",
+          "line": 195,
+          "qualname": "create_deerflow_agent",
+          "runtime_reachability": "not_assessed"
+        }
+      ],
+      "definitions_with_additional_structure": 0,
+      "delegation_relations": 0,
+      "exit_code": 3,
+      "expected_child_names": [],
+      "explicit_child_spec_sites": 0,
+      "explicit_registrations_by_owner": null,
+      "interpretation": "Public SDK construction alternative; not an additional concurrently deployed agent",
+      "manual_agent_count": null,
+      "missing_standard_sites": [],
+      "scope": "sdk_factory",
+      "source": "deerflow/agents/factory.py",
+      "source_constructor_sites_expected": 1,
+      "source_constructor_sites_found": 1,
+      "source_sha256": "80ba72ba805d3dc2a00bbeb11d8737b5a365ee746e2fbcf402e801e0f5bd3047",
+      "top_level_definitions": 1,
+      "unreviewed_extra_sites": [],
+      "unsupported_managed_root_sites": []
+    },
+    {
+      "capability_correctness": "requires_source_review",
+      "complete_definitions": 0,
+      "composite_formulas": 1,
+      "core_only_definitions": 1,
+      "coverage": {
+        "complete": false,
+        "diagnostics": []
+      },
+      "definitions": [
+        {
+          "complete": false,
+          "composites": {
+            "deerflow/client.py:DeerFlowClient._ensure_agent#1": {
+              "elements": [
+                "C_t",
+                "E_s",
+                "E_x",
+                "G_c",
+                "W_m"
+              ],
+              "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+              "input_boundaries": [
+                "I_ext\u2192E_s"
+              ],
+              "metadata": {
+                "basis": "source_constructor_definition",
+                "capability_basis": [],
+                "configuration": {
+                  "parameters": {},
+                  "runtime_reachability": "not_assessed",
+                  "status": "unbound"
+                },
+                "constructor": "create_agent",
+                "core_basis": "import-verified constructor contract",
+                "framework": "langchain",
+                "input_boundary_basis": "agent_definition_interface; not a running host",
+                "runtime_reachability": "not_assessed",
+                "tool_effect_coverage": [],
+                "tool_references": [],
+                "tools": []
+              },
+              "name": "deerflow/client.py:DeerFlowClient._ensure_agent#1"
+            }
+          },
+          "conditional": true,
+          "constructor": "langchain.agents.create_agent",
+          "context": [
+            "if:fallthrough@420"
+          ],
+          "delegations": [],
+          "diagnostics": [
+            {
+              "composite": "deerflow/client.py:DeerFlowClient._ensure_agent#1",
+              "expression": "deerflow/client.py:DeerFlowClient._ensure_agent#1",
+              "file": "deerflow/client.py",
+              "kind": "unresolved",
+              "line": 613,
+              "reason": "UNRESOLVED_TOOL_INVENTORY",
+              "subject": "tools"
+            },
+            {
+              "composite": "deerflow/client.py:DeerFlowClient._ensure_agent#1",
+              "expression": "deerflow/client.py:DeerFlowClient._ensure_agent#1",
+              "file": "deerflow/client.py",
+              "kind": "unresolved",
+              "line": 613,
+              "reason": "UNRESOLVED_APPROVAL_CONFIGURATION",
+              "subject": "approval"
+            },
+            {
+              "composite": "deerflow/client.py:DeerFlowClient._ensure_agent#1",
+              "expression": "deerflow/client.py:DeerFlowClient._ensure_agent#1",
+              "file": "deerflow/client.py",
+              "kind": "unmodeled",
+              "line": 613,
+              "reason": "DYNAMIC_CONSTRUCTOR_ARGUMENTS",
+              "subject": "framework"
+            },
+            {
+              "composite": "deerflow/client.py:DeerFlowClient._ensure_agent#1",
+              "expression": "deerflow/client.py:DeerFlowClient._ensure_agent#1",
+              "file": "deerflow/client.py",
+              "kind": "unmodeled",
+              "line": 613,
+              "reason": "INITIALIZATION_EFFECTS_NOT_MODELED",
+              "subject": "initialization"
+            }
+          ],
+          "formula_status": "core_only",
+          "formulas": {
+            "deerflow/client.py:DeerFlowClient._ensure_agent#1": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))"
+          },
+          "id": "deerflow/client.py:DeerFlowClient._ensure_agent#1",
+          "line": 613,
+          "qualname": "DeerFlowClient._ensure_agent",
+          "runtime_reachability": "not_assessed"
+        }
+      ],
+      "definitions_with_additional_structure": 0,
+      "delegation_relations": 0,
+      "exit_code": 3,
+      "expected_child_names": [],
+      "explicit_child_spec_sites": 0,
+      "explicit_registrations_by_owner": null,
+      "interpretation": "Embedded client construction alternative; not an additional concurrently deployed agent",
+      "manual_agent_count": null,
+      "missing_standard_sites": [],
+      "scope": "embedded_client",
+      "source": "deerflow/client.py",
+      "source_constructor_sites_expected": 1,
+      "source_constructor_sites_found": 1,
+      "source_sha256": "4e2b0e458b60479e4ea2aa33428deec6ad3055634a23f3d4fbdf71e824b4bc43",
+      "top_level_definitions": 1,
+      "unreviewed_extra_sites": [],
+      "unsupported_managed_root_sites": []
+    }
+  ],
+  "target_dependencies_installed": false,
+  "target_python_executed": false
+}

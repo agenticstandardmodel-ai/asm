@@ -14,6 +14,7 @@ from pathlib import Path
 
 from asm.boundary import InputBoundary
 from asm.coverage import Diagnostic, UNMODELED, UNRESOLVED
+from asm.configuration import UNKNOWN, bind_parameters, binding_evidence, invalidate_configuration, known_value, merge_configuration_uncertainty, validate_bindings
 from asm.extraction.adapters.common import build_composite
 from asm.extraction.capability import Capability
 from asm.extraction.references import MAX_DEPTH, SourceModule, default_root
@@ -37,6 +38,7 @@ class AgentDefinition:
     evidence: list[dict] = field(default_factory=list)
     coverage: list[dict] = field(default_factory=list)
     runtime_reachability: str = "not_assessed"
+    configuration: dict = field(default_factory=dict)
 
     @property
     def complete(self) -> bool:
@@ -60,6 +62,7 @@ class AgentDefinition:
             "formula_status": self.formula_status, "complete": self.complete,
             "identity": self.identity.to_dict(), "evidence": self.evidence,
             "coverage": self.coverage,
+            "configuration": self.configuration,
         }
 
 
@@ -91,6 +94,7 @@ def _view(scope: SourceModule) -> SourceModule:
     result.agent_values = dict(getattr(scope, "agent_values", {}))
     result.snapshot_local_names = set(getattr(scope, "snapshot_local_names", set()))
     result.snapshot_initializers = list(getattr(scope, "snapshot_initializers", []))
+    result.agent_binding_failures = dict(getattr(scope, "agent_binding_failures", {}))
     result.snapshot_effect_nodes = None
     return result
 
@@ -122,6 +126,7 @@ class _DefinitionBuilder(_Builder):
         super().__init__(*args, **kwargs)
         self.qualified_taints: set[str] = set()
         self.tool_references: dict[str, list[dict]] = {}
+        self.tool_effects: dict[str, object] = {}
 
     def _resolve(self, node, mod, depth=0, seen=None):
         captured = getattr(mod, "agent_values", {}).get(node.id) if isinstance(node, ast.Name) else None
@@ -130,7 +135,21 @@ class _DefinitionBuilder(_Builder):
                 return None, mod
             value, origin = captured
             return self._resolve(value, origin, depth + 1, seen)
-        return super()._resolve(node, mod, depth, seen)
+        value, origin = super()._resolve(node, mod, depth, seen)
+        if isinstance(value, ast.IfExp):
+            test = known_value(self, value.test, origin)
+            if test is not UNKNOWN:
+                return self._resolve(value.body if test else value.orelse, origin, depth + 1, seen)
+        if isinstance(value, ast.Call):
+            from asm.tool_bindings import resolve_tool_factory
+            binding = resolve_tool_factory(self, value, origin, depth=depth)
+            if binding is not None and binding.single is not None:
+                return binding.single.function, binding.single.scope
+        return value, origin
+
+    def _literal(self, node, mod):
+        value = known_value(self, node, mod)
+        return super()._literal(node, mod) if value is UNKNOWN else value
 
     def _qualified(self, node, mod, depth=0, seen=None):
         captured = getattr(mod, "agent_values", {}).get(node.id) if isinstance(node, ast.Name) else None
@@ -166,6 +185,13 @@ class _DefinitionBuilder(_Builder):
         return super()._function_scope(function, _unknown(mod, later))
 
     def taint_attributes(self, statement, scope):
+        for node in self._body_nodes([statement]):
+            if isinstance(node, ast.Call) and len(node.args) >= 2:
+                builtin = node.func.id if isinstance(node.func, ast.Name) else self._qualified(node.func, scope)
+                if builtin in {"setattr", "delattr", "builtins.setattr", "builtins.delattr"}:
+                    receiver = self._qualified(node.args[0], scope)
+                    if receiver and receiver.startswith("pathlib."):
+                        self.qualified_taints.add(receiver)
         if not isinstance(statement, (ast.Assign, ast.AnnAssign, ast.AugAssign, ast.Delete)):
             return
         targets = (statement.targets if isinstance(statement, (ast.Assign, ast.Delete))
@@ -191,8 +217,17 @@ class _DefinitionBuilder(_Builder):
                 function, defining_scope = self._resolve(entry, origin)
                 binding_evidence = (self._ev(defining_scope, function)
                                     if isinstance(function, (ast.FunctionDef, ast.AsyncFunctionDef)) else [])
-                references.append({"name": name, "status": "unresolved", "basis": "source_argument",
-                                   "evidence_ids": self._ev(origin, entry), "_binding_evidence": binding_evidence})
+                reference = {"name": name, "status": "unresolved", "basis": "source_argument",
+                             "evidence_ids": self._ev(origin, entry), "_binding_evidence": binding_evidence}
+                binding = getattr(defining_scope, "agent_tool_binding", None)
+                if binding is not None:
+                    reference["binding"] = binding
+                    reference["evidence_ids"] = sorted(set(reference["evidence_ids"] + binding["evidence_ids"]))
+                failure = getattr(origin, "agent_binding_failures", {}).get(name)
+                if failure:
+                    reference["unresolved_reason"] = failure["reason"]
+                    reference["evidence_ids"] = sorted(set(reference["evidence_ids"] + failure["evidence_ids"]))
+                references.append(reference)
         super()._tools(expression, mod, owner, policy, policy_complete, call_ev,
                        incomplete=incomplete, policy_details=policy_details)
         resolved = [node for key, node in self.nodes.items()
@@ -203,6 +238,10 @@ class _DefinitionBuilder(_Builder):
             if len(matches) == 1:
                 reference["status"] = "resolved"
                 reference["public_name"] = matches[0]["attributes"]["public_name"]
+                for reason in reference.get("binding", {}).get("unknowns", []):
+                    self._gap(matches[0]["id"], "configuration", reason, reference["evidence_ids"])
+            elif reference.get("unresolved_reason"):
+                self._gap(owner, "tools", reference["unresolved_reason"], reference["evidence_ids"])
         self.tool_references[owner] = references
 
     def _mutable(self, expression, mod):
@@ -226,35 +265,25 @@ class _DefinitionBuilder(_Builder):
         return False
 
     def _effects(self, function, mod, tool_id):
-        # Derive a filesystem substrate from exact Path receiver types, without
-        # requiring a user-specified domain target. The inherited effect walker
-        # still decides whether a write is in its supported reachable slice.
-        candidates = []
+        from asm.source_effects import collect_tool_effects
 
-        def inspect(call, scope, *_):
-            if (isinstance(call.func, ast.Attribute) and
-                    call.func.attr in {"write_text", "write_bytes", "unlink"}):
-                receiver, origin = self._resolve(call.func.value, scope)
-                if receiver is not None and self._pathlike(receiver, origin):
-                    if not any(receiver is previous[0] and origin.path == previous[1].path for previous in candidates):
-                        candidates.append((receiver, origin))
-
-        walker = _Walker(self, inspect, lambda *_: None)
-        scope = walker.function_scope(function, mod)
-        walker.block(function.body, scope, function.name, (), (), descend=False)
-        previous = self.targets
-        self.targets = {}
-        try:
-            for number, (receiver, origin) in enumerate(candidates, 1):
-                ident = f"{tool_id}:source-filesystem:{number}"
-                self._node(ident, "state_target", "source filesystem", {"kind": "filesystem"}, self._ev(origin, receiver))
-                self.targets[ident] = (receiver, origin)
-            super()._effects(function, mod, tool_id)
-        finally:
-            self.targets = previous
-        proven_path = any(edge["source"] == tool_id and edge["relation"] == "may_write" and
-                          ":source-filesystem:" in edge["target"] for edge in self.edges)
-        if not proven_path:
+        effects = collect_tool_effects(self, function, mod)
+        self.tool_effects[tool_id] = effects
+        if effects.sites or effects.complete:
+            self.coverage[:] = [row for row in self.coverage if not (
+                row["subject"] == tool_id and row["reason"] == "HEURISTIC_OPERATION_REQUIRES_REVIEW")]
+        for number, site in enumerate(effects.sites, 1):
+            target = f"{tool_id}:source-filesystem:{number}"
+            witnesses = site["evidence_ids"] + [ref for condition in site["conditions"] for ref in condition["evidence_ids"]]
+            self._node(target, "state_target", "source filesystem", {"kind": "filesystem"}, witnesses)
+            self._edge(tool_id, target, "may_read" if site["operation"] == "R_t" else "may_write",
+                       witnesses, attrs=site)
+        self._cover(tool_id, "effects", "complete" if effects.complete else "unknown",
+                    "BOUNDED_SOURCE_EFFECTS_ANALYZED" if effects.complete else "UNRESOLVED_EFFECTS_REMAIN",
+                    self._ev(mod, function))
+        for reason in sorted(effects.unknowns):
+            self._gap(tool_id, "effects", reason, self._ev(mod, function))
+        if not effects.sites and not effects.complete:
             self._gap(tool_id, "effects", "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW", self._ev(mod, function))
 
 
@@ -290,6 +319,21 @@ class _Walker:
                 decorator_list=[], lineno=node.lineno), scope)
             self.expression(node.body, local, qualname + ".<lambda>", context + (f"lambda@{node.lineno}",), ancestors + (scope,))
             return
+        if isinstance(node, ast.IfExp):
+            value = known_value(self.builder, node.test, scope)
+            if value is not UNKNOWN:
+                self.expression(node.body if value else node.orelse, scope, qualname, context, ancestors)
+                return
+        if isinstance(node, ast.BoolOp):
+            active = context
+            for index, value in enumerate(node.values):
+                self.expression(value, scope, qualname, active, ancestors)
+                truth = known_value(self.builder, value, scope)
+                if truth is not UNKNOWN and bool(truth) != isinstance(node.op, ast.And):
+                    break
+                if truth is UNKNOWN:
+                    active += (f"bool:{type(node.op).__name__.lower()}@{node.lineno}:{index}",)
+            return
         if isinstance(node, (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):
             local = _view(scope)
             marker = context + (f"comprehension@{node.lineno}",)
@@ -308,7 +352,7 @@ class _Walker:
 
     def bind(self, scope, statement):
         self.builder.taint_attributes(statement, scope)
-        result = _view(scope)
+        result = _view(invalidate_configuration(self.builder, statement, scope))
         if isinstance(statement, (ast.Import, ast.ImportFrom)):
             imported = SourceModule.from_tree(ast.Module(body=[statement], type_ignores=[]))
             for name, binding in imported.imports.items():
@@ -322,6 +366,19 @@ class _Walker:
             result.agent_values[statement.name] = (statement, scope)
             result.snapshot_local_names.add(statement.name)
         elif isinstance(statement, (ast.Assign, ast.AnnAssign)):
+            from asm.tool_bindings import bind_tool_factory_assignment
+            closure_assignment = bind_tool_factory_assignment(self.builder, statement, scope)
+            if closure_assignment is not None and not closure_assignment.reason:
+                for name, bound in closure_assignment.bindings.items():
+                    result.symtab[name] = bound.function
+                    result.agent_values[name] = (bound.function, bound.scope)
+                    result.imports.pop(name, None)
+                    result.snapshot_local_names.add(name)
+                return result
+            if closure_assignment is not None and closure_assignment.reason:
+                for name in _names(statement):
+                    result.agent_binding_failures[name] = {
+                        "reason": closure_assignment.reason, "evidence_ids": closure_assignment.evidence_ids}
             targets = statement.targets if isinstance(statement, ast.Assign) else [statement.target]
             for target in targets:
                 if isinstance(target, ast.Name) and statement.value is not None:
@@ -349,6 +406,7 @@ class _Walker:
                     self.on_scope(name)
                     parent = getattr(scope, "agent_class_parent", scope)
                     local = self.function_scope(statement, parent)
+                    local = bind_parameters(self.builder, statement, local, name)
                     if statement.decorator_list:
                         local.agent_unknown_decorator = True
                     self.block(statement.body, local, name, context, ancestors + (scope,))
@@ -365,9 +423,21 @@ class _Walker:
                 scope = self.bind(scope, statement)
             elif isinstance(statement, ast.If):
                 self.expression(statement.test, scope, qualname, context, ancestors)
+                scope = invalidate_configuration(self.builder,
+                    ast.copy_location(ast.Expr(value=statement.test), statement), scope)
+                truth = known_value(self.builder, statement.test, scope)
+                if truth is not UNKNOWN:
+                    scope = self.block(statement.body if truth else statement.orelse, _view(scope), qualname,
+                                       context + (f"if:{'body' if truth else 'else'}@{statement.lineno}",),
+                                       ancestors, descend=descend)
+                    if getattr(scope, "agent_terminated", False):
+                        return scope
+                    continue
+                branches = []
                 for label, branch in (("body", statement.body), ("else", statement.orelse)):
-                    self.block(branch, _view(scope), qualname,
-                               context + (f"if:{label}@{statement.lineno}",), ancestors, descend=descend)
+                    branches.append(self.block(branch, _view(scope), qualname,
+                               context + (f"if:{label}@{statement.lineno}",), ancestors, descend=descend))
+                scope = merge_configuration_uncertainty(scope, branches)
                 scope = self.mask_branch_bindings(scope, statement)
                 if any(isinstance(node, (ast.Return, ast.Raise)) for node in self.builder._body_nodes([statement])):
                     context += (f"if:fallthrough@{statement.lineno}",)
@@ -407,11 +477,15 @@ class _Walker:
                 scope = self.bind(scope, statement)
                 if isinstance(statement, (ast.Return, ast.Raise)):
                     context += (f"after-terminal@{statement.lineno}",)
+                    if getattr(scope, "agent_configuration", None) is not None:
+                        scope.agent_terminated = True
+                        return scope
             scope = _view(scope)
             scope.snapshot_initializers.append(statement)
         return scope
 
     def mask_branch_bindings(self, scope, statement):
+        scope = invalidate_configuration(self.builder, statement, scope)
         names = set()
         for node in self.builder._body_nodes([statement]):
             if isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
@@ -437,24 +511,60 @@ def _identity(builder, ident, relative, line):
         tool_ids = sorted({edge["target"] for edge in edges if edge["source"] == key and edge["relation"] == "registers_tool"})
         capabilities = []
         capability_basis = []
+        tool_effect_coverage = []
         for tool_id in tool_ids:
             tool = nodes[tool_id]["attributes"]
-            proof = [edge for edge in edges if edge["source"] == tool_id and edge["relation"] == "may_write" and
-                     ":source-filesystem:" in edge["target"]]
-            exact = bool(proof)
+            effects = builder.tool_effects.get(tool_id)
+            gate_edges = [edge for edge in edges if edge["source"] == tool_id and edge["relation"] == "requires_approval"]
+            gate_evidence = sorted({ref for edge in gate_edges for ref in edge["evidence_ids"]})
+            grouping = {}
+            for site in effects.sites if effects is not None else []:
+                grouping.setdefault((site["operation"], site["substrate"]), []).append(site)
+            if effects is not None:
+                tool_effect_coverage.append({"tool": tool["public_name"], "tool_id": tool_id,
+                    "owner": key, "complete": effects.complete,
+                    "supported_effect_sites": len(effects.sites), "unknowns": sorted(effects.unknowns),
+                    "closed_no_external_effects": effects.complete and not effects.sites})
+            for (operation, substrate), sites in sorted(grouping.items()):
+                reason = "EXACT_PATH_SOURCE_EVIDENCE"
+                capabilities.append(Capability(tool_name=tool["public_name"], agent=key,
+                    operation=operation, substrate=substrate, gated=tool_id in gates,
+                    origin="declared", confidence="high", reason=reason))
+                witnesses = sorted({ref for site in sites for ref in site["evidence_ids"]} |
+                                   {ref for site in sites for condition in site["conditions"] for ref in condition["evidence_ids"]})
+                capability_basis.append({"tool": tool["public_name"], "tool_id": tool_id,
+                    "owner": key, "invocation_group": tool_id, "independently_callable": False,
+                    "operation": operation, "substrate": substrate,
+                    "operation_basis": "source_effect", "substrate_basis": "source_effect",
+                    "confidence": "high", "needs_review": False, "reason": reason,
+                    "evidence_ids": witnesses, "sites": sites,
+                    "conditional": all(site["conditional"] for site in sites),
+                    "gate": {"status": "configured" if tool_id in gates else "unknown",
+                             "scope": "tool_invocation", "evidence_ids": gate_evidence,
+                             "runtime_enforcement": "not_assessed"},
+                    "motifs": {"gating": "gated" if tool_id in gates else None,
+                               "propagation": None, "reversibility": None}})
+            if grouping or effects is not None and (effects.complete or not effects.has_effectful_syntax):
+                continue
             reasons = sorted({row["reason"] for row in builder.coverage if row["subject"] == tool_id and
                               row["reason"].startswith("HEURISTIC_")})
-            confidence = "high" if exact else "low"
-            reason = "EXACT_PATH_WRITE_SOURCE_EVIDENCE" if exact else "; ".join(reasons) or "OPERATION_AND_SUBSTRATE_REQUIRE_REVIEW"
+            confidence = "low"
+            reason = "; ".join(reasons) or "OPERATION_AND_SUBSTRATE_REQUIRE_REVIEW"
             capabilities.append(Capability(tool_name=tool["public_name"], agent=key,
                                            operation=tool["operation"], substrate=tool["substrate"],
                                            gated=tool_id in gates, origin="declared",
                                            confidence=confidence, reason=reason))
-            capability_basis.append({"tool": tool["public_name"], "operation": tool["operation"],
-                                     "substrate": tool["substrate"], "operation_basis": "source_effect" if exact else "heuristic",
-                                     "substrate_basis": "source_effect" if exact else "heuristic", "confidence": confidence,
-                                     "needs_review": not exact, "reason": reason,
-                                     "evidence_ids": sorted({ref for edge in proof for ref in edge["evidence_ids"]})})
+            capability_basis.append({"tool": tool["public_name"], "tool_id": tool_id,
+                                     "owner": key, "invocation_group": tool_id,
+                                     "operation": tool["operation"], "substrate": tool["substrate"],
+                                     "operation_basis": "heuristic", "substrate_basis": "heuristic",
+                                     "confidence": confidence, "needs_review": True, "reason": reason,
+                                     "evidence_ids": nodes[tool_id]["evidence_ids"],
+                                     "gate": {"status": "configured" if tool_id in gates else "unknown",
+                                              "scope": "tool_invocation", "evidence_ids": gate_evidence,
+                                              "runtime_enforcement": "not_assessed"},
+                                     "motifs": {"gating": "gated" if tool_id in gates else None,
+                                                "propagation": None, "reversibility": None}})
         child = attrs.get("role") == "subagent" or key in delegated_children
         composite = build_composite(
             key, workflow_state=False,
@@ -462,6 +572,7 @@ def _identity(builder, ident, relative, line):
             metadata={"basis": "source_constructor_definition", "framework": attrs.get("framework"),
                       "constructor": attrs.get("constructor"), "tools": [nodes[t]["attributes"]["public_name"] for t in tool_ids],
                       "tool_references": builder.tool_references.get(key, []), "capability_basis": capability_basis,
+                      "tool_effect_coverage": tool_effect_coverage,
                       "core_basis": "import-verified constructor contract",
                       "runtime_reachability": "not_assessed"},
         )
@@ -486,7 +597,8 @@ def _identity(builder, ident, relative, line):
     return identity, coverage, [builder.evidence[ref] for ref in sorted(refs)]
 
 
-def analyze_agents(path: str | Path, *, root: str | Path | None = None, select: str | None = None) -> AgentAnalysis:
+def analyze_agents(path: str | Path, *, root: str | Path | None = None, select: str | None = None,
+                   bindings: dict | None = None) -> AgentAnalysis:
     """Catalogue verified agent-constructor definitions in one Python file.
 
     ``select`` is a lexical qualified name or a returned definition ID. Required
@@ -502,6 +614,11 @@ def analyze_agents(path: str | Path, *, root: str | Path | None = None, select: 
     relative = path.relative_to(root).as_posix()
     builder = _DefinitionBuilder(root, {"application": {"id": "definitions", "profile": "source",
                                   "entrypoints": {"source": relative + ":source"}}})
+    if bindings is not None and (select is None or "#" in select or select == "<module>"):
+        raise ValueError("bindings require --select with a lexical factory or method name")
+    builder.analysis_bindings = validate_bindings(bindings) if bindings is not None else {}
+    builder.binding_scope = select
+    builder.bindings_applied = False
     module = builder._module(relative)
     if module is None:
         raise ValueError("agent source could not be parsed")
@@ -540,8 +657,6 @@ def analyze_agents(path: str | Path, *, root: str | Path | None = None, select: 
     _Walker(builder, on_call, scopes.add).block(module.tree.body, scope, "<module>", (), ())
     if len(candidates) > 256:
         raise ValueError("agent source exceeds the 256 construction-site bound")
-    if select is not None and select not in scopes and select not in {candidate[0] for candidate in candidates}:
-        raise ValueError(f"selected agent definition or lexical scope was not found: {select}")
     selected = [candidate for candidate in candidates if select is None or select in {candidate[0], candidate[3]}]
     for ident, call, scope, qualname, context, ancestors, qualified in selected:
         if builder._qualified(call.func, scope) != qualified:
@@ -557,11 +672,46 @@ def analyze_agents(path: str | Path, *, root: str | Path | None = None, select: 
             builder._gap(ident, "initialization", "INITIALIZATION_EFFECTS_NOT_MODELED", builder._ev(scope, call))
         if getattr(scope, "agent_unknown_decorator", False):
             builder._gap(ident, "initialization", "DEFINITION_DECORATOR_NOT_EVALUATED", builder._ev(scope, call))
+        if getattr(scope, "agent_configuration_invalidated", False):
+            builder._gap(ident, "configuration", "SUPPLIED_CONFIGURATION_MAY_BE_MUTATED",
+                         scope.agent_configuration_invalidation_evidence)
         identity, coverage, evidence = _identity(builder, ident, relative, call.lineno)
+        configuration = {"status": "unbound", "parameters": {}, "runtime_reachability": "not_assessed"}
+        if bindings is not None:
+            witness = binding_evidence(builder.analysis_bindings, select)
+            evidence.append(witness)
+            configuration = {"status": "supplied", "parameters": builder.analysis_bindings,
+                             "evidence_ids": [witness["id"]], "runtime_reachability": "not_assessed",
+                             "scope": "selected_definition_parameters",
+                             "parameter_resolution": "invalidated" if getattr(scope, "agent_configuration_invalidated", False) else "literal_inputs",
+                             "framework_profiles": "not_expanded"}
+        for composite in identity:
+            composite.metadata["configuration"] = configuration
         analysis.definitions.append(AgentDefinition(ident, relative, call.lineno, qualname, qualified,
                                                    CONSTRUCTORS[qualified], bool(context), context,
-                                                   identity, evidence, coverage))
-    analysis.diagnostics = [diagnostic for name, diagnostic in unsupported if select is None or select == name]
+                                                   identity, evidence, coverage, configuration=configuration))
+    from asm.native import discover_native_agents
+    native, native_diagnostics, handled = discover_native_agents(builder, module, relative, select=select)
+    for definition in native:
+        definition.configuration = {"status": "unbound", "parameters": {}, "runtime_reachability": "not_assessed"}
+        if bindings is not None and builder.bindings_applied:
+            witness = binding_evidence(builder.analysis_bindings, select)
+            definition.evidence.append(witness)
+            definition.configuration = {"status": "supplied", "parameters": builder.analysis_bindings,
+                "evidence_ids": [witness["id"]], "scope": "selected_definition_parameters",
+                "runtime_reachability": "not_assessed", "framework_profiles": "not_expanded"}
+        for composite in definition.identity:
+            composite.metadata["configuration"] = definition.configuration
+    analysis.definitions.extend(native)
+    if len(analysis.definitions) > 256:
+        raise ValueError("agent source exceeds the 256 definition bound")
+    if select is not None and select not in scopes and select not in {candidate[0] for candidate in candidates} | {d.id for d in native}:
+        raise ValueError(f"selected agent definition or lexical scope was not found: {select}")
+    analysis.diagnostics = [diagnostic for name, diagnostic in unsupported if
+                            (select is None or select == name) and not (
+                                diagnostic.line in handled and diagnostic.reason == "UNSUPPORTED_AGENT_CONSTRUCTION")]
+    analysis.diagnostics.extend(diagnostic for diagnostic in native_diagnostics
+                                if select is None or select == diagnostic.composite)
     if not analysis.definitions:
         analysis.diagnostics.append(Diagnostic(UNRESOLVED, select or "<module>", "constructor", select or relative,
                                                "NO_IMPORT_VERIFIED_AGENT_DEFINITIONS", relative, 1))

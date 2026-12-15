@@ -1,0 +1,17 @@
+{
+  "id": "open-deep-research",
+  "repository": "langchain-ai/open_deep_research",
+  "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+  "scopes": [
+    {
+      "declared_standard_constructor_sites": [],
+      "explicit_child_spec_sites": null,
+      "id": "native-research-agents",
+      "interpretation": "Native supervisor/researcher graph construction; action count is not an agent count and standard factory recognition is insufficient.",
+      "manual_agent_count": null,
+      "source": "open_deep_research/deep_researcher.py",
+      "source_sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0"
+    }
+  ],
+  "source_root": "src"
+}

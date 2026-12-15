@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-14",
+  "scope": "represented agent structure; independent bounded review",
+  "dedicated_test_file": "tests/test_equivalence_audit.py",
+  "dedicated_test_count": 7,
+  "all_dedicated_tests_passed": true,
+  "covered_by_combined_run": "independent-effect-review-results.json",
+  "combined_test_output": "........................................................................ [ 84%]\n.............                                                            [100%]\n85 passed in 1.18s\n",
+  "source_unchanged_during_combined_check": true,
+  "source_sha256": {
+    "asm/equivalence.py": "4ec14638b1ad585b4b68b0db76c992b7b206a1302c90ac63282c54faa421b184",
+    "tests/test_equivalence_audit.py": "17c6730ff7e359ca4dbe2e4059bba7d75c768a16eff1b0d73dfafce5a98f803c"
+  },
+  "initial_findings": [
+    "greedy ambiguous-position matching changed projection under metadata permutation",
+    "heuristic row could consume exact gated formula position under formula permutation"
+  ],
+  "final_test_assertions": [
+    {
+      "case": "ambiguous_effect_positions_metadata_order",
+      "status": "unknown",
+      "known_structure_equal": true
+    },
+    {
+      "case": "mixed_heuristic_and_exact_gate_formula_order",
+      "status": "unknown",
+      "known_structure_equal": true
+    },
+    {
+      "case": "effect_owner_swap",
+      "status": "different",
+      "known_structure_equal": false
+    },
+    {
+      "case": "delegation_direction",
+      "status": "different",
+      "known_structure_equal": false
+    },
+    {
+      "case": "same_count_callable_repartition",
+      "status": "different",
+      "known_structure_equal": false
+    },
+    {
+      "case": "same_count_gate_reassignment",
+      "status": "different",
+      "known_structure_equal": false
+    },
+    {
+      "case": "independent_formula_and_metadata_reordering",
+      "status": "equivalent",
+      "known_structure_equal": true
+    }
+  ],
+  "target_application_execution": false,
+  "runtime_equivalence": "not_assessed",
+  "limitations": [
+    "seven focused cases, not a general soundness proof",
+    "predicate equivalence is not inferred",
+    "unknown motifs, effects, and ownership prevent full equivalence claims"
+  ]
+}

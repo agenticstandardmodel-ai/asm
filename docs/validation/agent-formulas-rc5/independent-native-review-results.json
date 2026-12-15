@@ -1,0 +1,139 @@
+{
+  "final_native_and_audit_tests": {
+    "passed": 43
+  },
+  "initial_adversarial_result": {
+    "failed": 6,
+    "passed": 3
+  },
+  "model_calls": 0,
+  "public_checks": [
+    {
+      "native_definitions": [
+        {
+          "all_evidence_refs_resolve": true,
+          "approval_candidates": [
+            {
+              "conditions": [
+                "loop:body@98",
+                "if:body@103"
+              ],
+              "evidence_ids": [
+                "src-7efec6cc41854f60faf8"
+              ],
+              "handler": "tools",
+              "mechanism": "interrupt",
+              "status": "gate_coverage_unresolved"
+            }
+          ],
+          "complete": false,
+          "coverage_reasons": [
+            "CHECKPOINTER_RETENTION_NOT_VERIFIED",
+            "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+            "LITERAL_TOOL_INVENTORY",
+            "NATIVE_HANDLER_APPROVAL_NOT_PROVEN",
+            "NATIVE_INTERRUPT_NOT_TOOL_APPROVAL_PROOF",
+            "NATIVE_ROUTE_DECISION_NOT_EVALUATED",
+            "NATIVE_RUNTIME_ROUTE_REACHABILITY_NOT_ASSESSED",
+            "UNRESOLVED_CALL_EFFECTS",
+            "UNRESOLVED_EFFECTS_REMAIN",
+            "UNRESOLVED_EXPRESSION_EFFECTS",
+            "VERIFIED_MODEL_TOOL_STATE_FEEDBACK"
+          ],
+          "delegation_candidates": [],
+          "delegations": [],
+          "dispatch": "resolved_literal_inventory",
+          "formula": "E_s-(G_c\u00b7W_m\u00b7(R_t+E_x)\u00b7(C_t+E_x))",
+          "handler_nodes": [
+            "tools"
+          ],
+          "line": 167,
+          "model_node": "agent",
+          "source_witness_hashes_verified": true,
+          "tools": [
+            "delete_file",
+            "get_time"
+          ]
+        }
+      ],
+      "project": "kagent",
+      "repository": "kagent-dev/kagent",
+      "revision": "872e745269ff53717c0811b9cb9b19b9dc469a2f",
+      "source": "hitl_tools/agent.py",
+      "source_sha256": "d3c997a1eacb848277cac1e25424e1386495f12451a51b8bdbb24995a1b6c78d"
+    },
+    {
+      "native_definitions": [
+        {
+          "all_evidence_refs_resolve": true,
+          "approval_candidates": [],
+          "complete": false,
+          "coverage_reasons": [
+            "NATIVE_DELEGATION_NOT_MODELED",
+            "NATIVE_EXECUTABLE_TOOL_INVENTORY_UNRESOLVED",
+            "NATIVE_HANDLER_APPROVAL_NOT_PROVEN",
+            "NATIVE_RUNTIME_ROUTE_REACHABILITY_NOT_ASSESSED",
+            "VERIFIED_MODEL_TOOL_STATE_FEEDBACK"
+          ],
+          "delegation_candidates": [
+            {
+              "binding_status": "unresolved_late_binding",
+              "conditions": [
+                "if:fallthrough@255",
+                "if:body@288",
+                "try:body@289",
+                "comprehension@295"
+              ],
+              "evidence_ids": [
+                "src-ab53d81bcdb28973b7de",
+                "src-c63a2c70b253a5646786"
+              ],
+              "handler": "supervisor_tools",
+              "relationship_status": "unresolved",
+              "target_expression": "researcher_subgraph"
+            }
+          ],
+          "delegations": [],
+          "dispatch": "unresolved",
+          "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+          "handler_nodes": [
+            "supervisor_tools"
+          ],
+          "line": 353,
+          "model_node": "supervisor",
+          "source_witness_hashes_verified": true,
+          "tools": []
+        },
+        {
+          "all_evidence_refs_resolve": true,
+          "approval_candidates": [],
+          "complete": false,
+          "coverage_reasons": [
+            "NATIVE_EXECUTABLE_TOOL_INVENTORY_UNRESOLVED",
+            "NATIVE_HANDLER_APPROVAL_NOT_PROVEN",
+            "NATIVE_RUNTIME_ROUTE_REACHABILITY_NOT_ASSESSED",
+            "VERIFIED_MODEL_TOOL_STATE_FEEDBACK"
+          ],
+          "delegation_candidates": [],
+          "delegations": [],
+          "dispatch": "unresolved",
+          "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+          "handler_nodes": [
+            "researcher_tools"
+          ],
+          "line": 589,
+          "model_node": "researcher",
+          "source_witness_hashes_verified": true,
+          "tools": []
+        }
+      ],
+      "project": "open-deep-research",
+      "repository": "langchain-ai/open_deep_research",
+      "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+      "source": "open_deep_research/deep_researcher.py",
+      "source_sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0"
+    }
+  ],
+  "review_scope": "independent native core and ownership audit",
+  "target_application_execution": false
+}

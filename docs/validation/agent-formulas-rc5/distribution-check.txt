@@ -1,0 +1,6 @@
+Checking
+/workspace/scratch/d673a92a231e/milestone-dist/agentic_structural_model-0.3.0rc5
+-py3-none-any.whl: PASSED
+Checking
+/workspace/scratch/d673a92a231e/milestone-dist/agentic_structural_model-0.3.0rc5
+.tar.gz: PASSED

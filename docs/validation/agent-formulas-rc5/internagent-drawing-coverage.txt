@@ -1,0 +1,24 @@
+
+INCOMPLETE ANALYSIS. These references were recognized but not resolved or not modeled, so results cover the analyzed portion only.
+  app/agents/orchestrator.py:build_agent#1: unmodeled state app/agents/orchestrator.py:build_agent#1 at app/agents/orchestrator.py:91
+      CHECKPOINTER_RETENTION_NOT_VERIFIED
+  app/agents/orchestrator.py:build_agent#1: unmodeled framework app/agents/orchestrator.py:build_agent#1 at app/agents/orchestrator.py:87
+      UNMODELED_MIDDLEWARE
+  app/agents/orchestrator.py:build_agent#1: unmodeled framework app/agents/orchestrator.py:build_agent#1 at app/agents/orchestrator.py:89
+      UNMODELED_MIDDLEWARE
+  app/agents/orchestrator.py:build_agent#1: unresolved effects app/agents/orchestrator.py:build_agent#1:tool:track_application at app/agents/orchestrator.py:55
+      UNRESOLVED_EFFECTS_REMAIN
+  app/agents/orchestrator.py:build_agent#1: unmodeled effects app/agents/orchestrator.py:build_agent#1:tool:track_application at app/agents/orchestrator.py:55
+      DEFERRED_OR_COMPREHENSION_EFFECTS_NOT_MODELED
+  app/agents/orchestrator.py:build_agent#1: unmodeled effects app/agents/orchestrator.py:build_agent#1:tool:track_application at app/agents/orchestrator.py:55
+      PATH_HELPER_EFFECTS_NOT_PROJECTED
+  app/agents/orchestrator.py:build_agent#1: unresolved effects app/agents/orchestrator.py:build_agent#1:tool:track_application at app/agents/orchestrator.py:55
+      UNRESOLVED_CALL_EFFECTS
+  app/agents/orchestrator.py:build_agent#1: unresolved effects app/agents/orchestrator.py:build_agent#1:tool:track_application at app/agents/orchestrator.py:55
+      UNRESOLVED_EXPRESSION_EFFECTS
+  app/agents/orchestrator.py:build_agent#1: unresolved tools app/agents/orchestrator.py:build_agent#1 at app/agents/orchestrator.py:88
+      UNRESOLVED_TOOL_INVENTORY
+  app/agents/orchestrator.py:build_agent#1: unresolved approval app/agents/orchestrator.py:build_agent#1 at app/agents/orchestrator.py:82
+      UNRESOLVED_APPROVAL_CONFIGURATION
+  app/agents/orchestrator.py:build_agent#1: unmodeled initialization app/agents/orchestrator.py:build_agent#1 at app/agents/orchestrator.py:82
+      INITIALIZATION_EFFECTS_NOT_MODELED

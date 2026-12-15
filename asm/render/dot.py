@@ -31,8 +31,12 @@ def _label(data: dict) -> str:
         label = f"{symbol}+{data.get('substrate', '')}"
     else:
         label = symbol
-    if data.get("gated"):
-        label += "\\n[gated]"
+    tags = [data.get("motifs", {}).get(key) for key in ("propagation", "gating", "reversibility")]
+    tags = [tag for tag in tags if tag is not None]
+    if data.get("gated") and "gated" not in tags:
+        tags.append("gated")
+    if tags:
+        label += "\\n[" + ", ".join(tags) + "]"
     return label
 
 

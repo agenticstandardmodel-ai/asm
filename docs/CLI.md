@@ -1,11 +1,12 @@
 # CLI reference
 
-The **0.3.0rc4 candidate** adds the agent-first command:
+The **0.3.0rc5 candidate** provides the agent-first command:
 
 ```bash
 asm agents path/to/agent.py --root path/to/source
 asm agents path/to/agent.py --root path/to/source --format json
 asm agents path/to/agent.py --root path/to/source --select build_agent --format mermaid
+asm agents path/to/agent.py --root path/to/source --select build_agent --bindings parameters.json --format json
 ```
 
 It derives formulas for recognized agent definitions, including parameterized

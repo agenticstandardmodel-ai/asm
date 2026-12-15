@@ -1,6 +1,9 @@
-"""Reproduce the catalog of common agent patterns from Section 5 of the
-paper and assert the notation renderer matches the published formulas
-character-for-character."""
+"""Check the supported core projection of the paper's agent patterns.
+
+These fixtures omit some manuscript protocol, motif, and load-bearing-bond
+annotations. They validate the displayed projection, not full manuscript
+conformance; see docs/THEORY_CONFORMANCE.md and test_motif_semantics.py.
+"""
 
 from asm.formula import Formula, Bond, Coupling, Leaf, Containment, Gated
 

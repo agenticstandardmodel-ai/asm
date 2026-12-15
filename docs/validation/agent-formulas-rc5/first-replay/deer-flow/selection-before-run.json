@@ -1,0 +1,69 @@
+{
+  "id": "deer-flow",
+  "legacy_oracle": "docs/validation/agent-formulas-legacy-rc3/deer-flow/oracle-before-run.json",
+  "repository": "bytedance/deer-flow",
+  "revision": "b11bcfe94a6bbb29eb21bb3b7fc15608dcdf39a5",
+  "scopes": [
+    {
+      "declared_standard_constructor_sites": [
+        {
+          "line": 1539,
+          "qualname": "_assemble_lead_agent"
+        },
+        {
+          "line": 1371,
+          "qualname": "_assemble_lead_agent"
+        }
+      ],
+      "explicit_child_spec_sites": 0,
+      "id": "lead",
+      "interpretation": "Actual application lead agent, with alternative normal and bootstrap construction paths",
+      "manual_agent_count": null,
+      "source": "deerflow/agents/lead_agent/agent.py",
+      "source_sha256": "a4f414bbe5556faffcf580e8929af38c956116f2ad0201f0cf15527a1cdc2265"
+    },
+    {
+      "declared_standard_constructor_sites": [
+        {
+          "line": 1398,
+          "qualname": "SubagentExecutor._create_agent"
+        }
+      ],
+      "explicit_child_spec_sites": 0,
+      "id": "subagent",
+      "interpretation": "Underlying native child agent constructed by SubagentExecutor._create_agent",
+      "manual_agent_count": null,
+      "source": "deerflow/subagents/executor.py",
+      "source_sha256": "dfdb661a10147e64d78eaa70deca0390a45eef439b340efe31637ec258a68c83"
+    },
+    {
+      "declared_standard_constructor_sites": [
+        {
+          "line": 195,
+          "qualname": "create_deerflow_agent"
+        }
+      ],
+      "explicit_child_spec_sites": 0,
+      "id": "sdk_factory",
+      "interpretation": "Public SDK construction alternative; not an additional concurrently deployed agent",
+      "manual_agent_count": null,
+      "source": "deerflow/agents/factory.py",
+      "source_sha256": "80ba72ba805d3dc2a00bbeb11d8737b5a365ee746e2fbcf402e801e0f5bd3047"
+    },
+    {
+      "declared_standard_constructor_sites": [
+        {
+          "line": 613,
+          "qualname": "DeerFlowClient._ensure_agent"
+        }
+      ],
+      "explicit_child_spec_sites": 0,
+      "id": "embedded_client",
+      "interpretation": "Embedded client construction alternative; not an additional concurrently deployed agent",
+      "manual_agent_count": null,
+      "source": "deerflow/client.py",
+      "source_sha256": "4e2b0e458b60479e4ea2aa33428deec6ad3055634a23f3d4fbdf71e824b4bc43"
+    }
+  ],
+  "source_root": "backend/packages/harness"
+}

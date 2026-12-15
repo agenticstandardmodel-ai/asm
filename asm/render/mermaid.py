@@ -32,8 +32,12 @@ def render_mermaid(sg) -> str:
             else:
                 label = symbol
                 shape_open, shape_close = "((", "))"
-            if d.get("gated"):
-                label += " [gated]"
+            tags = [d.get("motifs", {}).get(key) for key in ("propagation", "gating", "reversibility")]
+            tags = [tag for tag in tags if tag is not None]
+            if d.get("gated") and "gated" not in tags:
+                tags.append("gated")
+            if tags:
+                label += " [" + ", ".join(tags) + "]"
             lines.append(f'    {_safe_id(n)}{shape_open}"{label}"{shape_close}')
         lines.append("  end")
 

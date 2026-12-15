@@ -1,0 +1,16 @@
+flowchart LR
+  subgraph app_agents_orchestrator_py_build_agent_1 ["app/agents/orchestrator.py:build_agent#1"]
+    app_agents_orchestrator_py_build_agent_1_E_s(("E_s"))
+    app_agents_orchestrator_py_build_agent_1_G_c(("G_c"))
+    app_agents_orchestrator_py_build_agent_1_W_m(("W_m"))
+    app_agents_orchestrator_py_build_agent_1_R_t_F_s["R_t+F_s [gated]"]
+    app_agents_orchestrator_py_build_agent_1_W_t_F_s["W_t+F_s [gated]"]
+    app_agents_orchestrator_py_build_agent_1_C_t_E_x["C_t+E_x"]
+    app_agents_orchestrator_py_build_agent_1_I_ext(["I_ext"])
+  end
+  app_agents_orchestrator_py_build_agent_1_E_s --- app_agents_orchestrator_py_build_agent_1_G_c
+  app_agents_orchestrator_py_build_agent_1_E_s --- app_agents_orchestrator_py_build_agent_1_W_m
+  app_agents_orchestrator_py_build_agent_1_E_s --- app_agents_orchestrator_py_build_agent_1_R_t_F_s
+  app_agents_orchestrator_py_build_agent_1_E_s --- app_agents_orchestrator_py_build_agent_1_W_t_F_s
+  app_agents_orchestrator_py_build_agent_1_E_s --- app_agents_orchestrator_py_build_agent_1_C_t_E_x
+  app_agents_orchestrator_py_build_agent_1_I_ext -.-> app_agents_orchestrator_py_build_agent_1_E_s

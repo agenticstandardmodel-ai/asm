@@ -87,8 +87,8 @@ write; target relationships use resolved source operations.
 
 ## Theory and original-project acceptance
 
-The 20 elements, original formula AST, boundary notation, and theoretical drawing
-implementation remain unchanged. The snapshot projection reuses those objects,
+Through rc4 the 20 elements, original formula AST, boundary notation, and theoretical drawing
+implementation remained unchanged. The snapshot projection reuses those objects,
 including known `A_2` delegation and configured `I_ext` entry boundaries. The
 application graph additionally records software identities, approval-rule
 configuration, host identity, and target relationships. Those are not new
@@ -102,7 +102,15 @@ Controlled fixtures and a separate held-out application do not establish support
 for these original development projects. The original-project report and its
 remaining unknowns are release evidence, even when the regression suite passes.
 
-The release candidate is `0.3.0rc4`. A release tag and PyPI upload are separate
+The release candidate is `0.3.0rc5`. Its agent-focused increment extends the formula
+AST with the manuscript's explicit motifs and adds bounded source effects,
+closures, native recognition, literal configuration and structural comparison.
+The inventory remains provisional and no new element is introduced. The
+[conformance matrix](THEORY_CONFORMANCE.md) and
+[milestone evaluation](AGENT_FORMULA_MILESTONE.md) supersede rc4's theory and
+agent-coverage claims without changing the preserved application measurements.
+
+A release tag and PyPI upload are separate
 publishing actions. The PR contains source, tests, docs and CI changes ready for
 review; it does not modify the website builder or production integration.
 

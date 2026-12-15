@@ -1,0 +1,1011 @@
+{
+  "coverage": {
+    "complete": false,
+    "diagnostics": []
+  },
+  "definitions": [
+    {
+      "complete": false,
+      "conditional": false,
+      "configuration": {
+        "parameters": {},
+        "runtime_reachability": "not_assessed",
+        "status": "unbound"
+      },
+      "constructor": "deepagents.create_deep_agent",
+      "context": [],
+      "coverage": [
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-c3a30da4fdca7101da44"
+          ],
+          "reason": "UNRESOLVED_EFFECTS_REMAIN",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:tool:quick_search"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-c3a30da4fdca7101da44"
+          ],
+          "reason": "DEFERRED_OR_COMPREHENSION_EFFECTS_NOT_MODELED",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:tool:quick_search"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-c3a30da4fdca7101da44"
+          ],
+          "reason": "UNRESOLVED_CALL_EFFECTS",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:tool:quick_search"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-c3a30da4fdca7101da44"
+          ],
+          "reason": "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:tool:quick_search"
+        },
+        {
+          "area": "tools",
+          "evidence_ids": [
+            "src-5d2deff7c5983890c794"
+          ],
+          "reason": "LITERAL_TOOL_INVENTORY",
+          "status": "complete",
+          "subject": "deep_agents/agent.py:build_agent#1"
+        },
+        {
+          "area": "configuration",
+          "evidence_ids": [
+            "src-5708916428acb1187f66",
+            "src-6628662b4de749b1610b",
+            "src-8de47280d0267d18b6da",
+            "src-c1287a11c9493fbdd544",
+            "src-c3a30da4fdca7101da44",
+            "src-f1243695a8f8b004c64f"
+          ],
+          "reason": "TOOL_FACTORY_INITIALIZATION_NOT_EVALUATED",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:tool:quick_search"
+        },
+        {
+          "area": "configuration",
+          "evidence_ids": [
+            "src-5708916428acb1187f66",
+            "src-6628662b4de749b1610b",
+            "src-8de47280d0267d18b6da",
+            "src-c1287a11c9493fbdd544",
+            "src-c3a30da4fdca7101da44",
+            "src-f1243695a8f8b004c64f"
+          ],
+          "reason": "TOOL_FACTORY_MODULE_INITIALIZATION_NOT_EVALUATED",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:tool:quick_search"
+        },
+        {
+          "area": "approval",
+          "evidence_ids": [
+            "src-5d2deff7c5983890c794"
+          ],
+          "reason": "LITERAL_APPROVAL_CONFIGURATION",
+          "status": "complete",
+          "subject": "deep_agents/agent.py:build_agent#1"
+        },
+        {
+          "area": "framework",
+          "evidence_ids": [
+            "src-5d2deff7c5983890c794"
+          ],
+          "reason": "DEEPAGENTS_IMPLICIT_HARNESS_NOT_EXPANDED",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-a76b22f4a3ab07b20ace"
+          ],
+          "reason": "BACKEND_PERMISSIONS_NOT_VERIFIED",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:backend"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-c3a30da4fdca7101da44"
+          ],
+          "reason": "UNRESOLVED_EFFECTS_REMAIN",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:researcher:tool:quick_search"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-c3a30da4fdca7101da44"
+          ],
+          "reason": "DEFERRED_OR_COMPREHENSION_EFFECTS_NOT_MODELED",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:researcher:tool:quick_search"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-c3a30da4fdca7101da44"
+          ],
+          "reason": "UNRESOLVED_CALL_EFFECTS",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:researcher:tool:quick_search"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-c3a30da4fdca7101da44"
+          ],
+          "reason": "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:researcher:tool:quick_search"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-3149d7b05732e36885d0"
+          ],
+          "reason": "HEURISTIC_OPERATION_REQUIRES_REVIEW",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:researcher:tool:deep_research"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-3149d7b05732e36885d0"
+          ],
+          "reason": "UNRESOLVED_EFFECTS_REMAIN",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:researcher:tool:deep_research"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-3149d7b05732e36885d0"
+          ],
+          "reason": "UNRESOLVED_CALL_EFFECTS",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:researcher:tool:deep_research"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-3149d7b05732e36885d0"
+          ],
+          "reason": "UNSUPPORTED_EFFECT_CONTROL_FLOW",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:researcher:tool:deep_research"
+        },
+        {
+          "area": "effects",
+          "evidence_ids": [
+            "src-3149d7b05732e36885d0"
+          ],
+          "reason": "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:researcher:tool:deep_research"
+        },
+        {
+          "area": "tools",
+          "evidence_ids": [
+            "src-569f124fe3654ff2d05a"
+          ],
+          "reason": "LITERAL_TOOL_INVENTORY",
+          "status": "complete",
+          "subject": "deep_agents/agent.py:build_agent#1:researcher"
+        },
+        {
+          "area": "configuration",
+          "evidence_ids": [
+            "src-5708916428acb1187f66",
+            "src-7eca2f11ae9972fb6de7",
+            "src-8de47280d0267d18b6da",
+            "src-c1287a11c9493fbdd544",
+            "src-c3a30da4fdca7101da44",
+            "src-f1243695a8f8b004c64f"
+          ],
+          "reason": "TOOL_FACTORY_INITIALIZATION_NOT_EVALUATED",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:researcher:tool:quick_search"
+        },
+        {
+          "area": "configuration",
+          "evidence_ids": [
+            "src-5708916428acb1187f66",
+            "src-7eca2f11ae9972fb6de7",
+            "src-8de47280d0267d18b6da",
+            "src-c1287a11c9493fbdd544",
+            "src-c3a30da4fdca7101da44",
+            "src-f1243695a8f8b004c64f"
+          ],
+          "reason": "TOOL_FACTORY_MODULE_INITIALIZATION_NOT_EVALUATED",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:researcher:tool:quick_search"
+        },
+        {
+          "area": "configuration",
+          "evidence_ids": [
+            "src-021d19576822a57be407",
+            "src-3149d7b05732e36885d0",
+            "src-5708916428acb1187f66",
+            "src-7eca2f11ae9972fb6de7",
+            "src-8de47280d0267d18b6da",
+            "src-c1287a11c9493fbdd544",
+            "src-f1243695a8f8b004c64f"
+          ],
+          "reason": "TOOL_FACTORY_INITIALIZATION_NOT_EVALUATED",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:researcher:tool:deep_research"
+        },
+        {
+          "area": "configuration",
+          "evidence_ids": [
+            "src-021d19576822a57be407",
+            "src-3149d7b05732e36885d0",
+            "src-5708916428acb1187f66",
+            "src-7eca2f11ae9972fb6de7",
+            "src-8de47280d0267d18b6da",
+            "src-c1287a11c9493fbdd544",
+            "src-f1243695a8f8b004c64f"
+          ],
+          "reason": "TOOL_FACTORY_MODULE_INITIALIZATION_NOT_EVALUATED",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:researcher:tool:deep_research"
+        },
+        {
+          "area": "configuration",
+          "evidence_ids": [
+            "src-021d19576822a57be407",
+            "src-3149d7b05732e36885d0",
+            "src-5708916428acb1187f66",
+            "src-7eca2f11ae9972fb6de7",
+            "src-8de47280d0267d18b6da",
+            "src-c1287a11c9493fbdd544",
+            "src-f1243695a8f8b004c64f"
+          ],
+          "reason": "UNRESOLVED_CLOSURE_CONFIGURATION",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:researcher:tool:deep_research"
+        },
+        {
+          "area": "framework",
+          "evidence_ids": [
+            "src-569f124fe3654ff2d05a"
+          ],
+          "reason": "DEEPAGENTS_SUBAGENT_DEFAULTS_NOT_EXPANDED",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1:researcher"
+        },
+        {
+          "area": "routing",
+          "evidence_ids": [
+            "src-c7b81f2bf71445d878c8"
+          ],
+          "reason": "EXPLICIT_SUBAGENTS_ONLY",
+          "status": "complete",
+          "subject": "deep_agents/agent.py:build_agent#1"
+        },
+        {
+          "area": "routing",
+          "evidence_ids": [
+            "src-c7b81f2bf71445d878c8"
+          ],
+          "reason": "DEFAULT_SUBAGENT_NOT_RESOLVED",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1"
+        },
+        {
+          "area": "initialization",
+          "evidence_ids": [
+            "src-5d2deff7c5983890c794"
+          ],
+          "reason": "INITIALIZATION_EFFECTS_NOT_MODELED",
+          "status": "unknown",
+          "subject": "deep_agents/agent.py:build_agent#1"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "src-021d19576822a57be407",
+          "locator": "deep_agents/tools.py:20",
+          "sha256": "43ec85b58ce50b1f897fa6dc2061d5e7331c25d5ccd804ca732871c1709a323a",
+          "type": "source"
+        },
+        {
+          "id": "src-3149d7b05732e36885d0",
+          "locator": "deep_agents/tools.py:47",
+          "sha256": "43ec85b58ce50b1f897fa6dc2061d5e7331c25d5ccd804ca732871c1709a323a",
+          "type": "source"
+        },
+        {
+          "id": "src-569f124fe3654ff2d05a",
+          "locator": "deep_agents/agent.py:72",
+          "sha256": "323c88c80d609a910bdd3599a6922558fe73a27c976a364fb50f12afe3a3302b",
+          "type": "source"
+        },
+        {
+          "id": "src-5708916428acb1187f66",
+          "locator": "deep_agents/tools.py:9",
+          "sha256": "43ec85b58ce50b1f897fa6dc2061d5e7331c25d5ccd804ca732871c1709a323a",
+          "type": "source"
+        },
+        {
+          "id": "src-5d2deff7c5983890c794",
+          "locator": "deep_agents/agent.py:83",
+          "sha256": "323c88c80d609a910bdd3599a6922558fe73a27c976a364fb50f12afe3a3302b",
+          "type": "source"
+        },
+        {
+          "id": "src-6628662b4de749b1610b",
+          "locator": "deep_agents/agent.py:85",
+          "sha256": "323c88c80d609a910bdd3599a6922558fe73a27c976a364fb50f12afe3a3302b",
+          "type": "source"
+        },
+        {
+          "id": "src-7eca2f11ae9972fb6de7",
+          "locator": "deep_agents/agent.py:80",
+          "sha256": "323c88c80d609a910bdd3599a6922558fe73a27c976a364fb50f12afe3a3302b",
+          "type": "source"
+        },
+        {
+          "id": "src-8de47280d0267d18b6da",
+          "locator": "deep_agents/agent.py:65",
+          "sha256": "323c88c80d609a910bdd3599a6922558fe73a27c976a364fb50f12afe3a3302b",
+          "type": "source"
+        },
+        {
+          "id": "src-a76b22f4a3ab07b20ace",
+          "locator": "deep_agents/agent.py:88",
+          "sha256": "323c88c80d609a910bdd3599a6922558fe73a27c976a364fb50f12afe3a3302b",
+          "type": "source"
+        },
+        {
+          "id": "src-c1287a11c9493fbdd544",
+          "locator": "deep_agents/tools.py:78",
+          "sha256": "43ec85b58ce50b1f897fa6dc2061d5e7331c25d5ccd804ca732871c1709a323a",
+          "type": "source"
+        },
+        {
+          "id": "src-c3a30da4fdca7101da44",
+          "locator": "deep_agents/tools.py:26",
+          "sha256": "43ec85b58ce50b1f897fa6dc2061d5e7331c25d5ccd804ca732871c1709a323a",
+          "type": "source"
+        },
+        {
+          "id": "src-c7b81f2bf71445d878c8",
+          "locator": "deep_agents/agent.py:87",
+          "sha256": "323c88c80d609a910bdd3599a6922558fe73a27c976a364fb50f12afe3a3302b",
+          "type": "source"
+        },
+        {
+          "id": "src-f1243695a8f8b004c64f",
+          "locator": "deep_agents/tools.py:22",
+          "sha256": "43ec85b58ce50b1f897fa6dc2061d5e7331c25d5ccd804ca732871c1709a323a",
+          "type": "source"
+        }
+      ],
+      "formula_status": "partial",
+      "framework": "deepagents",
+      "id": "deep_agents/agent.py:build_agent#1",
+      "identity": {
+        "composites": {
+          "deep_agents/agent.py:build_agent#1": {
+            "elements": [
+              "C_t",
+              "E_s",
+              "E_x",
+              "G_c",
+              "R_t",
+              "W_m"
+            ],
+            "formula": "E_s-(G_c\u00b7W_m\u00b7(R_t+E_x)\u00b7(C_t+E_x))",
+            "input_boundaries": [
+              "I_ext\u2192E_s"
+            ],
+            "metadata": {
+              "basis": "source_constructor_definition",
+              "capability_basis": [
+                {
+                  "confidence": "low",
+                  "evidence_ids": [
+                    "src-c3a30da4fdca7101da44"
+                  ],
+                  "gate": {
+                    "evidence_ids": [],
+                    "runtime_enforcement": "not_assessed",
+                    "scope": "tool_invocation",
+                    "status": "unknown"
+                  },
+                  "invocation_group": "deep_agents/agent.py:build_agent#1:tool:quick_search",
+                  "motifs": {
+                    "gating": null,
+                    "propagation": null,
+                    "reversibility": null
+                  },
+                  "needs_review": true,
+                  "operation": "R_t",
+                  "operation_basis": "heuristic",
+                  "owner": "deep_agents/agent.py:build_agent#1",
+                  "reason": "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+                  "substrate": "E_x",
+                  "substrate_basis": "heuristic",
+                  "tool": "quick_search",
+                  "tool_id": "deep_agents/agent.py:build_agent#1:tool:quick_search"
+                }
+              ],
+              "configuration": {
+                "parameters": {},
+                "runtime_reachability": "not_assessed",
+                "status": "unbound"
+              },
+              "constructor": "create_deep_agent",
+              "core_basis": "import-verified constructor contract",
+              "framework": "deepagents",
+              "input_boundary_basis": "agent_definition_interface; not a running host",
+              "review": [
+                {
+                  "confidence": "low",
+                  "element": "R_t+E_x",
+                  "reason": "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+                  "tool": "quick_search"
+                }
+              ],
+              "runtime_reachability": "not_assessed",
+              "tool_effect_coverage": [
+                {
+                  "closed_no_external_effects": false,
+                  "complete": false,
+                  "owner": "deep_agents/agent.py:build_agent#1",
+                  "supported_effect_sites": 0,
+                  "tool": "quick_search",
+                  "tool_id": "deep_agents/agent.py:build_agent#1:tool:quick_search",
+                  "unknowns": [
+                    "DEFERRED_OR_COMPREHENSION_EFFECTS_NOT_MODELED",
+                    "UNRESOLVED_CALL_EFFECTS"
+                  ]
+                }
+              ],
+              "tool_references": [
+                {
+                  "basis": "source_argument",
+                  "binding": {
+                    "basis": "source_returned_closure",
+                    "captures": [
+                      {
+                        "evidence_ids": [
+                          "src-f1243695a8f8b004c64f"
+                        ],
+                        "name": "_track_cost",
+                        "status": "source_callable"
+                      },
+                      {
+                        "evidence_ids": [
+                          "src-5708916428acb1187f66"
+                        ],
+                        "name": "cost_tracker",
+                        "status": "literal"
+                      }
+                    ],
+                    "evidence_ids": [
+                      "src-5708916428acb1187f66",
+                      "src-8de47280d0267d18b6da",
+                      "src-c1287a11c9493fbdd544",
+                      "src-c3a30da4fdca7101da44",
+                      "src-f1243695a8f8b004c64f"
+                    ],
+                    "factory": "build_research_tools",
+                    "function": "quick_search",
+                    "runtime_reachability": "not_assessed",
+                    "unknowns": [
+                      "TOOL_FACTORY_INITIALIZATION_NOT_EVALUATED",
+                      "TOOL_FACTORY_MODULE_INITIALIZATION_NOT_EVALUATED"
+                    ]
+                  },
+                  "evidence_ids": [
+                    "src-5708916428acb1187f66",
+                    "src-6628662b4de749b1610b",
+                    "src-8de47280d0267d18b6da",
+                    "src-c1287a11c9493fbdd544",
+                    "src-c3a30da4fdca7101da44",
+                    "src-f1243695a8f8b004c64f"
+                  ],
+                  "name": "quick_search",
+                  "public_name": "quick_search",
+                  "status": "resolved"
+                }
+              ],
+              "tools": [
+                "quick_search"
+              ]
+            },
+            "name": "deep_agents/agent.py:build_agent#1"
+          },
+          "deep_agents/agent.py:build_agent#1:researcher": {
+            "elements": [
+              "E_s",
+              "E_x",
+              "G_c",
+              "L_t",
+              "R_t",
+              "W_m"
+            ],
+            "formula": "E_s-(G_c\u00b7W_m\u00b7(L_t+E_x)\u00b7(R_t+E_x))",
+            "input_boundaries": [],
+            "metadata": {
+              "basis": "source_constructor_definition",
+              "capability_basis": [
+                {
+                  "confidence": "low",
+                  "evidence_ids": [
+                    "src-3149d7b05732e36885d0"
+                  ],
+                  "gate": {
+                    "evidence_ids": [],
+                    "runtime_enforcement": "not_assessed",
+                    "scope": "tool_invocation",
+                    "status": "unknown"
+                  },
+                  "invocation_group": "deep_agents/agent.py:build_agent#1:researcher:tool:deep_research",
+                  "motifs": {
+                    "gating": null,
+                    "propagation": null,
+                    "reversibility": null
+                  },
+                  "needs_review": true,
+                  "operation": "L_t",
+                  "operation_basis": "heuristic",
+                  "owner": "deep_agents/agent.py:build_agent#1:researcher",
+                  "reason": "HEURISTIC_OPERATION_REQUIRES_REVIEW; HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+                  "substrate": "E_x",
+                  "substrate_basis": "heuristic",
+                  "tool": "deep_research",
+                  "tool_id": "deep_agents/agent.py:build_agent#1:researcher:tool:deep_research"
+                },
+                {
+                  "confidence": "low",
+                  "evidence_ids": [
+                    "src-c3a30da4fdca7101da44"
+                  ],
+                  "gate": {
+                    "evidence_ids": [],
+                    "runtime_enforcement": "not_assessed",
+                    "scope": "tool_invocation",
+                    "status": "unknown"
+                  },
+                  "invocation_group": "deep_agents/agent.py:build_agent#1:researcher:tool:quick_search",
+                  "motifs": {
+                    "gating": null,
+                    "propagation": null,
+                    "reversibility": null
+                  },
+                  "needs_review": true,
+                  "operation": "R_t",
+                  "operation_basis": "heuristic",
+                  "owner": "deep_agents/agent.py:build_agent#1:researcher",
+                  "reason": "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+                  "substrate": "E_x",
+                  "substrate_basis": "heuristic",
+                  "tool": "quick_search",
+                  "tool_id": "deep_agents/agent.py:build_agent#1:researcher:tool:quick_search"
+                }
+              ],
+              "configuration": {
+                "parameters": {},
+                "runtime_reachability": "not_assessed",
+                "status": "unbound"
+              },
+              "constructor": null,
+              "core_basis": "import-verified constructor contract",
+              "framework": "deepagents",
+              "review": [
+                {
+                  "confidence": "low",
+                  "element": "L_t+E_x",
+                  "reason": "HEURISTIC_OPERATION_REQUIRES_REVIEW; HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+                  "tool": "deep_research"
+                },
+                {
+                  "confidence": "low",
+                  "element": "R_t+E_x",
+                  "reason": "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+                  "tool": "quick_search"
+                }
+              ],
+              "runtime_reachability": "not_assessed",
+              "tool_effect_coverage": [
+                {
+                  "closed_no_external_effects": false,
+                  "complete": false,
+                  "owner": "deep_agents/agent.py:build_agent#1:researcher",
+                  "supported_effect_sites": 0,
+                  "tool": "deep_research",
+                  "tool_id": "deep_agents/agent.py:build_agent#1:researcher:tool:deep_research",
+                  "unknowns": [
+                    "UNRESOLVED_CALL_EFFECTS",
+                    "UNSUPPORTED_EFFECT_CONTROL_FLOW"
+                  ]
+                },
+                {
+                  "closed_no_external_effects": false,
+                  "complete": false,
+                  "owner": "deep_agents/agent.py:build_agent#1:researcher",
+                  "supported_effect_sites": 0,
+                  "tool": "quick_search",
+                  "tool_id": "deep_agents/agent.py:build_agent#1:researcher:tool:quick_search",
+                  "unknowns": [
+                    "DEFERRED_OR_COMPREHENSION_EFFECTS_NOT_MODELED",
+                    "UNRESOLVED_CALL_EFFECTS"
+                  ]
+                }
+              ],
+              "tool_references": [
+                {
+                  "basis": "source_argument",
+                  "binding": {
+                    "basis": "source_returned_closure",
+                    "captures": [
+                      {
+                        "evidence_ids": [
+                          "src-f1243695a8f8b004c64f"
+                        ],
+                        "name": "_track_cost",
+                        "status": "source_callable"
+                      },
+                      {
+                        "evidence_ids": [
+                          "src-5708916428acb1187f66"
+                        ],
+                        "name": "cost_tracker",
+                        "status": "literal"
+                      }
+                    ],
+                    "evidence_ids": [
+                      "src-5708916428acb1187f66",
+                      "src-8de47280d0267d18b6da",
+                      "src-c1287a11c9493fbdd544",
+                      "src-c3a30da4fdca7101da44",
+                      "src-f1243695a8f8b004c64f"
+                    ],
+                    "factory": "build_research_tools",
+                    "function": "quick_search",
+                    "runtime_reachability": "not_assessed",
+                    "unknowns": [
+                      "TOOL_FACTORY_INITIALIZATION_NOT_EVALUATED",
+                      "TOOL_FACTORY_MODULE_INITIALIZATION_NOT_EVALUATED"
+                    ]
+                  },
+                  "evidence_ids": [
+                    "src-5708916428acb1187f66",
+                    "src-7eca2f11ae9972fb6de7",
+                    "src-8de47280d0267d18b6da",
+                    "src-c1287a11c9493fbdd544",
+                    "src-c3a30da4fdca7101da44",
+                    "src-f1243695a8f8b004c64f"
+                  ],
+                  "name": "quick_search",
+                  "public_name": "quick_search",
+                  "status": "resolved"
+                },
+                {
+                  "basis": "source_argument",
+                  "binding": {
+                    "basis": "source_returned_closure",
+                    "captures": [
+                      {
+                        "evidence_ids": [
+                          "src-f1243695a8f8b004c64f"
+                        ],
+                        "name": "_track_cost",
+                        "status": "source_callable"
+                      },
+                      {
+                        "evidence_ids": [
+                          "src-5708916428acb1187f66"
+                        ],
+                        "name": "cost_tracker",
+                        "status": "literal"
+                      },
+                      {
+                        "evidence_ids": [
+                          "src-021d19576822a57be407"
+                        ],
+                        "name": "report_source",
+                        "status": "source_expression"
+                      }
+                    ],
+                    "evidence_ids": [
+                      "src-021d19576822a57be407",
+                      "src-3149d7b05732e36885d0",
+                      "src-5708916428acb1187f66",
+                      "src-8de47280d0267d18b6da",
+                      "src-c1287a11c9493fbdd544",
+                      "src-f1243695a8f8b004c64f"
+                    ],
+                    "factory": "build_research_tools",
+                    "function": "deep_research",
+                    "runtime_reachability": "not_assessed",
+                    "unknowns": [
+                      "TOOL_FACTORY_INITIALIZATION_NOT_EVALUATED",
+                      "TOOL_FACTORY_MODULE_INITIALIZATION_NOT_EVALUATED",
+                      "UNRESOLVED_CLOSURE_CONFIGURATION"
+                    ]
+                  },
+                  "evidence_ids": [
+                    "src-021d19576822a57be407",
+                    "src-3149d7b05732e36885d0",
+                    "src-5708916428acb1187f66",
+                    "src-7eca2f11ae9972fb6de7",
+                    "src-8de47280d0267d18b6da",
+                    "src-c1287a11c9493fbdd544",
+                    "src-f1243695a8f8b004c64f"
+                  ],
+                  "name": "deep_research",
+                  "public_name": "deep_research",
+                  "status": "resolved"
+                }
+              ],
+              "tools": [
+                "deep_research",
+                "quick_search"
+              ]
+            },
+            "name": "deep_agents/agent.py:build_agent#1:researcher"
+          }
+        },
+        "coverage": {
+          "complete": false,
+          "diagnostics": [
+            {
+              "composite": "deep_agents/agent.py:build_agent#1",
+              "expression": "deep_agents/agent.py:build_agent#1:tool:quick_search",
+              "file": "deep_agents/tools.py",
+              "kind": "unresolved",
+              "line": 26,
+              "reason": "UNRESOLVED_EFFECTS_REMAIN",
+              "subject": "effects"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1",
+              "expression": "deep_agents/agent.py:build_agent#1:tool:quick_search",
+              "file": "deep_agents/tools.py",
+              "kind": "unmodeled",
+              "line": 26,
+              "reason": "DEFERRED_OR_COMPREHENSION_EFFECTS_NOT_MODELED",
+              "subject": "effects"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1",
+              "expression": "deep_agents/agent.py:build_agent#1:tool:quick_search",
+              "file": "deep_agents/tools.py",
+              "kind": "unresolved",
+              "line": 26,
+              "reason": "UNRESOLVED_CALL_EFFECTS",
+              "subject": "effects"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1",
+              "expression": "deep_agents/agent.py:build_agent#1:tool:quick_search",
+              "file": "deep_agents/tools.py",
+              "kind": "unmodeled",
+              "line": 26,
+              "reason": "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+              "subject": "effects"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1",
+              "expression": "deep_agents/agent.py:build_agent#1:tool:quick_search",
+              "file": "deep_agents/tools.py",
+              "kind": "unmodeled",
+              "line": 9,
+              "reason": "TOOL_FACTORY_INITIALIZATION_NOT_EVALUATED",
+              "subject": "configuration"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1",
+              "expression": "deep_agents/agent.py:build_agent#1:tool:quick_search",
+              "file": "deep_agents/tools.py",
+              "kind": "unmodeled",
+              "line": 9,
+              "reason": "TOOL_FACTORY_MODULE_INITIALIZATION_NOT_EVALUATED",
+              "subject": "configuration"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1",
+              "expression": "deep_agents/agent.py:build_agent#1",
+              "file": "deep_agents/agent.py",
+              "kind": "unmodeled",
+              "line": 83,
+              "reason": "DEEPAGENTS_IMPLICIT_HARNESS_NOT_EXPANDED",
+              "subject": "framework"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1",
+              "expression": "deep_agents/agent.py:build_agent#1:backend",
+              "file": "deep_agents/agent.py",
+              "kind": "unmodeled",
+              "line": 88,
+              "reason": "BACKEND_PERMISSIONS_NOT_VERIFIED",
+              "subject": "effects"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1:researcher",
+              "expression": "deep_agents/agent.py:build_agent#1:researcher:tool:quick_search",
+              "file": "deep_agents/tools.py",
+              "kind": "unresolved",
+              "line": 26,
+              "reason": "UNRESOLVED_EFFECTS_REMAIN",
+              "subject": "effects"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1:researcher",
+              "expression": "deep_agents/agent.py:build_agent#1:researcher:tool:quick_search",
+              "file": "deep_agents/tools.py",
+              "kind": "unmodeled",
+              "line": 26,
+              "reason": "DEFERRED_OR_COMPREHENSION_EFFECTS_NOT_MODELED",
+              "subject": "effects"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1:researcher",
+              "expression": "deep_agents/agent.py:build_agent#1:researcher:tool:quick_search",
+              "file": "deep_agents/tools.py",
+              "kind": "unresolved",
+              "line": 26,
+              "reason": "UNRESOLVED_CALL_EFFECTS",
+              "subject": "effects"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1:researcher",
+              "expression": "deep_agents/agent.py:build_agent#1:researcher:tool:quick_search",
+              "file": "deep_agents/tools.py",
+              "kind": "unmodeled",
+              "line": 26,
+              "reason": "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+              "subject": "effects"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1:researcher",
+              "expression": "deep_agents/agent.py:build_agent#1:researcher:tool:deep_research",
+              "file": "deep_agents/tools.py",
+              "kind": "unmodeled",
+              "line": 47,
+              "reason": "HEURISTIC_OPERATION_REQUIRES_REVIEW",
+              "subject": "effects"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1:researcher",
+              "expression": "deep_agents/agent.py:build_agent#1:researcher:tool:deep_research",
+              "file": "deep_agents/tools.py",
+              "kind": "unresolved",
+              "line": 47,
+              "reason": "UNRESOLVED_EFFECTS_REMAIN",
+              "subject": "effects"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1:researcher",
+              "expression": "deep_agents/agent.py:build_agent#1:researcher:tool:deep_research",
+              "file": "deep_agents/tools.py",
+              "kind": "unresolved",
+              "line": 47,
+              "reason": "UNRESOLVED_CALL_EFFECTS",
+              "subject": "effects"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1:researcher",
+              "expression": "deep_agents/agent.py:build_agent#1:researcher:tool:deep_research",
+              "file": "deep_agents/tools.py",
+              "kind": "unmodeled",
+              "line": 47,
+              "reason": "UNSUPPORTED_EFFECT_CONTROL_FLOW",
+              "subject": "effects"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1:researcher",
+              "expression": "deep_agents/agent.py:build_agent#1:researcher:tool:deep_research",
+              "file": "deep_agents/tools.py",
+              "kind": "unmodeled",
+              "line": 47,
+              "reason": "HEURISTIC_SUBSTRATE_REQUIRES_REVIEW",
+              "subject": "effects"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1:researcher",
+              "expression": "deep_agents/agent.py:build_agent#1:researcher:tool:quick_search",
+              "file": "deep_agents/tools.py",
+              "kind": "unmodeled",
+              "line": 9,
+              "reason": "TOOL_FACTORY_INITIALIZATION_NOT_EVALUATED",
+              "subject": "configuration"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1:researcher",
+              "expression": "deep_agents/agent.py:build_agent#1:researcher:tool:quick_search",
+              "file": "deep_agents/tools.py",
+              "kind": "unmodeled",
+              "line": 9,
+              "reason": "TOOL_FACTORY_MODULE_INITIALIZATION_NOT_EVALUATED",
+              "subject": "configuration"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1:researcher",
+              "expression": "deep_agents/agent.py:build_agent#1:researcher:tool:deep_research",
+              "file": "deep_agents/tools.py",
+              "kind": "unmodeled",
+              "line": 20,
+              "reason": "TOOL_FACTORY_INITIALIZATION_NOT_EVALUATED",
+              "subject": "configuration"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1:researcher",
+              "expression": "deep_agents/agent.py:build_agent#1:researcher:tool:deep_research",
+              "file": "deep_agents/tools.py",
+              "kind": "unmodeled",
+              "line": 20,
+              "reason": "TOOL_FACTORY_MODULE_INITIALIZATION_NOT_EVALUATED",
+              "subject": "configuration"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1:researcher",
+              "expression": "deep_agents/agent.py:build_agent#1:researcher:tool:deep_research",
+              "file": "deep_agents/tools.py",
+              "kind": "unresolved",
+              "line": 20,
+              "reason": "UNRESOLVED_CLOSURE_CONFIGURATION",
+              "subject": "configuration"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1:researcher",
+              "expression": "deep_agents/agent.py:build_agent#1:researcher",
+              "file": "deep_agents/agent.py",
+              "kind": "unmodeled",
+              "line": 72,
+              "reason": "DEEPAGENTS_SUBAGENT_DEFAULTS_NOT_EXPANDED",
+              "subject": "framework"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1",
+              "expression": "deep_agents/agent.py:build_agent#1",
+              "file": "deep_agents/agent.py",
+              "kind": "unmodeled",
+              "line": 87,
+              "reason": "DEFAULT_SUBAGENT_NOT_RESOLVED",
+              "subject": "routing"
+            },
+            {
+              "composite": "deep_agents/agent.py:build_agent#1",
+              "expression": "deep_agents/agent.py:build_agent#1",
+              "file": "deep_agents/agent.py",
+              "kind": "unmodeled",
+              "line": 83,
+              "reason": "INITIALIZATION_EFFECTS_NOT_MODELED",
+              "subject": "initialization"
+            }
+          ]
+        },
+        "delegations": [
+          "deep_agents/agent.py:build_agent#1\u2500A_2\u2192deep_agents/agent.py:build_agent#1:researcher"
+        ],
+        "kind": "declared",
+        "source": "deep_agents/agent.py:83 (agent definition; runtime reachability not assessed)"
+      },
+      "line": 83,
+      "path": "deep_agents/agent.py",
+      "qualname": "build_agent",
+      "runtime_reachability": "not_assessed"
+    }
+  ],
+  "schema_version": "1",
+  "scope": "agent_definitions",
+  "source": "deep_agents/agent.py"
+}

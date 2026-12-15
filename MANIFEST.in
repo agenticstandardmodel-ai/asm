@@ -4,5 +4,5 @@ recursive-include docs/validation/popular-projects-first *
 recursive-include docs/validation/popular-projects-final *
 recursive-include docs/validation/agent-formulas-legacy-rc3 *
 recursive-include docs/validation/agent-formulas-rc4 *
-recursive-include examples *.py *.ipynb *.toml
+recursive-include examples *.py *.ipynb *.toml *.json
 recursive-include tests *.py *.json *.toml *.txt *.md

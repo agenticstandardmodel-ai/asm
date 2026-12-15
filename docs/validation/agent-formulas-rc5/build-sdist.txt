@@ -1,0 +1,903 @@
+running egg_info
+writing agentic_structural_model.egg-info/PKG-INFO
+writing dependency_links to agentic_structural_model.egg-info/dependency_links.txt
+writing entry points to agentic_structural_model.egg-info/entry_points.txt
+writing requirements to agentic_structural_model.egg-info/requires.txt
+writing top-level names to agentic_structural_model.egg-info/top_level.txt
+reading manifest file 'agentic_structural_model.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+writing manifest file 'agentic_structural_model.egg-info/SOURCES.txt'
+running sdist
+running egg_info
+writing agentic_structural_model.egg-info/PKG-INFO
+writing dependency_links to agentic_structural_model.egg-info/dependency_links.txt
+writing entry points to agentic_structural_model.egg-info/entry_points.txt
+writing requirements to agentic_structural_model.egg-info/requires.txt
+writing top-level names to agentic_structural_model.egg-info/top_level.txt
+reading manifest file 'agentic_structural_model.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+writing manifest file 'agentic_structural_model.egg-info/SOURCES.txt'
+running check
+creating agentic_structural_model-0.3.0rc5
+creating agentic_structural_model-0.3.0rc5/agentic_structural_model.egg-info
+creating agentic_structural_model-0.3.0rc5/asm
+creating agentic_structural_model-0.3.0rc5/asm/extraction
+creating agentic_structural_model-0.3.0rc5/asm/extraction/adapters
+creating agentic_structural_model-0.3.0rc5/asm/render
+creating agentic_structural_model-0.3.0rc5/asm/snapshot
+creating agentic_structural_model-0.3.0rc5/docs
+creating agentic_structural_model-0.3.0rc5/docs/schemas
+creating agentic_structural_model-0.3.0rc5/docs/validation
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/gpt-researcher
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/internagent
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/open-swe
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/deer-flow
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/gpt-researcher
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/internagent
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/kagent
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/open-deep-research
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/open-swe
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases/final-reviewed-source
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases/final-source-retest
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/deer-flow
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/deer-flow
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/gpt-researcher
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/internagent
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/kagent
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/open-deep-research
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/open-swe
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/gpt-researcher
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/internagent
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/kagent
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/open-deep-research
+creating agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/open-swe
+creating agentic_structural_model-0.3.0rc5/docs/validation/heldout-final
+creating agentic_structural_model-0.3.0rc5/docs/validation/heldout-first
+creating agentic_structural_model-0.3.0rc5/docs/validation/heldout-rc2
+creating agentic_structural_model-0.3.0rc5/docs/validation/heldout-rc3
+creating agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+creating agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/ai-hedge-fund
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/deer-flow
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/gpt-researcher
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/open-deep-research
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/open-swe
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe/base
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe/head
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/ai-hedge-fund
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/gpt-researcher
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-deep-research
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-swe
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-probe
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-probe/base
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-probe/head
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction/base
+creating agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction/head
+creating agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final
+creating agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+creating agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+creating agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first
+creating agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+creating agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/kagent
+creating agentic_structural_model-0.3.0rc5/examples
+creating agentic_structural_model-0.3.0rc5/examples/approval_tracker
+creating agentic_structural_model-0.3.0rc5/tests
+creating agentic_structural_model-0.3.0rc5/tests/fixtures
+creating agentic_structural_model-0.3.0rc5/tests/fixtures/copilotkit_starter
+creating agentic_structural_model-0.3.0rc5/tests/fixtures/copilotkit_starter/src
+creating agentic_structural_model-0.3.0rc5/tests/fixtures/multifile
+creating agentic_structural_model-0.3.0rc5/tests/fixtures/snapshot_cases
+creating agentic_structural_model-0.3.0rc5/tests/fixtures/snapshot_cases/healthy
+copying files to agentic_structural_model-0.3.0rc5...
+copying CHANGELOG.md -> agentic_structural_model-0.3.0rc5
+copying CODE_OF_CONDUCT.md -> agentic_structural_model-0.3.0rc5
+copying CONTRIBUTING.md -> agentic_structural_model-0.3.0rc5
+copying LICENSE -> agentic_structural_model-0.3.0rc5
+copying MANIFEST.in -> agentic_structural_model-0.3.0rc5
+copying README.md -> agentic_structural_model-0.3.0rc5
+copying pyproject.toml -> agentic_structural_model-0.3.0rc5
+copying agentic_structural_model.egg-info/PKG-INFO -> agentic_structural_model-0.3.0rc5/agentic_structural_model.egg-info
+copying agentic_structural_model.egg-info/SOURCES.txt -> agentic_structural_model-0.3.0rc5/agentic_structural_model.egg-info
+copying agentic_structural_model.egg-info/dependency_links.txt -> agentic_structural_model-0.3.0rc5/agentic_structural_model.egg-info
+copying agentic_structural_model.egg-info/entry_points.txt -> agentic_structural_model-0.3.0rc5/agentic_structural_model.egg-info
+copying agentic_structural_model.egg-info/requires.txt -> agentic_structural_model-0.3.0rc5/agentic_structural_model.egg-info
+copying agentic_structural_model.egg-info/top_level.txt -> agentic_structural_model-0.3.0rc5/agentic_structural_model.egg-info
+copying asm/__init__.py -> agentic_structural_model-0.3.0rc5/asm
+copying asm/agents.py -> agentic_structural_model-0.3.0rc5/asm
+copying asm/boundary.py -> agentic_structural_model-0.3.0rc5/asm
+copying asm/cli.py -> agentic_structural_model-0.3.0rc5/asm
+copying asm/configuration.py -> agentic_structural_model-0.3.0rc5/asm
+copying asm/coverage.py -> agentic_structural_model-0.3.0rc5/asm
+copying asm/elements.py -> agentic_structural_model-0.3.0rc5/asm
+copying asm/equivalence.py -> agentic_structural_model-0.3.0rc5/asm
+copying asm/formula.py -> agentic_structural_model-0.3.0rc5/asm
+copying asm/graph.py -> agentic_structural_model-0.3.0rc5/asm
+copying asm/identity.py -> agentic_structural_model-0.3.0rc5/asm
+copying asm/native.py -> agentic_structural_model-0.3.0rc5/asm
+copying asm/requirements.py -> agentic_structural_model-0.3.0rc5/asm
+copying asm/source_effects.py -> agentic_structural_model-0.3.0rc5/asm
+copying asm/tool_bindings.py -> agentic_structural_model-0.3.0rc5/asm
+copying asm/extraction/__init__.py -> agentic_structural_model-0.3.0rc5/asm/extraction
+copying asm/extraction/ast_utils.py -> agentic_structural_model-0.3.0rc5/asm/extraction
+copying asm/extraction/capability.py -> agentic_structural_model-0.3.0rc5/asm/extraction
+copying asm/extraction/classify.py -> agentic_structural_model-0.3.0rc5/asm/extraction
+copying asm/extraction/references.py -> agentic_structural_model-0.3.0rc5/asm/extraction
+copying asm/extraction/resolver.py -> agentic_structural_model-0.3.0rc5/asm/extraction
+copying asm/extraction/adapters/__init__.py -> agentic_structural_model-0.3.0rc5/asm/extraction/adapters
+copying asm/extraction/adapters/base.py -> agentic_structural_model-0.3.0rc5/asm/extraction/adapters
+copying asm/extraction/adapters/common.py -> agentic_structural_model-0.3.0rc5/asm/extraction/adapters
+copying asm/extraction/adapters/deepagents.py -> agentic_structural_model-0.3.0rc5/asm/extraction/adapters
+copying asm/extraction/adapters/langchain_generic.py -> agentic_structural_model-0.3.0rc5/asm/extraction/adapters
+copying asm/render/__init__.py -> agentic_structural_model-0.3.0rc5/asm/render
+copying asm/render/dot.py -> agentic_structural_model-0.3.0rc5/asm/render
+copying asm/render/mermaid.py -> agentic_structural_model-0.3.0rc5/asm/render
+copying asm/snapshot/__init__.py -> agentic_structural_model-0.3.0rc5/asm/snapshot
+copying asm/snapshot/compare.py -> agentic_structural_model-0.3.0rc5/asm/snapshot
+copying asm/snapshot/config.py -> agentic_structural_model-0.3.0rc5/asm/snapshot
+copying asm/snapshot/evidence.py -> agentic_structural_model-0.3.0rc5/asm/snapshot
+copying asm/snapshot/model.py -> agentic_structural_model-0.3.0rc5/asm/snapshot
+copying asm/snapshot/source.py -> agentic_structural_model-0.3.0rc5/asm/snapshot
+copying docs/AGENT_DEFINITIONS.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/AGENT_FORMULA_EVALUATION.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/AGENT_FORMULA_MILESTONE.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/APPLICATION_SNAPSHOTS.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/CLI.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/ELEMENTS.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/EXTENDING.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/GETTING_STARTED.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/LIMITATIONS.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/NATIVE_AGENTS.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/NOTATION.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/ORIGINAL_PROJECT_EVALUATION.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/POPULAR_PROJECT_EVALUATION.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/PR_INTEGRATION.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/PYPI_RELEASE.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/PYTHON_API.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/RELEASE_0_3_PLAN.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/STRUCTURAL_EQUIVALENCE.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/THEORY_CONFORMANCE.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/TOOL_BINDINGS.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/evidence-baselines.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/framework-compatibility.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/heldout-evaluation.md -> agentic_structural_model-0.3.0rc5/docs
+copying docs/schemas/evidence-v1.schema.json -> agentic_structural_model-0.3.0rc5/docs/schemas
+copying docs/schemas/snapshot-v1.schema.json -> agentic_structural_model-0.3.0rc5/docs/schemas
+copying docs/validation/acceptance-summary.json -> agentic_structural_model-0.3.0rc5/docs/validation
+copying docs/validation/framework-pilot.json -> agentic_structural_model-0.3.0rc5/docs/validation
+copying docs/validation/rc2-acceptance-summary.json -> agentic_structural_model-0.3.0rc5/docs/validation
+copying docs/validation/rc2-removed-write-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation
+copying docs/validation/rc3-acceptance-summary.json -> agentic_structural_model-0.3.0rc5/docs/validation
+copying docs/validation/removed-write-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation
+copying docs/validation/agent-formulas-legacy-rc3/framework-review-artifact-manifest.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3
+copying docs/validation/agent-formulas-legacy-rc3/framework-review-summary.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/artifact-sha256.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/embedded_client-declared.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/embedded_client-declared.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/embedded_client-declared.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/embedded_client-declared.stdout.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/embedded_client-effective.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/embedded_client-effective.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/embedded_client-effective.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/embedded_client-effective.stdout.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/lead-declared.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/lead-declared.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/lead-declared.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/lead-declared.stdout.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/lead-effective.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/lead-effective.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/lead-effective.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/lead-effective.stdout.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/measured.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/oracle-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/oracle-before-run.sha256 -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/sdk_factory-declared.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/sdk_factory-declared.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/sdk_factory-declared.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/sdk_factory-declared.stdout.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/sdk_factory-effective.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/sdk_factory-effective.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/sdk_factory-effective.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/sdk_factory-effective.stdout.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/subagent-declared.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/subagent-declared.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/subagent-declared.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/subagent-declared.stdout.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/subagent-effective.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/subagent-effective.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/subagent-effective.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/subagent-effective.stdout.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/deer-flow/summary.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/deer-flow
+copying docs/validation/agent-formulas-legacy-rc3/gpt-researcher/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/gpt-researcher
+copying docs/validation/agent-formulas-legacy-rc3/gpt-researcher/commands.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/gpt-researcher
+copying docs/validation/agent-formulas-legacy-rc3/gpt-researcher/deep_agents_agent-declared.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/gpt-researcher
+copying docs/validation/agent-formulas-legacy-rc3/gpt-researcher/deep_agents_agent-declared.stdout.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/gpt-researcher
+copying docs/validation/agent-formulas-legacy-rc3/gpt-researcher/deep_agents_agent-effective.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/gpt-researcher
+copying docs/validation/agent-formulas-legacy-rc3/gpt-researcher/deep_agents_agent-effective.stdout.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/gpt-researcher
+copying docs/validation/agent-formulas-legacy-rc3/gpt-researcher/direct-definition-snapshot.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/gpt-researcher
+copying docs/validation/agent-formulas-legacy-rc3/gpt-researcher/direct-definition-snapshot.stdout.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/gpt-researcher
+copying docs/validation/agent-formulas-legacy-rc3/gpt-researcher/gpt_researcher_agent-effective.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/gpt-researcher
+copying docs/validation/agent-formulas-legacy-rc3/gpt-researcher/gpt_researcher_agent-effective.stdout.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/gpt-researcher
+copying docs/validation/agent-formulas-legacy-rc3/gpt-researcher/multi_agents_agents_editor-effective.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/gpt-researcher
+copying docs/validation/agent-formulas-legacy-rc3/gpt-researcher/multi_agents_agents_editor-effective.stdout.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/gpt-researcher
+copying docs/validation/agent-formulas-legacy-rc3/gpt-researcher/multi_agents_agents_orchestrator-effective.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/gpt-researcher
+copying docs/validation/agent-formulas-legacy-rc3/gpt-researcher/multi_agents_agents_orchestrator-effective.stdout.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/gpt-researcher
+copying docs/validation/agent-formulas-legacy-rc3/gpt-researcher/snapshot-command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/gpt-researcher
+copying docs/validation/agent-formulas-legacy-rc3/gpt-researcher/snapshot-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/gpt-researcher
+copying docs/validation/agent-formulas-legacy-rc3/internagent/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/internagent
+copying docs/validation/agent-formulas-legacy-rc3/internagent/artifact-sha256.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/internagent
+copying docs/validation/agent-formulas-legacy-rc3/internagent/copilot-declared.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/internagent
+copying docs/validation/agent-formulas-legacy-rc3/internagent/copilot-declared.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/internagent
+copying docs/validation/agent-formulas-legacy-rc3/internagent/copilot-declared.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/internagent
+copying docs/validation/agent-formulas-legacy-rc3/internagent/copilot-declared.stdout.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/internagent
+copying docs/validation/agent-formulas-legacy-rc3/internagent/copilot-effective.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/internagent
+copying docs/validation/agent-formulas-legacy-rc3/internagent/copilot-effective.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/internagent
+copying docs/validation/agent-formulas-legacy-rc3/internagent/copilot-effective.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/internagent
+copying docs/validation/agent-formulas-legacy-rc3/internagent/copilot-effective.stdout.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/internagent
+copying docs/validation/agent-formulas-legacy-rc3/internagent/measured.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/internagent
+copying docs/validation/agent-formulas-legacy-rc3/internagent/oracle-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/internagent
+copying docs/validation/agent-formulas-legacy-rc3/internagent/oracle-before-run.sha256 -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/internagent
+copying docs/validation/agent-formulas-legacy-rc3/internagent/summary.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/internagent
+copying docs/validation/agent-formulas-legacy-rc3/open-swe/agent-declared.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/open-swe
+copying docs/validation/agent-formulas-legacy-rc3/open-swe/agent-declared.stdout.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/open-swe
+copying docs/validation/agent-formulas-legacy-rc3/open-swe/agent-effective.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/open-swe
+copying docs/validation/agent-formulas-legacy-rc3/open-swe/agent-effective.stdout.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/open-swe
+copying docs/validation/agent-formulas-legacy-rc3/open-swe/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/open-swe
+copying docs/validation/agent-formulas-legacy-rc3/open-swe/commands.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/open-swe
+copying docs/validation/agent-formulas-legacy-rc3/open-swe/direct-definition-snapshot.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/open-swe
+copying docs/validation/agent-formulas-legacy-rc3/open-swe/direct-definition-snapshot.stdout.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/open-swe
+copying docs/validation/agent-formulas-legacy-rc3/open-swe/snapshot-command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/open-swe
+copying docs/validation/agent-formulas-legacy-rc3/open-swe/snapshot-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-legacy-rc3/open-swe
+copying docs/validation/agent-formulas-rc4/gpt-researcher-drawing-coverage.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4
+copying docs/validation/agent-formulas-rc4/gpt-researcher-formula.dot -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4
+copying docs/validation/agent-formulas-rc4/gpt-researcher-formula.svg -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4
+copying docs/validation/agent-formulas-rc4/independent-review.md -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4
+copying docs/validation/agent-formulas-rc4/initial-review-test-failures.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4
+copying docs/validation/agent-formulas-rc4/installed-wheel-pytest.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4
+copying docs/validation/agent-formulas-rc4/internagent-deerflow-independent-review.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4
+copying docs/validation/agent-formulas-rc4/public-agent-results.csv -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4
+copying docs/validation/agent-formulas-rc4/public-source-review.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4
+copying docs/validation/agent-formulas-rc4/summary.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4
+copying docs/validation/agent-formulas-rc4/deer-flow/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/deer-flow
+copying docs/validation/agent-formulas-rc4/deer-flow/embedded_client.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/deer-flow
+copying docs/validation/agent-formulas-rc4/deer-flow/embedded_client.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/deer-flow
+copying docs/validation/agent-formulas-rc4/deer-flow/lead.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/deer-flow
+copying docs/validation/agent-formulas-rc4/deer-flow/lead.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/deer-flow
+copying docs/validation/agent-formulas-rc4/deer-flow/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/deer-flow
+copying docs/validation/agent-formulas-rc4/deer-flow/sdk_factory.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/deer-flow
+copying docs/validation/agent-formulas-rc4/deer-flow/sdk_factory.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/deer-flow
+copying docs/validation/agent-formulas-rc4/deer-flow/selection-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/deer-flow
+copying docs/validation/agent-formulas-rc4/deer-flow/subagent.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/deer-flow
+copying docs/validation/agent-formulas-rc4/deer-flow/subagent.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/deer-flow
+copying docs/validation/agent-formulas-rc4/gpt-researcher/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/gpt-researcher
+copying docs/validation/agent-formulas-rc4/gpt-researcher/deep-agent.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/gpt-researcher
+copying docs/validation/agent-formulas-rc4/gpt-researcher/deep-agent.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/gpt-researcher
+copying docs/validation/agent-formulas-rc4/gpt-researcher/native-chief-editor.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/gpt-researcher
+copying docs/validation/agent-formulas-rc4/gpt-researcher/native-chief-editor.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/gpt-researcher
+copying docs/validation/agent-formulas-rc4/gpt-researcher/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/gpt-researcher
+copying docs/validation/agent-formulas-rc4/gpt-researcher/selection-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/gpt-researcher
+copying docs/validation/agent-formulas-rc4/internagent/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/internagent
+copying docs/validation/agent-formulas-rc4/internagent/copilot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/internagent
+copying docs/validation/agent-formulas-rc4/internagent/copilot.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/internagent
+copying docs/validation/agent-formulas-rc4/internagent/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/internagent
+copying docs/validation/agent-formulas-rc4/internagent/selection-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/internagent
+copying docs/validation/agent-formulas-rc4/kagent/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/kagent
+copying docs/validation/agent-formulas-rc4/kagent/hitl-agent.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/kagent
+copying docs/validation/agent-formulas-rc4/kagent/hitl-agent.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/kagent
+copying docs/validation/agent-formulas-rc4/kagent/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/kagent
+copying docs/validation/agent-formulas-rc4/kagent/selection-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/kagent
+copying docs/validation/agent-formulas-rc4/open-deep-research/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/open-deep-research
+copying docs/validation/agent-formulas-rc4/open-deep-research/native-research-agents.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/open-deep-research
+copying docs/validation/agent-formulas-rc4/open-deep-research/native-research-agents.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/open-deep-research
+copying docs/validation/agent-formulas-rc4/open-deep-research/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/open-deep-research
+copying docs/validation/agent-formulas-rc4/open-deep-research/selection-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/open-deep-research
+copying docs/validation/agent-formulas-rc4/open-swe/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/open-swe
+copying docs/validation/agent-formulas-rc4/open-swe/managed-agent.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/open-swe
+copying docs/validation/agent-formulas-rc4/open-swe/managed-agent.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/open-swe
+copying docs/validation/agent-formulas-rc4/open-swe/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/open-swe
+copying docs/validation/agent-formulas-rc4/open-swe/selection-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/open-swe
+copying docs/validation/agent-formulas-rc4/review-cases/artifact-manifest.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases
+copying docs/validation/agent-formulas-rc4/review-cases/closure_tool_receiver_rebound_later.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases
+copying docs/validation/agent-formulas-rc4/review-cases/closure_tool_receiver_rebound_later.py -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases
+copying docs/validation/agent-formulas-rc4/review-cases/compiled_child_response.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases
+copying docs/validation/agent-formulas-rc4/review-cases/compiled_child_response.py -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases
+copying docs/validation/agent-formulas-rc4/review-cases/global_constructor_rebound_later.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases
+copying docs/validation/agent-formulas-rc4/review-cases/global_constructor_rebound_later.py -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases
+copying docs/validation/agent-formulas-rc4/review-cases/global_tool_receiver_rebound_later.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases
+copying docs/validation/agent-formulas-rc4/review-cases/global_tool_receiver_rebound_later.py -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases
+copying docs/validation/agent-formulas-rc4/review-cases/gpt-development-review.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases
+copying docs/validation/agent-formulas-rc4/review-cases/review_probe.py -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases
+copying docs/validation/agent-formulas-rc4/review-cases/final-reviewed-source/closure_tool_receiver_rebound_later.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases/final-reviewed-source
+copying docs/validation/agent-formulas-rc4/review-cases/final-reviewed-source/compiled_child_response.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases/final-reviewed-source
+copying docs/validation/agent-formulas-rc4/review-cases/final-reviewed-source/global_constructor_rebound_later.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases/final-reviewed-source
+copying docs/validation/agent-formulas-rc4/review-cases/final-reviewed-source/global_tool_receiver_rebound_later.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases/final-reviewed-source
+copying docs/validation/agent-formulas-rc4/review-cases/final-reviewed-source/summary.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases/final-reviewed-source
+copying docs/validation/agent-formulas-rc4/review-cases/final-source-retest/closure_tool_receiver_rebound_later.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases/final-source-retest
+copying docs/validation/agent-formulas-rc4/review-cases/final-source-retest/compiled_child_response.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases/final-source-retest
+copying docs/validation/agent-formulas-rc4/review-cases/final-source-retest/global_constructor_rebound_later.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases/final-source-retest
+copying docs/validation/agent-formulas-rc4/review-cases/final-source-retest/global_tool_receiver_rebound_later.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases/final-source-retest
+copying docs/validation/agent-formulas-rc4/review-cases/final-source-retest/summary.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc4/review-cases/final-source-retest
+copying docs/validation/agent-formulas-rc5/build-wheel.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5
+copying docs/validation/agent-formulas-rc5/independent-effect-review-results.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5
+copying docs/validation/agent-formulas-rc5/independent-effect-review-tests.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5
+copying docs/validation/agent-formulas-rc5/independent-effect-review.md -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5
+copying docs/validation/agent-formulas-rc5/independent-equivalence-review-results.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5
+copying docs/validation/agent-formulas-rc5/independent-equivalence-review.md -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5
+copying docs/validation/agent-formulas-rc5/independent-native-review-results.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5
+copying docs/validation/agent-formulas-rc5/independent-native-review.md -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5
+copying docs/validation/agent-formulas-rc5/install-wheel.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5
+copying docs/validation/agent-formulas-rc5/installed-wheel-pytest.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5
+copying docs/validation/agent-formulas-rc5/internagent-drawing-coverage.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5
+copying docs/validation/agent-formulas-rc5/internagent-formula.dot -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5
+copying docs/validation/agent-formulas-rc5/internagent-formula.mmd -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5
+copying docs/validation/agent-formulas-rc5/oracle-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5
+copying docs/validation/agent-formulas-rc5/summary.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5
+copying docs/validation/agent-formulas-rc5/validation.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5
+copying docs/validation/agent-formulas-rc5/deer-flow/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/deer-flow
+copying docs/validation/agent-formulas-rc5/deer-flow/embedded_client.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/deer-flow
+copying docs/validation/agent-formulas-rc5/deer-flow/embedded_client.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/deer-flow
+copying docs/validation/agent-formulas-rc5/deer-flow/lead.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/deer-flow
+copying docs/validation/agent-formulas-rc5/deer-flow/lead.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/deer-flow
+copying docs/validation/agent-formulas-rc5/deer-flow/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/deer-flow
+copying docs/validation/agent-formulas-rc5/deer-flow/sdk_factory.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/deer-flow
+copying docs/validation/agent-formulas-rc5/deer-flow/sdk_factory.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/deer-flow
+copying docs/validation/agent-formulas-rc5/deer-flow/selection-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/deer-flow
+copying docs/validation/agent-formulas-rc5/deer-flow/subagent.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/deer-flow
+copying docs/validation/agent-formulas-rc5/deer-flow/subagent.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/deer-flow
+copying docs/validation/agent-formulas-rc5/first-replay/build-wheel.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay
+copying docs/validation/agent-formulas-rc5/first-replay/install-wheel.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay
+copying docs/validation/agent-formulas-rc5/first-replay/installed-wheel-first-pytest-failure.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay
+copying docs/validation/agent-formulas-rc5/first-replay/installed-wheel-pytest.txt -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay
+copying docs/validation/agent-formulas-rc5/first-replay/oracle-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay
+copying docs/validation/agent-formulas-rc5/first-replay/summary.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay
+copying docs/validation/agent-formulas-rc5/first-replay/deer-flow/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/deer-flow
+copying docs/validation/agent-formulas-rc5/first-replay/deer-flow/embedded_client.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/deer-flow
+copying docs/validation/agent-formulas-rc5/first-replay/deer-flow/embedded_client.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/deer-flow
+copying docs/validation/agent-formulas-rc5/first-replay/deer-flow/lead.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/deer-flow
+copying docs/validation/agent-formulas-rc5/first-replay/deer-flow/lead.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/deer-flow
+copying docs/validation/agent-formulas-rc5/first-replay/deer-flow/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/deer-flow
+copying docs/validation/agent-formulas-rc5/first-replay/deer-flow/sdk_factory.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/deer-flow
+copying docs/validation/agent-formulas-rc5/first-replay/deer-flow/sdk_factory.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/deer-flow
+copying docs/validation/agent-formulas-rc5/first-replay/deer-flow/selection-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/deer-flow
+copying docs/validation/agent-formulas-rc5/first-replay/deer-flow/subagent.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/deer-flow
+copying docs/validation/agent-formulas-rc5/first-replay/deer-flow/subagent.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/deer-flow
+copying docs/validation/agent-formulas-rc5/first-replay/gpt-researcher/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/gpt-researcher
+copying docs/validation/agent-formulas-rc5/first-replay/gpt-researcher/deep-agent.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/gpt-researcher
+copying docs/validation/agent-formulas-rc5/first-replay/gpt-researcher/deep-agent.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/gpt-researcher
+copying docs/validation/agent-formulas-rc5/first-replay/gpt-researcher/native-chief-editor.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/gpt-researcher
+copying docs/validation/agent-formulas-rc5/first-replay/gpt-researcher/native-chief-editor.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/gpt-researcher
+copying docs/validation/agent-formulas-rc5/first-replay/gpt-researcher/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/gpt-researcher
+copying docs/validation/agent-formulas-rc5/first-replay/gpt-researcher/selection-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/gpt-researcher
+copying docs/validation/agent-formulas-rc5/first-replay/internagent/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/internagent
+copying docs/validation/agent-formulas-rc5/first-replay/internagent/copilot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/internagent
+copying docs/validation/agent-formulas-rc5/first-replay/internagent/copilot.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/internagent
+copying docs/validation/agent-formulas-rc5/first-replay/internagent/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/internagent
+copying docs/validation/agent-formulas-rc5/first-replay/internagent/selection-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/internagent
+copying docs/validation/agent-formulas-rc5/first-replay/kagent/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/kagent
+copying docs/validation/agent-formulas-rc5/first-replay/kagent/hitl-agent.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/kagent
+copying docs/validation/agent-formulas-rc5/first-replay/kagent/hitl-agent.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/kagent
+copying docs/validation/agent-formulas-rc5/first-replay/kagent/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/kagent
+copying docs/validation/agent-formulas-rc5/first-replay/kagent/selection-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/kagent
+copying docs/validation/agent-formulas-rc5/first-replay/open-deep-research/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/open-deep-research
+copying docs/validation/agent-formulas-rc5/first-replay/open-deep-research/native-research-agents.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/open-deep-research
+copying docs/validation/agent-formulas-rc5/first-replay/open-deep-research/native-research-agents.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/open-deep-research
+copying docs/validation/agent-formulas-rc5/first-replay/open-deep-research/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/open-deep-research
+copying docs/validation/agent-formulas-rc5/first-replay/open-deep-research/selection-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/open-deep-research
+copying docs/validation/agent-formulas-rc5/first-replay/open-swe/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/open-swe
+copying docs/validation/agent-formulas-rc5/first-replay/open-swe/managed-agent.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/open-swe
+copying docs/validation/agent-formulas-rc5/first-replay/open-swe/managed-agent.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/open-swe
+copying docs/validation/agent-formulas-rc5/first-replay/open-swe/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/open-swe
+copying docs/validation/agent-formulas-rc5/first-replay/open-swe/selection-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/first-replay/open-swe
+copying docs/validation/agent-formulas-rc5/gpt-researcher/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/gpt-researcher
+copying docs/validation/agent-formulas-rc5/gpt-researcher/deep-agent.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/gpt-researcher
+copying docs/validation/agent-formulas-rc5/gpt-researcher/deep-agent.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/gpt-researcher
+copying docs/validation/agent-formulas-rc5/gpt-researcher/native-chief-editor.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/gpt-researcher
+copying docs/validation/agent-formulas-rc5/gpt-researcher/native-chief-editor.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/gpt-researcher
+copying docs/validation/agent-formulas-rc5/gpt-researcher/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/gpt-researcher
+copying docs/validation/agent-formulas-rc5/gpt-researcher/selection-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/gpt-researcher
+copying docs/validation/agent-formulas-rc5/internagent/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/internagent
+copying docs/validation/agent-formulas-rc5/internagent/copilot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/internagent
+copying docs/validation/agent-formulas-rc5/internagent/copilot.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/internagent
+copying docs/validation/agent-formulas-rc5/internagent/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/internagent
+copying docs/validation/agent-formulas-rc5/internagent/selection-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/internagent
+copying docs/validation/agent-formulas-rc5/kagent/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/kagent
+copying docs/validation/agent-formulas-rc5/kagent/hitl-agent.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/kagent
+copying docs/validation/agent-formulas-rc5/kagent/hitl-agent.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/kagent
+copying docs/validation/agent-formulas-rc5/kagent/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/kagent
+copying docs/validation/agent-formulas-rc5/kagent/selection-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/kagent
+copying docs/validation/agent-formulas-rc5/open-deep-research/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/open-deep-research
+copying docs/validation/agent-formulas-rc5/open-deep-research/native-research-agents.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/open-deep-research
+copying docs/validation/agent-formulas-rc5/open-deep-research/native-research-agents.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/open-deep-research
+copying docs/validation/agent-formulas-rc5/open-deep-research/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/open-deep-research
+copying docs/validation/agent-formulas-rc5/open-deep-research/selection-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/open-deep-research
+copying docs/validation/agent-formulas-rc5/open-swe/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/open-swe
+copying docs/validation/agent-formulas-rc5/open-swe/managed-agent.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/open-swe
+copying docs/validation/agent-formulas-rc5/open-swe/managed-agent.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/open-swe
+copying docs/validation/agent-formulas-rc5/open-swe/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/open-swe
+copying docs/validation/agent-formulas-rc5/open-swe/selection-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/agent-formulas-rc5/open-swe
+copying docs/validation/heldout-final/comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/heldout-final
+copying docs/validation/heldout-final/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/heldout-final
+copying docs/validation/heldout-final/snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/heldout-final
+copying docs/validation/heldout-first/comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/heldout-first
+copying docs/validation/heldout-first/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/heldout-first
+copying docs/validation/heldout-first/snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/heldout-first
+copying docs/validation/heldout-rc2/comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/heldout-rc2
+copying docs/validation/heldout-rc2/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/heldout-rc2
+copying docs/validation/heldout-rc2/snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/heldout-rc2
+copying docs/validation/heldout-rc3/comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/heldout-rc3
+copying docs/validation/heldout-rc3/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/heldout-rc3
+copying docs/validation/heldout-rc3/snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/heldout-rc3
+copying docs/validation/original-projects-rc3/internagent/agent-compare-remove-gate.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/agent-compare-remove-gate.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/agent-compare-remove-write.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/agent-compare-remove-write.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/agent-original.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/agent-original.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/agent-remove-gate.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/agent-remove-gate.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/agent-remove-write.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/agent-remove-write.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/build_agent-compare-remove-gate.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/build_agent-compare-remove-gate.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/build_agent-compare-remove-write.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/build_agent-compare-remove-write.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/build_agent-original.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/build_agent-original.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/build_agent-remove-gate.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/build_agent-remove-gate.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/build_agent-remove-write.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/build_agent-remove-write.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/config-agent.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/config-build_agent.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/legacy-original.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/legacy-original.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/legacy-remove-gate.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/legacy-remove-gate.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/legacy-remove-write.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/legacy-remove-write.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/oracle-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/policy.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/provenance.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/internagent/summary.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/internagent
+copying docs/validation/original-projects-rc3/kagent/cli-base-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/cli-base-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/cli-comparison.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/cli-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/cli-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/cli-head-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/cli-head-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/expected.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/graph-base-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/graph-base-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/graph-comparison.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/graph-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/graph-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/graph-head-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/graph-head-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/host-base-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/host-base-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/host-comparison.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/host-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/host-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/host-head-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/host-head-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/original-projects-rc3/kagent/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/original-projects-rc3/kagent
+copying docs/validation/popular-projects-final/archive-sha256.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final
+copying docs/validation/popular-projects-final/independent-audit.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final
+copying docs/validation/popular-projects-final/ai-hedge-fund/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/ai-hedge-fund
+copying docs/validation/popular-projects-final/ai-hedge-fund/main-comparison.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/ai-hedge-fund
+copying docs/validation/popular-projects-final/ai-hedge-fund/main-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/ai-hedge-fund
+copying docs/validation/popular-projects-final/ai-hedge-fund/main-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/ai-hedge-fund
+copying docs/validation/popular-projects-final/ai-hedge-fund/main-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/ai-hedge-fund
+copying docs/validation/popular-projects-final/ai-hedge-fund/main-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/ai-hedge-fund
+copying docs/validation/popular-projects-final/ai-hedge-fund/oracle-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/ai-hedge-fund
+copying docs/validation/popular-projects-final/ai-hedge-fund/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/ai-hedge-fund
+copying docs/validation/popular-projects-final/ai-hedge-fund/selection.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/ai-hedge-fund
+copying docs/validation/popular-projects-final/deer-flow/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/deer-flow
+copying docs/validation/popular-projects-final/deer-flow/gateway-comparison.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/deer-flow
+copying docs/validation/popular-projects-final/deer-flow/gateway-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/deer-flow
+copying docs/validation/popular-projects-final/deer-flow/gateway-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/deer-flow
+copying docs/validation/popular-projects-final/deer-flow/gateway-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/deer-flow
+copying docs/validation/popular-projects-final/deer-flow/gateway-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/deer-flow
+copying docs/validation/popular-projects-final/deer-flow/oracle-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/deer-flow
+copying docs/validation/popular-projects-final/deer-flow/published-comparison.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/deer-flow
+copying docs/validation/popular-projects-final/deer-flow/published-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/deer-flow
+copying docs/validation/popular-projects-final/deer-flow/published-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/deer-flow
+copying docs/validation/popular-projects-final/deer-flow/published-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/deer-flow
+copying docs/validation/popular-projects-final/deer-flow/published-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/deer-flow
+copying docs/validation/popular-projects-final/deer-flow/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/deer-flow
+copying docs/validation/popular-projects-final/deer-flow/selection.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/deer-flow
+copying docs/validation/popular-projects-final/gpt-researcher/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/gpt-researcher
+copying docs/validation/popular-projects-final/gpt-researcher/oracle-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/gpt-researcher
+copying docs/validation/popular-projects-final/gpt-researcher/primary-comparison.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/gpt-researcher
+copying docs/validation/popular-projects-final/gpt-researcher/primary-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/gpt-researcher
+copying docs/validation/popular-projects-final/gpt-researcher/primary-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/gpt-researcher
+copying docs/validation/popular-projects-final/gpt-researcher/primary-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/gpt-researcher
+copying docs/validation/popular-projects-final/gpt-researcher/primary-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/gpt-researcher
+copying docs/validation/popular-projects-final/gpt-researcher/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/gpt-researcher
+copying docs/validation/popular-projects-final/gpt-researcher/secondary-comparison.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/gpt-researcher
+copying docs/validation/popular-projects-final/gpt-researcher/secondary-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/gpt-researcher
+copying docs/validation/popular-projects-final/gpt-researcher/secondary-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/gpt-researcher
+copying docs/validation/popular-projects-final/gpt-researcher/secondary-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/gpt-researcher
+copying docs/validation/popular-projects-final/gpt-researcher/secondary-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/gpt-researcher
+copying docs/validation/popular-projects-final/gpt-researcher/selection.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/gpt-researcher
+copying docs/validation/popular-projects-final/open-deep-research/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/open-deep-research
+copying docs/validation/popular-projects-final/open-deep-research/main-comparison.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/open-deep-research
+copying docs/validation/popular-projects-final/open-deep-research/main-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/open-deep-research
+copying docs/validation/popular-projects-final/open-deep-research/main-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/open-deep-research
+copying docs/validation/popular-projects-final/open-deep-research/main-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/open-deep-research
+copying docs/validation/popular-projects-final/open-deep-research/main-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/open-deep-research
+copying docs/validation/popular-projects-final/open-deep-research/oracle-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/open-deep-research
+copying docs/validation/popular-projects-final/open-deep-research/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/open-deep-research
+copying docs/validation/popular-projects-final/open-deep-research/selection.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/open-deep-research
+copying docs/validation/popular-projects-final/open-swe/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/open-swe
+copying docs/validation/popular-projects-final/open-swe/main-comparison.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/open-swe
+copying docs/validation/popular-projects-final/open-swe/main-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/open-swe
+copying docs/validation/popular-projects-final/open-swe/main-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/open-swe
+copying docs/validation/popular-projects-final/open-swe/main-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/open-swe
+copying docs/validation/popular-projects-final/open-swe/main-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/open-swe
+copying docs/validation/popular-projects-final/open-swe/oracle-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/open-swe
+copying docs/validation/popular-projects-final/open-swe/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/open-swe
+copying docs/validation/popular-projects-final/open-swe/selection.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/open-swe
+copying docs/validation/popular-projects-final/routing-soundness-probe/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe
+copying docs/validation/popular-projects-final/routing-soundness-probe/analyzer.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe
+copying docs/validation/popular-projects-final/routing-soundness-probe/analyzer.stdout.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe
+copying docs/validation/popular-projects-final/routing-soundness-probe/artifact-sha256.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe
+copying docs/validation/popular-projects-final/routing-soundness-probe/base-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe
+copying docs/validation/popular-projects-final/routing-soundness-probe/base-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe
+copying docs/validation/popular-projects-final/routing-soundness-probe/base-snapshot.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe
+copying docs/validation/popular-projects-final/routing-soundness-probe/base-snapshot.stdout.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe
+copying docs/validation/popular-projects-final/routing-soundness-probe/comparison.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe
+copying docs/validation/popular-projects-final/routing-soundness-probe/comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe
+copying docs/validation/popular-projects-final/routing-soundness-probe/comparison.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe
+copying docs/validation/popular-projects-final/routing-soundness-probe/comparison.stdout.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe
+copying docs/validation/popular-projects-final/routing-soundness-probe/config.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe
+copying docs/validation/popular-projects-final/routing-soundness-probe/expected-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe
+copying docs/validation/popular-projects-final/routing-soundness-probe/head-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe
+copying docs/validation/popular-projects-final/routing-soundness-probe/head-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe
+copying docs/validation/popular-projects-final/routing-soundness-probe/head-snapshot.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe
+copying docs/validation/popular-projects-final/routing-soundness-probe/head-snapshot.stdout.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe
+copying docs/validation/popular-projects-final/routing-soundness-probe/summary.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe
+copying docs/validation/popular-projects-final/routing-soundness-probe/base/agent.py -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe/base
+copying docs/validation/popular-projects-final/routing-soundness-probe/head/agent.py -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-final/routing-soundness-probe/head
+copying docs/validation/popular-projects-first/archive-sha256.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first
+copying docs/validation/popular-projects-first/gpt-researcher-citation-note.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first
+copying docs/validation/popular-projects-first/open-deep-research-independent-audit.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first
+copying docs/validation/popular-projects-first/tradingagents-exclusion.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first
+copying docs/validation/popular-projects-first/ai-hedge-fund/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/ai-hedge-fund
+copying docs/validation/popular-projects-first/ai-hedge-fund/asm.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/ai-hedge-fund
+copying docs/validation/popular-projects-first/ai-hedge-fund/commands.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/ai-hedge-fund
+copying docs/validation/popular-projects-first/ai-hedge-fund/compare.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/ai-hedge-fund
+copying docs/validation/popular-projects-first/ai-hedge-fund/compare.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/ai-hedge-fund
+copying docs/validation/popular-projects-first/ai-hedge-fund/frozen-oracle.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/ai-hedge-fund
+copying docs/validation/popular-projects-first/ai-hedge-fund/oracle.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/ai-hedge-fund
+copying docs/validation/popular-projects-first/ai-hedge-fund/review.md -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/ai-hedge-fund
+copying docs/validation/popular-projects-first/ai-hedge-fund/score.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/ai-hedge-fund
+copying docs/validation/popular-projects-first/ai-hedge-fund/sha256.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/ai-hedge-fund
+copying docs/validation/popular-projects-first/ai-hedge-fund/snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/ai-hedge-fund
+copying docs/validation/popular-projects-first/ai-hedge-fund/snapshot.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/ai-hedge-fund
+copying docs/validation/popular-projects-first/deer-flow/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/artifact-sha256.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/frozen-oracle.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/gateway-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/gateway-self-comparison.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/gateway-self-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/gateway-self-comparison.stderr -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/gateway-self-comparison.stdout -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/gateway-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/gateway-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/gateway-snapshot.stderr -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/gateway-snapshot.stdout -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/oracle-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/oracle-before-run.sha256 -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/published-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/published-self-comparison.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/published-self-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/published-self-comparison.stderr -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/published-self-comparison.stdout -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/published-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/published-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/published-snapshot.stderr -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/published-snapshot.stdout -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/deer-flow/summary.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/deer-flow
+copying docs/validation/popular-projects-first/gpt-researcher/README.md -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/gpt-researcher
+copying docs/validation/popular-projects-first/gpt-researcher/artifact-sha256.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/gpt-researcher
+copying docs/validation/popular-projects-first/gpt-researcher/candidate.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/gpt-researcher
+copying docs/validation/popular-projects-first/gpt-researcher/candidate.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/gpt-researcher
+copying docs/validation/popular-projects-first/gpt-researcher/commands.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/gpt-researcher
+copying docs/validation/popular-projects-first/gpt-researcher/frozen-oracle.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/gpt-researcher
+copying docs/validation/popular-projects-first/gpt-researcher/oracle.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/gpt-researcher
+copying docs/validation/popular-projects-first/gpt-researcher/primary-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/gpt-researcher
+copying docs/validation/popular-projects-first/gpt-researcher/primary-self-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/gpt-researcher
+copying docs/validation/popular-projects-first/gpt-researcher/primary-self-comparison.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/gpt-researcher
+copying docs/validation/popular-projects-first/gpt-researcher/primary-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/gpt-researcher
+copying docs/validation/popular-projects-first/gpt-researcher/primary-snapshot.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/gpt-researcher
+copying docs/validation/popular-projects-first/gpt-researcher/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/gpt-researcher
+copying docs/validation/popular-projects-first/gpt-researcher/secondary-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/gpt-researcher
+copying docs/validation/popular-projects-first/gpt-researcher/secondary-self-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/gpt-researcher
+copying docs/validation/popular-projects-first/gpt-researcher/secondary-self-comparison.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/gpt-researcher
+copying docs/validation/popular-projects-first/gpt-researcher/secondary-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/gpt-researcher
+copying docs/validation/popular-projects-first/gpt-researcher/secondary-snapshot.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/gpt-researcher
+copying docs/validation/popular-projects-first/open-deep-research/comparison.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-deep-research
+copying docs/validation/popular-projects-first/open-deep-research/comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-deep-research
+copying docs/validation/popular-projects-first/open-deep-research/comparison.stdout.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-deep-research
+copying docs/validation/popular-projects-first/open-deep-research/config.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-deep-research
+copying docs/validation/popular-projects-first/open-deep-research/frozen-oracle.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-deep-research
+copying docs/validation/popular-projects-first/open-deep-research/oracle-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-deep-research
+copying docs/validation/popular-projects-first/open-deep-research/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-deep-research
+copying docs/validation/popular-projects-first/open-deep-research/snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-deep-research
+copying docs/validation/popular-projects-first/open-deep-research/snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-deep-research
+copying docs/validation/popular-projects-first/open-deep-research/snapshot.stdout.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-deep-research
+copying docs/validation/popular-projects-first/open-swe/README.md -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-swe
+copying docs/validation/popular-projects-first/open-swe/artifact-sha256.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-swe
+copying docs/validation/popular-projects-first/open-swe/asm-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-swe
+copying docs/validation/popular-projects-first/open-swe/candidate.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-swe
+copying docs/validation/popular-projects-first/open-swe/candidate.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-swe
+copying docs/validation/popular-projects-first/open-swe/commands.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-swe
+copying docs/validation/popular-projects-first/open-swe/frozen-oracle.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-swe
+copying docs/validation/popular-projects-first/open-swe/oracle.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-swe
+copying docs/validation/popular-projects-first/open-swe/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-swe
+copying docs/validation/popular-projects-first/open-swe/self-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-swe
+copying docs/validation/popular-projects-first/open-swe/self-comparison.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-swe
+copying docs/validation/popular-projects-first/open-swe/snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-swe
+copying docs/validation/popular-projects-first/open-swe/snapshot.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/open-swe
+copying docs/validation/popular-projects-first/routing-soundness-probe/base-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-probe
+copying docs/validation/popular-projects-first/routing-soundness-probe/base-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-probe
+copying docs/validation/popular-projects-first/routing-soundness-probe/comparison.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-probe
+copying docs/validation/popular-projects-first/routing-soundness-probe/comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-probe
+copying docs/validation/popular-projects-first/routing-soundness-probe/config.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-probe
+copying docs/validation/popular-projects-first/routing-soundness-probe/head-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-probe
+copying docs/validation/popular-projects-first/routing-soundness-probe/head-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-probe
+copying docs/validation/popular-projects-first/routing-soundness-probe/base/agent.py -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-probe/base
+copying docs/validation/popular-projects-first/routing-soundness-probe/head/agent.py -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-probe/head
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/analyzer.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/analyzer.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/analyzer.stdout.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/artifact-sha256.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/base-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/base-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/base-snapshot.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/base-snapshot.stdout.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/comparison.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/comparison.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/comparison.stdout.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/config.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/expected-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/head-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/head-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/head-snapshot.stderr.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/head-snapshot.stdout.txt -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/summary.json -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/base/agent.py -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction/base
+copying docs/validation/popular-projects-first/routing-soundness-reproduction/head/agent.py -> agentic_structural_model-0.3.0rc5/docs/validation/popular-projects-first/routing-soundness-reproduction/head
+copying docs/validation/public-projects-final/kagent-host-probe-dependencies.txt -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final
+copying docs/validation/public-projects-final/kagent-host-probe.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final
+copying docs/validation/public-projects-final/kagent-host-probe.md -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final
+copying docs/validation/public-projects-final/internagent/agent-compare-remove-gate.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/agent-compare-remove-gate.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/agent-compare-remove-write.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/agent-compare-remove-write.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/agent-original.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/agent-original.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/agent-remove-gate.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/agent-remove-gate.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/agent-remove-write.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/agent-remove-write.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/build_agent-compare-remove-gate.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/build_agent-compare-remove-gate.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/build_agent-compare-remove-write.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/build_agent-compare-remove-write.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/build_agent-original.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/build_agent-original.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/build_agent-remove-gate.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/build_agent-remove-gate.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/build_agent-remove-write.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/build_agent-remove-write.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/config-agent.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/config-build_agent.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/identity.dot -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/identity.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/identity.mmd -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/identity.svg -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/legacy-original.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/legacy-original.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/legacy-remove-gate.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/legacy-remove-gate.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/legacy-remove-write.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/legacy-remove-write.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/oracle-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/policy.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/provenance.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/internagent/summary.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/internagent
+copying docs/validation/public-projects-final/kagent/cli-base-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/cli-base-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/cli-comparison.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/cli-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/cli-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/cli-head-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/cli-head-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/expected.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/graph-base-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/graph-base-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/graph-comparison.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/graph-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/graph-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/graph-head-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/graph-head-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/host-base-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/host-base-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/host-comparison.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/host-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/host-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/host-head-snapshot.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/host-head-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/identity.dot -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/identity.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/identity.mmd -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-final/kagent/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-final/kagent
+copying docs/validation/public-projects-first/kagent-summary.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first
+copying docs/validation/public-projects-first/internagent/agent-compare-remove-gate.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/agent-compare-remove-gate.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/agent-compare-remove-write.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/agent-compare-remove-write.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/agent-original.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/agent-original.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/agent-remove-gate.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/agent-remove-gate.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/agent-remove-write.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/agent-remove-write.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/build_agent-compare-remove-gate.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/build_agent-compare-remove-gate.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/build_agent-compare-remove-write.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/build_agent-compare-remove-write.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/build_agent-original.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/build_agent-original.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/build_agent-remove-gate.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/build_agent-remove-gate.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/build_agent-remove-write.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/build_agent-remove-write.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/config-agent.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/config-build_agent.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/legacy-original.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/legacy-original.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/legacy-remove-gate.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/legacy-remove-gate.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/legacy-remove-write.command.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/legacy-remove-write.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/oracle-before-run.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/policy.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/provenance.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/internagent/summary.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/internagent
+copying docs/validation/public-projects-first/kagent/README.md -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/kagent
+copying docs/validation/public-projects-first/kagent/artifact-sha256.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/kagent
+copying docs/validation/public-projects-first/kagent/cli-base-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/kagent
+copying docs/validation/public-projects-first/kagent/cli-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/kagent
+copying docs/validation/public-projects-first/kagent/cli-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/kagent
+copying docs/validation/public-projects-first/kagent/cli-head-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/kagent
+copying docs/validation/public-projects-first/kagent/expected.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/kagent
+copying docs/validation/public-projects-first/kagent/graph-base-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/kagent
+copying docs/validation/public-projects-first/kagent/graph-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/kagent
+copying docs/validation/public-projects-first/kagent/graph-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/kagent
+copying docs/validation/public-projects-first/kagent/graph-head-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/kagent
+copying docs/validation/public-projects-first/kagent/host-base-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/kagent
+copying docs/validation/public-projects-first/kagent/host-comparison.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/kagent
+copying docs/validation/public-projects-first/kagent/host-config.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/kagent
+copying docs/validation/public-projects-first/kagent/host-head-snapshot.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/kagent
+copying docs/validation/public-projects-first/kagent/result.json -> agentic_structural_model-0.3.0rc5/docs/validation/public-projects-first/kagent
+copying examples/agent_config_read.json -> agentic_structural_model-0.3.0rc5/examples
+copying examples/agent_config_write.json -> agentic_structural_model-0.3.0rc5/examples
+copying examples/agent_definitions.py -> agentic_structural_model-0.3.0rc5/examples
+copying examples/asm_end_to_end_demo.ipynb -> agentic_structural_model-0.3.0rc5/examples
+copying examples/configurable_agent.py -> agentic_structural_model-0.3.0rc5/examples
+copying examples/demo_support_agent.py -> agentic_structural_model-0.3.0rc5/examples
+copying examples/extract_vacation.py -> agentic_structural_model-0.3.0rc5/examples
+copying examples/gated_wire_transfer_agent.py -> agentic_structural_model-0.3.0rc5/examples
+copying examples/inspect_agent.py -> agentic_structural_model-0.3.0rc5/examples
+copying examples/minimal_agent.py -> agentic_structural_model-0.3.0rc5/examples
+copying examples/snapshot_demo.py -> agentic_structural_model-0.3.0rc5/examples
+copying examples/approval_tracker/agent.py -> agentic_structural_model-0.3.0rc5/examples/approval_tracker
+copying examples/approval_tracker/asm-policy.toml -> agentic_structural_model-0.3.0rc5/examples/approval_tracker
+copying examples/approval_tracker/asm.toml -> agentic_structural_model-0.3.0rc5/examples/approval_tracker
+copying examples/approval_tracker/storage.py -> agentic_structural_model-0.3.0rc5/examples/approval_tracker
+copying examples/approval_tracker/tools.py -> agentic_structural_model-0.3.0rc5/examples/approval_tracker
+copying tests/framework-pilot-requirements.txt -> agentic_structural_model-0.3.0rc5/tests
+copying tests/public_kagent_evaluation.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/run_agent_formula_evaluation.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/run_agent_milestone_evaluation.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/run_framework_pilot.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/run_heldout_evaluation.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/run_kagent_host_probe.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/run_popular_project_evaluation.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/run_public_project_evaluation.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/run_routing_soundness_probe.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/run_snapshot_acceptance.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_agent_cli.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_agent_configuration.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_agent_definitions.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_agent_effects.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_classifier_failsafe.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_classify.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_cli.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_create_agent_extraction.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_deepagents_no_sandbox.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_effect_audit_regressions.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_elements.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_equivalence_audit.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_formula_notation.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_generic_langchain_extraction.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_graph.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_incomplete_analysis.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_literal_lists.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_local_imports.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_middleware_gating.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_motif_semantics.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_native_agents.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_native_audit.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_requirements.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_snapshot_cli.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_snapshot_compare.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_snapshot_contract.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_snapshot_evidence.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_snapshot_projection.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_snapshot_source.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_structural_equivalence.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_tool_factory_bindings.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/test_vacation_extraction.py -> agentic_structural_model-0.3.0rc5/tests
+copying tests/fixtures/agent_milestone_oracle.json -> agentic_structural_model-0.3.0rc5/tests/fixtures
+copying tests/fixtures/agent_projects_manifest.json -> agentic_structural_model-0.3.0rc5/tests/fixtures
+copying tests/fixtures/create_agent_support.py -> agentic_structural_model-0.3.0rc5/tests/fixtures
+copying tests/fixtures/deepagent_no_sandbox.py -> agentic_structural_model-0.3.0rc5/tests/fixtures
+copying tests/fixtures/gated_middleware_agent.py -> agentic_structural_model-0.3.0rc5/tests/fixtures
+copying tests/fixtures/heldout_manifest.json -> agentic_structural_model-0.3.0rc5/tests/fixtures
+copying tests/fixtures/mutating_tools_agent.py -> agentic_structural_model-0.3.0rc5/tests/fixtures
+copying tests/fixtures/popular_projects_manifest.json -> agentic_structural_model-0.3.0rc5/tests/fixtures
+copying tests/fixtures/react_search_agent.py -> agentic_structural_model-0.3.0rc5/tests/fixtures
+copying tests/fixtures/vacation_agent.py -> agentic_structural_model-0.3.0rc5/tests/fixtures
+copying tests/fixtures/copilotkit_starter/README.md -> agentic_structural_model-0.3.0rc5/tests/fixtures/copilotkit_starter
+copying tests/fixtures/copilotkit_starter/main.py -> agentic_structural_model-0.3.0rc5/tests/fixtures/copilotkit_starter
+copying tests/fixtures/copilotkit_starter/src/form.py -> agentic_structural_model-0.3.0rc5/tests/fixtures/copilotkit_starter/src
+copying tests/fixtures/copilotkit_starter/src/query.py -> agentic_structural_model-0.3.0rc5/tests/fixtures/copilotkit_starter/src
+copying tests/fixtures/copilotkit_starter/src/todos.py -> agentic_structural_model-0.3.0rc5/tests/fixtures/copilotkit_starter/src
+copying tests/fixtures/multifile/dynamic_extra.py -> agentic_structural_model-0.3.0rc5/tests/fixtures/multifile
+copying tests/fixtures/multifile/imported_only.py -> agentic_structural_model-0.3.0rc5/tests/fixtures/multifile
+copying tests/fixtures/multifile/mixed.py -> agentic_structural_model-0.3.0rc5/tests/fixtures/multifile
+copying tests/fixtures/multifile/tools.py -> agentic_structural_model-0.3.0rc5/tests/fixtures/multifile
+copying tests/fixtures/snapshot_cases/README.md -> agentic_structural_model-0.3.0rc5/tests/fixtures/snapshot_cases
+copying tests/fixtures/snapshot_cases/expected.json -> agentic_structural_model-0.3.0rc5/tests/fixtures/snapshot_cases
+copying tests/fixtures/snapshot_cases/host_fixture.py -> agentic_structural_model-0.3.0rc5/tests/fixtures/snapshot_cases
+copying tests/fixtures/snapshot_cases/public-baseline-0.2.0.json -> agentic_structural_model-0.3.0rc5/tests/fixtures/snapshot_cases
+copying tests/fixtures/snapshot_cases/sources.json -> agentic_structural_model-0.3.0rc5/tests/fixtures/snapshot_cases
+copying tests/fixtures/snapshot_cases/healthy/agent.py -> agentic_structural_model-0.3.0rc5/tests/fixtures/snapshot_cases/healthy
+copying tests/fixtures/snapshot_cases/healthy/asm.toml -> agentic_structural_model-0.3.0rc5/tests/fixtures/snapshot_cases/healthy
+copying tests/fixtures/snapshot_cases/healthy/host_config.py -> agentic_structural_model-0.3.0rc5/tests/fixtures/snapshot_cases/healthy
+copying tests/fixtures/snapshot_cases/healthy/requirements.txt -> agentic_structural_model-0.3.0rc5/tests/fixtures/snapshot_cases/healthy
+copying tests/fixtures/snapshot_cases/healthy/scripted_model.py -> agentic_structural_model-0.3.0rc5/tests/fixtures/snapshot_cases/healthy
+copying tests/fixtures/snapshot_cases/healthy/storage.py -> agentic_structural_model-0.3.0rc5/tests/fixtures/snapshot_cases/healthy
+copying tests/fixtures/snapshot_cases/healthy/tools.py -> agentic_structural_model-0.3.0rc5/tests/fixtures/snapshot_cases/healthy
+Writing agentic_structural_model-0.3.0rc5/setup.cfg
+Creating tar archive
+removing 'agentic_structural_model-0.3.0rc5' (and everything under it)
+Successfully built agentic_structural_model-0.3.0rc5.tar.gz
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=77.0.3
+  - wheel
+* Getting build dependencies for sdist...
+* Installed build dependency versions:
+  - setuptools==84.2.1
+  - wheel==0.48.0
+* Building sdist...

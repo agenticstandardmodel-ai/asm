@@ -1,0 +1,23 @@
+{
+  "id": "internagent",
+  "legacy_oracle": "docs/validation/agent-formulas-legacy-rc3/internagent/oracle-before-run.json",
+  "repository": "AldazRafa/intern-agent",
+  "revision": "2df2d3c97f2820c029515d66f6aff353c97d63eb",
+  "scopes": [
+    {
+      "declared_standard_constructor_sites": [
+        {
+          "line": 82,
+          "qualname": "build_agent"
+        }
+      ],
+      "explicit_child_spec_sites": 0,
+      "id": "copilot",
+      "interpretation": "Actual cached agent() delegates to build_agent(); one create_agent call",
+      "manual_agent_count": null,
+      "source": "app/agents/orchestrator.py",
+      "source_sha256": "de343121c13eb0fb035bb618c59bcbd5a273b8496eb7a79f0dd46dffd02a124f"
+    }
+  ],
+  "source_root": "backend"
+}

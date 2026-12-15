@@ -51,7 +51,7 @@ class NoCoupling(Requirement):
     name: str = "no-coupling"
 
     def evaluate(self, composite: Composite) -> RequirementResult:
-        from asm.formula import Coupling, Gated, Bond, Containment
+        from asm.formula import Coupling, Gated, Motifs, Bond, Containment
 
         offenders = []
 
@@ -61,7 +61,7 @@ class NoCoupling(Requirement):
                     self.substrate is None or node.substrate == self.substrate
                 ):
                     offenders.append(node.notation())
-            elif isinstance(node, Gated):
+            elif isinstance(node, (Gated, Motifs)):
                 walk(node.child)
             elif isinstance(node, Containment):
                 for c in node.children:
@@ -116,31 +116,44 @@ class Gate(Requirement):
     name: str = "gated"
 
     def evaluate(self, composite: Composite) -> RequirementResult:
-        from asm.formula import Coupling, Gated, Bond, Containment
+        from asm.formula import Coupling, Gated, Motifs, Bond, Containment
 
         offenders = []
+        unknowns = []
 
-        def walk(node, gated=False):
+        def walk(node, gated=None):
             if isinstance(node, Gated):
                 walk(node.child, gated=True)
+            elif isinstance(node, Motifs):
+                if node.gating is not None:
+                    gated = node.gating == "gated"
+                walk(node.child, gated=gated)
             elif isinstance(node, Coupling):
                 if node.operation == self.operation and (
                     self.substrate is None or node.substrate == self.substrate
                 ):
-                    if not gated:
+                    if gated is False:
                         offenders.append(node.notation())
+                    elif gated is None:
+                        unknowns.append(node.notation())
             elif isinstance(node, Containment):
                 for c in node.children:
-                    walk(c)
+                    walk(c, gated=gated)
             elif isinstance(node, Bond):
-                walk(node.parent)
+                walk(node.parent, gated=gated)
                 for c in node.children:
-                    walk(c)
+                    walk(c, gated=gated)
 
         walk(composite.formula.root)
-        satisfied = not offenders
-        detail = "all gated" if satisfied else f"ungated: {', '.join(offenders)}"
-        return RequirementResult(f"{self.operation} gated", composite.name, satisfied, detail)
+        satisfied = not offenders and not unknowns
+        details = []
+        if offenders:
+            details.append(f"ungated: {', '.join(offenders)}")
+        if unknowns:
+            details.append(f"gate unexamined: {', '.join(unknowns)}")
+        detail = "; ".join(details) if details else "all gated"
+        return RequirementResult(f"{self.operation} gated", composite.name, satisfied,
+                                 detail, incomplete=bool(unknowns))
 
 
 def evaluate_all(identity: StructuralIdentity, requirements: list[Requirement]) -> list[RequirementResult]:

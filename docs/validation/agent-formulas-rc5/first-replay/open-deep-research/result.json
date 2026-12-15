@@ -1,0 +1,569 @@
+{
+  "analyzer": {
+    "analyzer_module_sha256": {
+      "asm.agents": "ae78d9f1b5805c54d658dd7e8b9985a75da9b163531182f8d30a9f0ee1185ba6",
+      "asm.boundary": "2872158edd348c75fcfed7f39991240a7c79a612d165ca46976a64b97b044a47",
+      "asm.cli": "7667426ef145cf76a737803d14e36c84558af9373703f6bb3ae32b755c7cdb5d",
+      "asm.configuration": "548644e06a7d84ea9a878c0f703edf556c093f020c2ceec7ad3c1b9f39d7743f",
+      "asm.elements": "e6e45c8f534a35f6edab30d18181a8028b4f2d0b1f9594453f306e2e7a21a864",
+      "asm.equivalence": "4ec14638b1ad585b4b68b0db76c992b7b206a1302c90ac63282c54faa421b184",
+      "asm.extraction.adapters.common": "bd9c4ce9cbc96e411ff81c446f25439c24df8a8d32b32b032a51cb340200e0a7",
+      "asm.extraction.capability": "2ccc9c9515ba0f54791a6e8f0c925fef7f5875214f518f76a66ff8923df7c17b",
+      "asm.extraction.references": "eb70a4895dbafefbd6a61d526bfc09224dc088d7a444458d285bc429173719c3",
+      "asm.formula": "36416752bded276155ef0cd244d7ab2d97db0acb7b4c20a8d22c2acee0f6f67b",
+      "asm.graph": "778c5e2fae7cc3b4da0437a7135a7dc30f782d0ce19316bc3002c97020a151e6",
+      "asm.identity": "1ff67640c6ed54f047399038562f613b5f28e832bddcd34d4d71ed1f9ed96daf",
+      "asm.native": "2d1c77ee9ca3ccf3feb813c5c161f3e607bd381535b56ca3fc85cc5ce721bec7",
+      "asm.snapshot.model": "0a055b3458956e2fbb05a26d49474102fc64c555873a8df3a935e0d8ba313c19",
+      "asm.snapshot.source": "1a50360264dd5095660d4bd5c2423ca3052beec33f5497fcdfa060df0a639a4a",
+      "asm.source_effects": "a12b072e0b3bc160c68e9c8e0d14c3e817076b139e3f52a57a137e9ed7a2ff1e",
+      "asm.tool_bindings": "772280c64c366073cb4f849ea276e345f5ea9a6f667629711b05fb4103f34a25"
+    },
+    "version": "0.3.0rc5"
+  },
+  "independent_capability_review_required": true,
+  "limitations": [
+    "Known cognitive core is not full capability recovery.",
+    "Missing formulas are unknown coverage, not absence of agents.",
+    "Formula completeness and structural richness are separate.",
+    "No runtime target Python is imported or executed.",
+    "Native and managed contracts are reported as coverage gaps, not assigned a zero-agent oracle.",
+    "Any new emitted capabilities require manual review against frozen source; no automatic correctness score from formula count."
+  ],
+  "manifest_sha256": "3f39aec9b523031a240e3c9e05a361d2c9dcd4adb037eb15bd35a5184a35350f",
+  "repository": "langchain-ai/open_deep_research",
+  "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+  "runtime_reachability": "not_assessed",
+  "schema_version": "1",
+  "scope": "source_agent_definitions",
+  "scopes": [
+    {
+      "capability_correctness": "requires_source_review",
+      "complete_definitions": 0,
+      "composite_formulas": 2,
+      "core_only_definitions": 2,
+      "coverage": {
+        "complete": false,
+        "diagnostics": [
+          {
+            "composite": "clarify_with_user",
+            "expression": "ainvoke",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 101,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "write_research_brief",
+            "expression": "ainvoke",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 154,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "supervisor",
+            "expression": "bind_tools",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 206,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "supervisor",
+            "expression": "ainvoke",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 214,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "supervisor_tools",
+            "expression": "ainvoke",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 296,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "researcher",
+            "expression": "bind_tools",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 407,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "researcher",
+            "expression": "ainvoke",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 415,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "execute_tool_safely",
+            "expression": "ainvoke",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 430,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "compress_research",
+            "expression": "ainvoke",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 551,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "final_report_generation",
+            "expression": "ainvoke",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 650,
+            "reason": "RUNNABLE_CALL_IS_NOT_AGENT_CONSTRUCTOR",
+            "subject": "constructor"
+          },
+          {
+            "composite": "<module>",
+            "expression": "StateGraph",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 701,
+            "reason": "UNSUPPORTED_AGENT_CONSTRUCTION",
+            "subject": "constructor"
+          },
+          {
+            "composite": "<module>",
+            "expression": "StateGraph",
+            "file": "open_deep_research/deep_researcher.py",
+            "kind": "unmodeled",
+            "line": 701,
+            "reason": "NATIVE_GRAPH_AGENT_CORE_NOT_PROVEN",
+            "subject": "native-agent"
+          }
+        ]
+      },
+      "definitions": [
+        {
+          "complete": false,
+          "composites": {
+            "open_deep_research/deep_researcher.py:<module>#native1": {
+              "elements": [
+                "C_t",
+                "E_s",
+                "E_x",
+                "G_c",
+                "W_m"
+              ],
+              "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+              "input_boundaries": [
+                "I_ext\u2192E_s"
+              ],
+              "metadata": {
+                "basis": "source_native_agent_definition",
+                "capability_basis": [],
+                "configuration": {
+                  "parameters": {},
+                  "runtime_reachability": "not_assessed",
+                  "status": "unbound"
+                },
+                "constructor": "StateGraph.native_agent",
+                "core_basis": "import-verified model binding, message-state update and tool-feedback routes",
+                "framework": "langgraph",
+                "input_boundary_basis": "agent_definition_interface; not a running host",
+                "native_graph": {
+                  "approval_candidates": [],
+                  "compile_evidence_ids": [
+                    "src-9305f6027c005994c950"
+                  ],
+                  "constructor_evidence_ids": [
+                    "src-ccc16e55ff5159274399"
+                  ],
+                  "delegation_candidates": [
+                    {
+                      "binding_status": "unresolved_late_binding",
+                      "conditions": [
+                        "if:fallthrough@255",
+                        "if:body@288",
+                        "try:body@289",
+                        "comprehension@295"
+                      ],
+                      "evidence_ids": [
+                        "src-ab53d81bcdb28973b7de",
+                        "src-c63a2c70b253a5646786"
+                      ],
+                      "handler": "supervisor_tools",
+                      "relationship_status": "unresolved",
+                      "target_expression": "researcher_subgraph"
+                    }
+                  ],
+                  "handler_nodes": [
+                    "supervisor_tools"
+                  ],
+                  "message_state_field": "supervisor_messages",
+                  "model_contract": "langchain.chat_models.init_chat_model",
+                  "model_evidence_ids": [
+                    "src-a5db89bedd7fcde524be"
+                  ],
+                  "model_node": "supervisor",
+                  "model_tool_expression": "lead_researcher_tools",
+                  "model_tool_references": [
+                    {
+                      "evidence_ids": [
+                        "src-4d306206895d30afacc6"
+                      ],
+                      "expression": "ConductResearch",
+                      "status": "declared_model_binding"
+                    },
+                    {
+                      "evidence_ids": [
+                        "src-4d306206895d30afacc6"
+                      ],
+                      "expression": "ResearchComplete",
+                      "status": "declared_model_binding"
+                    },
+                    {
+                      "evidence_ids": [
+                        "src-4d306206895d30afacc6"
+                      ],
+                      "expression": "think_tool",
+                      "status": "declared_model_binding"
+                    }
+                  ],
+                  "routes": [
+                    {
+                      "basis": "literal_edge",
+                      "conditions": [],
+                      "evidence_ids": [
+                        "src-c0617fc7d1cdbfd79a63"
+                      ],
+                      "source": "__start__",
+                      "target": "supervisor"
+                    },
+                    {
+                      "basis": "returned_command",
+                      "conditions": [],
+                      "evidence_ids": [
+                        "src-97443f1f7fa8a7260771"
+                      ],
+                      "source": "supervisor",
+                      "target": "supervisor_tools"
+                    },
+                    {
+                      "basis": "returned_command",
+                      "conditions": [
+                        "if:body@255"
+                      ],
+                      "evidence_ids": [
+                        "src-768ffc4e265eec78dce4"
+                      ],
+                      "source": "supervisor_tools",
+                      "target": "__end__"
+                    },
+                    {
+                      "basis": "returned_command",
+                      "conditions": [
+                        "if:fallthrough@255",
+                        "if:body@288",
+                        "except@332",
+                        "if:body@334"
+                      ],
+                      "evidence_ids": [
+                        "src-8df4e4cfe19aae6ff5a7"
+                      ],
+                      "source": "supervisor_tools",
+                      "target": "__end__"
+                    },
+                    {
+                      "basis": "returned_command",
+                      "conditions": [
+                        "if:fallthrough@255",
+                        "if:fallthrough@288"
+                      ],
+                      "evidence_ids": [
+                        "src-8b68e86483a9bcd606d5"
+                      ],
+                      "source": "supervisor_tools",
+                      "target": "supervisor"
+                    }
+                  ],
+                  "state_update_evidence_ids": [
+                    "src-97443f1f7fa8a7260771"
+                  ],
+                  "tool_dispatch": "unresolved",
+                  "tool_dispatch_evidence_ids": []
+                },
+                "response_channel_basis": "compiled graph definition return interface; deployment boundary not assessed",
+                "runtime_reachability": "not_assessed",
+                "tool_effect_coverage": [],
+                "tool_references": [],
+                "tools": []
+              },
+              "name": "open_deep_research/deep_researcher.py:<module>#native1"
+            }
+          },
+          "conditional": false,
+          "constructor": "langgraph.graph.StateGraph",
+          "context": [],
+          "delegations": [],
+          "diagnostics": [
+            {
+              "composite": "open_deep_research/deep_researcher.py:<module>#native1",
+              "expression": "open_deep_research/deep_researcher.py:<module>#native1",
+              "file": "open_deep_research/deep_researcher.py",
+              "kind": "unmodeled",
+              "line": 363,
+              "reason": "NATIVE_RUNTIME_ROUTE_REACHABILITY_NOT_ASSESSED",
+              "subject": "routing"
+            },
+            {
+              "composite": "open_deep_research/deep_researcher.py:<module>#native1",
+              "expression": "open_deep_research/deep_researcher.py:<module>#native1",
+              "file": "open_deep_research/deep_researcher.py",
+              "kind": "unmodeled",
+              "line": 363,
+              "reason": "NATIVE_HANDLER_APPROVAL_NOT_PROVEN",
+              "subject": "approval"
+            },
+            {
+              "composite": "open_deep_research/deep_researcher.py:<module>#native1",
+              "expression": "open_deep_research/deep_researcher.py:<module>#native1",
+              "file": "open_deep_research/deep_researcher.py",
+              "kind": "unmodeled",
+              "line": 206,
+              "reason": "NATIVE_EXECUTABLE_TOOL_INVENTORY_UNRESOLVED",
+              "subject": "tools"
+            },
+            {
+              "composite": "open_deep_research/deep_researcher.py:<module>#native1",
+              "expression": "open_deep_research/deep_researcher.py:<module>#native1",
+              "file": "open_deep_research/deep_researcher.py",
+              "kind": "unmodeled",
+              "line": 605,
+              "reason": "NATIVE_DELEGATION_NOT_MODELED",
+              "subject": "delegation"
+            }
+          ],
+          "formula_status": "core_only",
+          "formulas": {
+            "open_deep_research/deep_researcher.py:<module>#native1": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))"
+          },
+          "id": "open_deep_research/deep_researcher.py:<module>#native1",
+          "line": 353,
+          "qualname": "<module>",
+          "runtime_reachability": "not_assessed"
+        },
+        {
+          "complete": false,
+          "composites": {
+            "open_deep_research/deep_researcher.py:<module>#native2": {
+              "elements": [
+                "C_t",
+                "E_s",
+                "E_x",
+                "G_c",
+                "W_m"
+              ],
+              "formula": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))",
+              "input_boundaries": [
+                "I_ext\u2192E_s"
+              ],
+              "metadata": {
+                "basis": "source_native_agent_definition",
+                "capability_basis": [],
+                "configuration": {
+                  "parameters": {},
+                  "runtime_reachability": "not_assessed",
+                  "status": "unbound"
+                },
+                "constructor": "StateGraph.native_agent",
+                "core_basis": "import-verified model binding, message-state update and tool-feedback routes",
+                "framework": "langgraph",
+                "input_boundary_basis": "agent_definition_interface; not a running host",
+                "native_graph": {
+                  "approval_candidates": [],
+                  "compile_evidence_ids": [
+                    "src-ab53d81bcdb28973b7de"
+                  ],
+                  "constructor_evidence_ids": [
+                    "src-2bea5d937819140bbcdf"
+                  ],
+                  "delegation_candidates": [],
+                  "handler_nodes": [
+                    "researcher_tools"
+                  ],
+                  "message_state_field": "researcher_messages",
+                  "model_contract": "langchain.chat_models.init_chat_model",
+                  "model_evidence_ids": [
+                    "src-81791b5ae2f39e32fde4"
+                  ],
+                  "model_node": "researcher",
+                  "model_tool_expression": "tools",
+                  "model_tool_references": [],
+                  "routes": [
+                    {
+                      "basis": "literal_edge",
+                      "conditions": [],
+                      "evidence_ids": [
+                        "src-579eede2dd4773a551c9"
+                      ],
+                      "source": "__start__",
+                      "target": "researcher"
+                    },
+                    {
+                      "basis": "literal_edge",
+                      "conditions": [],
+                      "evidence_ids": [
+                        "src-20545135280e0a6ccb34"
+                      ],
+                      "source": "compress_research",
+                      "target": "__end__"
+                    },
+                    {
+                      "basis": "returned_command",
+                      "conditions": [
+                        "if:fallthrough@385"
+                      ],
+                      "evidence_ids": [
+                        "src-301b8ee5b03632538ec4"
+                      ],
+                      "source": "researcher",
+                      "target": "researcher_tools"
+                    },
+                    {
+                      "basis": "returned_command",
+                      "conditions": [
+                        "if:body@463"
+                      ],
+                      "evidence_ids": [
+                        "src-6cc18cf25a55630f972a"
+                      ],
+                      "source": "researcher_tools",
+                      "target": "compress_research"
+                    },
+                    {
+                      "basis": "returned_command",
+                      "conditions": [
+                        "if:fallthrough@463",
+                        "if:body@498"
+                      ],
+                      "evidence_ids": [
+                        "src-cbc284389da928a341fd"
+                      ],
+                      "source": "researcher_tools",
+                      "target": "compress_research"
+                    },
+                    {
+                      "basis": "returned_command",
+                      "conditions": [
+                        "if:fallthrough@463",
+                        "if:fallthrough@498"
+                      ],
+                      "evidence_ids": [
+                        "src-8b386274162f53a7acc5"
+                      ],
+                      "source": "researcher_tools",
+                      "target": "researcher"
+                    }
+                  ],
+                  "state_update_evidence_ids": [
+                    "src-301b8ee5b03632538ec4"
+                  ],
+                  "tool_dispatch": "unresolved",
+                  "tool_dispatch_evidence_ids": []
+                },
+                "response_channel_basis": "compiled graph definition return interface; deployment boundary not assessed",
+                "runtime_reachability": "not_assessed",
+                "tool_effect_coverage": [],
+                "tool_references": [],
+                "tools": []
+              },
+              "name": "open_deep_research/deep_researcher.py:<module>#native2"
+            }
+          },
+          "conditional": false,
+          "constructor": "langgraph.graph.StateGraph",
+          "context": [],
+          "delegations": [],
+          "diagnostics": [
+            {
+              "composite": "open_deep_research/deep_researcher.py:<module>#native2",
+              "expression": "open_deep_research/deep_researcher.py:<module>#native2",
+              "file": "open_deep_research/deep_researcher.py",
+              "kind": "unmodeled",
+              "line": 407,
+              "reason": "NATIVE_RUNTIME_ROUTE_REACHABILITY_NOT_ASSESSED",
+              "subject": "routing"
+            },
+            {
+              "composite": "open_deep_research/deep_researcher.py:<module>#native2",
+              "expression": "open_deep_research/deep_researcher.py:<module>#native2",
+              "file": "open_deep_research/deep_researcher.py",
+              "kind": "unmodeled",
+              "line": 407,
+              "reason": "NATIVE_HANDLER_APPROVAL_NOT_PROVEN",
+              "subject": "approval"
+            },
+            {
+              "composite": "open_deep_research/deep_researcher.py:<module>#native2",
+              "expression": "open_deep_research/deep_researcher.py:<module>#native2",
+              "file": "open_deep_research/deep_researcher.py",
+              "kind": "unmodeled",
+              "line": 407,
+              "reason": "NATIVE_EXECUTABLE_TOOL_INVENTORY_UNRESOLVED",
+              "subject": "tools"
+            }
+          ],
+          "formula_status": "core_only",
+          "formulas": {
+            "open_deep_research/deep_researcher.py:<module>#native2": "E_s-(G_c\u00b7W_m\u00b7(C_t+E_x))"
+          },
+          "id": "open_deep_research/deep_researcher.py:<module>#native2",
+          "line": 589,
+          "qualname": "<module>",
+          "runtime_reachability": "not_assessed"
+        }
+      ],
+      "definitions_with_additional_structure": 0,
+      "delegation_relations": 0,
+      "exit_code": 3,
+      "expected_child_names": [],
+      "explicit_child_spec_sites": null,
+      "explicit_registrations_by_owner": null,
+      "interpretation": "Native supervisor/researcher graph construction; action count is not an agent count and standard factory recognition is insufficient.",
+      "manual_agent_count": null,
+      "missing_standard_sites": [],
+      "scope": "native-research-agents",
+      "source": "open_deep_research/deep_researcher.py",
+      "source_constructor_sites_expected": 0,
+      "source_constructor_sites_found": 0,
+      "source_sha256": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+      "top_level_definitions": 2,
+      "unreviewed_extra_sites": [
+        {
+          "line": 353,
+          "qualname": "<module>"
+        },
+        {
+          "line": 589,
+          "qualname": "<module>"
+        }
+      ],
+      "unsupported_managed_root_sites": []
+    }
+  ],
+  "target_dependencies_installed": false,
+  "target_python_executed": false
+}

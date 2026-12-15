@@ -12,17 +12,21 @@ An agent's tool list can describe read-only access while its harness also suppli
 
 ## Next release: formulas for the underlying agents
 
-This branch prepares **0.3.0rc4**. Its primary new command, `asm agents`, finds
+This branch prepares **0.3.0rc5**. Its primary new command, `asm agents`, finds
 supported agent definitions in a Python file and derives a formula for each.
 It recognizes qualified LangChain `create_agent`, LangGraph `create_react_agent`
 and standard Deep Agents `create_deep_agent` construction, including definitions
 inside parameterized factories and methods. Conditional alternatives stay
 separate, and literal children retain their own formulas and `A_2` delegation.
+Bounded native LangGraph recognition requires a verified model/tool feedback
+loop and message-state round trip. Multiple supported effects of one tool keep
+their common owner, independent conditions and source witnesses.
 
 ```bash
 python -m pip install .
 asm agents examples/agent_definitions.py
 asm agents examples/agent_definitions.py --select build_writer --format mermaid
+asm agents examples/configurable_agent.py --select build_agent --bindings examples/agent_config_write.json
 ```
 
 ASM reads the source without executing the agent or calling a model. It preserves
@@ -31,12 +35,19 @@ The output distinguishes generic core formulas, additional agent-specific
 structure and coverage completeness. A nonempty formula alone is not a claim
 that ASM has recovered all of an agent's capabilities.
 
-The original 20 elements, formula AST, boundaries and drawing model remain the
-representation. Missing application host evidence is not a prerequisite for an
-agent formula. Native custom LangGraph cognition, Managed Deep Agents contracts,
-dynamic tool factories and model-selected harness profiles still require more
-coverage. Read the [agent-level measurements](docs/AGENT_FORMULA_EVALUATION.md)
-alongside the [command and API guide](docs/AGENT_DEFINITIONS.md).
+The 20-element inventory remains provisional. The formula AST now represents
+all three manuscript motif pairs explicitly; omitted annotations remain unknown.
+Supported scalar and tuple-returned closures resolve without running factories.
+Structural comparison ignores provenance names and independent declaration order,
+but incomplete coverage prevents a full equivalence claim. See the
+[conformance matrix](docs/THEORY_CONFORMANCE.md).
+
+Managed Deep Agents contracts, arbitrary dynamic factories, model-selected harness
+profiles, native late-bound delegation and automatic propagation/reversal
+derivation still require more coverage. Read the
+[current milestone results](docs/AGENT_FORMULA_MILESTONE.md),
+[preserved rc4 measurements](docs/AGENT_FORMULA_EVALUATION.md) and
+[command/API guide](docs/AGENT_DEFINITIONS.md).
 
 The separate `asm snapshot` and `asm compare` commands retain application-level
 relationship and evidence checks. Their earlier all-unknown application-entry
@@ -49,7 +60,7 @@ The candidate is not published to PyPI by ordinary PRs or pushes. The published
 0.2 commands below retain their behavior.
 
 [Agent definitions](docs/AGENT_DEFINITIONS.md) ·
-[Agent formula results](docs/AGENT_FORMULA_EVALUATION.md) ·
+[Agent formula results](docs/AGENT_FORMULA_MILESTONE.md) ·
 [Application snapshots](docs/APPLICATION_SNAPSHOTS.md) ·
 [Engineering decisions](docs/RELEASE_0_3_PLAN.md) ·
 [Tested framework versions](docs/framework-compatibility.md)
@@ -178,7 +189,15 @@ Read the [coverage guide](https://github.com/agenticstandardmodel-ai/asm/blob/ma
 
 ## Model and research
 
-ASM represents a proposed 20-element inventory, operation-substrate couplings, containment, gates, input boundaries, and delegation. Its graph is a view of that structural identity. It does not establish authority, data sensitivity, reversibility, or observed outcomes; those require deployment evidence and a later functional identity layer.
+ASM represents a provisional 20-element inventory, operation-substrate couplings,
+containment, input boundaries, delegation and explicit structural motifs for
+propagation, gating and write reversibility. Its graph is a view of that
+structural identity. Representation does not establish extraction coverage or
+runtime behavior: propagation and reversibility remain unexamined by source
+analysis, and a configured gate is not proof of enforcement. Authority, data
+sensitivity and observed consequences require separate evidence. The
+[theory conformance matrix](docs/THEORY_CONFORMANCE.md) records supported notation
+and remaining gaps against the manuscript.
 
 Andrew Hinton, PhD. *A Periodic Table for Agentic Systems: Structural Identity as a Foundation for Functional Prediction.* August 2026. [Paper](https://agenticstandardmodel.ai/paper/).
 
