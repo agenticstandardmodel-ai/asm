@@ -1,0 +1,15 @@
+schema_version = "1"
+
+[[checks]]
+id = "supervisor-update"
+subject = "travel:supervisor:tool:update_booking"
+predicate = "requires_approval"
+object = "travel:supervisor:tool:update_booking"
+kind = "declared"
+
+[[checks]]
+id = "delegated-update"
+subject = "travel:supervisor:reservations:tool:update_booking"
+predicate = "requires_approval"
+object = "travel:supervisor:reservations:tool:update_booking"
+kind = "declared"

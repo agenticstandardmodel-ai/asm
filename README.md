@@ -64,6 +64,11 @@ fingerprints are distinct from theoretical ASM identity, and configured approval
 is distinct from runtime enforcement. The [application report](https://github.com/agenticstandardmodel-ai/asm/blob/v0.3.0rc5/docs/POPULAR_PROJECT_EVALUATION.md)
 preserves those measurements and the routing correction made in rc3.
 
+The [delegated approval example](https://github.com/agenticstandardmodel-ai/asm/tree/master/examples/delegated_approval)
+shows how an unchanged tool list can hide a change in who needs approval.
+Compare two Deep Agents configurations with RC5, then replay the same booking
+request through the supervisor and its subagent without model credentials.
+
 The candidate retains the stable `extract` and `diff` commands. The standard install below selects the latest stable release.
 
 [Agent definitions](https://github.com/agenticstandardmodel-ai/asm/blob/v0.3.0rc5/docs/AGENT_DEFINITIONS.md) ·
